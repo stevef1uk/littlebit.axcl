@@ -1,97 +1,28 @@
 # LittleBit.AXCL
 
-Hardware-aware extreme LLM compression for
-resource-constrained edge AI accelerators.
+Experimental research into running Qwen2.5-Coder-14B-Instruct on a Raspberry Pi 5 (8 GB) with an M5Stack LLM-8850AI / Axera AX8850 accelerator.
 
-## Research Preview v0.1
+## Two complementary research streams
 
-This project investigates LittleBit-2 binary latent
-factorization for large coding language models on
-the Axera AX8850 accelerator.
+```mermaid
+flowchart LR
+ A[OMEN: learned MLP compression] -.-> C[Future integrated runtime]
+ B[Pi: resident S4 and CPU inference] -.-> C
+```
 
-## Achievements
-
-- Complete Qwen2.5-Coder-14B S4 model compilation.
-- Successful autoregressive generation on Raspberry Pi 5.
-- Correct Python code generation and EOS termination.
-- Memory-constrained execution of all 48 transformer layers.
-- Device-resident packed binary weight inference.
-- Real coding-activation quantization-aware training.
-- Complete LittleBit hybrid layer-zero MLP.
-- Four of five coding responses identical to the BF16
-  baseline in the GPU hybrid evaluation.
-
-## Measured results
-
-| Measurement | Result |
-|---|---:|
-| Physical 14B decode throughput | 0.031 tokens/s |
-| Resident transformer layers | 35 of 48 |
-| Available accelerator CMM | 7040 MiB |
-| Hybrid MLP incremental CMM | 93 MiB |
-| Hybrid MLP mean latency | 68.86 ms |
-| Hybrid MLP acceptance checks | 7/7 |
-
-## Hardware
-
-- Raspberry Pi 5, 8 GB RAM
-- M5Stack LLM-8850AI M.2
-- Axera AX8850 / AX650N
-- NVIDIA RTX 4070 SUPER development workstation
-- Pulsar2 4.2 and AXCL runtime
+The working conventional Pi runtime reaches 1.772–1.774 tokens/s in initial persistent-KV tests. Separately, the layer-one compressed MLP has a calculated 54.936 MiB weight payload, approximately 7.37 times smaller than BF16. Two compressed MLPs have been tested in the full model on OMEN, with a 4/5 coding smoke-test score. These are separate achievements, not a demonstration of a complete LittleBit model on Pi.
 
 ## Documentation
 
-- [Design Document](docs/DESIGN.md)
-- [Physical 14B inference results](results/physical_14b/)
+- [Visual architecture overview](docs/OVERVIEW.md) — start here.
+- [Technical design and research history](docs/DESIGN.md).
+- [Results summary](docs/RESULTS_SUMMARY.md).
+- [Next engineering tasks](NEXT_TASK.md).
 
-## Next steps
+## Environment
 
-The paging-free hybrid runtime and persistent device-side K/V path have passed
-the current validation milestone. No additional runtime optimization, GPU
-training, compression experiment, or Pulsar2 compilation is part of this task;
-await the next research objective.
+OMEN: RTX 4070 SUPER, Pulsar2 4.2 container and PyTorch research environment. Pi: AXCL runtime, resident NPU sessions and ARM CPU INT4 kernels. Consult DESIGN for experiment-specific reproduction instructions; no universal installation command has been validated here.
 
-## Limitations
+## Research and licensing
 
-The complete working 14B model uses conventional S4
-quantization, with S8 output head and BF16 embeddings.
-
-LittleBit compression has been validated for the first
-transformer MLP only.
-
-Native binary matrix multiplication has not been
-demonstrated on the accelerator.
-
-The project remains experimental and has not been
-peer reviewed.
-
-## Acknowledgements
-
-- https://github.com/SamsungLabs/LittleBit
-- https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct
-- https://github.com/AXERA-TECH
-
-## Licensing
-
-This is an independent research project.
-Upstream licensing and attribution requirements apply.
-Redistribution rights for model artifacts remain under review.
-Independently authored source code is licensed under Apache 2.0.
-
-## Validated paging-free runtime (2026-12-01)
-
-The preferred Pi runtime is `runtime/qwen14b_hybrid_persistent_kv.py`:
-42 resident AX8850 NPU S4 layers, six CPU INT4 transformer layers, and a CPU
-INT4 output head. It keeps NPU K/V input buffers resident and updates cache
-slots with device-to-device copies. The conventional full-cache runtime
-`runtime/qwen14b_hybrid_cpu.py` remains the regression reference.
-
-Measured over 30 minutes on the Raspberry Pi 5 / AX8850, persistent-KV
-decode averaged **1.795 tokens/s** (P95 latency 0.579 s); end-to-end visible
-throughput for repeated short addition requests, including prefill, was
-0.936 tokens/s. CMM remained at 6,701 MiB, throttling stayed clear, and all
-42 NPU session identities remained unchanged during generation. The five
-coding prompts produced identical token IDs and responses in both runtimes.
-See [the detailed results](docs/RESULTS_HYBRID_CPU_20261201.md) for the full
-correctness matrix, response assessment, telemetry, and limitations.
+Experimental, not peer reviewed. Upstream LittleBit is CC BY-NC 4.0 at the inspected revision; Qwen2.5-Coder-14B-Instruct is Apache 2.0. Vendor redistribution rights remain unresolved. Do not infer permission to redistribute weights or compiled artifacts from this documentation. See DESIGN for details.
