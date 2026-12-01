@@ -2,18 +2,18 @@
 status: Experimental technical report; not peer reviewed
 subtitle: An experimental LittleBit-2 deployment study for resource-constrained coding language models
 title: Packed Binary Weight Inference on the Axera AX8850 NPU
-version: 0.11
+version: 0.13
 ---
 
 # Packed Binary Weight Inference on the Axera AX8850 NPU
 
-**Version 0.11 · 1 December 2026 · Experimental technical report**
+**Version 0.13 · 1 December 2026 · Experimental technical report**
 
 **Authorship:** To be supplied by the project owner before publication. Experimental development and drafting were assisted by ChatGPT.
 
 ## Abstract
 
-We demonstrate device-resident packed binary weight inference on the M5Stack LLM-8850AI (Axera AX8850, reported as AX650N) without kernel-driver changes. Pulsar2 graphs expand UINT8 packed signs to signed INT8 factors using lookup tables and execute quantized matrix multiplication. A real-activation-trained Qwen2.5-Coder-14B layer-zero gate projection uses 69 resident tiles containing 8.383 MiB of binary factors. Across 4,096 held-out coding activations, the binary student achieves 24.765% aggregate relative L2 error against the dense teacher, versus 38.070% for the earlier synthetic-trained student. Physical NPU execution yields 24.971% teacher-relative error and 2.963% error against the binary student, with mean per-token cosine 0.999557 against the student. Mean projection latency is 30.798 ms; sustained throughput is 32.554 projections/s. Reported incremental device CMM is 11 MiB, unchanged from the earlier packed implementation and 84.29% below the earlier static INT8 implementation (70 MiB). The earlier same-checkpoint comparison found a 7.92x latency penalty for packed execution. Fresh real-activation QAT took 140.43 s on an RTX 4070 SUPER, excluding initialization. A conventional S4 0.5B coding model also runs at approximately 10 tokens/s. Two trained projections subsequently ran simultaneously with 22 MiB incremental CMM and 62.069 ms mean paired latency. Their combined SwiGLU output exhibited 18.804% physical NPU/student error on 256 rows. Joint operation-aware calibration reduced simulated verification error from 24.296% to 3.119% (87.16% reduction), and physical regression testing subsequently reduced error from 18.804% to 2.800% (85.11% reduction), at 62.017 ms mean paired latency and unchanged 22 MiB incremental CMM. The original down projection applied to simulated compressed upstream activations yields 22.501% validation MLP error. Compensating binary down QAT did not meet fidelity targets, motivating a dense compensated down projection. The original hybrid MLP achieved 14.716% teacher-relative error. Direct FP32 output from integer MatMul and fully connected operators, combined with two-pass dynamic residual activation quantization, reduces standalone down hardware error to 0.6655%. The integrated v2 MLP achieves 1.6324% error against the compensated software reference and 12.8722% against the original teacher, mean teacher cosine 0.994815, 68.860 ms mean latency and 93 MiB incremental CMM across 4096 validation rows; all seven acceptance checks pass. Four conventional S4 transformer layers also execute in a resident chain, but extrapolated full residency exceeds device capacity. Subsequent experiments establish complete conventional S4 14B autoregressive inference on the Pi using 35 resident layers and 13 paged layers, generating a correct addition function and terminating at EOS. A separate GPU evaluation of the layer-zero hybrid yields four identical decoded responses out of five against the BF16 baseline. A subsequent conventional INT4 CPU output head permits 40 resident NPU layers and reduces measured paged decode latency from 32.23 to approximately 20.27 s/token. A native ARM NEON kernel executes seven synthetic transformer matrix-vector products in 14.0 ms using two cores. Six real INT4 transformer layers have been exported and checksum-verified on the Pi. A proposed 42-NPU/6-CPU configuration targets paging-free generation at 1 token/s or better; full-layer correctness, residency and throughput remain unverified. These results do not establish native binary arithmetic, full-model LittleBit integration or broad coding quality.
+We demonstrate device-resident packed binary weight inference on the M5Stack LLM-8850AI (Axera AX8850, reported as AX650N) without kernel-driver changes. Pulsar2 graphs expand UINT8 packed signs to signed INT8 factors using lookup tables and execute quantized matrix multiplication. A real-activation-trained Qwen2.5-Coder-14B layer-zero gate projection uses 69 resident tiles containing 8.383 MiB of binary factors. Across 4,096 held-out coding activations, the binary student achieves 24.765% aggregate relative L2 error against the dense teacher, versus 38.070% for the earlier synthetic-trained student. Physical NPU execution yields 24.971% teacher-relative error and 2.963% error against the binary student, with mean per-token cosine 0.999557 against the student. Mean projection latency is 30.798 ms; sustained throughput is 32.554 projections/s. Reported incremental device CMM is 11 MiB, unchanged from the earlier packed implementation and 84.29% below the earlier static INT8 implementation (70 MiB). The earlier same-checkpoint comparison found a 7.92x latency penalty for packed execution. Fresh real-activation QAT took 140.43 s on an RTX 4070 SUPER, excluding initialization. A conventional S4 0.5B coding model also runs at approximately 10 tokens/s. Two trained projections subsequently ran simultaneously with 22 MiB incremental CMM and 62.069 ms mean paired latency. Their combined SwiGLU output exhibited 18.804% physical NPU/student error on 256 rows. Joint operation-aware calibration reduced simulated verification error from 24.296% to 3.119% (87.16% reduction), and physical regression testing subsequently reduced error from 18.804% to 2.800% (85.11% reduction), at 62.017 ms mean paired latency and unchanged 22 MiB incremental CMM. The original down projection applied to simulated compressed upstream activations yields 22.501% validation MLP error. Compensating binary down QAT did not meet fidelity targets, motivating a dense compensated down projection. The original hybrid MLP achieved 14.716% teacher-relative error. Direct FP32 output from integer MatMul and fully connected operators, combined with two-pass dynamic residual activation quantization, reduces standalone down hardware error to 0.6655%. The integrated v2 MLP achieves 1.6324% error against the compensated software reference and 12.8722% against the original teacher, mean teacher cosine 0.994815, 68.860 ms mean latency and 93 MiB incremental CMM across 4096 validation rows; all seven acceptance checks pass. Four conventional S4 transformer layers also execute in a resident chain, but extrapolated full residency exceeds device capacity. Subsequent experiments establish complete conventional S4 14B autoregressive inference on the Pi using 35 resident layers and 13 paged layers, generating a correct addition function and terminating at EOS. A separate GPU evaluation of the layer-zero hybrid yields four identical decoded responses out of five against the BF16 baseline. A subsequent conventional INT4 CPU output head permits 40 resident NPU layers and reduces measured paged decode latency from 32.23 to approximately 20.27 s/token. A native ARM NEON kernel executes seven synthetic transformer matrix-vector products in 14.0 ms using two cores. Six real INT4 transformer layers have been exported and checksum-verified on the Pi. The subsequent 42-NPU/6-CPU configuration achieves paging-free generation at approximately 0.915 tokens/s, a 29.5-fold improvement over the original paged baseline. Two addition runs produce 17 identical visible tokens; five bounded coding prompts sustain 0.910–0.912 tokens/s with no NPU session loads or unloads during generation. CMM remains 6701 MiB. The subsequent persistent device-side KV-cache runtime reaches 1.772–1.774 tokens/s, exceeding the initial target. Twelve matched logit comparisons are exactly equal. Separately, layer-one joint functional QAT and residual V quantization with compensated INT4 G32 down weights yield a simulated 54.936 MiB MLP payload (2.17 effective bits/weight), with 15.878% isolated test MLP error. Two compressed MLPs yield 8.633% cumulative layer-one block error; progressive down compensation reduces this by only 0.100% relative on the development test split. Full-model two-layer coding evaluation and extended persistent-cache validation remain pending. These results do not establish native binary arithmetic, full-model LittleBit integration or broad coding quality.
 
 **Keywords:** edge AI, LittleBit-2, binary weights, AX8850, AXCL, Pulsar2, Joint-ITQ, quantization-aware training, coding LLMs.
 
@@ -829,7 +829,7 @@ The original BF16 model and a model replacing only layer-zero MLP were evaluated
 
 Manual review gives four correct responses for each variant; no executable unit-test suite was run. The hybrid LRU begins a dictionary/doubly-linked-list approach but is incomplete and cannot be awarded a pass. Aggregate reported generation rates are approximately 0.508 and 0.518 tokens/s respectively, not evidence of accelerator speedup. An extended LRU test is proposed, not reported complete. The sample is too small to establish equivalence or generalization.
 
-### 9.17 Next steps and engineering decision gates (revised v0.11)
+### 9.17 Next steps and engineering decision gates (revised v0.12)
 
 The earlier v0.10 plan prioritized an S4 output head and reduced NPU residency overhead. The documented `llm_build` post-weight choices are BF16, S8 and two FP8 formats, not S4; no supported post-only build was established. The CPU INT4 head and CPU transformer projection benchmarks now motivate a heterogeneous conventional quantization baseline instead.
 
@@ -838,12 +838,12 @@ The earlier v0.10 plan prioritized an S4 output head and reduced NPU residency o
 | P0 | Preserve baseline and release documentation | Reviewed source, reproducible commands, raw results retained, no unlicensed binaries or secrets |
 | P1 | Validate complete CPU transformer layer | Independent attention/RoPE/cache checks, real hidden-state comparison, finite outputs and measured latency |
 | P2 | Integrate 42 NPU + 6 CPU layers and CPU head | No NPU model paging, measured CMM headroom, correct generation and reset, at least 1 token/s sustained decode |
-| P3 | Train progressive LittleBit MLP substitutions | 4, 8, 16, 32, then 48 layers; layer-specific activations and cumulative quality gates |
+| P3 | Train independent LittleBit MLP substitutions; assess progressive compensation selectively | First layer 1, then cumulative 2, 4, 8, 16, 32 and 48 MLPs subject to layer-specific and cumulative quality gates |
 | P4 | Optimize packed execution | Profile Gather, expansion and spills; compare static S4 and packed variants at matched quality and memory |
 | P5 | Independent coding evaluation | File-disjoint corpus, executable tests, perplexity and predeclared quality tolerance |
 | P6 | Persistent service | Serialize requests, reset KV without reloading weights, test cancellation and repeated requests |
 
-The historical four-layer short-context fit projects 7390.5 MiB before the head; adding the measured S8 head increment of 815 MiB gives 8205.5 MiB. The long-context 35-layer snapshot projects approximately 8422.5 MiB including head and baseline. Neither is a measured full-model allocation. Even removing the head is insufficient for all 48 long-context layers. A standalone S4 compensated down path remains unverified. The immediate interactive target is 1 token/s; 2 tokens/s is a stretch goal, not a result.
+The historical four-layer short-context fit projects 7390.5 MiB before the head; adding the measured S8 head increment of 815 MiB gives 8205.5 MiB. The long-context 35-layer snapshot projects approximately 8422.5 MiB including head and baseline. Neither is a measured full-model allocation. Even removing the head is insufficient for all 48 long-context layers. A standalone S4 compensated down path remains unverified. The paging-free baseline is now established (Section 9.22). The 1 token/s target was unmet at the v0.12 cutoff; it is now exceeded by the persistent-cache runtime (Section 9.24). Two tokens/s remains a stretch goal.
 
 ### 9.18 CPU INT4 output head: format and native kernel
 
@@ -894,7 +894,7 @@ The general `int4_matvec` kernel uses the same group format and dynamic INT8 act
 
 Combined means for one, two and four threads were 27.159, 14.000 and 14.251 ms; two-thread P95 was 14.147 ms. Selected Q rows gave kernel/reference RMSE 0.0062628. All outputs were finite and no throttling was reported. The implied payload-use rate is about 12.29 GB/s, not a measured DRAM bandwidth counter. Attention, normalization, residuals, nonlinearities, cache operations and real activation distributions are excluded.
 
-### 9.21 Six-layer export and proposed paging-free architecture
+### 9.21 Six-layer export and original paging-free architecture proposal
 
 The original checkpoint layers 42–47 were exported using the CPU group format, with seven matrices, two FP32 RMSNorm vectors, three FP32 Q/K/V biases and metadata per layer. Matrix payload is 984.375 MiB across six layers; directory usage is approximately 985 MiB. All 78 files passed SHA-256 verification on the Pi. Exported layers are conventional INT4, not trained LittleBit factors. The CPU head plus six matrix payloads total 1448.4375 MiB, excluding vectors, caches and runtime overhead.
 
@@ -917,6 +917,158 @@ The latency budget uses a short-context NPU chain as a proxy and synthetic CPU p
 Operational note: an interrupted weight transfer coincided with a Pi reboot while mains power was connected through the battery pack. Battery readings fluctuated despite charging status. Persistent journaling was enabled; no prior-boot journal was available to establish cause. Cache cleanup increased free disk space from 5.6 to approximately 17 GiB; resumed transfer and all checksums succeeded, with throttling flag 0x0. Direct Pi power was planned, but the final physical power arrangement and sustained stability must be confirmed before extended load. Do not reset the shared PCIe switch or reboot automatically.
 
 OMEN is the proposed authoritative development workspace; Pi is the physical test target. Codex CLI 0.146.0 was confirmed installed, latest CPU source synchronized, and `AGENTS.md`, `docs/HANDOVER.md`, `docs/NEXT_TASK.md` installed. These are engineering handover records, not evidence that the proposed runtime has been implemented. Preserve existing environments and working runtimes; no new training or compilation is required for the immediate CPU integration task.
+
+### 9.22 Paging-free heterogeneous 14B inference (v0.12)
+
+The operator supplied the Copilot findings dated 1 December 2026. `runtime/cpu_transformer_int4.py` implements the complete CPU decoder layer using the existing native INT4 matvec kernel, read-only validated memory maps, FP32 RMSNorm, Q/K/V biases, split-half RoPE, GQA, stable softmax, residuals and SwiGLU. Independent CPU KV caches support sequential prefill, incremental steps and reset. `runtime/qwen14b_hybrid_cpu.py` retains exactly 42 NPU S4 sessions (layers 0–41), executes CPU INT4 layers 42–47 and the CPU INT4 head, and disallows silent NPU paging. Prefill uses the compiled dummy K/V tensors [1,1,5120]; decode uses the full cache interface. Per-token CMM polling was removed. Initial attention einsum-axis and prefill-interface bugs were corrected. Independent RoPE, GQA and incremental-versus-sequential cache checks reportedly passed; complete layer fidelity against the original BF16 model and actual-hidden-state head fidelity remain outstanding.
+
+| Physical metric | Result |
+|---|---:|
+| Initial / loaded / released CMM | 65 / 6701 / 66 MiB |
+| Remaining CMM | 339 MiB |
+| Incremental CMM | 6636 MiB |
+| Addition visible tokens, each run | 17 |
+| Prefill, runs 1 / 2 | 5.763 / 5.631 s |
+| Mean decode, runs 1 / 2 | 1.093 / 1.092 s |
+| Decode P95 | ~1.115 s |
+| Reported total, runs 1 / 2 | 24.347 / 24.195 s |
+| Warm decode throughput | ~0.915 tok/s |
+| Four-thread comparison | 1.124 s/token |
+| Five-prompt sustained decode | 0.910–0.912 tok/s |
+| Five-prompt decode P95 | 1.123–1.126 s |
+| Session counters before/after generation | 42 loads / 42 loads; zero unloads |
+
+Both addition responses were correct and visible token IDs matched after reset. The five-prompt pass retained all sessions and used a 64-token bound for addition, binary search, palindrome, factorial debugging and LRU cache; addition reached EOS, while the other four were bounded outputs. This is runtime validation, not a five-task coding-quality pass. CMM stayed at 6701 MiB and returned to 66 MiB after cleanup. Two CPU threads remain the default. The operator confirmed direct stable mains USB-C power and authorized sustained testing. No privileged change was made to resolve the nonfatal AXCL log permission warning. The reported residency log labels are ambiguous by one layer; the final 42-session counters and total CMM are used here rather than inferring a 43rd layer.
+
+Relative to the original 0.0310 tok/s paged runtime, warm throughput improves approximately 29.5x; relative to the CPU-head partially paged runtime (0.0493 tok/s), approximately 18.6x. These are cross-configuration comparisons, not isolated kernel speedups. The 1 tok/s target requires about 92 ms less mean decode latency; 2 tok/s remains unachieved. The original ~668 ms estimate underpredicted measured latency by ~424 ms. Timing boundaries for reported totals and detailed telemetry require inspection of raw logs. No NPU model paging does not imply absence of host OS page faults.
+
+### 9.23 Historical compression and performance investigation plan (v0.12)
+
+Preserve the validated conventional S4/INT4 runtime as the control. Begin with layer 1 gate/up real-activation QAT and compensated down training, using layer-specific teacher activations rather than reusing layer-zero inputs. Reproduce the layer-zero v2 methodology, retain continuous latent checkpoints, and compare teacher-input and upstream-student-input training to address cumulative error. Evaluate layer 1 alone and layers 0–1 together before extending to 4, 8, 16, 32 and 48 MLPs. Use fresh file-disjoint validation and final test data, record aggregate and tail errors, residual-stream fidelity, logits/perplexity and executable coding tests. Use the layer-zero results as provisional comparison targets, not universal thresholds. Keep attention conventional initially. Down-projection S4 deployment remains unverified; do not assume the standalone INT8 down graph can be substituted into a fused S4 transformer AXModel. Establish an attention-only execution boundary and measure total memory and latency before claiming a physical compressed-layer replacement.
+
+Profile the conventional baseline separately: NPU transfers/execute, CPU layers, head and orchestration. If full BF16 K/V inputs [1,1023,1024] are uploaded every decode, logical K/V payload is 167.836 MiB/token across 42 layers. This is conditional arithmetic, not measured PCIe traffic. Investigate persistent device buffers and partial updates only after verifying runtime semantics and reset correctness. The existing packed MLP takes 68.860 ms versus a much shorter complete conventional S4 layer proxy; compression alone is not expected to accelerate inference. Report memory savings and speed independently, and retain the working baseline if a compressed variant is slower or less accurate. Do not start bulk training or compiler jobs until the first additional layer and cumulative quality gates are reviewed.
+
+### 9.24 Persistent device-side KV cache (v0.13)
+
+The deployment track retains the conventional S4 NPU layers 0–41, CPU INT4 layers 42–47 and CPU INT4 head. Profiling three decode steps identified repeated full-cache uploads as a major bottleneck. Each NPU layer has two BF16 cache inputs [1,1023,1024]; their logical aggregate payload is 167.836 MiB/token across 42 layers. Instrumented host-to-device transfers include other inputs as well. These are host-observed timings, not hardware cycle counters.
+
+| Profile component | Approximate time/token |
+|---|---:|
+| Total profiled decode | 1.148 s |
+| NPU calls | 0.936–0.941 s |
+| Host-to-device transfer | 0.543 s |
+| Engine execution | 0.374 s |
+| Device-to-host transfer | 0.0208 s |
+| Six CPU layers | 0.095–0.120 s |
+| CPU head | 0.041 s |
+
+The separate persistent runtime retains NPU KV inputs in existing device buffers, uploads hidden state, index and mask during decode, and copies each returned K/V entry device-to-device into its corresponding cache slot. Prefill must copy each source position, not repeatedly copy slot zero. An initial fast implementation failed correctness because of this indexing bug; its throughput is not accepted evidence. After correction, two addition runs reproduce the conventional completion through EOS, including reset. Separate sequential conventional and persistent runs at prompt lengths 8, 20 and 39 compare prefill and three successive decode logit vectors (12 comparisons, arrays [3,4,152064]); maximum and mean absolute differences are zero, with identical selected token IDs.
+
+| Runtime | Measured decode tokens/s | Status |
+|---|---:|---|
+| Original 35-resident/13-paged S4 | 0.0310 | Historical baseline |
+| 40 resident + CPU head, eight paged | 0.0493 | Historical baseline |
+| 42 resident + six CPU layers + CPU head | 0.915 | Paging-free control |
+| Same heterogeneous model, persistent KV | 1.772–1.774 | Initial correctness validation passed |
+
+The corrected runtime is approximately 1.94x faster than the paging-free control and 57x faster than the original paged baseline. CMM remains 6701 MiB; reported NPU temperatures are 47–48 °C, maximum CPU temperatures 55.65/56.75 °C for conventional/persistent comparison, throttle flags 0x0, host RAM 1.29–1.39 GiB and stable swap approximately 781–783 MiB. These observations do not establish long-duration thermal limits. The initial 1 token/s target is met on the tested workload. The 2 token/s stretch target would require reducing approximately 564 ms/token to 500 ms/token; no additional optimization is required before correctness validation.
+
+Retain the conventional runtime as control. Before promoting the persistent implementation to the validated deployment baseline, compare complete token IDs and text on five coding prompts with a 256-token cap, test around the 128-token prefill boundary and context limit, long/short request reset, and a 30-minute sustained run with telemetry. These extended results have not been supplied at this cutoff. Private runtime buffer ownership, serialization, cache bounds and session lifetime remain engineering constraints.
+
+### 9.25 M16: layer-one independent and joint functional QAT
+
+The OMEN research track uses the same original file-disjoint corpus manifests and token windows as layer zero, replaying the original BF16 predecessor and verifying file hashes, token hashes and activation offsets. Layer-one activations are extracted after attention and post-attention RMSNorm. Teacher extraction matches the original decoder pre-hook exactly on tested inputs. Train/validation/test sizes remain 32768/4096/4096 tokens. This controlled comparison does not provide a new independent corpus.
+
+Independent gate/up training uses rank 3712, ten Joint-ITQ iterations, 1000 steps, batch 64 and AdamW LR 1e-4. The gate best is step 1000 and up best step 700. Packed/latent sign checks pass. Each projection has 8.483398 MiB including FP32 scales (1.00544 bpw).
+
+| Projection | Initial validation error | Best validation error | Test error | Test cosine |
+|---|---:|---:|---:|---:|
+| Gate | 0.307492 | 0.008352 | 0.008503 | 0.999963 |
+| Up | 0.397678 | 0.043616 | 0.043586 | 0.998962 |
+
+Despite these small projection errors, independent packed SwiGLU test error is 0.478422. The layer-one gate output is predominantly suppressed by SiLU; a small global projection error does not guarantee fidelity in the active product. Input energy is highly concentrated: the four largest channels account for 60.57% of energy on the diagnostic subset. Gate-only and up-only packed substitutions produce SwiGLU errors 0.415699 and 0.178408 on the training verification subset. These findings motivate joint functional training, not a universal claim about layer compressibility.
+
+Restore continuous latent factors with exact packed-state equivalence and optimize normalized SwiGLU MSE plus 0.01 times each normalized gate and up MSE. Use fresh AdamW LR 1e-5, batch 64, 2000 steps, gradient clipping 1, FP32 and TF32 disabled. Select by validation SwiGLU error. All twelve parameter gradients are finite and nonzero at the first step. Best step 2000, training time 153.733 s, peak allocated VRAM approximately 4254 MiB.
+
+| Held-out metric | Independent | Joint |
+|---|---:|---:|
+| Gate relative L2 | 0.008503 | 0.013883 |
+| Up relative L2 | 0.043586 | 0.065107 |
+| SwiGLU relative L2 | 0.478422 | 0.234695 |
+| MLP relative L2, original dense down | 0.362314 | 0.173899 |
+| MLP mean cosine | 0.951937 | 0.990041 |
+| MLP P95 token error | 0.474804 | 0.215751 |
+
+Joint training sacrifices local projection fidelity for functional accuracy without increasing the 16.966797 MiB combined gate/up payload.
+
+### 9.26 Layer-one residual activation quantization and compensated down
+
+Simulate signed INT8 input quantization and direct FP32 scaled accumulator outputs with LUT gain 127 × 2/255. Compare static quantization, dynamic single pass, two-pass residual V, residual U and both. Dynamic residual quantization reconstructs the first quantized input, quantizes its residual with a second per-token scale, and sums the two contributions. The simulator combines reconstructed inputs before matrix multiplication using linearity; physical separate calls and rounding are not bit-exact equivalents.
+
+| Validation arithmetic | SwiGLU error vs teacher | MLP error vs teacher |
+|---|---:|---:|
+| Ideal packed | 0.208006 | 0.149682 |
+| Static V/U | 0.334553 | 0.284352 |
+| Dynamic single pass | 0.342773 | 0.267663 |
+| Residual V only | 0.209945 | 0.153493 |
+| Residual U only | 0.334108 | 0.284238 |
+| Residual V and U | 0.209431 | 0.153359 |
+
+Select two dynamic passes at V and one static pass at U. Gate scales are 0.09636519274373692 and 0.004220255498341688; up scales 0.03767159980113112 and 0.0018708269072799234. V-only residual execution increases the projected tile count from 138 to 168 across both branches; this is not a measured latency. Frozen held-out MLP error is 0.178633 versus teacher and 0.025555 versus ideal packed MLP.
+
+Train a dense down projection on frozen simulated upstream hidden states, targeting clean teacher MLP output. AdamW LR 1e-4, 1000 steps, batch 64; best validation step 900 gives FP32 error 0.124497. Quantize weights symmetrically in groups with FP16 scales, signed INT4 codes -7 to +7. Select group size 32 on validation before test. The experiment reconstructs quantized weights into FP32; down activation quantization and physical S4 execution are not included.
+
+| Complete MLP arithmetic | Validation relative L2 | Test relative L2 |
+|---|---:|---:|
+| Original FP32 down | 0.153493 | 0.178633 |
+| Compensated FP32 down | 0.124497 | 0.152828 |
+| Original INT4 G32 | 0.159078 | 0.183093 |
+| Compensated INT4 G128 | 0.147144 | 0.170837 |
+| Compensated INT4 G32 (selected) | 0.132215 | 0.158784 |
+
+Selected test cosine 0.992064, P95 token error 0.198950, P99 0.243665. The aspirational 10% validation and 12% test error targets are not met. The payload is 16.966797 MiB gate/up plus 37.968750 MiB down = 54.935547 MiB, approximately 2.1703 effective bpw and 7.37x smaller than the 405 MiB BF16 MLP. This is a packed weight accounting estimate, not compiled size or CMM.
+
+### 9.27 M16 cumulative and progressive compensation
+
+Replay identical sequences through two transformer blocks with original BF16 attention, norms and residual additions. Layer zero uses ideal packed gate/up and compensated dense FP32 down; layer one uses residual V simulation and compensated reconstructed INT4 G32 down. This is mixed software arithmetic, not physical v2 layer-zero execution. Compare A (teacher/teacher), B (compressed zero only), C (compressed one only), D (both independent) and E (both with progressive layer-one down). Teacher activation regression and causal consistency checks pass.
+
+Progressive training freezes upstream compressed factors and trains only layer-one down on perturbed predecessor activations. The target is clean teacher block output minus the perturbed pre-MLP residual. Loss uses constant teacher block energy normalization; fresh AdamW LR 1e-5, batch 64, 1000 steps. Select by reconstructed INT4 G32 block error. The preparation reproduces cumulative validation error 0.07922476118571858 exactly; trainer baseline differs by only 4.18e-11. Best step 1000, 27.982 s, peak VRAM 6078 MiB. Validation block error falls to 0.079057678 (0.2109% relative improvement), while local MLP error increases from 0.129484 to 0.133797.
+
+| Held-out variant | Layer-one MLP error vs clean teacher | Layer-one block error | Block cosine | Block P95 | Block P99 |
+|---|---:|---:|---:|---:|---:|
+| B: zero only | 0.161625 | 0.081037 | 0.997671 | 0.135402 | 0.174373 |
+| C: one only | 0.158749 | 0.026504 | 0.999802 | 0.028131 | 0.039897 |
+| D: both independent | 0.238456 | 0.086325 | 0.997461 | 0.137984 | 0.178082 |
+| E: progressive | 0.239899 | 0.086239 | 0.997499 | 0.138287 | 0.177642 |
+
+Progressive compensation improves aggregate held-out block error by only 0.09979% relative, while P95 worsens slightly and local MLP error on perturbed input increases from 0.142787 to 0.147132. Inherited error relative to teacher MLP energy is 0.466807; current MLP error against the progressive target is 0.464847. These observations suggest limited benefit from the tested down-only correction; they do not rule out other progressive objectives or schedules. Residual-stream error and MLP error have different denominators and must be reported separately. The test corpus has been examined repeatedly and is now development evidence.
+
+### 9.28 Revised architecture and scaling gates
+
+Two independent workstreams are maintained: Pi deployment (Copilot, conventional S4/INT4 persistent KV) and OMEN compression research (operator-run commands with ChatGPT assistance). Their eventual integration requires an attention-only execution boundary, compatible packed kernels, verified down arithmetic and measured memory/latency. Neither track establishes the combined architecture today.
+
+Proposed default: independent layer-specific training with joint functional QAT, operation-aware calibration and compensated down selection; progressive correction only when justified by measured cumulative degradation. Retain all existing checkpoints and controls. Keep attention conventional initially. Do not start bulk compilation or training until the current two-layer coding evaluation is reviewed.
+
+| MLP weight budget, 48 layers | GiB |
+|---|---:|
+| BF16 | 18.9844 |
+| Ideal INT4, excluding scales | 4.7461 |
+| Layer-one hybrid payload extrapolation | 2.5751 |
+
+The extrapolation assumes identical rank and down group size across all layers; approximately 86.4% less than BF16 and 45.7% less than ideal INT4. Excludes attention, embeddings, head, KV, metadata and runtime buffers. Existing physical layer-zero packed MLP latency of 68.860 ms extrapolates to 3.305 s for 48 serial MLPs alone; no speedup is implied by compression. Physical layer-one residency and latency remain unmeasured.
+
+| Milestone | Cumulative compressed MLPs | Gate/status |
+|---|---:|---|
+| M16 | 2 | Numerical experiments complete; full-model coding evaluation pending |
+| M17 | 4 | Review M16 quality and storage plan first |
+| M18 | 8 | Repeat layer-specific and cumulative quality checks |
+| M19 | 16 | Review logits, perplexity and executable coding tests |
+| M20 | 32 | Review cumulative quality and physical feasibility |
+| M21 | 48 | Independent final corpus and integrated hardware validation required |
+
+These are proposed research gates, not completed milestones or fixed universal numerical thresholds. Freeze evaluation protocol and acceptance tolerances before each expansion. Preserve the existing narrow corpus for controlled comparisons and collect a new diverse file-disjoint final corpus. The two-layer evaluator has been created and syntax checked, but no generation result is available at this cutoff.
+
+Storage is a near-term constraint: latest OMEN snapshot shows 40 GiB available on a 525 GiB filesystem (93% used), 28 GiB available host RAM and idle GPU 58 MiB. Progressive preparation occupies about 2.72 GiB; its training ended with 39.394 GiB free. Before M17, inventory checkpoints, activations, compiled artifacts and logs; archive with checksums and verify restoration before deleting any redundant copies. Preserve selected continuous latent/optimizer states and raw evidence. No deletion or archival has been performed by the report editor.
 
 ## 10. Reproducibility
 
@@ -1059,11 +1211,11 @@ For publication, archive exact compiler configs, model and script hashes, random
 5. Repeat hardware sessions, verify post-exit cleanup, measure peak memory, power and raw timing distributions; evaluate perplexity and executable coding tasks before deployment claims.
 6. Complete literature, authorship and licensing review. LittleBit repository identifies CC BY-NC 4.0; commercial permission must not be assumed.
 
-7. Validate complete CPU transformer execution and actual-hidden-state head fidelity, confirm 42-layer CMM residency and absence of paging, and measure repeated end-to-end generation. Synthetic projection timing and a four-token smoke test do not establish coding quality or interactive performance. Confirm power stability and retain distinct raw benchmark outputs.
+7. Paging-free 42-layer residency and repeated generation are now demonstrated. Validate full CPU layer and actual-hidden-state head fidelity, inspect raw telemetry, complete matched 256-token coding evaluations, profile the latency gap, and measure longer-context and sustained thermal/power behavior. Retain distinct raw benchmark outputs.
 
 ## 12. Conclusion
 
-Real-activation-trained LittleBit-2 gate and up projections execute simultaneously on AX8850 with 138 resident packed buffers. Joint calibration reduces paired SwiGLU NPU/student error from 18.804% to 2.800%. Binary down QAT fails the selected fidelity gates, whereas dense compensation and two-pass INT8 residual execution enable a complete layer-zero hybrid MLP with 14.716% teacher-relative error, mean cosine 0.989881, 70.153 ms mean latency and 93 MiB incremental CMM. This historical v1 milestone had one acceptance criterion unmet. The v2 direct-FP32 hybrid reduces hardware/student error to 1.6324%, teacher error to 12.8722%, and latency to 68.860 ms at unchanged 93 MiB incremental CMM; all seven checks pass. Four S4 layers compile and execute together, but full residency exceeds the extrapolated capacity. The subsequent original-checkpoint S4 build executes all 48 layers and generates a correct addition function with EOS on the Pi using partial residency. The separate layer-zero hybrid GPU evaluation preserves four of five decoded responses. The conventional CPU INT4 head increases measured NPU residency to 40 layers and improves paged decode throughput to 0.0493 tokens/s. Native CPU projection tests and verified exports for six real layers motivate a proposed paging-free heterogeneous baseline, but complete CPU layer execution, 42-layer residency and the 1 token/s target remain unverified. Full LittleBit transformer integration, independent final corpus evaluation, native binary arithmetic, practical interactive latency, energy advantage and broad 14B coding quality remain unestablished.
+Real-activation-trained LittleBit-2 gate and up projections execute simultaneously on AX8850 with 138 resident packed buffers. Joint calibration reduces paired SwiGLU NPU/student error from 18.804% to 2.800%. Binary down QAT fails the selected fidelity gates, whereas dense compensation and two-pass INT8 residual execution enable a complete layer-zero hybrid MLP with 14.716% teacher-relative error, mean cosine 0.989881, 70.153 ms mean latency and 93 MiB incremental CMM. This historical v1 milestone had one acceptance criterion unmet. The v2 direct-FP32 hybrid reduces hardware/student error to 1.6324%, teacher error to 12.8722%, and latency to 68.860 ms at unchanged 93 MiB incremental CMM; all seven checks pass. Four S4 layers compile and execute together, but full residency exceeds the extrapolated capacity. The subsequent original-checkpoint S4 build executes all 48 layers and generates a correct addition function with EOS on the Pi using partial residency. The separate layer-zero hybrid GPU evaluation preserves four of five decoded responses. The conventional CPU INT4 head increases measured NPU residency to 40 layers and improves paged decode throughput to 0.0493 tokens/s. The subsequent heterogeneous baseline executes 42 resident NPU layers and six CPU INT4 layers plus CPU head, achieving approximately 0.915 tokens/s with correct reproducible addition and stable CMM of 6701 MiB. This is approximately 29.5x faster than the original paged runtime. Five bounded coding prompts complete without NPU model paging; the subsequent persistent KV runtime exceeds the 1 token/s target at 1.772–1.774 tokens/s with exact matched logits on the tested sequences. Extended validation and broad coding quality remain pending. Layer-one joint functional QAT and compensated INT4 G32 down establish a simulated 54.936 MiB MLP payload; two-layer cumulative development test block error is 8.633%. Progressive down compensation yields only 0.100% relative improvement on that split, motivating independent training as the proposed default. M16 full-model coding evaluation remains pending. Full LittleBit transformer integration, independent final corpus evaluation, native binary arithmetic, practical interactive latency, energy advantage and broad 14B coding quality remain unestablished.
 
 ## References and provenance
 
@@ -1391,6 +1543,54 @@ g++ -O3 -std=c++17 -mcpu=cortex-a76+dotprod -fopenmp -shared -fPIC \
 "$PY" -u benchmarks/test_cpu_transformer_int4.py
 ```
 
-Historical CPU-head smoke test used `runtime/qwen14b_cpu_head.py --resident-layers 48 --max-new-tokens 4 --repeat 1` with the conservative budget stopping at 40 layers. Before rerunning, fix or isolate its potentially colliding result path. Preserve the original baseline on OMEN. No paging-free benchmark command is provided because the new runtime is not yet validated.
+Historical CPU-head smoke test used `runtime/qwen14b_cpu_head.py --resident-layers 48 --max-new-tokens 4 --repeat 1` with the conservative budget stopping at 40 layers. Before rerunning, fix or isolate its potentially colliding result path. Preserve the original baseline on OMEN. At the v0.11 cutoff no paging-free benchmark command was available; see the v0.12 evidence additions below.
 
 Evidence cutoff: 1 December 2026, after verified six-layer transfer, source synchronization and Codex handover installation. New results derive from operator-reported terminal outputs and development records; no independent execution or complete source audit by the report editor. The original report is retained except for targeted version, abstract, decision gates, limitations and conclusion updates and the new sections. Licensing and authorship restrictions from v0.10 remain unchanged. No model weights or binaries are included with this report.
+
+### v0.12 reproduction and evidence additions
+
+| Workspace path | Purpose |
+|---|---|
+| `runtime/cpu_transformer_int4.py` | Complete CPU decoder implementation |
+| `runtime/qwen14b_hybrid_cpu.py` | Paging-free heterogeneous runtime |
+| `docs/RESULTS_HYBRID_CPU_20261201.md` | Detailed operator-reported results |
+| `benchmarks/raw_qwen14b_hybrid_20261201_telemetry.log` | Reported raw telemetry log |
+| `benchmarks/` | Timestamped result JSON files, reported copied to OMEN |
+
+Evidence cutoff: operator-provided Copilot findings dated 1 December 2026, following the five-prompt pass. The report editor has not independently inspected the new source, raw telemetry or detailed results file, nor rerun hardware tests. Exact CLI arguments must be obtained from the runtime or detailed report rather than invented. Existing v0.11 historical evidence is retained. Licensing and authorship restrictions remain unchanged.
+
+
+### v0.13 reproduction and evidence additions
+
+| Workspace path | Purpose |
+|---|---|
+| `runtime/qwen14b_profile.py` | Conventional decode profiling |
+| `runtime/qwen14b_hybrid_persistent_kv.py` | Separate persistent-cache runtime |
+| `benchmarks/qwen14b_profile_20261201_123246.json` | Profile evidence |
+| `benchmarks/kv_compare_conventional_20261201_124658.npz` | Conventional logits |
+| `benchmarks/kv_compare_persistent_20261201_124952.npz` | Persistent logits |
+| `training/build_layer_activation_dataset.py` | Manifest replay |
+| `training/train_layer_projection.py` | Independent QAT |
+| `training/train_layer_swiglu_joint.py` | Joint functional QAT |
+| `training/evaluate_layer_residual_fp32.py` | Residual simulation |
+| `training/evaluate_layer_complete_mlp.py` | Complete isolated MLP evaluation |
+| `training/compressed_mlp.py` | Reusable compressed MLP |
+| `training/prepare_progressive_two_layers.py` | Progressive dataset |
+| `training/train_progressive_down.py` | Progressive down training |
+| `training/evaluate_progressive_heldout.py` | Cumulative held-out comparison |
+| `training/evaluation/progressive_two_layers_heldout_v1/results.json` | A–E comparison results |
+| `training/evaluation/layer_01/down_proj_progressive_v1/summary.json` | Progressive training summary |
+| `training/evaluation/layer_01/swiglu_joint_v1/complete_mlp_test_v1.json` | Isolated MLP results |
+| `evaluation/test_14b_hybrid_two_layers.py` | Pending full-model coding evaluation |
+
+OMEN existing container, sequential jobs only. Historical reproduction commands below are not instructions to overwrite existing outputs; scripts refuse existing result directories. Use a separate workspace for reruns and preserve original logs.
+
+```bash
+cd /workspace
+set -o pipefail
+python -u training/prepare_progressive_two_layers.py 2>&1 | tee -a training/logs/prepare_progressive_two_layers.log
+python -u training/train_progressive_down.py 2>&1 | tee -a training/logs/layer_01_progressive_down.log
+python -u training/evaluate_progressive_heldout.py 2>&1 | tee -a training/logs/progressive_heldout_v1.log
+```
+
+Evidence cutoff: 1 December 2026, after progressive held-out evaluation and creation of the two-layer coding evaluator. New findings are based on operator-reported terminal outputs and previously supplied Pi findings, not independent reruns or inspection of all referenced raw files. Extended Pi validation and full-model two-layer generation results were not supplied. Historical sections retain their original cutoff-specific observations. The v0.13 architecture decisions are proposed defaults for owner review. Existing licensing, redistribution and authorship restrictions remain unchanged.
