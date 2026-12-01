@@ -1,0 +1,26 @@
+{
+  "model_type": "ONNX",
+  "target_hardware": "AX650",
+  "npu_mode": "NPU1",
+  "quant": {
+    "input_configs": [
+      {
+        "tensor_name": "packed",
+        "calibration_dataset": "/workspace/calibration/fused_packed.tar",
+        "calibration_size": 64,
+        "calibration_format": "Numpy"
+      },
+      {
+        "tensor_name": "input",
+        "calibration_dataset": "/workspace/calibration/fused_input.tar",
+        "calibration_size": 64,
+        "calibration_format": "Numpy"
+      }
+    ],
+    "calibration_method": "MinMax",
+    "precision_analysis": false
+  },
+  "compiler": {
+    "check": 0
+  }
+}
