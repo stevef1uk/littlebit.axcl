@@ -1,0 +1,42 @@
+[
+  {
+    "name": "addition",
+    "prompt": "Write a Python function add_numbers(a, b) that returns their sum. Output only code.",
+    "response": "```python\ndef add_numbers(a, b):\n    return a + b\n```",
+    "generated_tokens": 18,
+    "seconds": 40.10577944095712,
+    "tokens_per_second": 0.4488131199768656
+  },
+  {
+    "name": "binary_search",
+    "prompt": "Write a Python function binary_search(arr, target) that returns the index of target in a sorted list, or -1 if absent. Use O(log n) time. Output only code.",
+    "response": "```python\ndef binary_search(arr, target):\n    left, right = 0, len(arr) - 1\n    while left <= right:\n        mid = (left + right) // 2\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1\n```",
+    "generated_tokens": 89,
+    "seconds": 170.9037924290169,
+    "tokens_per_second": 0.5207608253454364
+  },
+  {
+    "name": "palindrome",
+    "prompt": "Write a Python function is_palindrome(s) that ignores case and non-alphanumeric characters. Output only code.",
+    "response": "```python\ndef is_palindrome(s):\n    # Remove non-alphanumeric characters and convert to lowercase\n    cleaned = ''.join(char.lower() for char in s if char.isalnum())\n    # Check if the cleaned string is equal to its reverse\n    return cleaned == cleaned[::-1]\n```",
+    "generated_tokens": 61,
+    "seconds": 117.28198188496754,
+    "tokens_per_second": 0.5201139938087846
+  },
+  {
+    "name": "debugging",
+    "prompt": "Fix this Python function so it correctly calculates factorial for non-negative integers:\ndef factorial(n):\n    result = 0\n    for i in range(1, n):\n        result *= i\n    return result\nOutput only the corrected function.",
+    "response": "```python\ndef factorial(n):\n    if n < 0:\n        raise ValueError(\"Factorial is not defined for negative numbers\")\n    result = 1\n    for i in range(2, n + 1):\n        result *= i\n    return result\n```",
+    "generated_tokens": 57,
+    "seconds": 109.49071650102269,
+    "tokens_per_second": 0.5205920814251644
+  },
+  {
+    "name": "lru_cache",
+    "prompt": "Implement an LRUCache class in Python with get(key) and put(key, value), both O(1). Return -1 for missing keys. Output only code.",
+    "response": "```python\nclass Node:\n    def __init__(self, key, value):\n        self.key = key\n        self.value = value\n        self.prev = None\n        self.next = None\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self.cache = {}\n        self.left = Node(0, 0)  # least recently used\n        self.right = Node(0, 0)  # most recently used\n        self.left.next = self.right\n        self.right.prev = self.left\n\n    def remove(self, node):\n        prev = node.prev\n        nxt = node.next\n        prev.next = nxt\n        nxt.prev = prev\n\n    def insert(self, node):\n        prev = self.right.prev\n        nxt = self.right\n        prev.next = node\n        nxt.prev = node\n        node.next = nxt\n        node.prev = prev\n\n    def get(self, key: int) -> int:\n        if key in self.cache:\n            self.remove(self.cache[key])\n            self.insert(self.cache[key])\n            return self.cache[key].value\n        return -1\n\n    def put(self, key: int, value: int) -> None:\n       ",
+    "generated_tokens": 256,
+    "seconds": 491.4598056060495,
+    "tokens_per_second": 0.5208971254206853
+  }
+]
