@@ -1,0 +1,91 @@
+{
+  "mode": "conventional",
+  "prompt_lengths": [
+    8,
+    20,
+    39
+  ],
+  "decode_steps": 3,
+  "logits_path": "/home/stevef/dev/littlebit.axcl/benchmarks/kv_compare_conventional_20261201_124658.npz",
+  "metrics": [
+    {
+      "length": 8,
+      "before": {
+        "cmm_mib": 6701,
+        "ram_used_mib": 1324.59375,
+        "ram_available_mib": 6738.421875,
+        "swap_used_mib": 781.0,
+        "cpu_temperatures_c": {
+          "thermal_zone0": 46.3
+        },
+        "npu_temperature_c": 47.0,
+        "throttling": "throttled=0x0"
+      },
+      "after": {
+        "cmm_mib": 6701,
+        "ram_used_mib": 1377.859375,
+        "ram_available_mib": 6685.15625,
+        "swap_used_mib": 781.0,
+        "cpu_temperatures_c": {
+          "thermal_zone0": 49.05
+        },
+        "npu_temperature_c": 47.0,
+        "throttling": "throttled=0x0"
+      },
+      "cmm_mib": 6701
+    },
+    {
+      "length": 20,
+      "before": {
+        "cmm_mib": 6701,
+        "ram_used_mib": 1393.21875,
+        "ram_available_mib": 6669.796875,
+        "swap_used_mib": 781.0,
+        "cpu_temperatures_c": {
+          "thermal_zone0": 49.6
+        },
+        "npu_temperature_c": 47.0,
+        "throttling": "throttled=0x0"
+      },
+      "after": {
+        "cmm_mib": 6701,
+        "ram_used_mib": 1348.640625,
+        "ram_available_mib": 6714.375,
+        "swap_used_mib": 781.0,
+        "cpu_temperatures_c": {
+          "thermal_zone0": 52.9
+        },
+        "npu_temperature_c": 47.0,
+        "throttling": "throttled=0x0"
+      },
+      "cmm_mib": 6701
+    },
+    {
+      "length": 39,
+      "before": {
+        "cmm_mib": 6701,
+        "ram_used_mib": 1338.875,
+        "ram_available_mib": 6724.140625,
+        "swap_used_mib": 781.0,
+        "cpu_temperatures_c": {
+          "thermal_zone0": 51.25
+        },
+        "npu_temperature_c": 47.0,
+        "throttling": "throttled=0x0"
+      },
+      "after": {
+        "cmm_mib": 6701,
+        "ram_used_mib": 1309.78125,
+        "ram_available_mib": 6753.234375,
+        "swap_used_mib": 781.0,
+        "cpu_temperatures_c": {
+          "thermal_zone0": 55.65
+        },
+        "npu_temperature_c": 48.0,
+        "throttling": "throttled=0x0"
+      },
+      "cmm_mib": 6701
+    }
+  ],
+  "resident_npu_layers": 42
+}

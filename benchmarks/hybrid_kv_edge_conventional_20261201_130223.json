@@ -1,0 +1,76 @@
+{
+  "mode": "conventional",
+  "created_at": "20261201_130223",
+  "maximum_supported_context_tokens": 1023,
+  "prefill_boundary_tokens": 128,
+  "resident_npu_layers": 42,
+  "logits_path": "/home/stevef/dev/littlebit.axcl/benchmarks/hybrid_kv_edge_conventional_20261201_130223.npz",
+  "logits_keys": [
+    "long_decode_1022",
+    "long_decode_128",
+    "long_decode_255",
+    "long_decode_639",
+    "long_prefill_128",
+    "prompt_127",
+    "prompt_128",
+    "prompt_129",
+    "prompt_8",
+    "short_after_max_context"
+  ],
+  "short_cache_reset_logits_match_fresh": true,
+  "cases": [
+    {
+      "case": "prompt_8",
+      "input_tokens": 8,
+      "final_position": 8,
+      "seconds": 3.914138616000855,
+      "cmm_mib": 6701
+    },
+    {
+      "case": "prompt_127",
+      "input_tokens": 127,
+      "final_position": 127,
+      "seconds": 14.424519427999257,
+      "cmm_mib": 6701
+    },
+    {
+      "case": "prompt_128",
+      "input_tokens": 128,
+      "final_position": 128,
+      "seconds": 14.354573443000845,
+      "cmm_mib": 6701
+    },
+    {
+      "case": "prompt_129",
+      "input_tokens": 129,
+      "final_position": 129,
+      "seconds": 15.47477008900023,
+      "cmm_mib": 6701
+    },
+    {
+      "case": "maximum_context",
+      "input_tokens": 1023,
+      "final_position": 1023,
+      "decode_steps": 895,
+      "seconds": 1018.3401661879998,
+      "cmm_mib": 6701
+    },
+    {
+      "case": "short_after_max_context",
+      "input_tokens": 8,
+      "final_position": 8,
+      "cmm_mib": 6701
+    }
+  ],
+  "system_metrics_after": {
+    "cmm_mib": 6701,
+    "ram_used_mib": 1274.96875,
+    "ram_available_mib": 6788.046875,
+    "swap_used_mib": 787.0,
+    "cpu_temperatures_c": {
+      "thermal_zone0": 52.35
+    },
+    "npu_temperature_c": 45.0,
+    "throttling": "throttled=0x0"
+  }
+}
