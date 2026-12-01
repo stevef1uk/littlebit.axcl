@@ -79,4 +79,4 @@ peer reviewed.
 This is an independent research project.
 Upstream licensing and attribution requirements apply.
 Redistribution rights for model artifacts remain under review.
-No project-wide licence has yet been assigned.
+Independently authored source code is licensed under Apache 2.0.

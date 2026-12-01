@@ -6,7 +6,7 @@ This repository contains experimental research into
 hardware-aware language model compression and deployment
 on the Axera AX8850 accelerator.
 
-A project-wide licence has not yet been assigned.
+Independently authored source code is licensed under Apache 2.0.
 Third-party materials remain subject to their respective
 licences.
 
