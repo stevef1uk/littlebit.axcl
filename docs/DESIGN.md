@@ -1,0 +1,1274 @@
+---
+status: Experimental technical report; not peer reviewed
+subtitle: An experimental LittleBit-2 deployment study for resource-constrained coding language models
+title: Packed Binary Weight Inference on the Axera AX8850 NPU
+version: 0.10
+---
+
+# Packed Binary Weight Inference on the Axera AX8850 NPU
+
+**Version 0.10 · 1 December 2026 · Experimental technical report**
+
+**Authorship:** To be supplied by the project owner before publication. Experimental development and drafting were assisted by ChatGPT.
+
+## Abstract
+
+We demonstrate device-resident packed binary weight inference on the M5Stack LLM-8850AI (Axera AX8850, reported as AX650N) without kernel-driver changes. Pulsar2 graphs expand UINT8 packed signs to signed INT8 factors using lookup tables and execute quantized matrix multiplication. A real-activation-trained Qwen2.5-Coder-14B layer-zero gate projection uses 69 resident tiles containing 8.383 MiB of binary factors. Across 4,096 held-out coding activations, the binary student achieves 24.765% aggregate relative L2 error against the dense teacher, versus 38.070% for the earlier synthetic-trained student. Physical NPU execution yields 24.971% teacher-relative error and 2.963% error against the binary student, with mean per-token cosine 0.999557 against the student. Mean projection latency is 30.798 ms; sustained throughput is 32.554 projections/s. Reported incremental device CMM is 11 MiB, unchanged from the earlier packed implementation and 84.29% below the earlier static INT8 implementation (70 MiB). The earlier same-checkpoint comparison found a 7.92x latency penalty for packed execution. Fresh real-activation QAT took 140.43 s on an RTX 4070 SUPER, excluding initialization. A conventional S4 0.5B coding model also runs at approximately 10 tokens/s. Two trained projections subsequently ran simultaneously with 22 MiB incremental CMM and 62.069 ms mean paired latency. Their combined SwiGLU output exhibited 18.804% physical NPU/student error on 256 rows. Joint operation-aware calibration reduced simulated verification error from 24.296% to 3.119% (87.16% reduction), and physical regression testing subsequently reduced error from 18.804% to 2.800% (85.11% reduction), at 62.017 ms mean paired latency and unchanged 22 MiB incremental CMM. The original down projection applied to simulated compressed upstream activations yields 22.501% validation MLP error. Compensating binary down QAT did not meet fidelity targets, motivating a dense compensated down projection. The original hybrid MLP achieved 14.716% teacher-relative error. Direct FP32 output from integer MatMul and fully connected operators, combined with two-pass dynamic residual activation quantization, reduces standalone down hardware error to 0.6655%. The integrated v2 MLP achieves 1.6324% error against the compensated software reference and 12.8722% against the original teacher, mean teacher cosine 0.994815, 68.860 ms mean latency and 93 MiB incremental CMM across 4096 validation rows; all seven acceptance checks pass. Four conventional S4 transformer layers also execute in a resident chain, but extrapolated full residency exceeds device capacity. Subsequent experiments establish complete conventional S4 14B autoregressive inference on the Pi using 35 resident layers and 13 paged layers, generating a correct addition function and terminating at EOS. A separate GPU evaluation of the layer-zero hybrid yields four identical decoded responses out of five against the BF16 baseline. These results do not establish native binary arithmetic, full-model LittleBit integration or broad coding quality.
+
+**Keywords:** edge AI, LittleBit-2, binary weights, AX8850, AXCL, Pulsar2, Joint-ITQ, quantization-aware training, coding LLMs.
+
+## 1. Motivation and scope
+
+Large language models are constrained by weight storage, activation and KV-cache memory, memory bandwidth and compute. A small accelerator with several GiB of device memory cannot simply host arbitrary BF16 checkpoints. Low-rank binary factorization offers a way to reduce storage, but conventional NPU compilers typically expand weights to supported integer formats. Our question is whether packed factors can instead remain compressed until execution inside a compiled graph.
+
+This report distinguishes three experimental results: (1) a working conventional S4 coding-model runtime, (2) approximation and training of individual LittleBit-2 projections, and (3) dynamic packed-weight NPU kernels. The training and packed deployment paths are now integrated with a dense compensated down projection in a complete layer-zero hybrid MLP; full binary LLM integration remains future work. We do not claim priority over existing binary-network deployment methods; a systematic literature review is pending.
+
+## 2. Experimental platform
+
+  -----------------------------------------------------------------------------------------
+  Component                Configuration
+  ------------------------ ----------------------------------------------------------------
+  Host                     Raspberry Pi 5, 8 GB RAM, Debian 13 ARM64
+
+  Accelerator              M5Stack LLM-8850AI M.2, AXCL reports AX650N
+
+  Connection               PCIe Gen2 ×1 shared through ASMedia ASM1182e switch with NVMe
+
+  Device CMM               7,040 MiB total; 7,022 MiB free after stopping speech services
+
+  AXCL                     Firmware/driver reported 3.6.4; axclhost package 3.6.5
+
+  Compiler                 Pulsar2 4.2, commit 751f68f9, AX650/NPU1 target
+
+  Runtime                  Python axengine 0.1.3, AXCLRTExecutionProvider
+
+  Build workstation        AMD x86-64 Linux, 32 GB RAM, RTX 4070 SUPER (12 GB VRAM)
+
+  Training container       PyTorch 2.6.0+cu126, CUDA 12.6, Transformers 4.49.0
+  -----------------------------------------------------------------------------------------
+
+Speech services were stopped to free device memory. No kernel driver, firmware or compiler executable was modified. A nonfatal AXCL log-file permission warning was observed. Device-side worker and DSP interfaces were identified but were not used for the demonstrated kernels. Reported CMM is not a guarantee of available model-weight capacity: runtime buffers and caches also consume memory.
+
+## 3. LittleBit-2 mathematical foundation
+
+The upstream SamsungLabs/LittleBit implementation (inspected revision `ef9ec70`) represents a dense projection with binary factors and learned scale vectors. For input dimension $a$, output dimension $b$ and rank $r$, let $V\in\{-1,+1\}^{r\times a}$ and $U\in\{-1,+1\}^{b\times r}$. With row-vector activations $x$, the non-residual forward pass is
+
+$$y=(((x\odot v_2)V^T)\odot(v_1\odot u_2))U^T\odot u_1.$$
+
+Here $v_2$ has length $a$, $v_1$ and $u_2$ length $r$, and $u_1$ length $b$. Bias and optional residual branches are excluded from this analysis. LittleBit-2 changes initialization rather than the inference equation: a low-rank SVD is followed by a joint orthogonal rotation of the two latent factors toward the binary hypercube, then scale estimation and QAT. The inspected implementation uses a straight-through binary quantizer during training.
+
+For one branch, ideal packed factor storage is $r(a+b)$ bits. Four 16-bit scale vectors add $16(a+b+2r)$ bits. Thus ideal effective storage per original dense weight is
+
+$$q=\frac{r(a+b)+16(a+b+2r)}{ab}.$$
+
+The upstream rank estimator uses a denominator of $a+b+16$ in the non-residual formula; explicit accounting of all four scale vectors gives $a+b+32$. Actual serialized storage also depends on scale dtype, alignment and metadata. We report actual bytes where measured rather than equating a target bit rate with a deployed model size.
+
+Packing convention: each bit encodes +1 as zero and −1 as one, with least significant bit first. The upstream packer stores rows in 32-bit words with padding. The NPU experiment uses byte indices; factor orientation and padding must be handled explicitly when translating real factors to the kernel's \[input, output\] matrix layout.
+
+## 4. Baseline factorized projection
+
+A synthetic 2048 × 2048 projection at target 0.55 bits/weight and rank 544 was exported in factorized and dense forms (ONNX opset 17). Both were checked against PyTorch and ONNX Runtime. The factorized FP32 graph contains two MatMul and three Mul operations; the dense graph contains one MatMul. Pulsar2 PTQ used 64 synthetic Gaussian calibration inputs and MinMax calibration.
+
+  Metric                         Factorized      Dense
+  ---------------------------- ------------ ----------
+  FP32 ONNX size (MiB)                8.518     16.000
+  Compiled AXModel (MiB)              2.247      4.124
+  Median latency (ms)                 0.694      0.763
+  RMSE vs own FP32 reference        0.03255    0.02188
+  Cosine similarity                0.999579   0.999809
+
+The factorized model is 45.5% smaller and approximately 9.1% faster by median latency. This is a static INT8-factor result, not a packed binary deployment. Its synthetic dense reference was constructed from the same factors, so it does not measure approximation of a pretrained model. Compiler inspection showed signed INT8 factors with values ±1; enabling compiler soft compression saved only about 0.23% of the AXModel file. The generic PTQ path did not preserve bit packing.
+
+## 5. Conventional coding-model deployment
+
+Pulsar2's separate `llm_build` interface supports S4 weights. Qwen2.5-Coder-0.5B-Instruct was compiled with BF16 hidden states, S4 weights, 128-token prefill and 1,023 cached positions. The existing AX-LLM runtime did not handle the generated two-group cache layout correctly. A separate Python runtime was implemented using AXCL shape groups, host-managed BF16 KV caches, memory-mapped embeddings, tokenizer chat templates and greedy sampling.
+
+The decode group uses one token and K/V cache tensors \[1,1023,128\]; the prefill group accepts 128 tokens with a causal mask and returns 128 cache entries. First-token outputs and caches matched between the two groups in a dedicated test. The output head is also executed on the NPU. Embedding lookup, sampling and cache orchestration remain host-side.
+
+For a prompt requesting an `add_numbers(a, b)` function, the model generated correct code plus unwanted explanatory text. A 45-token prompt took 0.173 s (259.79 tokens/s); 36 generated tokens averaged 101.36 ms per decode step (9.87 tokens/s). Decode-only prompt processing took 4.463 s and produced the same completion. This is a smoke test, not a coding benchmark. A private axengine shutdown workaround was used for the standalone runtime; it should not be assumed safe for a shared service.
+
+## 6. Real 14B projection experiments
+
+Qwen2.5-Coder-14B-Instruct has 48 layers, hidden dimension 5120, intermediate dimension 13824 and vocabulary 152064. The studied layer-zero gate projection has 70,778,880 dense weights. The initial experiments study this gate projection; Section 6.9 extends training to the up projection.
+
+### 6.1 Joint-ITQ initialization
+
+Relative activation error is $\|y_s-y_t\|_2/\|y_t\|_2$, where teacher and student outputs are evaluated on synthetic Gaussian activations. No real coding corpus was used.
+
+  ---------------------------------------------------------------------------------------------------------------------
+    Target bits/weight   Rank   SVD-only error   Joint-ITQ (50 iterations) error   ITQ cosine   Initialization time (s)
+  -------------------- ------ ---------------- --------------------------------- ------------ -------------------------
+                  0.55   2032          0.79651                           0.67065      0.74495                     17.63
+
+                  0.75   2776          0.79039                           0.63259      0.78063                     66.54
+
+                  1.00   3712          0.78609                           0.59932      0.81052                    162.20
+  ---------------------------------------------------------------------------------------------------------------------
+
+Joint-ITQ improves initialization but does not produce a sufficiently accurate pretrained projection on its own. At target 1 bit, a separate convergence experiment found:
+
+    ITQ iterations   Relative error   Time (s)
+  ---------------- ---------------- ----------
+                 0          0.78609       3.02
+                 5          0.62492      18.78
+                10          0.61114      34.83
+                20          0.60342      66.57
+                50          0.59932     161.89
+
+Ten iterations recover about 93.7% of the error reduction obtained by 50 iterations in this experiment, motivating the shorter initialization for QAT. This is not a universal optimum.
+
+### 6.2 Projection-level QAT
+
+The frozen FP32 teacher and binary student were trained with normalized MSE, AdamW (learning rate 1e-4, zero weight decay), batch size 64, gradient clipping at 1, and 1,000 steps. Validation used a fixed independent set of 256 Gaussian activations every 50 steps. The student used rank 3712 and ten ITQ iterations. Training took 30.48 s; peak reported GPU allocation was about 1,869 MiB.
+
+Initial relative error was 0.61077, best 0.55301 at step 350, and final 0.56715. The best checkpoint improved relative error by 9.46% versus initialization. The later deterioration supports checkpoint selection, not an assertion of convergence. Real hidden-state calibration and end-to-end distillation remain necessary.
+
+### 6.3 Export and hardware validation
+
+The best checkpoint contains 70,320,128 binary factor weights. Packed factors occupy 8.3828 MiB; four FP32 scale vectors add 0.1006 MiB. The NPZ archive occupies about 8.4853 MiB. Unpacking and re-exporting recovered validation error 0.55302, consistent with the checkpoint. FP32 ONNX size was 268.34 MiB; static INT8 AXModel size was 69.81 MiB.
+
+On one held-out synthetic input, NPU vs student relative error was 0.03447 and cosine 0.999406. Student vs teacher error was 0.54829; NPU vs teacher error was 0.54937. Mean latency over 100 runs was 3.8544 ms (median 3.8520 ms). Thus NPU conversion error is small relative to the much larger model approximation error. The trained projection is functional as a static INT8 graph, at this historical stage; subsequent packed execution is documented in Sections 8.7–8.9.
+
+### 6.4 Genuine coding activation extraction
+
+A lightweight extractor loads only the original BF16 embedding, first-layer attention and two RMSNorms from shard 1 of Qwen2.5-Coder-14B-Instruct. It computes embedding lookup, input normalization, causal attention with RoPE, residual addition and post-attention normalization. The resulting 5120-dimensional vector is the input to the gate and up projections. Transformers 4.49.0 eager attention is used. A warning about sliding-window attention was retained; the checkpoint configuration disables sliding-window attention. Four short sequences (72 tokens total) matched the full original decoder layer's gate pre-hook bit-exactly. This validates the tested short contexts, not all sequence lengths. Smoke-test peak GPU allocation was 1618.4 MiB; full-layer equivalence test 2146.7 MiB.
+
+### 6.5 Dataset construction and provenance
+
+Python standard library and system C/C++ headers were sampled with equal token quotas. Exact SHA-256 file deduplication left 654 Python and 2740 header files; files were split before tokenization with seed 2029. Exact token-sequence hashes were also checked across splits. Maximum window length is 512, with at most four windows per source file; context resets at each window. FP32 activations are stored locally.
+
+| Split | Tokens | Sequences | Files actually used | Storage MiB | Std dev |
+|---|---:|---:|---:|---:|---:|
+| Train | 32768 | 74 | 31 | 640 | 0.088345 |
+| Validation | 4096 | 9 | 3 | 80 | 0.087116 |
+| Test | 4096 | 9 | 3 | 80 | 0.088428 |
+
+Total 40960 tokens, 800 MiB; peak GPU allocation 1741.9 MiB. Training absolute percentiles (50/95/99/99.9) are 0.04468/0.16699/0.30078/0.61719. The distribution is smaller in amplitude and heavier-tailed relative to its standard deviation than unit Gaussian inputs. The held-out splits have similar marginal statistics but only three files each; near-duplicate leakage and representativeness are not established. Source licensing must be reviewed before redistribution. Test activations were not used for checkpoint selection. Subsequent SwiGLU diagnostics examined a subset of this test corpus; it is now a development diagnostic set, not a pristine final MLP test.
+
+### 6.6 Real-activation QAT
+
+The existing synthetic checkpoint was recovered from the nested `student` dictionary; packed signs are decoded LSB-first. On the common 4096-token validation set, synthetic-best relative error is 0.383083, normalized MSE 0.146753, mean per-token cosine 0.927798 and P95 per-token relative error 0.419605. Synthetic-final error is 0.395226 and cosine 0.920681.
+
+Fresh real QAT uses rank 3712, target 1 bpw, Joint-ITQ 10 iterations, STEBinary, AdamW LR 1e-4, zero weight decay, gradient clipping 1, batch 64, 5000 steps, shuffled passes (9.765625 equivalent epochs), FP32 and TF32 disabled. Loss is batch MSE normalized by teacher energy. Validation every 100 steps uses aggregate relative L2 error and mean per-token cosine. Best checkpoint selection minimizes validation error.
+
+| Step | Relative error | Mean cosine |
+|---:|---:|---:|
+| 0 | 0.528320 | 0.898200 |
+| 100 | 0.322283 | 0.951087 |
+| 200 | 0.270810 | 0.964796 |
+| 300 | 0.254601 | 0.968538 |
+| 500 | 0.245119 | 0.970587 |
+| 700 | 0.244271 | 0.970749 |
+| 3500 (best) | 0.244257 | 0.971061 |
+| 5000 | 0.244314 | 0.971038 |
+
+Training loop time 140.428647 s, excluding initialization; peak reported allocation 2553 MiB. Best error is 53.77% lower than fresh initialization and 36.24% lower than synthetic-best on the same real validation set. Step 500 captures 99.70% of the observed improvement from initialization. The plateau motivates shorter training schedules and learning-rate decay experiments, not a claim of optimal convergence. The selected checkpoint is `training/checkpoints/gate_proj_14b_real_best.pt`; its completed deployment is documented in Section 8.9. The warm-start comparison is reported below.
+
+Storage accounting: 8,790,016 packed factor bytes plus 105,472 bytes of FP32 scales = 8.483398 MiB (1.00544 effective bits per original dense weight, excluding metadata). FP16 scales would instead add 52,736 bytes, yielding 8.433105 MiB; FP16 conversion accuracy is not established. Rank and shapes are unchanged by QAT; the new tiled archive was verified at 8,929,616 bytes including FP32 scales and archive metadata.
+
+### 6.7 Warm-start comparison and independent test
+
+The synthetic-best checkpoint was restored from packed signs with exact forward equivalence at step zero. With fresh AdamW and 5,000 real-activation steps, validation error decreased from 0.383083 to a best 0.357285 (step 3700), final 0.357337; training took 145.21 s. This is not exact continuation: original continuous latent factors and optimizer state were unavailable. The strict STE mask (-1 < latent < 1) can suppress gradients when restored signs are exactly ±1. The comparison therefore does not establish that synthetic pretraining is intrinsically inferior.
+
+The held-out test contains 4,096 activations from nine sequences and three source files. Checkpoint selection used validation, not test results. All software evaluations used the same dense teacher and FP32 reference arithmetic.
+
+| Checkpoint | Relative L2 | Normalized MSE | Mean cosine | P95 token relative error |
+|---|---:|---:|---:|---:|
+| Synthetic best | 0.380700 | 0.144933 | 0.928795 | 0.417903 |
+| Synthetic final | 0.393561 | 0.154890 | 0.921371 | 0.431229 |
+| Direct real best (selected) | 0.247650 | 0.061331 | 0.970506 | 0.278804 |
+| Direct real final | 0.247179 | 0.061097 | 0.970620 | 0.277118 |
+| Continued real best | 0.355689 | 0.126515 | 0.933002 | 0.390757 |
+| Continued real final | 0.355685 | 0.126512 | 0.933009 | 0.390977 |
+
+Direct real best reduces test relative error by 34.95% and normalized MSE by 57.68% compared with synthetic best. Validation-to-test error increases by 0.339 percentage points. The final checkpoint is marginally better on test but is not substituted for the validation-selected checkpoint. Token observations are correlated; three held-out files are insufficient for broad generalization claims.
+
+### 6.8 Real-QAT export and training-only calibration
+
+The selected packed checkpoint was exported into `models/real_qat_v1/`. LSB-first unpack/repack validation passed for all 69 tiles. V has 15 tiles (last width 128), 2,375,680 bytes; U has 54 tiles of width 256, 6,414,336 bytes. The factor payload is 8,790,016 bytes (8.3828125 MiB). Host FP32 scale vectors are retained.
+
+Calibration uses 1,024 randomly selected training rows (seed 2031), divided into 512 search and 512 verification rows. Coordinate search over four scalar quantization scales uses three sweeps, with signed clipping and the LUT weight gain 127 × 2/255. The simulator is not a bit-exact compiler emulator. No held-out test inputs were used to tune scales.
+
+| Scale | Initial | Selected |
+|---|---:|---:|
+| V input | 0.000792 | 0.0010296 |
+| V output | 0.041217 | 0.041217 |
+| U input | 0.000928 | 0.000928 |
+| U output | 0.177496 | 0.2307448 |
+
+Simulated search error decreased from 3.7808% to 3.0472%; separate training verification error was 3.0800%, cosine 0.999533. Output zero points are 128. Graph calibration modified 15 V and 54 U input quantizers, MatMuls and output dequantizers each. Both graphs compiled successfully (approximately 107 and 266 KiB). U compiler output reports 116,268 bytes of static parameters, 3,141,632 bytes of OCM allocation and one fused subgraph. These compiler figures are not measured physical memory traffic.
+
+### 6.9 Up-projection real-activation QAT (v0.6)
+
+The layer-zero up projection has the same 13824 × 5120 geometry as the gate. Fresh training uses the existing real coding activation dataset, rank 3712, ten Joint-ITQ iterations, batch 64, AdamW learning rate 1e-4 and 1,000 steps. The shorter schedule follows the gate training plateau. Validation-selected step 900 is retained.
+
+| Step | Validation relative L2 |
+|---:|---:|
+| 0 | 0.539463 |
+| 100 | 0.344029 |
+| 200 | 0.292684 |
+| 300 | 0.277817 |
+| 500 | 0.268628 |
+| 900 (best) | 0.267996 |
+| 1000 | 0.269371 |
+
+Training loop time was 37.685 s, peak allocated GPU memory 2552.9 MiB. On 4096 test activations, the selected checkpoint achieved relative L2 0.27417949, normalized MSE 0.07517439, mean token cosine 0.963558, P95 token error 0.306696 and worst token error 0.380509. The final checkpoint achieved 0.274933 relative L2. Packed/latent sign consistency passed for both checkpoints.
+
+The new checkpoint format preserves continuous named latent parameters, optimizer state, shuffled order, cursor, training RNG, CPU/CUDA RNG states, learning rate, batch size and validation history in addition to the packed student. Best and final files are approximately 814 MiB each; latent parameters occupy 268.35 MiB. The observed U and V latent values are strictly inside the STE active interval. Exact interrupted/resumed update equivalence remains untested.
+
+The selected up checkpoint was exported to `models/up_qat_v1/up_proj_14b_packed.npz`. Training-only calibration used 512 search and 512 verification rows; initial scales were derived from the 99.99th absolute percentile divided by 127. Simulated verification error was 3.3643% with cosine 0.9994005; search error decreased from 4.0167% to 3.3463%. The 69-tile archive and two compiled AXModels were generated successfully. The factor graph geometry and packed payload match the gate, but the trained weights and scales differ. The standalone 4096-row physical up benchmark result is not available in the evidence used for this revision; the paired physical test in Section 8.10 provides a 256-row hardware result instead.
+
+## 7. Dynamic packed binary execution
+
+### 7.1 Lookup-table decoder
+
+For byte $p$ and bit position $j$, define $L[p,j]=1-2((p\gg j)\mathbin{\&}1)$, for $p=0,\ldots,255$ and $j=0,\ldots,7$. A 256 × 8 lookup table therefore expands each packed byte into eight signs using Gather. An initial decoder with INT32 byte indices produced correct signs for all 256 possible byte values. Its FP32 output magnitude was approximately 0.9960785 due to quantization; dividing by that magnitude recovered exact signs in the tested cases.
+
+    Decoded weights per call   Mean latency (ms)   Million weights/s
+  -------------------------- ------------------- -------------------
+                       1,024              0.5964               1.717
+                      16,384              0.7918              20.692
+                      65,536              1.4323              45.755
+                     262,144              3.9513              66.343
+
+These are decoder-only tests. Returning expanded FP32 weights to the host incurs a large output payload. The largest test transfers logical input/output tensors totaling 1,152 KiB, not a measured PCIe byte count.
+
+### 7.2 Fused decoder and MatMul
+
+Instead of returning decoded weights, the graph performs Gather, Reshape to \[512,512\], then MatMul with a \[1,512\] activation. The initial INT32 index version used 128 KiB for 262,144 binary weights. A UINT8 input followed by an internal Cast reduced that to 32 KiB. Both compiled to a single NPU subgraph. Dynamic behavior was checked using ten random matrices and activations, plus complementing all packed bytes and checking output sign inversion.
+
+### 7.3 Direct quantized graph optimization
+
+Inspection of the compiler's `quant/quant_axmodel.onnx` revealed the sequence:
+
+``` text
+packed UINT8 -> AxCast(S32) -> AxGather(FP32 LUT)
+ -> AxQuantizeLinear(S8) -> AxReshape -> AxQuantizedMatMul
+```
+
+The weight scale is 0.007843137718737125, zero point 0; activation scale is 0.03171113133430481, zero point 0; output is U8 with scale 0.7228459715843201 and zero point 132. The LUT values ±1 were quantized offline to signed integers ±127 using rounding and clipping. The FP32 initializer was replaced with an INT8 initializer, the weight quantization node removed, its consumers rewired and intermediate tensor types updated. The existing MatMul quantization attributes were preserved. Pulsar2 accepted the modified intermediate through its `QuantAxModel` build mode, without modifying the compiler itself.
+
+``` text
+packed UINT8 -> AxCast(S32) -> AxGather(S8 LUT)
+ -> AxReshape -> AxQuantizedMatMul -> AxDequantizeLinear
+```
+
+The activation quantization path is unchanged. The graph avoids FP32 weight expansion, but still expands signs to INT8 for arithmetic. It is not a bitwise XNOR/popcount kernel.
+
+## 8. Hardware results
+
+Each fused graph was tested on the physical accelerator through axengine with ten random validation cases, ten warmup calls and 100 timed calls. The timing includes host runtime overhead; it is not isolated NPU kernel time. Random inputs were retained across variants. The following reported metrics are from single benchmark sessions; repeated independent sessions and confidence intervals are pending.
+
+  Metric                       INT32 indices   UINT8 packed   UINT8 + S8 LUT
+  -------------------------- --------------- -------------- ----------------
+  Mean latency (ms)                 1.206914       0.985028         0.949725
+  Median latency (ms)               1.205299       0.984862         0.948757
+  P95 latency (ms)                  1.225136       0.998966         0.961828
+  Million weights/s                  217.202        266.128          276.021
+  Mean relative error             0.01396056     0.01396056       0.01396056
+  Worst relative error            0.01700628     0.01700628       0.01700628
+  Mean cosine                     0.99990919     0.99990919       0.99990919
+  Weight inversion error                   0              0                0
+  Packed input bytes                  131072          32768            32768
+  Approximate AXModel size            16 KiB         16 KiB          9.5 KiB
+
+The optimized implementation reduces mean latency by 21.3% versus INT32 and 3.58% versus the FP32-LUT UINT8 variant. Identical reported metrics do not establish bitwise equality of all outputs. The 8:1 input compression ratio is relative to an equivalent INT8 matrix, excluding activations, metadata, runtime buffers and scale vectors.
+
+### 8.1 Compiler resource estimates
+
+  Metric                                  INT32       UINT8     S8 LUT
+  --------------------------------- ----------- ----------- ----------
+  DDR read bytes                         135520       37184      37184
+  DDR write bytes                          2048        2048       2048
+  OCM read bytes                        1859200     1891968     843392
+  OCM write bytes                       1713248     1746016    1483872
+  Sum of operator cycle estimates     125219.30   120452.65   79267.65
+
+The S8 LUT eliminates 41,185 estimated weight-quantization cycles and reduces OCM reads by 55.4% versus the UINT8 FP32 LUT. The much smaller measured latency improvement indicates that summed compiler cycle estimates are not equivalent to wall-clock time. Host transfers, scheduling and fixed runtime costs are plausible contributors but have not been independently profiled. The compiler reports approximately 3 MiB OCM allocation; this is not a measurement of total physical OCM capacity.
+
+### 8.2 Matrix scaling and output quantization
+
+The direct QuantAxModel graph was resized while retaining the signed lookup table and input quantization parameters. For a square matrix of dimension $n$, the packed input contains $n^2/8$ bytes. The first 1024 × 1024 build retained the 512 × 512 output scale, 0.7228459715843201, with UINT8 output and zero point 132. Its increased error and nonzero inversion residual were consistent with output clipping. For independent zero-mean unit-variance activations and independent binary weights, the variance of a dot product grows proportionally to its inner dimension. We therefore tested the heuristic $s_n=s_{512}\sqrt{n/512}$, updating both the MatMul output scale and the dequantizer input scale while leaving the zero point unchanged. This is not calibration on real language-model activations.
+
+  Metric                       512² S8 LUT   1024² original   1024² adjusted
+  -------------------------- ------------- ---------------- ----------------
+  Packed input bytes                32,768          131,072          131,072
+  Mean latency (ms)               0.949725         1.582888         1.558269
+  Median latency (ms)             0.948757         1.580175         1.544955
+  P95 latency (ms)                0.961828         1.602976         1.586266
+  Maximum latency (ms)            0.989888         1.616352         2.114534
+  Million weights/s                276.021          662.445          672.911
+  Mean relative error           0.01396056       0.02423417       0.01361477
+  Worst relative error          0.01700628       0.04645226       0.01424889
+  Mean cosine                   0.99990919       0.99968843       0.99991512
+  Inversion relative error               0       0.01583426                0
+
+The adjusted graph reduces mean relative error by 43.8% relative to the unadjusted 1024 graph and restores zero reported inversion error for the tested pair. Throughput is 2.44 times that of the 512 graph, with four times as many weights per call. The small timing difference between the two 1024 variants should not be attributed to the scale change without repeated trials. These are synthetic matrix tests, not language-model quality measurements. Inversion is a diagnostic rather than a proof of absence of clipping; UINT8 output with zero point 132 has asymmetric representable limits.
+
+### 8.3 AxCast backend overflow and blocked layout workaround
+
+The flattened 2048 × 2048 model with packed input shape `[1, 524288]` failed in Pulsar2 4.2 with `AxCast, integer 131071 does not fit 'uint16_t'`. The failing internal Cast tile had shape `(1, 131072)`. This identifies a backend indexing or descriptor limit in the observed compilation path, not a demonstrated universal hardware dimension limit.
+
+Changing only the packed input layout to `[1, 16, 32768]`, retaining byte order and the final `[2048, 2048]` reshape, and doubling the original 512 output scale produced a successful build. The compiler reported one fused subgraph and an approximately 23 KiB AXModel. The packed payload remains 524,288 bytes (one bit per weight). The blocked layout avoids the observed compilation failure; subsequent physical hardware tests validate correctness and latency (Section 8.4).
+
+  -------------------------------------------------------------------------------------
+  Compiler resource estimate          512² S8 LUT     1024² original      2048² blocked
+  ---------------------------- ------------------ ------------------ ------------------
+  DDR reads (bytes)                        37,184            137,568          4,851,200
+
+  DDR writes (bytes)                        2,048              4,096         16,785,408
+
+  OCM reads (bytes)                       843,392          3,278,336         12,691,456
+
+  OCM writes (bytes)                    1,483,872          5,931,104         11,053,440
+
+  Parameter buffer (bytes)                  4,156              4,216              2,724
+  -------------------------------------------------------------------------------------
+
+The blocked 2048 graph additionally reports a 4,194,304-byte DDR swap allocation. Its DDR write estimate is 16 MiB plus 8 KiB, much larger than its packed input. This is evidence of substantial intermediate traffic in the compiler plan, consistent with spilling expanded intermediates beyond OCM; exact tensor lifetimes and physical traffic require profiling. These estimates are not PCIe transfer measurements. A small AXModel file is not evidence that all working memory remains packed. Subsequent experiments validate the blocked graph and explicit tiles; matched static and dynamic INT8 baselines remain outstanding. No 4096 result is available.
+
+### 8.4 Blocked 2048 hardware validation and device residency
+
+The blocked 2048 graph was executed on the Pi with ten random numerical tests, ten warmup calls and 100 timed calls. Mean relative error was 0.0139022, worst 0.0173937, mean cosine 0.9999102 and inversion residual zero. Mean latency was 4.687496 ms (P95 4.708342 ms), equivalent to 894.786 million weights/s.
+
+The AXEngine runtime allocates persistent device input/output buffers but its normal `run` method copies every supplied input on each invocation. A standalone wrapper uses the existing private AXCL runtime bindings to upload packed weights once, upload only the activation on subsequent calls, execute the existing engine context, and download the output. It does not modify installed libraries or drivers. Buffer shape, dtype and capacity are checked; the session must remain alive and calls must be serialized. A normal session call can overwrite resident inputs. Replacement with complemented packed weights and comparison against standard execution produced identical outputs in the tested cases.
+
+  Matched 2048² test                  Standard upload   Resident packed input
+  --------------------------------- ----------------- -----------------------
+  Mean latency (ms)                          4.705764                2.991317
+  P95 (ms)                                   4.738529                3.009386
+  Million weights/s                           891.312                1402.160
+  Host-facing input payload (KiB)                 520                       8
+
+One-time weight upload took 1.689 ms. Residency reduces latency by 36.43% in this test. Host-facing input plus output payload falls from 528 to 16 KiB per invocation; this is a byte-count calculation, not measured PCIe traffic. Internal expansion and DDR spilling may still occur.
+
+A separate instrumented resident run measured the following host-observed timing components (100 calls after ten warmups):
+
+  ----------------------------------------------------------------------------------------------------
+  Dimension     Context/upload ms   Execute ms   Download ms   Other ms   Total ms   Million weights/s
+  ----------- ------------------- ------------ ------------- ---------- ---------- -------------------
+  512                    0.175785     0.325737      0.153451   0.009247   0.664221              394.66
+
+  1024                   0.181260     0.660115      0.158336   0.008705   1.008416             1039.82
+
+  2048                   0.193125     2.554752      0.170259   0.009530   2.927665             1432.64
+  ----------------------------------------------------------------------------------------------------
+
+Execute timing includes host API overhead and is not a hardware cycle counter. A 60-second sustained workload on the original blocked graph completed 19,937 calls at 332.268 calls/s, or 1.393633 billion weights/s (83,621,838,848 weight uses). The experimenter observed NPU activity during this run. No utilization trace, power measurement or temperature series was captured; the observation does not establish per-operator placement.
+
+### 8.5 Explicit output-column tiling
+
+Eight alternative packed input layouts for the 2048² graph produced identical compiler cycle estimates. Rectangular graphs instead changed the compiler plan. Each uses inner dimension 2048 and the same output scale heuristic. The measured resident timings below are from independent graphs, not a single combined graph.
+
+  ------------------------------------------------------------------------------------------------------------
+  Output width     Estimated cycles   Cycles/weight   Gather share   Total ms   Execute ms   Million weights/s
+  -------------- ------------------ --------------- -------------- ---------- ------------ -------------------
+  256                        153809        0.293367         53.57%   0.850843     0.446619              616.20
+
+  512                        308074        0.293802         53.34%   1.080000     0.683748              970.90
+
+  1024                      1339484        0.638716         62.70%   1.853087     1.435823             1131.71
+
+  2048                      2680545        0.639092         62.73%   3.037061     2.609664             1381.04
+  ------------------------------------------------------------------------------------------------------------
+
+All four passed resident validation; mean relative errors ranged from 1.3405% to 1.4070%. Four independent 512-column execute calls extrapolate to 2.735 ms, slower than the original 2.610 ms. Compiler estimates alone therefore do not predict hardware latency.
+
+A single graph was constructed from four renamed 2048 × 512 branches sharing one activation input, with independent packed inputs `[1,4,32768]` and concatenated outputs. The compiler lowered concatenation to assignment operations. Each tile must be packed from the corresponding output-column slice of the original matrix, not from consecutive segments of its flattened packed bytes.
+
+  Compiler operator         Original cycles   Tiled cycles
+  ----------------------- ----------------- --------------
+  Gather                            1681624         657260
+  Slice                              472609          53029
+  Quantized MatMul                   428440         434640
+  Cast                                82145          82820
+  Total (all operators)             2680545        1232765
+
+Estimated total cycles fall by 54.01%. The matched hardware test used the same binary matrix and activation vectors, ten numerical comparisons, ten warmups and 100 timed calls per graph.
+
+  Metric                      Original    Four tiles
+  ---------------------- ------------- -------------
+  Packed bytes                  524288        524288
+  Mean latency (ms)           2.984930      2.473691
+  Execute (ms)                2.571803      2.051518
+  P95 (ms)                    3.020435      2.749155
+  Billion weights/s           1.405160      1.695565
+  Mean relative error      0.013690894   0.013690894
+  Worst relative error     0.014266692   0.014266692
+  Mean cosine                0.9999137     0.9999137
+
+Maximum absolute output difference between graphs was zero across the ten tested vectors. The measured speedup is 1.20667× (17.127% latency reduction), smaller than the 2.17× compiler cycle ratio. This is the highest measured throughput at this cutoff, not a sustained tiled benchmark or a native binary arithmetic rate. No tiled working-memory high-water mark was measured.
+
+### 8.6 Preparation of trained 14B factor tiles
+
+The best projection QAT checkpoint was exported to `models/gate_proj_14b_packed.npz`. The stored factors are signed int32 words containing LSB-first bits, with zero representing +1. The archive contains four FP32 scale vectors. For dynamic MatMul, unpack each row, validate repacking against the original bytes, transpose to `[in,out]`, slice output columns and repack each tile LSB-first.
+
+  -------------------------------------------------------------------------------
+  Factor       Stored shape   MatMul shape     Tiles (width 256)     Packed bytes
+  ------------ -------------- -------------- ------------------- ----------------
+  V            3712 × 5120    5120 × 3712                     15          2375680
+
+  U            13824 × 3712   3712 × 13824                    54          6414336
+
+  Total                                                       69          8790016
+  -------------------------------------------------------------------------------
+
+The final V tile has width 128. Binary payload is 8.3828125 MiB; four FP32 scales add 105472 bytes, yielding 8.483398 MiB before metadata. Original archive size is 8.485292 MiB; tiled archive size is 8.515945 MiB including metadata and a redundant precomputed rank scale. Packing validation passed; subsequent CPU reconstruction and physical execution are documented below. Width 256 was selected from a compiler sweep of widths 128, 256, 512 and 1024 for these factor dimensions; it is not a universal optimum.
+
+### 8.7 Complete trained packed projection (v0.4)
+
+The CPU tiled reconstruction passed (V error zero; full reconstruction relative error approximately 6.9e-11). Separate compiled V and U graphs concatenate 15 and 54 output-column tiles respectively. Their AXModel files are approximately 107 KiB and 266 KiB. The Pi runtime uploads all 69 packed buffers once and keeps the sessions alive. Host FP32 scaling is applied before V, between V and U, and after U. Each factor graph uses UINT8 packed inputs, signed INT8 LUT expansion and quantized MatMul. This is not a native binary dot-product instruction.
+
+| Measurement | Initial packed | Calibrated packed |
+|---|---:|---:|
+| Relative error vs binary student | 10.8684% | 2.2815% |
+| Cosine vs student | 0.994076 | 0.999767 |
+| Relative error vs dense teacher | 55.6424% | 54.8448% |
+| Mean latency (ms) | 30.991 | 30.948 |
+| P95 latency (ms) | 32.192 | 32.200 |
+| V execute call (ms) | 8.773 | 8.760 |
+| U execute call (ms) | 21.180 | 21.182 |
+
+Calibration uses V input/output scales 0.0045/0.35 and U input/output scales 0.0075/0.65, output zero point 128. These were chosen for the earlier synthetic-trained factors, not the new real-trained checkpoint. Factor isolation errors after calibration are 1.586% (V) and 1.640% (U). On 100 unseen Gaussian inputs (seed 2027), mean relative error is 2.2564%, P95 2.3258%, worst 2.4328%, mean cosine 0.999773 and mean latency 31.046 ms. Estimated V input saturation is 0.00352%; other measured saturation estimates are zero. This validates hardware fidelity to the binary student, not fidelity to the original dense model.
+
+### 8.8 Physical memory and sustained performance
+
+| Metric | Resident packed | Static INT8 |
+|---|---:|---:|
+| Baseline CMM (MiB) | 18 | 18 |
+| Loaded CMM (MiB) | 29 | 88 |
+| Incremental CMM (MiB) | 11 | 70 |
+| Sustained executions | 973 | 7698 |
+| Duration (s) | 30.030 | 30.003 |
+| Executions/s | 32.401 | 256.573 |
+| Mean sustained latency (ms) | 30.863 | 3.898 |
+| Temperature at sustained snapshot | 48 C | 50 C |
+| NPU utilization snapshot | 69% | 69% |
+
+Incremental CMM falls 84.29% (6.36x smaller); sustained latency rises 7.92x. Packed throughput is 2.278 billion binary factor weight uses/s. CMM returned to baseline after packed session exit. These are sampled allocations, not transient peak memory or physical DDR bandwidth measurements. No energy comparison was performed. The static graph and packed graph represent the same earlier trained projection but use different quantization paths.
+
+### 8.9 Physical real-QAT validation (v0.5)
+
+The new graphs and tiled archive were transferred to the Raspberry Pi. `runtime/gate14b_real.py` differs from the earlier calibrated runtime only in two model paths. All packed inputs are uploaded once; subsequent calls upload activations and download outputs. The independent reference archive contains all 4,096 inputs and both FP32 student and dense teacher outputs (512 MiB of arrays). The test ran using AXCLRTExecutionProvider, with ten warmup calls, one CPU BLAS thread, and a separate 30-second sustained loop. The original reference error was reproduced to within 1e-4 absolute tolerance.
+
+| Comparison | Aggregate relative L2 | Normalized MSE | Mean token cosine | P95 token relative error | Worst token relative error |
+|---|---:|---:|---:|---:|---:|
+| Student vs teacher | 0.247650337 | 0.061330690 | 0.970506 | 0.278804 | 0.352610 |
+| NPU vs teacher | 0.249714485 | 0.062357324 | 0.970010 | 0.280775 | 0.353949 |
+| NPU vs student | 0.029632480 | 0.000878084 | 0.999557 | 0.040340 | 0.063820 |
+
+All predefined checks passed: reference consistency, aggregate NPU/student error below 3%, and mean cosine above 0.999. The 3% threshold is aggregate, not a per-token bound: mean token error is 3.0215%, P95 4.0340%, worst 6.3820%, and minimum cosine 0.998321. The hardware increases teacher-relative error by 0.2064 percentage points, not by the sum of the two relative errors. Compared with synthetic-best software, deployed teacher-relative error is 34.4% lower.
+
+| Timing / memory | Result |
+|---|---:|
+| Model load | 0.413849 s |
+| First inference | 31.176711 ms |
+| Min / median / mean | 28.427 / 30.922 / 30.798 ms |
+| P95 / max | 31.547 / 32.041 ms |
+| Mean V / U execute calls | 8.693 / 21.005 ms |
+| Full evaluation wall time | 127.655 s |
+| Sustained executions / duration | 977 / 30.011688 s |
+| Sustained projections/s | 32.553983 |
+| Sustained mean latency | 30.718207 ms |
+| Effective factor weight uses/s | 2.289200281 billion |
+| CMM baseline / loaded / evaluated / sustained | 18 / 29 / 29 / 29 MiB |
+| Device system memory baseline / loaded | 156 / 171 MiB |
+| Temperature baseline / final snapshot | 43 / 50 °C |
+| NPU utilization after evaluation / sustained | 93% / 95% |
+
+The incremental CMM is 11 MiB, matching the earlier packed run. Relative to the earlier static INT8 checkpoint's 70 MiB increment, this is 84.29% lower. This cross-checkpoint comparison is a storage comparison, not a controlled same-checkpoint latency or accuracy comparison; Section 8.8 provides the earlier paired experiment. The effective weight-use rate counts factor elements per completed projection, not native binary operations or measured bandwidth. Execute calls are host-observed. Utilization and temperature are snapshots, not averages or maxima. Post-exit cleanup for this particular run was requested but not supplied at the cutoff. No power or transient peak CMM measurements were made.
+
+### 8.10 Simultaneous gate/up residency and SwiGLU hardware evaluation (v0.6)
+
+Both real-trained projections were loaded simultaneously on the Pi, using four NPU sessions and 138 resident packed buffers. Each projection has 15 V and 54 U buffers; total binary payload is 16.765625 MiB, excluding scales. The host computes the SiLU and elementwise product from the two NPU projection outputs. This is not yet a complete MLP or a single fused NPU SwiGLU graph.
+
+| Measurement | Result |
+|---|---:|
+| CMM baseline / gate / gate + up / after evaluation (MiB) | 18 / 29 / 40 / 40 |
+| Incremental CMM for two projections (MiB) | 22 |
+| Device system memory baseline / both loaded (MiB) | 157 / 172 |
+| Combined load time (s) | 1.015209 |
+| Evaluation rows | 256 |
+| Min / median / mean latency (ms) | 59.920 / 62.133 / 62.069 |
+| P95 / max latency (ms) | 63.572 / 63.852 |
+| Temperature baseline / final snapshot | 44 / 45 °C |
+| NPU utilization final snapshot | 77% |
+
+The second projection adds the same reported 11 MiB CMM as the first. This establishes additive sampled allocation for two compatible projections only; it does not prove linear scaling to 48 layers or bound transient peaks. Combined latency corresponds to about 16.11 paired operations/s, not generated tokens/s.
+
+| Comparison | Aggregate relative L2 | Mean cosine (where reported) |
+|---|---:|---:|
+| Gate NPU vs student | 0.0292522 | — |
+| Up NPU vs student | 0.0329228 | — |
+| SwiGLU student vs teacher | 0.2620475 | — |
+| SwiGLU NPU vs student | 0.1880376 | 0.9957411 |
+| SwiGLU NPU vs teacher | 0.3672104 | 0.9775163 |
+
+The up projection exceeds the earlier 3% aggregate hardware-error target on this subset. More importantly, individually small projection errors do not guarantee accurate SwiGLU output. The nonlinear product can amplify errors in high-magnitude activations. A diagnostic script was generated to isolate gate-only and up-only quantization contributions; its detailed raw output is not included in the evidence for this revision. Joint calibration below directly tests the outlier-clipping hypothesis.
+
+### 8.11 Operation-aware joint SwiGLU calibration (GPU simulation)
+
+For frozen binary students G and A, define the reference H = SiLU(G(x)) ⊙ A(x). Instead of minimizing each projection's error independently, coordinate search minimizes aggregate relative L2 between simulated quantized H and the FP32 binary-student H. The eight scalar scales are searched with the existing signed round/clip simulator (range −128 to 127, LUT gain 127 × 2/255). Seed 2032 selects 1024 search and 1024 separate verification rows from the training tensor. The multiplier grid is 0.5, 0.7, 0.85, 1, 1.15, 1.3, 1.5, 1.75, 2, 2.5, 3, 4; at most five sweeps, stopping when improvement is below 1e-5. Three sweeps were executed. Search error decreased from 0.247008 to 0.028464; search time 2.889 s, peak GPU allocation 1557.37 MiB.
+
+| Scale | Gate before | Gate after | Up before | Up after |
+|---|---:|---:|---:|---:|
+| V input | 0.0010296 | 0.00118404 | 0.000943133839 | 0.001084603915 |
+| V output | 0.041217 | 0.041217 | 0.039673606242 | 0.039673606242 |
+| U input | 0.000928 | 0.000928 | 0.000908461260 | 0.000908461260 |
+| U output | 0.2307448 | 0.4038034 | 0.222500931747 | 0.333751397621 |
+
+| Verification metric | Before | After |
+|---|---:|---:|
+| Aggregate relative L2 | 0.24295977 | 0.03118684 |
+| Mean token relative error | 0.10195654 | 0.03099268 |
+| Median token relative error | 0.03182217 | 0.02965722 |
+| P95 token relative error | 0.39137277 | 0.04689239 |
+| Worst token relative error | 0.67895061 | 0.16031934 |
+| Mean cosine | 0.99389899 | 0.99962080 |
+| Output/reference L2 norm ratio | 0.87093860 | 0.98278052 |
+| Gate projection relative L2 | 0.03060419 | 0.04086741 |
+| Up projection relative L2 | 0.03366551 | 0.04185341 |
+
+Aggregate simulated SwiGLU error decreases by 87.16% (7.79× lower). All proposed simulation targets pass: aggregate error below 5%, P95 below 10%, mean cosine above 0.999. The worst token still exceeds 16% error. Individual projection errors increase, illustrating the trade-off between local accuracy and downstream operation fidelity.
+
+| Simulated saturation (parts per million) | Gate before | Gate after | Up before | Up after |
+|---|---:|---:|---:|---:|
+| V input | 16.785 | 2.861 | 47.684 | 11.826 |
+| V output | 109.969 | 108.127 | 92.342 | 91.816 |
+| U input | 62.351 | 63.140 | 25.519 | 25.782 |
+| U output | 33.767 | 0.141 | 31.507 | 0.706 |
+
+Widening U output scales by 75% (gate) and 50% (up) substantially reduces clipping, consistent with rare high-energy activations dominating product error. These are simulator saturation counts, not hardware counters. The simulator is not bit-exact and verification rows are drawn from the training corpus. The 18.80% physical error in Section 8.10 and 3.12% optimized simulated error use different samples and execution paths; they must not be presented as a measured hardware improvement.
+
+### 8.12 Joint calibration deployment and physical acceptance (v0.7)
+
+Four QuantAxModel graphs were compiled and transferred to the Pi. The original packed weights and tile layout were retained; only factor quantization scales and runtime model paths changed. The V and U graphs are approximately 107 KiB and 266 KiB per branch. The matched physical regression uses the same 256 evenly spaced rows from the previously examined 4096-row reference set. The host still performs scaling, SiLU and elementwise multiplication.
+
+| Physical metric | Independent calibration | Joint calibration |
+|---|---:|---:|
+| Gate NPU/student relative L2 | 0.0292522 | 0.0410546 |
+| Up NPU/student relative L2 | 0.0329228 | 0.0426333 |
+| SwiGLU NPU/student relative L2 | 0.1880376 | 0.0280006 |
+| SwiGLU NPU/teacher relative L2 | 0.3672104 | 0.2716593 |
+| SwiGLU NPU/student mean cosine | 0.9957411 | 0.9996160 |
+| P95 token relative error | 0.316645 | 0.0461897 |
+| Worst token relative error | 0.477303 | 0.0594517 |
+| Top ten rows' share of squared error | 50.30% | 9.24% |
+| Mean paired latency, matched diagnostic (ms) | 62.0033 | 62.0174 |
+| Incremental CMM (MiB) | 22 | 22 |
+| Packed binary payload (MiB) | 16.765625 | 16.765625 |
+
+Aggregate error falls by 85.11%; mean latency increases by 0.023% in the matched diagnostic (the earlier separate run measured 62.069 ms). All four predeclared numerical/latency checks pass: aggregate error <5%, P95 <10%, cosine >0.999, latency no more than 5% above the original 62.069 ms baseline. Sampled CMM remains unchanged. This demonstrates operation-aware calibration on hardware, not independent generalization or dense-teacher equivalence. The simulator and hardware are not assumed bit-exact. The increase in isolated projection errors is an intentional trade-off for better functional output fidelity.
+
+### 8.13 Standalone up-projection hardware validation
+
+The individually calibrated up projection was also evaluated on all 4096 reference rows before joint calibration. Aggregate NPU/student relative L2 was 0.0335105, mean cosine 0.9994016; student/teacher error 0.2741795 and NPU/teacher error 0.2764788. Mean latency 30.7976 ms, P95 31.5314 ms; 973 operations in 30.0147 s (32.4175/s). Incremental CMM 11 MiB, 69 resident buffers and 8.3828125 MiB packed binary factors. The standalone 3% error criterion failed, while reference consistency and cosine checks passed. This result is distinct from the jointly calibrated 256-row regression.
+
+### 8.14 Direct FP32 output from quantized operators (v0.9)
+
+An SDK dynamic S8 MatMul control with output width 1000 compiled but failed execution (0x8030070C); width 1024 executed successfully with both FP32 and U8 output variants. This implicates shape/alignment constraints but does not establish their exact cause. The packed S8 LUT graph was modified through QuantAxModel: set AxQuantizedMatMul output_dtype FP32, output_scales [1.0], output_zeropoints [0], remove the following AxDequantizeLinear and rewire the output. Input quantization and signed LUT values remain unchanged. FP32 output means scaled integer accumulation returned in floating point, not FP32 multiplication.
+
+| Matched 512 × 512 test (100 cases) | U8 output | Direct FP32 |
+|---|---:|---:|
+| Mean relative error | 0.01394376 | 0.01010874 |
+| P95 relative error | 0.01547455 | 0.01097767 |
+| Worst relative error | 0.02666278 | 0.01636678 |
+| Mean cosine | 0.99990946 | 0.99995640 |
+| Mean latency (ms) | 0.959121 | 0.959624 |
+
+FP32 output agrees with the scaled CPU integer accumulator reference to mean relative error 6.59e-8 (worst 7.06e-8). Error against the unquantized signs falls 27.5%, with negligible observed latency change. Input quantization and LUT gain 127 × 2/255 remain.
+
+### 8.15 Full-size direct FP32 SwiGLU
+
+All 138 tile MatMuls across the four factor graphs were converted to direct FP32 output, retaining joint-calibrated input scales and packed weights. V/U AXModels are approximately 102/243 KiB per branch. The matched 256-row regression gives:
+
+| Metric | Joint U8 | Direct FP32 |
+|---|---:|---:|
+| Gate NPU/student error | 0.0410546 | 0.0167236 |
+| Up NPU/student error | 0.0426333 | 0.0179653 |
+| SwiGLU NPU/student error | 0.0280006 | 0.0191719 |
+| SwiGLU NPU/teacher error | 0.2716593 | 0.2717062 |
+| SwiGLU NPU/student cosine | 0.9996160 | 0.9999439 |
+| P95 token error | 0.0461897 | 0.0243335 |
+| Worst token error | 0.0594517 | 0.0284022 |
+| Mean latency (ms) | 62.0174 | 61.3228 |
+| Incremental CMM (MiB) | 22 | 22 |
+
+Hardware/student error falls 31.53%; teacher error does not improve. Gate/up RMS ratios are approximately 0.992, consistent with two successive LUT gains, but a gain correction has not been validated. All four regression acceptance checks pass. The copied benchmark initially overwrote the joint results JSON; the FP32 JSON was subsequently copied to its own filename and the script corrected. The original joint log remains available; the overwritten JSON must not be treated as independent baseline evidence.
+
+## 9. Practical use and scaling limits
+
+The technique is applicable when a supported accelerator accepts dynamic weights, integer Gather and quantized MatMul, and when weight storage or transfer dominates the workload. Potential uses include offline coding assistants, portable AI systems, embedded robotics and compressed neural-network storage. These are prospective applications, not validated product deployments.
+
+For the studied gate projection, the measured resident implementation trades memory for latency. Extrapolating the measured incremental CMM to 48 identical gates gives 528 MiB packed versus 3360 MiB static; extrapolating latency gives 1.48 s versus 0.187 s per token for gates alone. These are illustrative arithmetic projections, not full-model measurements. Other projections, attention, embeddings, output head, KV caches and runtime buffers are excluded. At BF16, the untied 14B embedding and output matrices alone occupy about 2.90 GiB. A practical coding model requires a mixed-precision allocation and a substantially faster packed execution path; the subsequent paged S4 throughput is measured in Section 9.15; full residency remains unestablished.
+
+### 9.1 Integrated MLP design and decision gates
+
+Layer zero uses SwiGLU: `down_proj(silu(gate_proj(x)) * up_proj(x))`. Gate and up weights are 13824 × 5120; down weights are 5120 × 13824. At rank 3712 each would have 8.383 MiB of packed factors, giving 25.148 MiB for all three before scales and graph overhead. Assuming identical incremental CMM and latency (unverified, especially for the transposed down geometry), a block would require about 33 MiB and 92.4 ms for projections alone. Across 48 layers that implies roughly 1,584 MiB and 4.44 s/token for MLP projections only. Attention, KV cache, output head, embeddings, host operations and runtime overhead are excluded. This is a feasibility warning, not a throughput prediction.
+
+Gate/up training, simultaneous residency and joint calibration hardware regression are complete. At the measured 62.017 ms paired latency plus an assumed 30.8 ms down projection, a complete MLP would take approximately 92.8 ms and 33 MiB incremental CMM. Across 48 layers this is about 4.46 s and 1584 MiB, or at most about 0.224 tokens/s for serial MLP execution alone under those assumptions. Down geometry, attention and all other costs remain unmeasured; these are not full-model predictions.
+
+### 9.2 Hardware-aware down-projection activation dataset (completed)
+
+On OMEN, `training/swiglu_simulator.py` extracts reusable definitions from `export/calibrate_swiglu_joint.py` without running the search again. `training/prepare_down_activations.py` loads original layer-zero gate, up and down weights in FP32, freezes the trained packed upstream factors, and uses the joint scales from Section 8.11. TF32 is disabled. Batches of 128 produce aligned FP32 tensors: teacher_hidden and student_hidden (N × 13824), and teacher_output (N × 5120). The student hidden tensor is generated with the existing signed round/clip simulator and LUT gain, not directly on the NPU. No test split was generated.
+
+| Metric | Training | Validation |
+|---|---:|---:|
+| Rows | 32768 | 4096 |
+| Simulated SwiGLU / teacher relative L2 | 0.21947115 | 0.25666770 |
+| Simulated SwiGLU / binary reference relative L2 | 0.02978673 | 0.03010866 |
+| MLP error with original down projection | 0.19084595 | 0.22500724 |
+| MLP mean cosine with original down projection | 0.99468863 | 0.99337916 |
+| Preparation seconds | 6.28488 | 0.76785 |
+| Archive MiB | 4096.00156 | 512.00169 |
+
+Peak allocated GPU memory was 1745.23 MiB. Total tensor payload is 4.5 GiB. The dense down projection maps the upstream error to a smaller relative error in its output space (12.34% relative decrease on validation); the two metrics have different reference norms and dimensions. This is not evidence that the compressed down projection has learned compensation. The original down baseline is 22.501% validation error.
+
+### 9.3 Controlled compensating QAT experiment (completed)
+
+Let h_T = SiLU(G_T(x)) ⊙ A_T(x), h_S = SiLU(Ĝ_S(x)) ⊙ Â_S(x), and y_T = D_T(h_T), where hats denote simulated NPU execution with frozen joint scales. Train D_S using normalized MSE, ||D_S(h) − y_T||² / max(||y_T||², epsilon adjusted for batch mean). Conventional QAT uses h_T; compensating QAT uses h_S. Both are selected using the same deployment-style validation inputs h_S and targets y_T; teacher-input validation is also recorded. This isolates the training input as the intended experimental difference.
+
+| Configuration | Both candidates |
+|---|---|
+| Weight shape | 5120 × 13824 |
+| Effective bit target / expected rank | 1.0 / 3712 |
+| Initialization | Joint-ITQ, 10 iterations, seed 42 |
+| Training | 1000 steps, batch 64, AdamW LR 1e-4, weight decay 0 |
+| Gradient clipping | norm 1.0 |
+| Validation interval | 100 steps |
+| Shuffle seed | 12345 |
+| Checkpoints | Packed state, latent parameters, optimizer, RNG and cursor |
+
+The generator `training/build_down_training.py` adapts the verified up training script to aligned precomputed targets. The original targets were at least 10% relative improvement over conventional QAT, aggregate error below 30%, and cosine above 0.98. Results below supersede the proposed decision gates. Down projection's own NPU quantization was not included in QAT.
+
+### 9.4 Down-projection training results and dense control (v0.8)
+
+All candidates are evaluated on the same deployment-style validation inputs and dense teacher targets. The rank sweep retains the 1000-step training budget; it is not an exhaustive optimization study.
+
+| Candidate | Rank | Relative L2 | Mean cosine |
+|---|---:|---:|---:|
+| Original dense down | — | 0.225007 | 0.993379 |
+| Conventional binary, 1 bit | 3712 | 0.435399 | 0.927454 |
+| Compensating binary, 1 bit | 3712 | 0.399594 | 0.929517 |
+| Compensating binary, 1.15 bit | 4272 | 0.382376 | 0.935876 |
+| Compensating binary, 1.25 bit | 4648 | 0.371979 | 0.939633 |
+| Compensating binary, 1.35 bit | 5016 | 0.363419 | 0.942621 |
+| Dense compensated FP32 | — | 0.129275 | 0.994734 |
+
+Compensating binary training improves over conventional by 8.22%, but misses the 10% improvement and absolute fidelity targets. Increasing rank helps without reaching the original dense baseline. The dense control starts from the original down weights and uses the same student inputs and teacher outputs, AdamW and 1000-step budget. Training takes 32.26 s with peak allocated GPU memory approximately 6444 MiB. Its 42.55% relative error reduction over original dense down supports the usefulness of compensation independently of binary factorization. It does not establish generalization beyond layer zero or the existing corpus.
+
+### 9.5 Weight-only quantization and physical INT8 baseline
+
+Symmetric per-row or input-channel-group weight quantization uses FP16-rounded scales, signed integer range ±(2^(b−1)−1), and FP32 dequantized matrix multiplication. These are software weight-only simulations, not NPU activation quantization measurements.
+
+| Compensated down format | Weight payload MiB | Teacher relative L2 | Mean cosine |
+|---|---:|---:|---:|
+| FP32 | 270 | 0.129275 | 0.994734 |
+| INT8 row | 67.510 | 0.129440 | 0.994714 |
+| INT4 row | 33.760 | 0.173170 | 0.988027 |
+| INT4 group 128 | 34.805 | 0.147327 | 0.992176 |
+| INT4 group 64 | 35.859 | 0.144192 | 0.992636 |
+| INT4 group 32 | 37.969 | 0.141242 | 0.993062 |
+
+Group 128 is selected as a storage/fidelity compromise. Standalone S4 compiler support remains unverified. A static FP32 MatMul ONNX export compiled using standard Pulsar2 MinMax calibration (128 training rows) produces a 70.341 MiB AXModel. The compiler quantized graph uses per-row S8 weights and asymmetric U8 input/output: input scale 0.0919026211, zero point 140; output scale 0.0401504375, zero point 116. Across all 4096 validation rows, physical NPU/student error is 0.186248, NPU/teacher error 0.223741, teacher cosine 0.976371, mean latency 3.919 ms and incremental CMM 70 MiB. Weight-only accuracy does not predict physical activation-quantized accuracy.
+
+### 9.6 Activation outliers and residual quantization
+
+Training-only calibration reveals highly skewed SwiGLU activations: median absolute value 0.006326, 99.9th percentile 0.417612 and maximum 15.57603 in the sampled set. Baseline quantization maps 93.96% of values to zero. Static scale search, SmoothQuant and grouped channel experiments were simulated, not compiled. Their respective verification student errors were 0.155546, 0.138757 and 0.162173 (the static search used a different seed; these are not strictly matched comparisons).
+
+Residual quantization reuses the same physical INT8 AXModel for two passes. For residual r, define a per-row scale a = H × max(max(r,0)/((255−ZI)SI), max(−r,0)/(ZI SI), 1e−8). Quantize r/a using the existing U8 scale and zero point, execute the model on the dequantized input, multiply its output by a, accumulate, and subtract the reconstructed component from r. The chosen headrooms H=(2,16) were selected on training-only search rows; the second pass captures smaller residual values. The first implementation had an incorrect residual diagnostic; v2 corrects it to ||r||/||x|| and searches independent headrooms.
+
+| Residual simulation, training verification | Student error | Teacher error |
+|---|---:|---:|
+| Single static pass | 0.178321 | 0.189021 |
+| Two passes, H=(2,16) | 0.071643 | 0.097458 |
+| Three passes, H=(2,16,12) | 0.069713 | 0.096084 |
+
+Two passes were selected for the modest incremental benefit of a third. Physical validation on 4096 rows gives student error 7.187%, teacher error 14.716%, teacher cosine 0.989881, mean latency 8.047 ms and unchanged 70 MiB incremental CMM. Worst teacher-relative token error increases to 45.40% from 41.32% for the static pass. Intermediate aggregate targets (student <8%, teacher <15%) pass, but strict student <3% and teacher cosine >0.99 fail. The simulation verification subset is drawn from training data and is distinct from the physical validation set.
+
+### 9.7 Complete hybrid MLP: physical validation
+
+`runtime/hybrid_mlp_v1.py` combines four resident packed factor graphs (gate V/U and up V/U), host SwiGLU and one static INT8 down AXModel invoked twice with residual scaling. The five sessions coexist. No driver modifications are needed. The reference uses the simulated upstream hidden tensor and compensated FP32 down weights. All 4096 validation rows are evaluated; timing includes host orchestration.
+
+| Metric | Physical result |
+|---|---:|
+| Hidden vs simulator relative L2 | 0.001528 |
+| Hidden vs simulator mean cosine | 0.99999868 |
+| FP32 student vs teacher relative L2 | 0.129275 |
+| NPU vs student relative L2 | 0.071875 |
+| NPU vs student mean cosine | 0.995171 |
+| NPU vs teacher relative L2 | 0.147158 |
+| NPU vs teacher mean cosine | 0.989881 |
+| Worst teacher-relative token error | 45.40% |
+| Mean / median / p95 latency (ms) | 70.153 / 70.131 / 71.478 |
+| Gate / up / host SwiGLU / down (ms) | 30.900 / 30.883 / 0.225 / 8.145 |
+| Sustained throughput (30 s) | 14.195 MLP/s |
+| CMM baseline / loaded / sustained (MiB) | 18 / 111 / 111 |
+| Incremental CMM | 93 MiB |
+| Resident packed buffers / payload | 138 / 16.766 MiB |
+| Load time | 1.602 s |
+| Sustained temperature / NPU utilization snapshot | 51 °C / 90% |
+
+Six of seven acceptance checks pass; teacher cosine >0.99 fails. This is a layer-zero MLP, not a complete transformer block. Gate/up account for approximately 88.1% of measured latency. The earlier all-binary MLP estimates in Section 9.1 are historical hypothetical alternatives, superseded for the selected hybrid design by the measured results here.
+
+### 9.8 Full-model feasibility budget
+
+Assuming identical costs across 48 layers, MLPs alone require 4464 MiB CMM and 3.367 s/token. Illustrative additional allocations are 1440 MiB S4 attention weights, 742.5 MiB S8 output head, 384 MiB BF16 KV cache at 2048 tokens and 18 MiB baseline. Total 7048.5 MiB exceeds the 7040 MiB device allocation before metadata, scratch and other runtime costs. Host embeddings are assumed. A hypothetical 36 MiB down allocation instead of 70 MiB saves 1632 MiB and reduces the estimate to 5416.5 MiB. Neither S4 down residency nor complete model fit is measured. The serial MLP latency alone is incompatible with a 10 token/s target; attention and head add further costs.
+
+### 9.9 Native S4 investigation and compiler scalability
+
+The standalone `convert_to_4w8f_cli` experiment produces an ONNX file with identical graph serialization and weight SHA256 to the FP32 source; IR version changes from 8 to 10, but weights remain FLOAT and no quantization annotations are present. This is not evidence of standalone INT4 support. The supported `llm_build --weight_type s4` route is therefore tested using a one-layer Qwen2 checkpoint with original embeddings, head, attention, gate and up, and the compensated dense down weights rounded to BF16. The original 48-layer checkpoint is unchanged.
+
+The experimental checkpoint contains 15 tensors, 1,832,409,088 parameters and 3495.043 MiB payload. Down weight BF16 relative rounding error is 0.00165684. The compiler reports correct one-layer Qwen2 geometry, quant=False, quant_bits=4 and quant_group_size=128. These configuration defaults do not prove the actual emitted weight format or group size. The theoretical S4 payload for seven transformer matrices is 131.25 MiB, excluding scales and overhead. A monolithic layer does not establish standalone down-projection reuse.
+
+The OMEN filesystem was cleaned before compilation: available storage increased from approximately 41 GiB (93% used) to 76.54 GiB (86% used). No particular deletion is asserted without a cleanup transcript. The build runs inside the existing GPU-enabled Pulsar2 4.2 container with 16 logical CPUs, 30.93 GiB RAM limit, 127-token KV length, 128-token prefill, parallel=1 and FLOAT_MATMUL_USE_CONV_EU=1. Model preparation succeeds; no compiled output is present at the observed cutoff.
+
+| Compiler diagnostic | Observation |
+|---|---|
+| Container CPU | 100.10% (approximately one logical CPU) |
+| Main Python process | 99.9% CPU, 3 threads |
+| Inductor workers | 16, idle in process snapshot |
+| CPU affinity | 0–15 |
+| Container RAM | 6.231 GiB |
+| Host available RAM | 26 GiB |
+| Active swapping / I/O wait | Zero in subsequent vmstat intervals |
+| py-spy sample count / GIL | 300 / 95% |
+
+The sampled stack runs through `dump_layers → compile_graphs → graph_sched → graph_tiling.run → backend.build → OprImpl.build → MetaCmd.rename_tensor → ConvCmd.rename_tensor → Tensor.rename/copy`. Inclusive sample percentages include Tensor.rename 22%, Tensor.copy 22%, Tensor.__init__ 18%, ConvCmd._build 17%, BaseCmd.rename_tensor 15%, ConvCmd.rename_tensor 12%; DType.__init__ 12%. Inclusive percentages overlap and are not additive. Waiting reader and refresh threads do not represent useful CPU computation. This short profile supports a serial Python graph-tiling and command-generation bottleneck at the sampled stage, not a proof of an infinite loop or of whole-build scalability. GPU availability does not accelerate Python object manipulation. Increasing BLAS threads is unlikely to address this stage; layer-level parallelism and the convolution execution flag require controlled comparisons. No protected compiler source was modified or bypassed. Compilation completion, elapsed total, emitted S4 format and hardware performance remain unknown.
+
+### 9.10 S4 compilation completion and four-layer residency (v0.9)
+
+The one-layer build completed its transformer AXModel in 508 s; the subsequent head build was intentionally interrupted. Removing FLOAT_MATMUL_USE_CONV_EU reduced layer compilation to 473 s. Both variants used 158 MiB incremental CMM, with decode means 11.553 and 11.574 ms and prefill means 41.884 and 41.905 ms. Twenty trials per shape group yielded identical outputs across builds (120 tensors). This is a matched compiler comparison, not validation against the original BF16 model. The flag-unset configuration is adopted.
+
+A four-layer checkpoint (modified layer zero, original layers 1–3) compiled four layers in 531 s with parallel=4, versus 1892 s extrapolated serial time (3.56× estimated speedup). Head compilation was again interrupted. Four resident layers chained on synthetic inputs with empty caches yielded finite outputs, mean 46.995 ms, P95 47.267 ms, and CMM 637 MiB including the 18 MiB baseline. Individual layer decode means range 11.532–11.728 ms. The tested cache length is 127, not 2048. A linear fit of observed allocations gives approximately 22.5 + 153.5 L MiB, or 7390.5 MiB at 48 layers before head and additional context. This exceeds 7040 MiB. The corresponding transformer-only latency extrapolation is about 0.564 s/token; neither full residency nor full-model throughput is demonstrated. The modified layer zero uses compensated down with original gate/up and is not an appropriate unmodified coding-quality baseline.
+
+### 9.11 Direct FP32 dense down and residual reconstruction
+
+The compiler-emitted INT8 fully connected weights and per-output-channel scales are retained. AxQuantizedFullyConnected is changed to FP32 output with scale 1 and zero point 0, removing the output dequantizer. Input scale SI=0.09190262109041214 and zero point ZI=140 remain. For residual r, choose a positive scale c=max(max(r,0)/((255-ZI)SI), max(-r,0)/(ZI SI), 1e-8), where maxima are over the vector. Define Q(t)=SI(clip(round(t/SI)+ZI,0,255)-ZI). Each pass computes q=Q(r/c), adds c times the NPU output for q, and updates r←r-cq. Two passes use unit headroom, unlike the earlier U8 residual method (2,16). This reduces activation quantization error without changing stored weights.
+
+| Physical method (4096 validation rows) | Student error | Teacher error | Mean ms |
+|---|---:|---:|---:|
+| Original U8 | 18.6248% | 22.3741% | 3.9441 |
+| Fixed FP32 | 18.0870% | 21.9714% | 3.9138 |
+| Dynamic FP32 | 9.6843% | 16.0002% | 3.9450 |
+| Previous U8 residual | 7.1869% | 14.7162% | 8.047 |
+| Two-pass FP32 residual | 0.6655% | 12.9438% | 8.0601 |
+
+Residual FP32 student cosine is 0.99997946, P95 token error 0.7846%, worst 0.9338%, teacher cosine 0.99471344 and P95 latency 8.1857 ms. Dynamic single-pass misses its proposed 3% student error target; two-pass meets the proposed 1.5% student, 14% teacher and 9 ms targets. Both dense sessions loaded together use 159 MiB CMM including baseline; this is not a single-session allocation.
+
+### 9.12 Integrated hybrid MLP v2 physical validation
+
+The existing hybrid runtime replaces gate/up with direct FP32 factor graphs and down with two-pass FP32 residual inference. Host scaling and SwiGLU remain. The first launch failed due to the obsolete headroom constructor argument; replacing it with passes=2 resolved the mismatch. CMM returned to 18 MiB after the failed process. No model recompilation was required. The same 4096 validation inputs and original simulated-upstream compensated reference are retained for comparison. Thus NPU/student error includes changes in upstream activation semantics, not just down quantization.
+
+| Metric | v1 | v2 |
+|---|---:|---:|
+| NPU/student relative L2 | 0.071875 | 0.016323945 |
+| NPU/teacher relative L2 | 0.147158 | 0.128722176 |
+| Student cosine | 0.995171 | 0.999874206 |
+| Teacher cosine | 0.989881 | 0.994815422 |
+| Mean latency (ms) | 70.153 | 68.860029 |
+| P95 latency (ms) | 71.478 | 70.890702 |
+| Sustained MLP/s | 14.195 | 14.560288 |
+| Incremental CMM (MiB) | 93 | 93 |
+
+V2 load time 1.579073 s; validation wall time 282.422936 s; sustained 437 calls in 30.013142 s. Mean gate/up/host SwiGLU/down times are 30.240362/30.226383/0.225250/8.168034 ms. CMM baseline/loaded/evaluated/sustained is 18/111/111/111 MiB. Device temperature 42 °C baseline, 49 °C sustained snapshot; NPU utilization 90% sustained snapshot. Packed payload 16.765625 MiB across 138 buffers. Physical SwiGLU vs old simulated hidden error is 2.392657%, cosine 0.99964838. MLP student P95/worst token errors are 2.0289%/9.3859%; teacher P95/worst are 20.8058%/38.2643%. All seven recorded acceptance checks pass (4096 rows, reference reproduced, teacher error <15%, cosine >0.99, mean <75 ms, P95 <80 ms, sustained 30 s). The stricter proposed v2 targets of student error <3%, teacher error <14% and mean ≤71 ms also pass. Teacher error is slightly below the old software reference (12.9275%); this does not establish a general quality advantage. No fresh independent corpus or full-model generation had been tested at this historical v2 benchmark cutoff; subsequent separate S4 and GPU tests follow.
+
+### 9.13 Revised feasibility and next experiment
+
+At v2 measured latency, 48 identical serial MLPs extrapolate to 3.3053 s/token (0.30255 tokens/s MLP-only), excluding attention, head and runtime costs. The Section 9.8 memory budget remains 7048.5 MiB before extra overhead; hypothetical 36 MiB down allocation saves 1632 MiB. Standalone S4 down is still unproven. Gate/up account for about 87.8% of v2 latency. Prioritize a conventional original-checkpoint S4 14B coding baseline on the Pi using memory-aware partial residency or host assistance, then compare progressively substituted hybrid layers. Layer swapping may be prohibitively slow and requires explicit cache preservation; the subsequent paged runtime and measured speed are documented below. Use identical prompts and executable unit tests, then fresh file-disjoint coding evaluation. Do not confuse the modified four-layer checkpoint with the original teacher baseline.
+
+### 9.14 Original-checkpoint S4 compilation and runtime design
+
+The unmodified Qwen2.5-Coder-14B-Instruct checkpoint was compiled with S4 transformer weights, S8 output head, BF16 hidden states, 1023 cached positions and 128-token prefill. All 48 layers and the head completed in 117m 57.864s with parallel=4. The 49 AXModels occupy approximately 7.9 GiB; the host-mapped BF16 embedding table is exactly 1485 MiB (152064 × 5120 × 2 bytes). Total deployment is approximately 9.3 GiB. This is conventional quantization, not LittleBit factorization.
+
+The runtime `runtime/qwen14b_paged.py` uses a local tokenizer, memory-mapped embeddings, host-managed per-layer BF16 K/V arrays (191.8125 MiB total), and greedy sampling. Group 1 prefill uses input [1,128,5120], indices [1,128], mask [1,128,128] and dummy K/V [1,1,5120]; output K/V are [1,128,1024]. Group 0 decode uses input [1,1,5120], indices [1,1], mask [1,1,1024], and K/V [1,1023,1024]; output K/V are [1,1,1024]. The output head returns [1,1,152064] BF16 logits. Prefill retains only real prompt cache entries; each decode writes the new position. The current prompt limit is 128 tokens. Cache reset clears host arrays, not model weights.
+
+Execution flow: tokenize → embedding lookup → 35 resident layers → 13 sequential load/execute/unload layers → resident head → greedy token selection → repeat until EOS. All layers execute in original order. Private axengine unload/registry handling is used only in this standalone process; concurrent service safety is not established. The first-token all-paged test produced token 73594 with probability approximately 0.9692 in 158.05 s. A subsequent resident load measured 6367 MiB CMM including head and idle allocation. Initial failures due to monitoring contention and tokenizer return type were corrected before successful generation.
+
+### 9.15 Complete physical autoregressive generation (M15)
+
+Prompt: `Write a Python function add_numbers(a, b) that returns their sum. Output only code.`
+
+Response:
+
+```python
+def add_numbers(a, b):
+    return a + b
+```
+
+The decoded response includes Python Markdown fences and matches the BF16 baseline text. EOS was reported. The JSON contains 17 response token IDs and 16 recorded decode intervals; the terminal additionally reports a final EOS decode. Do not equate these counts or infer an exact time-to-first-token from the difference in wall times.
+
+| Metric | Result |
+|---|---:|
+| Prompt tokens | 39 |
+| Response tokens (excluding EOS) | 17 |
+| Recorded decode intervals | 16 |
+| Mean recorded decode latency | 32.233179 s |
+| P95 (linear interpolation) | 32.308173 s |
+| Population standard deviation | 0.060569 s |
+| Recorded decode throughput | 0.031024 tokens/s |
+| Sum of recorded intervals | 515.730860 s |
+| Reported total seconds | 598.189945 |
+| Resident / paged layers | 35 / 13 |
+| CMM after cleanup | 18 MiB |
+| Final temperature snapshot | 46 °C |
+
+No remaining accelerator processes were reported. The log-file permission warning was nonfatal. The timing excludes the EOS step from the JSON interval statistics. The residual wall time is not a measured prefill or loading breakdown. One simple prompt demonstrates functional generation, not broad coding competence or repeated-run reliability. The reported throughput is unsuitable for interactive use.
+
+### 9.16 GPU end-to-end layer-zero hybrid quality experiment
+
+The original BF16 model and a model replacing only layer-zero MLP were evaluated with identical five prompts, greedy decoding and a 256-token limit. The hybrid uses expanded binary factors with FP32 scales and compensated dense down weights, not the physical quantized execution path. The other 47 layers remain original BF16. The RTX 4070 SUPER hosts embeddings and layers 0–12; the remaining layers and head are CPU-offloaded via Accelerate. Transfer overhead dominates speed.
+
+| Prompt | BF16 tokens (incl. EOS when reached) | Hybrid tokens | Decoded comparison |
+|---|---:|---:|---|
+| Addition | 18 | 18 | Identical; correct |
+| Binary search | 89 | 89 | Identical; correct |
+| Palindrome | 61 | 61 | Identical; correct |
+| Factorial debugging | 57 | 57 | Identical; correct |
+| LRU cache | 152 | 256 | Different; baseline O(n) operations, hybrid truncated |
+
+Manual review gives four correct responses for each variant; no executable unit-test suite was run. The hybrid LRU begins a dictionary/doubly-linked-list approach but is incomplete and cannot be awarded a pass. Aggregate reported generation rates are approximately 0.508 and 0.518 tokens/s respectively, not evidence of accelerator speedup. An extended LRU test is proposed, not reported complete. The sample is too small to establish equivalence or generalization.
+
+### 9.17 Next steps and engineering decision gates
+
+| Priority | Work | Proposed acceptance gate |
+|---|---|---|
+| P0 | Preserve baseline and release documentation | Reviewed source, reproducible commands, raw results retained, no unlicensed binaries or secrets |
+| P1 | Compile S4 output head | Verify shape, logits, greedy output and actual CMM saving against S8; target roughly 400 MiB saving, not yet measured |
+| P2 | Reduce residency overhead | Measure shorter-context builds and shared buffers independently; all 48 layers plus head resident with at least 256 MiB spare CMM as a proposed target |
+| P3 | Train progressive LittleBit MLP substitutions | 4, 8, 16, 32, then 48 layers; collect layer-specific activations, validate each block and cumulative quality before proceeding |
+| P4 | Optimize packed execution | Profile Gather, expansion and spills; compare static S4 and packed variants at matched quality and memory; no native binary claim |
+| P5 | Independent coding evaluation | File-disjoint corpus, executable tests, perplexity and paired greedy outputs; predeclare quality tolerance before testing |
+| P6 | Persistent service | Serialize requests, reset KV without reloading resident weights, test cancellation and repeated requests; integrate chatbot only after latency and stability gates |
+
+Memory planning: the earlier four-layer short-context fit suggests 7390.5 MiB before head; adding the measured S8 head increment of 815 MiB gives about 8205.5 MiB, already 1165.5 MiB above capacity. The 35-layer long-context snapshot suggests a higher average layer increment (5534/35 ≈ 158.1 MiB); extrapolating gives about 8422.5 MiB including head and baseline. These are separate approximate projections, not measured 48-layer allocations. S4 head alone is unlikely to close the gap. A standalone S4 compensated down path remains unverified. Hybrid MLPs are slower than conventional S4 layers, so memory savings must be evaluated against total latency. Initial interactive target: at least 1 token/s measured end-to-end decode, with higher targets contingent on profiling.
+
+## 10. Reproducibility
+
+The following paths refer to the experimenter's existing `~/dev/littlebit.axcl` workspace, not files bundled with this report. Preserve the original scripts, checkpoints and logs before publication. The commands below reconstruct the build and benchmark workflow using those existing files.
+
+### Build environment (x86-64 workstation)
+
+``` bash
+docker run --rm -it --gpus all --shm-size=8g \
+  -v "$HOME/dev/littlebit.axcl:/workspace" \
+  -w /workspace pulsar2:4.2
+```
+
+GPU access is optional for CPU compilation and required for the reported CUDA training. The Docker image must already be loaded. For the standard UINT8 fused graph:
+
+``` bash
+pulsar2 build --input models/binary_fused_u8.onnx \
+  --config configs/binary_fused_u8.json \
+  --output_dir compiled/binary_fused_u8 \
+  --output_name binary_fused_u8.axmodel \
+  --quant.device cpu --compiler.npu_perf true
+```
+
+The baseline calibration config uses `model_type: ONNX`, `target_hardware: AX650`, `npu_mode: NPU1`, MinMax, 64 Numpy samples per input, and `compiler.check: 0`. Packed calibration samples are UINT8; activation samples are FP32. For the direct S8 graph:
+
+``` bash
+python3 export/binary_fused_s8lut.py
+pulsar2 build --input models/binary_fused_s8lut.onnx \
+  --config configs/binary_fused_s8lut.json \
+  --output_dir compiled/binary_fused_s8lut \
+  --output_name binary_fused_s8lut.axmodel \
+  --compiler.npu_perf true
+```
+
+Direct compilation config:
+
+``` json
+{"model_type":"QuantAxModel","target_hardware":"AX650",
+ "npu_mode":"NPU1","compiler":{"check":0}}
+```
+
+Inspect `compiler/debug/subgraph_npu_0/b1/op_profile.csv` in the output directory. Transfer the AXModel to the Pi's `models/` directory, then run:
+
+``` bash
+cd ~/dev/littlebit.axcl
+PY="$HOME/dev/lcm-lora-sdv1-5/.venv/bin/python"
+"$PY" -u benchmarks/test_binary_fused_s8lut.py \
+  2>&1 | tee benchmarks/binary_fused_s8lut_npu.log
+```
+
+### Scaling reproduction (v0.2)
+
+Run `python3 export/binary_s8lut_scale.py` in the compiler container to generate resized graphs. For the adjusted 1024 and blocked 2048 variants, the following reproduces the graph edits from those resized inputs:
+
+``` python
+import math
+import onnx
+for n in (1024, 2048):
+    m = onnx.load(f"models/binary_s8lut_{n}.onnx")
+    suffix = "scaled" if n == 1024 else "blocked"
+    if n == 2048:
+        v = next(v for v in m.graph.input if v.name == "packed")
+        dims = v.type.tensor_type.shape.dim
+        del dims[:]
+        for size in (1, 16, 32768):
+            dims.add().dim_value = size
+    for node in m.graph.node:
+        for a in node.attribute:
+            if ((node.op_type == "AxQuantizedMatMul" and a.name == "output_scales")
+                or (node.op_type == "AxDequantizeLinear" and a.name == "input_scales")):
+                a.floats[0] *= math.sqrt(n / 512)
+    del m.graph.value_info[:]
+    onnx.save(m, f"models/binary_s8lut_{n}_{suffix}.onnx")
+```
+
+``` bash
+for NAME in binary_s8lut_1024_scaled binary_s8lut_2048_blocked; do
+  mkdir -p "compiled/$NAME"
+  pulsar2 build --input "models/$NAME.onnx" \
+    --config configs/binary_fused_s8lut.json \
+    --output_dir "compiled/$NAME" --output_name "$NAME.axmodel" \
+    --compiler.npu_perf true > "compiled/$NAME/build.log" 2>&1
+done
+```
+
+Transfer the adjusted 1024 AXModel to the Pi and run `benchmarks/test_binary_s8lut_1024_scaled.py` using the same Python environment as above. For 2048 testing, the host must reshape the packed UINT8 input to `[1, 16, 32768]` while retaining the original row-major reference matrix ordering. The blocked 2048 benchmark was subsequently executed successfully.
+
+Additional evidence paths: `export/binary_s8lut_scale.py`, `benchmarks/binary_s8lut_1024_npu.log`, `benchmarks/binary_s8lut_1024_scaled_npu.log`, `compiled/binary_s8lut_2048/build.log`, and `compiled/binary_s8lut_2048_blocked/build.log`.
+
+### Resident and tiled reproduction (v0.3)
+
+On the Pi, use the existing `~/dev/lcm-lora-sdv1-5/.venv/bin/python` interpreter from the workspace root. Run `benchmarks/test_binary_s8lut_2048_blocked.py`, `benchmarks/test_resident_weights.py`, `benchmarks/test_resident_profile.py`, `benchmarks/test_rect_resident.py`, `benchmarks/test_sustained_npu.py` and `benchmarks/test_tiled_resident.py`. The wrappers are `runtime/resident_weights.py`, `runtime/resident_profile.py` and `runtime/resident_tiled.py`. Monitor the sustained run separately using `watch -n 0.5 /usr/bin/axcl/axcl-smi`.
+
+On OMEN in the Pulsar2 container, run `python3 export/binary_tiled.py`, then build with `pulsar2 build --input models/binary_tiled_2048.onnx --config configs/binary_fused_s8lut.json --output_dir compiled/binary_tiled_2048 --output_name binary_tiled_2048.axmodel --compiler.npu_perf true`. Transfer the resulting AXModel to the Pi workspace `models/` directory. Run `python3 export/prepare_gate14b_tiles.py` on OMEN to produce `models/gate14b_tiled_weights.npz`.
+
+Additional logs: `benchmarks/binary_s8lut_2048_blocked_npu.log`, `benchmarks/resident_weights_npu.log`, `benchmarks/resident_profile_npu.log`, `benchmarks/rect_resident_npu.log`, `benchmarks/tiled_resident_npu.log`, and `compiled/binary_tiled_2048/build.log`. The sustained and tile-preparation results were supplied as terminal output. These paths are reported workspace paths, not bundled or independently audited artifacts.
+
+### Evidence inventory
+
+  ------------------------------------------------------------------------------------------
+  Workspace path                                     Purpose
+  -------------------------------------------------- ---------------------------------------
+  `export/littlebit_linear.py`                       Synthetic dense/factorized comparison
+
+  `benchmarks/test_littlebit2_14b.py`                Real projection initialization
+
+  `benchmarks/itq_convergence_14b_results.json`      ITQ convergence
+
+  `training/train_projection_14b.py`                 Projection QAT
+
+  `training/evaluation/gate_proj_14b_history.json`   Training validation history
+
+  `export/export_trained_14b.py`                     Packed checkpoint recovery and export
+
+  `benchmarks/gate14b_npu_results.log`               Trained projection hardware test
+
+  `runtime/littlebit_llm.py`                         Conventional S4 coding runtime
+
+  `benchmarks/coding_test_01.log`                    Coding smoke test
+
+  `export/binary_unpack_bulk.py`                     Decoder scaling
+
+  `export/binary_fused_matmul.py`                    Dynamic fused graph
+
+  `export/binary_fused_s8lut.py`                     Quantized intermediate modification
+
+  `benchmarks/binary_fused_u8_npu.log`               UINT8 baseline
+
+  `benchmarks/binary_fused_s8lut_npu.log`            Optimized hardware result
+  ------------------------------------------------------------------------------------------
+
+For publication, archive exact compiler configs, model and script hashes, random seeds, raw timings, software versions and device conditions. The report is based on experiment logs and source excerpts shared during development; the full workspace was not independently audited. The listed commands are a reproduction guide, not a self-contained executable release.
+
+## 11. Limitations and future work
+
+1. Expand source diversity and report file-level uncertainty; the current held-out set uses only three files. Treat the examined test subset as development data; collect a fresh file-disjoint final test set.
+2. Verify exact latent checkpoint restoration, improve hybrid MLP tail errors and teacher cosine, and evaluate transformer residual outputs before attention and deeper layers.
+3. Reuse resident graph shapes where compatible; verify buffer sizes and avoid overwriting resident inputs. Replace private AXCL bindings with documented interfaces if feasible.
+4. Establish full-model memory budget and latency targets; investigate Gather expansion, DDR spills, static S4 alternatives and mixed precision. Do not extrapolate single-projection fidelity into coding accuracy.
+5. Repeat hardware sessions, verify post-exit cleanup, measure peak memory, power and raw timing distributions; evaluate perplexity and executable coding tasks before deployment claims.
+6. Complete literature, authorship and licensing review. LittleBit repository identifies CC BY-NC 4.0; commercial permission must not be assumed.
+
+## 12. Conclusion
+
+Real-activation-trained LittleBit-2 gate and up projections execute simultaneously on AX8850 with 138 resident packed buffers. Joint calibration reduces paired SwiGLU NPU/student error from 18.804% to 2.800%. Binary down QAT fails the selected fidelity gates, whereas dense compensation and two-pass INT8 residual execution enable a complete layer-zero hybrid MLP with 14.716% teacher-relative error, mean cosine 0.989881, 70.153 ms mean latency and 93 MiB incremental CMM. This historical v1 milestone had one acceptance criterion unmet. The v2 direct-FP32 hybrid reduces hardware/student error to 1.6324%, teacher error to 12.8722%, and latency to 68.860 ms at unchanged 93 MiB incremental CMM; all seven checks pass. Four S4 layers compile and execute together, but full residency exceeds the extrapolated capacity. The subsequent original-checkpoint S4 build executes all 48 layers and generates a correct addition function with EOS on the Pi using partial residency. The separate layer-zero hybrid GPU evaluation preserves four of five decoded responses. Full LittleBit transformer integration, independent final corpus evaluation, native binary arithmetic, practical interactive latency, energy advantage and broad 14B coding quality remain unestablished.
+
+## References and provenance
+
+These are upstream project and documentation links used or identified during development, not an exhaustive or independently verified scholarly bibliography. Exact paper metadata and related-work citations should be added before formal submission.
+
+1.  SamsungLabs, [LittleBit repository](https://github.com/SamsungLabs/LittleBit), inspected revision `ef9ec70`; LittleBit and LittleBit-2 implementation and README.
+2.  M5Stack, [LLM-8850AI card documentation](https://docs.m5stack.com/en/compute/llm_8850_card/overview).
+3.  AXERA-TECH, [Pulsar2 4.2 distribution](https://huggingface.co/AXERA-TECH/Pulsar2/tree/main/4.2) and [compiler documentation](https://pulsar2-docs.readthedocs.io/en/latest/).
+4.  Qwen, [Qwen2.5-Coder-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct) and [Qwen2.5-Coder-14B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct).
+5.  AXERA-TECH, [Qwen3-1.7B deployment](https://huggingface.co/AXERA-TECH/Qwen3-1.7B), reference runtime and model layout.
+6.  PiSugar, [LLM8850 integration wiki](https://github.com/PiSugar/whisplay-ai-chatbot/wiki/LLM8850-Integration), contextual integration reference; wiki contents were not independently retrieved.
+
+**Revision history:** v0.1 --- initial experimental record through the verified 512 × 512 S8-LUT hardware benchmark.
+
+**v0.2** --- added 1024² scaling and output-scale correction, the 2048² AxCast failure and successful blocked compilation, compiler memory estimates, reproduction steps and revised performance projections. Original v0.1 measurements retained.
+
+**v0.3** --- added blocked hardware validation, resident buffers, sustained execution, rectangular and explicit tiled comparisons, trained factor tile preparation, and updated limitations and reproduction steps.
+
+**v0.4** — completed packed projection execution, calibration, unseen-input validation, physical CMM comparison, genuine activation extraction, dataset generation and fresh real QAT. Warm-start QAT and new hardware deployment were pending at that historical cutoff.
+
+### v0.4 reproduction and evidence additions
+
+| Workspace path | Purpose |
+|---|---|
+| `export/build_gate14b_factors.py` | Build full V/U tiled graphs |
+| `export/calibrate_gate14b_factors.py` | Earlier synthetic checkpoint calibration |
+| `runtime/gate14b_calibrated.py` | Resident packed projection |
+| `benchmarks/gate14b_calibrated_npu.log` | Physical accuracy and latency |
+| `benchmarks/gate14b_unseen_results.json` | 100 unseen Gaussian inputs |
+| `benchmarks/measure_gate14b_memory.py` | Packed CMM and sustained benchmark |
+| `benchmarks/measure_gate14b_int8_memory.py` | Static comparison |
+| `training/extract_coding_activations.py` | Lightweight extractor |
+| `training/validate_activation_extractor.py` | Bit-exact equivalence |
+| `training/build_activation_dataset.py` | Dataset and manifests |
+| `training/activations/real_coding_v1/summary.json` | Dataset statistics |
+| `training/evaluate_real_baseline.py` | Nested checkpoint baseline |
+| `training/train_projection_14b_real.py` | Fresh real QAT |
+| `training/evaluation/gate_proj_14b_real_history.json` | Validation history |
+| `training/logs/gate_proj_14b_real_qat.log` | Completed training log |
+| `training/train_projection_14b_resume.py` | Warm-start experiment, completed in v0.5 |
+
+**v0.5** — completed warm-start comparison, independent software test, real-QAT export, training-only calibration, physical validation of all 4,096 held-out activations, and integrated MLP design with latent checkpoint preservation.
+
+### v0.5 reproduction and evidence additions
+
+| Workspace path | Purpose |
+|---|---|
+| `training/evaluation/gate_proj_14b_resume_history.json` | Warm-start convergence |
+| `training/evaluate_real_test.py` | Independent software evaluation |
+| `training/evaluation/real_activation_test_results.json` | Six-checkpoint comparison |
+| `models/real_qat_v1/gate_proj_14b_packed.npz` | Selected packed checkpoint |
+| `export/calibrate_real_qat.py` | Training-only scale search |
+| `models/real_qat_v1/calibration_results.json` | Selected scales |
+| `export/prepare_real_qat_tiles.py` | Tile packing validation |
+| `export/build_real_qat_calibration.py` | QuantAxModel graph calibration |
+| `training/logs/real_qat_compile_V.log`, `training/logs/real_qat_compile_U.log` | Compiler logs |
+| `export/prepare_real_qat_reference.py` | Full held-out reference export |
+| `runtime/gate14b_real.py` | New resident runtime |
+| `benchmarks/test_gate14b_real.py` | Physical evaluation |
+| `benchmarks/gate14b_real_npu.log` | Physical raw log |
+| `benchmarks/gate14b_real_npu_results.json` | Physical summary and SMI snapshots |
+| `training/train_up_proj_14b_real.py` | Next experiment, script verified |
+
+On OMEN, with the existing GPU container and workspace, run the reference export and compile the calibrated graphs with `configs/binary_fused_s8lut.json`, target AX650/NPU1. Transfer both AXModels, tiled weights and reference archive to the Pi under `models/real_qat_v1/`. On the Pi:
+
+```bash
+cd ~/dev/littlebit.axcl
+export PYTHONPATH="$PWD" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+set -o pipefail
+~/dev/lcm-lora-sdv1-5/.venv/bin/python -u benchmarks/test_gate14b_real.py \
+  2>&1 | tee benchmarks/gate14b_real_npu.log
+/usr/bin/axcl/axcl-smi
+```
+
+Historical v0.5 evidence cutoff: 30 November 2026 local time, after physical gate validation and verification of the up-projection training script. Container timestamps may show 1 December. The supplied physical benchmark transcript (`Pasted text(20261130-190452).txt`) records the final metrics and all three passing checks; compiler transcript (`Pasted text(20261130-182406).txt`) records compiled artifacts. Earlier results are retained from v0.4 and the development conversation. No independent execution, full workspace audit, external literature verification or up-projection training result is claimed for this revision.
+
+
+**v0.6** — added completed up QAT and software evaluation, latent checkpoint format, simultaneous physical gate/up residency, SwiGLU error amplification, joint calibration simulation, updated decision gates and scaling limits. Historical measurements retained.
+
+### v0.6 reproduction and evidence additions
+
+| Workspace path | Purpose / status |
+|---|---|
+| `training/train_up_proj_14b_real.py` | Completed up QAT |
+| `training/checkpoints/up_proj_14b_real_best.pt` | Validation-selected step 900 |
+| `training/evaluate_up_proj_test.py` | 4096-row software test |
+| `training/evaluation/up_proj_14b_test_results.json` | Test metrics |
+| `export/calibrate_up_qat.py` | Individual up calibration |
+| `models/up_qat_v1/calibration_results.json` | Up scales |
+| `export/prepare_tiles_up_qat.py` | Packed tile export |
+| `export/build_calibration_up_qat.py` | Up factor graph generation |
+| `export/prepare_reference_up_qat.py` | Up reference archive |
+| `runtime/up14b_real.py` | Up resident runtime |
+| `benchmarks/test_swiglu_resident.py` | Completed paired hardware evaluation |
+| `benchmarks/swiglu_resident.log` | Physical transcript |
+| `benchmarks/swiglu_resident_results.json` | Physical summary |
+| `benchmarks/diagnose_swiglu.py` | Diagnostic script generated |
+| `export/calibrate_swiglu_joint.py` | Completed GPU joint calibration |
+| `training/logs/swiglu_joint_calibration.log` | Joint search transcript |
+| `models/swiglu_joint_v1/joint_calibration_results.json` | Eight scales and verification metrics |
+| `export/build_swiglu_joint.py` | Proposed graph generation, execution pending |
+| `run_swiglu_joint.sh` | Proposed four-graph compilation, execution pending |
+
+Pi paired benchmark:
+
+```bash
+cd ~/dev/littlebit.axcl
+export PYTHONPATH="$PWD" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+set -o pipefail
+~/dev/lcm-lora-sdv1-5/.venv/bin/python -u benchmarks/test_swiglu_resident.py \
+  2>&1 | tee benchmarks/swiglu_resident.log
+```
+
+OMEN GPU container, from `/workspace`:
+
+```bash
+set -o pipefail
+python3 -u export/calibrate_swiglu_joint.py \
+  2>&1 | tee training/logs/swiglu_joint_calibration.log
+# Next steps, not yet verified:
+python3 -u export/build_swiglu_joint.py
+./run_swiglu_joint.sh 2>&1 | tee benchmarks/swiglu_joint_compile.log
+```
+
+Current v0.6 evidence cutoff: after the completed joint calibration GPU transcript and before reported joint graph compilation or physical validation. New results are based on supplied terminal output and development records, not independent execution by the report editor. The original workspace, source licenses and bibliography remain unaudited. No standalone 4096-row up hardware result is asserted without its transcript.
+
+**v0.7** — physical joint calibration and standalone up validation, hardware-aware activation preparation, dense-down baseline and controlled down QAT design. Historical v0.6 pending statements in the revision history describe that earlier cutoff only.
+
+### v0.7 reproduction and evidence additions
+
+| Workspace path | Purpose / status |
+|---|---|
+| `compiled/swiglu_joint_v1/{gate,up}/{V,U}/` | Four compiled joint AXModels |
+| `runtime/gate14b_joint.py`, `runtime/up14b_joint.py` | Joint resident runtime variants |
+| `benchmarks/up14b_real_npu_results.json` | Standalone up physical metrics |
+| `benchmarks/swiglu_diagnostics.json` | Matched original calibration diagnostic |
+| `benchmarks/test_swiglu_joint.py` | Joint physical regression |
+| `benchmarks/swiglu_joint_results.json` | Joint physical results and checks |
+| `training/swiglu_simulator.py` | Extracted simulator |
+| `training/prepare_down_activations.py` | Completed preparation |
+| `training/activations/swiglu_joint_v1/{train,validation}.pt` | Aligned FP32 tensors |
+| `training/activations/swiglu_joint_v1/preparation_results.json` | Dense-down baseline |
+| `training/build_down_training.py` | Proposed generator supplied to operator |
+| `training/train_down_proj_14b_{conventional,compensating}.py` | Training runs underway, results pending |
+| `training/evaluation/down_proj_14b_comparison.json` | Expected comparison output, pending |
+
+Pi reproduction (existing environment):
+
+```bash
+cd ~/dev/littlebit.axcl
+export PYTHONPATH="$PWD" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+set -o pipefail
+~/dev/lcm-lora-sdv1-5/.venv/bin/python -u benchmarks/test_swiglu_joint.py \
+  2>&1 | tee benchmarks/swiglu_joint_npu.log
+```
+
+OMEN GPU container reproduction (existing mounted workspace):
+
+```bash
+cd /workspace
+set -o pipefail
+python3 -u training/prepare_down_activations.py \
+  2>&1 | tee training/logs/down_activation_preparation.log
+python3 training/build_down_training.py
+python3 -u training/train_down_proj_14b_conventional.py \
+  2>&1 | tee training/logs/down_proj_14b_conventional.log
+python3 -u training/train_down_proj_14b_compensating.py \
+  2>&1 | tee training/logs/down_proj_14b_compensating.log
+```
+
+Evidence cutoff: 30 November 2026 local time, after completed activation preparation and while down QAT is reported running. Sources: supplied terminal transcripts `Pasted text(20261130-192625).txt` (up hardware), `Pasted text(20261130-193525).txt` (compilation), `Pasted text(20261130-193829).txt` (deployment), `Pasted text(20261130-193941).txt` (physical regression), `Pasted text(20261130-194351).txt` (training and simulator source), and the subsequent activation preparation terminal output in the development conversation. No independent execution or workspace audit was performed by the report editor. Fresh held-out evaluation, literature and licensing audit remain outstanding.
+
+
+**v0.8** — completed down QAT and dense control, weight-only quantization, physical INT8 and residual down experiments, complete hybrid MLP validation, revised memory budget, experimental S4 checkpoint and live compiler profiling. Earlier revision-history pending statements are historical.
+
+### v0.8 reproduction and evidence additions
+
+| Workspace path | Purpose |
+|---|---|
+| `training/train_down_proj_14b_dense_compensating.py` | Dense control |
+| `training/checkpoints/down_proj_14b_dense_compensating_best.pt` | Selected dense weights |
+| `training/evaluation/dense_down_quantization_results.json` | Weight-only simulation |
+| `export/export_dense_down.py` | Static ONNX export |
+| `compiled/dense_down_int8/quant/quant_axmodel.onnx` | Compiler quantized graph |
+| `export/calibrate_dense_down_residual_v2.py` | Two-pass calibration |
+| `runtime/dense_down_residual.py` | Physical residual runtime |
+| `runtime/hybrid_mlp_v1.py` | Integrated MLP |
+| `benchmarks/hybrid_mlp_v1_results.json` | Physical metrics |
+| `benchmarks/hybrid_mlp_v1.log` | Physical transcript |
+| `export/prepare_s4_layer0.py` | Experimental checkpoint creation |
+| `checkpoints/Qwen2.5-Coder-14B-S4-Layer0/` | Completed checkpoint |
+| `training/logs/qwen_coder_14b_s4_layer0.log` | Ongoing compilation |
+
+Pi benchmark (existing environment):
+
+```bash
+cd ~/dev/littlebit.axcl
+export PYTHONPATH="$PWD" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+set -o pipefail
+~/dev/lcm-lora-sdv1-5/.venv/bin/python -u benchmarks/test_hybrid_mlp_v1.py \
+  2>&1 | tee benchmarks/hybrid_mlp_v1.log
+```
+
+OMEN GPU container (existing workspace):
+
+```bash
+cd /workspace
+export FLOAT_MATMUL_USE_CONV_EU=1
+set -o pipefail
+pulsar2 llm_build \
+  --input_path checkpoints/Qwen2.5-Coder-14B-S4-Layer0 \
+  --output_path compiled/qwen_coder_14b_s4_layer0 \
+  --hidden_state_type bf16 --weight_type s4 \
+  --kv_cache_len 127 --prefill_len 128 --chip AX650 \
+  --parallel 1 --check_level 0 \
+  2>&1 | tee training/logs/qwen_coder_14b_s4_layer0.log
+```
+
+OMEN host profiling (replace PID with current compiler PID):
+
+```bash
+docker top littlebit-pulsar2-gpu -eo pid,ppid,pcpu,pmem,etime,nlwp,args
+sudo "$HOME/.local/bin/py-spy" dump --pid 2611688
+sudo "$HOME/.local/bin/py-spy" top --pid 2611688
+```
+
+Evidence cutoff: 30 November 2026 local time, after the supplied py-spy 0.4.4 dump and 300-sample profile, while S4 compilation is ongoing. Results are reported from operator terminal output and development records; no independent execution or complete workspace audit by the report editor. Existing validation data have informed design choices; a fresh independent final evaluation is required. Bibliography, licenses and authorship remain to be reviewed.
+
+### v0.9 reproduction and evidence additions
+
+| Workspace path | Purpose |
+|---|---|
+| `export/binary_fused_fp32.py` | Direct FP32 packed MatMul |
+| `benchmarks/test_binary_fused_fp32.py` | Matched accumulator validation |
+| `export/build_swiglu_fp32.py` | Four factor graph conversions |
+| `benchmarks/swiglu_fp32_results.log` | Physical SwiGLU regression |
+| `benchmarks/swiglu_joint_npu.log` | Preserved U8 baseline log |
+| `export/build_dense_down_fp32.py` | Direct FP32 FC graph |
+| `benchmarks/dense_down_fp32_results.log` | Four-method physical validation |
+| `runtime/dense_down_fp32.py` | Dynamic residual runtime |
+| `runtime/hybrid_mlp_v2.py` | Integrated v2 |
+| `benchmarks/hybrid_mlp_v2_results.json` | Final integrated metrics |
+| `benchmarks/hybrid_mlp_v2_results.log` | Final physical transcript |
+| `benchmarks/test_s4_chain.py` | Four-layer residency |
+
+```bash
+cd ~/dev/littlebit.axcl
+set -o pipefail
+PYTHONPATH="$PWD" ~/dev/lcm-lora-sdv1-5/.venv/bin/python -u \
+  benchmarks/test_hybrid_mlp_v2.py 2>&1 | tee benchmarks/hybrid_mlp_v2_results.log
+```
+
+Updated evidence cutoff: 30 November 2026, after the completed v2 benchmark. Earlier cutoff statements describe historical revisions. New measurements are operator-reported terminal results, not independently reproduced by the editor. The original source is preserved except for targeted version, abstract, conclusion and added sections.
+
+
+### v0.10 reproduction and evidence additions
+
+OMEN compiler container, original checkpoint:
+
+```bash
+cd /workspace
+unset FLOAT_MATMUL_USE_CONV_EU
+set -o pipefail
+pulsar2 llm_build --input_path checkpoints/Qwen2.5-Coder-14B-Instruct \
+  --output_path compiled/qwen_coder_14b_s4_ctx1024 \
+  --hidden_state_type bf16 --weight_type s4 --post_weight_type s8 \
+  --kv_cache_len 1023 --prefill_len 128 --chip AX650 --parallel 4 --check_level 0 \
+  2>&1 | tee training/logs/qwen_coder_14b_s4_ctx1024.log
+python export/export_14b_embeddings.py
+```
+
+Transfer compiled artifacts and tokenizer to `models/qwen_coder_14b_s4_ctx1024/` on Pi; tokenizer files belong in its `tokenizer/` subdirectory. On Pi:
+
+```bash
+cd ~/dev/littlebit.axcl
+export PYTHONPATH="$PWD" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+set -o pipefail
+~/dev/lcm-lora-sdv1-5/.venv/bin/python -u runtime/qwen14b_paged.py \
+  --resident-layers 35 --max-new-tokens 24 --repeat 1 \
+  2>&1 | tee benchmarks/qwen14b_paged.log
+```
+
+Evidence paths: `results/physical_14b/qwen14b_paged_run1.json` and `qwen14b_paged.log` copied to OMEN; `evaluation/results/baseline_14b.json`, `hybrid_layer0_14b.json`; GPU scripts `evaluation/test_14b_baseline.py`, `evaluation/test_14b_hybrid.py`, `evaluation/hybrid_layer0.py`. GPU evaluation uses the isolated evaluation virtual environment with Accelerate 1.4.0. No independent rerun or full source audit was performed by the editor.
+
+Release policy: publish reviewed documentation and independently authored scripts first; preserve upstream attribution and review CC BY-NC 4.0 obligations, base model terms, dataset provenance and compiler artifact redistribution before distributing weights or AXModels. Keep raw logs private until checked for credentials and personal information. Hugging Face releases should distinguish complete conventional S4 deployment from the layer-zero LittleBit patch. Authorship remains for owner approval. Repository: https://github.com/stevef1uk/littlebit.axcl . Evidence cutoff: 1 December 2026, after the successful physical generation and result transfer.

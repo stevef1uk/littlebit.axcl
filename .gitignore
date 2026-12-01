@@ -1,0 +1,72 @@
+# Large model artifacts
+/checkpoints/
+/compiled/
+/models/
+/calibration/
+/milestones/
+
+# Upstream repositories and proprietary SDKs
+/LittleBit/
+/ax-llm/
+/axcl-runtime/
+/sdk/
+/vendor/
+
+# Training artifacts
+/training/checkpoints/
+/training/activations/
+/training/logs/
+/evaluation/results/
+
+# Python environments
+.venv/
+venv/
+.hf-publish-venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Binary files
+*.axmodel
+*.safetensors
+*.onnx
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.npz
+*.npy
+*.gguf
+*.tar
+*.tar.gz
+*.zip
+*.whl
+*.so
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.save
+*.pre_tokenizer_fix
+/down_training_preparation.txt
+
+# Credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials/
+.netrc
+.huggingface/
+
+# Editors
+.vscode/
+.idea/
+.DS_Store
+*~
+
+/release/
