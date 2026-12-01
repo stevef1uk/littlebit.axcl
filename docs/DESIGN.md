@@ -2,18 +2,18 @@
 status: Experimental technical report; not peer reviewed
 subtitle: An experimental LittleBit-2 deployment study for resource-constrained coding language models
 title: Packed Binary Weight Inference on the Axera AX8850 NPU
-version: 0.10
+version: 0.11
 ---
 
 # Packed Binary Weight Inference on the Axera AX8850 NPU
 
-**Version 0.10 · 1 December 2026 · Experimental technical report**
+**Version 0.11 · 1 December 2026 · Experimental technical report**
 
 **Authorship:** To be supplied by the project owner before publication. Experimental development and drafting were assisted by ChatGPT.
 
 ## Abstract
 
-We demonstrate device-resident packed binary weight inference on the M5Stack LLM-8850AI (Axera AX8850, reported as AX650N) without kernel-driver changes. Pulsar2 graphs expand UINT8 packed signs to signed INT8 factors using lookup tables and execute quantized matrix multiplication. A real-activation-trained Qwen2.5-Coder-14B layer-zero gate projection uses 69 resident tiles containing 8.383 MiB of binary factors. Across 4,096 held-out coding activations, the binary student achieves 24.765% aggregate relative L2 error against the dense teacher, versus 38.070% for the earlier synthetic-trained student. Physical NPU execution yields 24.971% teacher-relative error and 2.963% error against the binary student, with mean per-token cosine 0.999557 against the student. Mean projection latency is 30.798 ms; sustained throughput is 32.554 projections/s. Reported incremental device CMM is 11 MiB, unchanged from the earlier packed implementation and 84.29% below the earlier static INT8 implementation (70 MiB). The earlier same-checkpoint comparison found a 7.92x latency penalty for packed execution. Fresh real-activation QAT took 140.43 s on an RTX 4070 SUPER, excluding initialization. A conventional S4 0.5B coding model also runs at approximately 10 tokens/s. Two trained projections subsequently ran simultaneously with 22 MiB incremental CMM and 62.069 ms mean paired latency. Their combined SwiGLU output exhibited 18.804% physical NPU/student error on 256 rows. Joint operation-aware calibration reduced simulated verification error from 24.296% to 3.119% (87.16% reduction), and physical regression testing subsequently reduced error from 18.804% to 2.800% (85.11% reduction), at 62.017 ms mean paired latency and unchanged 22 MiB incremental CMM. The original down projection applied to simulated compressed upstream activations yields 22.501% validation MLP error. Compensating binary down QAT did not meet fidelity targets, motivating a dense compensated down projection. The original hybrid MLP achieved 14.716% teacher-relative error. Direct FP32 output from integer MatMul and fully connected operators, combined with two-pass dynamic residual activation quantization, reduces standalone down hardware error to 0.6655%. The integrated v2 MLP achieves 1.6324% error against the compensated software reference and 12.8722% against the original teacher, mean teacher cosine 0.994815, 68.860 ms mean latency and 93 MiB incremental CMM across 4096 validation rows; all seven acceptance checks pass. Four conventional S4 transformer layers also execute in a resident chain, but extrapolated full residency exceeds device capacity. Subsequent experiments establish complete conventional S4 14B autoregressive inference on the Pi using 35 resident layers and 13 paged layers, generating a correct addition function and terminating at EOS. A separate GPU evaluation of the layer-zero hybrid yields four identical decoded responses out of five against the BF16 baseline. These results do not establish native binary arithmetic, full-model LittleBit integration or broad coding quality.
+We demonstrate device-resident packed binary weight inference on the M5Stack LLM-8850AI (Axera AX8850, reported as AX650N) without kernel-driver changes. Pulsar2 graphs expand UINT8 packed signs to signed INT8 factors using lookup tables and execute quantized matrix multiplication. A real-activation-trained Qwen2.5-Coder-14B layer-zero gate projection uses 69 resident tiles containing 8.383 MiB of binary factors. Across 4,096 held-out coding activations, the binary student achieves 24.765% aggregate relative L2 error against the dense teacher, versus 38.070% for the earlier synthetic-trained student. Physical NPU execution yields 24.971% teacher-relative error and 2.963% error against the binary student, with mean per-token cosine 0.999557 against the student. Mean projection latency is 30.798 ms; sustained throughput is 32.554 projections/s. Reported incremental device CMM is 11 MiB, unchanged from the earlier packed implementation and 84.29% below the earlier static INT8 implementation (70 MiB). The earlier same-checkpoint comparison found a 7.92x latency penalty for packed execution. Fresh real-activation QAT took 140.43 s on an RTX 4070 SUPER, excluding initialization. A conventional S4 0.5B coding model also runs at approximately 10 tokens/s. Two trained projections subsequently ran simultaneously with 22 MiB incremental CMM and 62.069 ms mean paired latency. Their combined SwiGLU output exhibited 18.804% physical NPU/student error on 256 rows. Joint operation-aware calibration reduced simulated verification error from 24.296% to 3.119% (87.16% reduction), and physical regression testing subsequently reduced error from 18.804% to 2.800% (85.11% reduction), at 62.017 ms mean paired latency and unchanged 22 MiB incremental CMM. The original down projection applied to simulated compressed upstream activations yields 22.501% validation MLP error. Compensating binary down QAT did not meet fidelity targets, motivating a dense compensated down projection. The original hybrid MLP achieved 14.716% teacher-relative error. Direct FP32 output from integer MatMul and fully connected operators, combined with two-pass dynamic residual activation quantization, reduces standalone down hardware error to 0.6655%. The integrated v2 MLP achieves 1.6324% error against the compensated software reference and 12.8722% against the original teacher, mean teacher cosine 0.994815, 68.860 ms mean latency and 93 MiB incremental CMM across 4096 validation rows; all seven acceptance checks pass. Four conventional S4 transformer layers also execute in a resident chain, but extrapolated full residency exceeds device capacity. Subsequent experiments establish complete conventional S4 14B autoregressive inference on the Pi using 35 resident layers and 13 paged layers, generating a correct addition function and terminating at EOS. A separate GPU evaluation of the layer-zero hybrid yields four identical decoded responses out of five against the BF16 baseline. A subsequent conventional INT4 CPU output head permits 40 resident NPU layers and reduces measured paged decode latency from 32.23 to approximately 20.27 s/token. A native ARM NEON kernel executes seven synthetic transformer matrix-vector products in 14.0 ms using two cores. Six real INT4 transformer layers have been exported and checksum-verified on the Pi. A proposed 42-NPU/6-CPU configuration targets paging-free generation at 1 token/s or better; full-layer correctness, residency and throughput remain unverified. These results do not establish native binary arithmetic, full-model LittleBit integration or broad coding quality.
 
 **Keywords:** edge AI, LittleBit-2, binary weights, AX8850, AXCL, Pulsar2, Joint-ITQ, quantization-aware training, coding LLMs.
 
@@ -829,19 +829,94 @@ The original BF16 model and a model replacing only layer-zero MLP were evaluated
 
 Manual review gives four correct responses for each variant; no executable unit-test suite was run. The hybrid LRU begins a dictionary/doubly-linked-list approach but is incomplete and cannot be awarded a pass. Aggregate reported generation rates are approximately 0.508 and 0.518 tokens/s respectively, not evidence of accelerator speedup. An extended LRU test is proposed, not reported complete. The sample is too small to establish equivalence or generalization.
 
-### 9.17 Next steps and engineering decision gates
+### 9.17 Next steps and engineering decision gates (revised v0.11)
+
+The earlier v0.10 plan prioritized an S4 output head and reduced NPU residency overhead. The documented `llm_build` post-weight choices are BF16, S8 and two FP8 formats, not S4; no supported post-only build was established. The CPU INT4 head and CPU transformer projection benchmarks now motivate a heterogeneous conventional quantization baseline instead.
 
 | Priority | Work | Proposed acceptance gate |
 |---|---|---|
 | P0 | Preserve baseline and release documentation | Reviewed source, reproducible commands, raw results retained, no unlicensed binaries or secrets |
-| P1 | Compile S4 output head | Verify shape, logits, greedy output and actual CMM saving against S8; target roughly 400 MiB saving, not yet measured |
-| P2 | Reduce residency overhead | Measure shorter-context builds and shared buffers independently; all 48 layers plus head resident with at least 256 MiB spare CMM as a proposed target |
-| P3 | Train progressive LittleBit MLP substitutions | 4, 8, 16, 32, then 48 layers; collect layer-specific activations, validate each block and cumulative quality before proceeding |
-| P4 | Optimize packed execution | Profile Gather, expansion and spills; compare static S4 and packed variants at matched quality and memory; no native binary claim |
-| P5 | Independent coding evaluation | File-disjoint corpus, executable tests, perplexity and paired greedy outputs; predeclare quality tolerance before testing |
-| P6 | Persistent service | Serialize requests, reset KV without reloading resident weights, test cancellation and repeated requests; integrate chatbot only after latency and stability gates |
+| P1 | Validate complete CPU transformer layer | Independent attention/RoPE/cache checks, real hidden-state comparison, finite outputs and measured latency |
+| P2 | Integrate 42 NPU + 6 CPU layers and CPU head | No NPU model paging, measured CMM headroom, correct generation and reset, at least 1 token/s sustained decode |
+| P3 | Train progressive LittleBit MLP substitutions | 4, 8, 16, 32, then 48 layers; layer-specific activations and cumulative quality gates |
+| P4 | Optimize packed execution | Profile Gather, expansion and spills; compare static S4 and packed variants at matched quality and memory |
+| P5 | Independent coding evaluation | File-disjoint corpus, executable tests, perplexity and predeclared quality tolerance |
+| P6 | Persistent service | Serialize requests, reset KV without reloading weights, test cancellation and repeated requests |
 
-Memory planning: the earlier four-layer short-context fit suggests 7390.5 MiB before head; adding the measured S8 head increment of 815 MiB gives about 8205.5 MiB, already 1165.5 MiB above capacity. The 35-layer long-context snapshot suggests a higher average layer increment (5534/35 ≈ 158.1 MiB); extrapolating gives about 8422.5 MiB including head and baseline. These are separate approximate projections, not measured 48-layer allocations. S4 head alone is unlikely to close the gap. A standalone S4 compensated down path remains unverified. Hybrid MLPs are slower than conventional S4 layers, so memory savings must be evaluated against total latency. Initial interactive target: at least 1 token/s measured end-to-end decode, with higher targets contingent on profiling.
+The historical four-layer short-context fit projects 7390.5 MiB before the head; adding the measured S8 head increment of 815 MiB gives 8205.5 MiB. The long-context 35-layer snapshot projects approximately 8422.5 MiB including head and baseline. Neither is a measured full-model allocation. Even removing the head is insufficient for all 48 long-context layers. A standalone S4 compensated down path remains unverified. The immediate interactive target is 1 token/s; 2 tokens/s is a stretch goal, not a result.
+
+### 9.18 CPU INT4 output head: format and native kernel
+
+The original untied BF16 output matrix has shape [152064,5120] and occupies 1485 MiB. The CPU export uses groups of 32 weights, each represented by one little-endian FP32 scale and 16 packed bytes (20 bytes/group, effective 5 bits/weight). For each group, scale = max(max(w)/7, -min(w)/8, 1e-12); quantize by rounding and clipping to [-8,7], add 8, and pack the first 16 values into low nibbles and the second 16 into high nibbles. This is a custom conventional INT4 format, not LittleBit or Pulsar2 S4. The real output matrix occupies 486604800 bytes (464.0625 MiB); relative weight RMSE was reported as 0.0942567. The final RMSNorm vector is stored in FP32 (20 KiB), epsilon 1e-6. All transferred head files passed checksum verification.
+
+The C++ kernel uses Cortex-A76 NEON dot-product instructions (`vdotq_s32`) with OpenMP row parallelism. Activations are dynamically quantized to signed INT8 per 32-element group using max-absolute-value/127. Integer dot products are scaled by the activation and weight scales and accumulated in FP32. RMSNorm is computed in FP32 without intermediate BF16 rounding. Python uses ctypes and read-only memory-mapped weights. The Pi exposes four Cortex-A76 cores and the dot-product extension.
+
+| Real-weight head, synthetic activation | Result |
+|---|---:|
+| Cold call | 48.66 ms |
+| One thread mean | 74.293 ms |
+| Two threads mean / P95 | 37.747 / 38.178 ms |
+| Four threads mean | 39.349 ms |
+| Selected 256 rows, kernel/reference RMSE | 0.0054774 |
+| Selected rows cosine | 0.9999851 |
+| Device CMM | 18 MiB (idle) |
+
+The selected-row comparison is against unpacked INT4 weights, not the original BF16 head. All outputs were finite; the tested top index matched. Two threads were selected from these measurements. Actual hidden-state logits comparison against the NPU S8 head remains outstanding.
+
+### 9.19 Physical 14B inference with CPU output head
+
+A separate runtime, `runtime/qwen14b_cpu_head.py`, retains the existing host-managed NPU KV cache and shape-group execution but replaces the NPU output head with the CPU kernel. The original paged runtime remains intact. With the conservative 6500 MiB loading budget, 40 transformer layers were resident and eight still paged. The four-token smoke test returned the prefix `` ```python\ndef ``; it was deliberately short and does not establish a correct complete answer or EOS behavior.
+
+| Metric | Original paged runtime | CPU-head smoke test |
+|---|---:|---:|
+| Resident / paged layers | 35 / 13 | 40 / 8 |
+| Loaded CMM | 6367 MiB | 6342 MiB |
+| Mean decode interval | 32.233 s | 20.274 s |
+| Decode throughput | 0.0310 tok/s | 0.0493 tok/s |
+| Total wall time | 598.19 s | 88.00 s |
+
+The CPU-head run has only three measured decode intervals (20.302, 20.234, 20.286 s), versus 16 in the original run; total wall times are not directly comparable because output lengths differ. Decode throughput improves approximately 59%, primarily consistent with five fewer paged layers. First CPU head call took 1161.367 ms, subsequent calls 88.065, 57.612 and 59.880 ms. Cold memory-map faults are a plausible explanation, not a measured attribution. CMM returned to 18 MiB after cleanup; no throttling was reported. The saved first hidden state and CPU logits (`benchmarks/cpu_head_first_logits.npz`) enable a future same-input NPU head comparison. The copied runtime may overwrite the original `qwen14b_paged_run1.json`; the original baseline was separately preserved on OMEN. Use unique result filenames in subsequent tests.
+
+### 9.20 Native CPU transformer projection benchmark
+
+The general `int4_matvec` kernel uses the same group format and dynamic INT8 activation quantization, without RMSNorm. Synthetic matrices and independent synthetic activations exercise all seven projection geometries. This is not a full decoder layer benchmark.
+
+| Projection | Input → output | Packed MiB | Two-thread mean ms |
+|---|---|---:|---:|
+| Q | 5120 → 5120 | 15.625 | 1.346 |
+| K | 5120 → 1024 | 3.125 | 0.297 |
+| V | 5120 → 1024 | 3.125 | 0.293 |
+| O | 5120 → 5120 | 15.625 | 1.320 |
+| Gate | 5120 → 13824 | 42.1875 | 3.489 |
+| Up | 5120 → 13824 | 42.1875 | 3.511 |
+| Down | 13824 → 5120 | 42.1875 | 3.725 |
+| Total | | 164.0625 | 14.000 (measured combined) |
+
+Combined means for one, two and four threads were 27.159, 14.000 and 14.251 ms; two-thread P95 was 14.147 ms. Selected Q rows gave kernel/reference RMSE 0.0062628. All outputs were finite and no throttling was reported. The implied payload-use rate is about 12.29 GB/s, not a measured DRAM bandwidth counter. Attention, normalization, residuals, nonlinearities, cache operations and real activation distributions are excluded.
+
+### 9.21 Six-layer export and proposed paging-free architecture
+
+The original checkpoint layers 42–47 were exported using the CPU group format, with seven matrices, two FP32 RMSNorm vectors, three FP32 Q/K/V biases and metadata per layer. Matrix payload is 984.375 MiB across six layers; directory usage is approximately 985 MiB. All 78 files passed SHA-256 verification on the Pi. Exported layers are conventional INT4, not trained LittleBit factors. The CPU head plus six matrix payloads total 1448.4375 MiB, excluding vectors, caches and runtime overhead.
+
+The checkpoint configuration confirms 48 layers, hidden 5120, intermediate 13824, 40 query heads, eight KV heads, inferred head dimension 128, RMSNorm epsilon 1e-6, RoPE theta 1000000, no RoPE scaling, SiLU, no sliding window, zero attention dropout and maximum position embeddings 32768. The deployed NPU context remains 1023 cached positions with 128-token prefill; the original checkpoint maximum does not expand compiled context capacity.
+
+Proposed execution: BF16 embedding lookup → NPU S4 layers 0–41 → CPU INT4 layers 42–47 → CPU INT4 head → greedy sampling. CPU layers require independent KV caches, split-half RoPE, grouped-query attention (five query heads per KV head), stable causal softmax, Q/K/V biases, both RMSNorms, residual additions and SwiGLU. Implement a sequential causal prefill reference using only real prompt tokens; compare against incremental decode. Validate real boundary activations and quantify differences against an independent reference or the corresponding NPU layer; different quantizers need not be bit-identical.
+
+| Planning component | Estimated cost |
+|---|---:|
+| 42 NPU layers, CMM including idle | ~6658 MiB |
+| Remaining CMM | ~382 MiB |
+| 42 NPU layers, serial decode (short-context proxy) | ~494 ms |
+| Six CPU layers, matrix products only | ~84 ms |
+| Other CPU layer work (unmeasured allowance) | ~30 ms |
+| Warm CPU head allowance | ~60 ms |
+| Illustrative total | ~668 ms/token (~1.5 tok/s) |
+
+The latency budget uses a short-context NPU chain as a proxy and synthetic CPU projections; it omits or approximates runtime overhead, cache transfers, sampling and longer-context effects. It is not a measured throughput or guarantee. Load exactly 42 NPU layers only after checking CMM headroom; fail cleanly if they cannot fit. No silent paging fallback. Remove per-token `axcl-smi` polling from the timed path; its rate limiting can distort results. Validate cache reset, repeated requests, EOS, full correct addition response, then broader coding tests. Report cold load, prefill, TTFT, decode mean/P95, visible-token throughput, RAM/swap, CMM and thermal stability. Distinguish NPU model paging from OS memory-map page faults.
+
+Operational note: an interrupted weight transfer coincided with a Pi reboot while mains power was connected through the battery pack. Battery readings fluctuated despite charging status. Persistent journaling was enabled; no prior-boot journal was available to establish cause. Cache cleanup increased free disk space from 5.6 to approximately 17 GiB; resumed transfer and all checksums succeeded, with throttling flag 0x0. Direct Pi power was planned, but the final physical power arrangement and sustained stability must be confirmed before extended load. Do not reset the shared PCIe switch or reboot automatically.
+
+OMEN is the proposed authoritative development workspace; Pi is the physical test target. Codex CLI 0.146.0 was confirmed installed, latest CPU source synchronized, and `AGENTS.md`, `docs/HANDOVER.md`, `docs/NEXT_TASK.md` installed. These are engineering handover records, not evidence that the proposed runtime has been implemented. Preserve existing environments and working runtimes; no new training or compilation is required for the immediate CPU integration task.
 
 ## 10. Reproducibility
 
@@ -984,9 +1059,11 @@ For publication, archive exact compiler configs, model and script hashes, random
 5. Repeat hardware sessions, verify post-exit cleanup, measure peak memory, power and raw timing distributions; evaluate perplexity and executable coding tasks before deployment claims.
 6. Complete literature, authorship and licensing review. LittleBit repository identifies CC BY-NC 4.0; commercial permission must not be assumed.
 
+7. Validate complete CPU transformer execution and actual-hidden-state head fidelity, confirm 42-layer CMM residency and absence of paging, and measure repeated end-to-end generation. Synthetic projection timing and a four-token smoke test do not establish coding quality or interactive performance. Confirm power stability and retain distinct raw benchmark outputs.
+
 ## 12. Conclusion
 
-Real-activation-trained LittleBit-2 gate and up projections execute simultaneously on AX8850 with 138 resident packed buffers. Joint calibration reduces paired SwiGLU NPU/student error from 18.804% to 2.800%. Binary down QAT fails the selected fidelity gates, whereas dense compensation and two-pass INT8 residual execution enable a complete layer-zero hybrid MLP with 14.716% teacher-relative error, mean cosine 0.989881, 70.153 ms mean latency and 93 MiB incremental CMM. This historical v1 milestone had one acceptance criterion unmet. The v2 direct-FP32 hybrid reduces hardware/student error to 1.6324%, teacher error to 12.8722%, and latency to 68.860 ms at unchanged 93 MiB incremental CMM; all seven checks pass. Four S4 layers compile and execute together, but full residency exceeds the extrapolated capacity. The subsequent original-checkpoint S4 build executes all 48 layers and generates a correct addition function with EOS on the Pi using partial residency. The separate layer-zero hybrid GPU evaluation preserves four of five decoded responses. Full LittleBit transformer integration, independent final corpus evaluation, native binary arithmetic, practical interactive latency, energy advantage and broad 14B coding quality remain unestablished.
+Real-activation-trained LittleBit-2 gate and up projections execute simultaneously on AX8850 with 138 resident packed buffers. Joint calibration reduces paired SwiGLU NPU/student error from 18.804% to 2.800%. Binary down QAT fails the selected fidelity gates, whereas dense compensation and two-pass INT8 residual execution enable a complete layer-zero hybrid MLP with 14.716% teacher-relative error, mean cosine 0.989881, 70.153 ms mean latency and 93 MiB incremental CMM. This historical v1 milestone had one acceptance criterion unmet. The v2 direct-FP32 hybrid reduces hardware/student error to 1.6324%, teacher error to 12.8722%, and latency to 68.860 ms at unchanged 93 MiB incremental CMM; all seven checks pass. Four S4 layers compile and execute together, but full residency exceeds the extrapolated capacity. The subsequent original-checkpoint S4 build executes all 48 layers and generates a correct addition function with EOS on the Pi using partial residency. The separate layer-zero hybrid GPU evaluation preserves four of five decoded responses. The conventional CPU INT4 head increases measured NPU residency to 40 layers and improves paged decode throughput to 0.0493 tokens/s. Native CPU projection tests and verified exports for six real layers motivate a proposed paging-free heterogeneous baseline, but complete CPU layer execution, 42-layer residency and the 1 token/s target remain unverified. Full LittleBit transformer integration, independent final corpus evaluation, native binary arithmetic, practical interactive latency, energy advantage and broad 14B coding quality remain unestablished.
 
 ## References and provenance
 
@@ -1272,3 +1349,48 @@ set -o pipefail
 Evidence paths: `results/physical_14b/qwen14b_paged_run1.json` and `qwen14b_paged.log` copied to OMEN; `evaluation/results/baseline_14b.json`, `hybrid_layer0_14b.json`; GPU scripts `evaluation/test_14b_baseline.py`, `evaluation/test_14b_hybrid.py`, `evaluation/hybrid_layer0.py`. GPU evaluation uses the isolated evaluation virtual environment with Accelerate 1.4.0. No independent rerun or full source audit was performed by the editor.
 
 Release policy: publish reviewed documentation and independently authored scripts first; preserve upstream attribution and review CC BY-NC 4.0 obligations, base model terms, dataset provenance and compiler artifact redistribution before distributing weights or AXModels. Keep raw logs private until checked for credentials and personal information. Hugging Face releases should distinguish complete conventional S4 deployment from the layer-zero LittleBit patch. Authorship remains for owner approval. Repository: https://github.com/stevef1uk/littlebit.axcl . Evidence cutoff: 1 December 2026, after the successful physical generation and result transfer.
+
+
+### v0.11 reproduction and evidence additions
+
+| Workspace path | Purpose |
+|---|---|
+| `export/export_cpu_head_int4.py` | Real output head export |
+| `export/export_cpu_layers_int4.py` | Layers 42–47 export |
+| `runtime/cpu_head_int4.cpp`, `runtime/cpu_head_int4.py` | Native head and ctypes wrapper |
+| `runtime/cpu_matvec_int4.cpp` | General native matrix-vector kernel |
+| `runtime/qwen14b_cpu_head.py` | Physical CPU-head smoke test |
+| `benchmarks/bench_int4_head.cpp` | Synthetic head benchmark |
+| `benchmarks/test_cpu_head_int4.py` | Real-weight head benchmark |
+| `benchmarks/test_cpu_transformer_int4.py` | Synthetic seven-projection benchmark |
+| `benchmarks/qwen14b_cpu_head.log` | Physical smoke-test transcript |
+| `models/cpu_head_int4/`, `models/cpu_layers_int4/` | Local packed weights and checksums |
+| `AGENTS.md`, `docs/HANDOVER.md`, `docs/NEXT_TASK.md` | Codex implementation handover |
+
+OMEN compiler container, existing workspace (exports already completed; rerun only if needed):
+
+```bash
+cd /workspace
+python export/export_cpu_head_int4.py
+python export/export_cpu_layers_int4.py
+```
+
+Pi, existing environment (no package upgrades):
+
+```bash
+cd ~/dev/littlebit.axcl
+export PYTHONPATH="$PWD" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+PY=~/dev/lcm-lora-sdv1-5/.venv/bin/python
+g++ -O3 -std=c++17 -mcpu=cortex-a76+dotprod -fopenmp -shared -fPIC \
+  runtime/cpu_head_int4.cpp -o runtime/libcpu_head_int4.so
+g++ -O3 -std=c++17 -mcpu=cortex-a76+dotprod -fopenmp -shared -fPIC \
+  runtime/cpu_matvec_int4.cpp -o runtime/libcpu_matvec_int4.so
+(cd models/cpu_head_int4 && sha256sum -c SHA256SUMS)
+(cd models/cpu_layers_int4 && sha256sum -c SHA256SUMS)
+"$PY" -u benchmarks/test_cpu_head_int4.py
+"$PY" -u benchmarks/test_cpu_transformer_int4.py
+```
+
+Historical CPU-head smoke test used `runtime/qwen14b_cpu_head.py --resident-layers 48 --max-new-tokens 4 --repeat 1` with the conservative budget stopping at 40 layers. Before rerunning, fix or isolate its potentially colliding result path. Preserve the original baseline on OMEN. No paging-free benchmark command is provided because the new runtime is not yet validated.
+
+Evidence cutoff: 1 December 2026, after verified six-layer transfer, source synchronization and Codex handover installation. New results derive from operator-reported terminal outputs and development records; no independent execution or complete source audit by the report editor. The original report is retained except for targeted version, abstract, decision gates, limitations and conclusion updates and the new sections. Licensing and authorship restrictions from v0.10 remain unchanged. No model weights or binaries are included with this report.
