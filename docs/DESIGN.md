@@ -2,12 +2,12 @@
 status: Experimental technical report; not peer reviewed
 subtitle: An experimental LittleBit-2 deployment study for resource-constrained coding language models
 title: Packed Binary Weight Inference on the Axera AX8850 NPU
-version: 0.14
+version: 0.15
 ---
 
 # Packed Binary Weight Inference on the Axera AX8850 NPU
 
-**Version 0.14 · 1 December 2026 · Experimental technical report**
+**Version 0.15 · 2 December 2026 · Experimental technical report**
 
 **Authorship:** To be supplied by the project owner before publication. Experimental development and drafting were assisted by ChatGPT.
 
@@ -16,6 +16,33 @@ version: 0.14
 We demonstrate device-resident packed binary weight inference on the M5Stack LLM-8850AI (Axera AX8850, reported as AX650N) without kernel-driver changes. Pulsar2 graphs expand UINT8 packed signs to signed INT8 factors using lookup tables and execute quantized matrix multiplication. A real-activation-trained Qwen2.5-Coder-14B layer-zero gate projection uses 69 resident tiles containing 8.383 MiB of binary factors. Across 4,096 held-out coding activations, the binary student achieves 24.765% aggregate relative L2 error against the dense teacher, versus 38.070% for the earlier synthetic-trained student. Physical NPU execution yields 24.971% teacher-relative error and 2.963% error against the binary student, with mean per-token cosine 0.999557 against the student. Mean projection latency is 30.798 ms; sustained throughput is 32.554 projections/s. Reported incremental device CMM is 11 MiB, unchanged from the earlier packed implementation and 84.29% below the earlier static INT8 implementation (70 MiB). The earlier same-checkpoint comparison found a 7.92x latency penalty for packed execution. Fresh real-activation QAT took 140.43 s on an RTX 4070 SUPER, excluding initialization. A conventional S4 0.5B coding model also runs at approximately 10 tokens/s. Two trained projections subsequently ran simultaneously with 22 MiB incremental CMM and 62.069 ms mean paired latency. Their combined SwiGLU output exhibited 18.804% physical NPU/student error on 256 rows. Joint operation-aware calibration reduced simulated verification error from 24.296% to 3.119% (87.16% reduction), and physical regression testing subsequently reduced error from 18.804% to 2.800% (85.11% reduction), at 62.017 ms mean paired latency and unchanged 22 MiB incremental CMM. The original down projection applied to simulated compressed upstream activations yields 22.501% validation MLP error. Compensating binary down QAT did not meet fidelity targets, motivating a dense compensated down projection. The original hybrid MLP achieved 14.716% teacher-relative error. Direct FP32 output from integer MatMul and fully connected operators, combined with two-pass dynamic residual activation quantization, reduces standalone down hardware error to 0.6655%. The integrated v2 MLP achieves 1.6324% error against the compensated software reference and 12.8722% against the original teacher, mean teacher cosine 0.994815, 68.860 ms mean latency and 93 MiB incremental CMM across 4096 validation rows; all seven acceptance checks pass. Four conventional S4 transformer layers also execute in a resident chain, but extrapolated full residency exceeds device capacity. Subsequent experiments establish complete conventional S4 14B autoregressive inference on the Pi using 35 resident layers and 13 paged layers, generating a correct addition function and terminating at EOS. A separate GPU evaluation of the layer-zero hybrid yields four identical decoded responses out of five against the BF16 baseline. A subsequent conventional INT4 CPU output head permits 40 resident NPU layers and reduces measured paged decode latency from 32.23 to approximately 20.27 s/token. A native ARM NEON kernel executes seven synthetic transformer matrix-vector products in 14.0 ms using two cores. Six real INT4 transformer layers have been exported and checksum-verified on the Pi. The subsequent 42-NPU/6-CPU configuration achieves paging-free generation at approximately 0.915 tokens/s, a 29.5-fold improvement over the original paged baseline. Two addition runs produce 17 identical visible tokens; five bounded coding prompts sustain 0.910–0.912 tokens/s with no NPU session loads or unloads during generation. CMM remains 6701 MiB. The subsequent persistent device-side KV-cache runtime reaches 1.772–1.774 tokens/s, exceeding the initial target. Twelve matched logit comparisons are exactly equal. Separately, layer-one joint functional QAT and residual V quantization with compensated INT4 G32 down weights yield a simulated 54.936 MiB MLP payload (2.17 effective bits/weight), with 15.878% isolated test MLP error. Two compressed MLPs yield 8.633% cumulative layer-one block error; progressive down compensation reduces this by only 0.100% relative on the development test split. Full-model two-layer coding evaluation completed with 4/5 manually assessed prompts correct, matching the historical BF16 score; exact response equivalence remains unverified. Extended persistent-cache validation remains pending. These results do not establish native binary arithmetic, full-model LittleBit integration or broad coding quality.
 
 **Keywords:** edge AI, LittleBit-2, binary weights, AX8850, AXCL, Pulsar2, Joint-ITQ, quantization-aware training, coding LLMs.
+
+### v0.15 abstract addendum
+
+This revision consolidates full-model LittleBit V1 software integration and
+the M22A–M22E compression-quality evidence. Standardized layers 01–47 each
+retain a measured 57,607,602-byte compact archive, including a 57,604,096-byte
+payload: rank-3712 binary gate/up factors, layer-local calibration and signed
+INT4 G32 down weights. This is approximately 7.37x smaller than the
+corresponding dense BF16 MLP weights, or an 86.43% reduction, before model
+metadata. Layer zero remains a separate legacy hybrid implementation.
+
+All 48 MLP replacements execute in the OMEN software integration, but this is
+not a physical full-model NPU deployment. The validated persistent-KV
+conventional baseline remains 1.795 warm decode tokens/s. Partial HumanEval
+generation contains 30 BF16 outputs, 26 LittleBit V1 outputs and 26 matched
+problems; functional scoring is pending, so no HumanEval pass rate is claimed.
+
+M22 evidence shows strong layer and projection dependence: complete held-out
+test MLP relative L2 ranges from 5.25% at layer 04 to 69.45% at layer 42,
+with layers 38–44 forming a difficult region. Upstream binary projection and
+nonlinear SwiGLU error dominate the difficult layers. In an independent
+layer-04 substitution experiment, token-normalized gate training reduced
+hidden error by approximately 40.1% and final MLP error by 39.2% on the test
+split despite slightly worse standalone gate reconstruction metrics. This is
+not evidence of improvement over the fully joint-trained and compensated V1
+MLP. Faithful M22F joint retraining, down compensation and compact export
+validation are the immediate next experiments.
 
 ## 1. Motivation and scope
 
@@ -1070,6 +1097,223 @@ These are proposed research gates, not completed milestones or fixed universal n
 
 Storage is a near-term constraint: latest OMEN snapshot shows 40 GiB available on a 525 GiB filesystem (93% used), 28 GiB available host RAM and idle GPU 58 MiB. Progressive preparation occupies about 2.72 GiB; its training ended with 39.394 GiB free. Before M17, inventory checkpoints, activations, compiled artifacts and logs; archive with checksums and verify restoration before deleting any redundant copies. Preserve selected continuous latent/optimizer states and raw evidence. No deletion or archival has been performed by the report editor.
 
+### 9.29 Full-model LittleBit V1 development and storage
+
+The standardized compact format is `littlebit_compact_v1`. Layers 01–47 use
+the same dimensions and encoding:
+
+```text
+hidden size:        5120
+intermediate size:  13824
+binary rank:        3712
+residual passes:    [2, 1]
+down quantization:  signed INT4, group size 32
+gate/up scales:     layer-local FP32
+down scales:        layer-local FP16
+```
+
+Each layer archive contains `manifest.json`, `validation.json` and
+`weights.npz`. Layer 04 is representative:
+
+| Component | Bytes |
+|---|---:|
+| Gate binary U and V | 8,790,016 |
+| Gate/up scale vectors | 210,944 |
+| Down packed INT4 | 35,389,440 |
+| Down FP16 scales | 4,423,680 |
+| Measured payload | 57,604,096 |
+| Measured archive | 57,607,602 |
+
+The 47 standardized archives occupy 2,707,726,338 bytes in the audited
+workspace. The corresponding dense BF16 gate, up and down MLP weights would
+occupy 424,673,280 bytes per layer, or approximately 18.59 GiB for 47 layers.
+The compact representation is therefore approximately 7.37x smaller
+(86.43% less storage) for this standardized subset. These figures exclude
+non-MLP transformer weights, tokenizer files, optimizer state, compiler
+padding, runtime buffers and KV cache.
+
+Layer zero has no standardized compact manifest. It uses the earlier legacy
+hybrid implementation and must not be included in the standardized ratio.
+The full software model loads original non-MLP BF16 weights, installs the
+legacy layer-zero MLP and installs compact layers 01–47. This integration has
+passed software construction and finite-logit smoke checks and produced
+partial coding/HumanEval outputs.
+
+Three evidence levels must remain separate:
+
+1. **Software simulation:** compact arithmetic is reconstructed in PyTorch and
+   validated against layer-local references.
+2. **Compact serialization:** packed factors, scales and INT4 down weights are
+   stored and reloaded exactly; validation reports zero serialization
+   difference where checked.
+3. **Physical NPU deployment:** only component-level AX8850 factor graphs and
+   the conventional persistent-KV transformer runtime are physically
+   validated. A full-model LittleBit NPU deployment has not been demonstrated.
+
+### 9.30 Full-model quality evidence
+
+Manual coding evaluation remains bounded historical evidence. The two-layer
+software experiment was manually assessed as 4/5, matching the historical
+BF16 score; exact response equivalence and broad coding quality were not
+established.
+
+The retained HumanEval generation is partial:
+
+| Model | Generated | Matched |
+|---|---:|---:|
+| BF16 | 30/50 | 26 |
+| LittleBit V1 | 26/50 | 26 |
+
+Functional execution/scoring remains pending. These counts are generation
+completion counts, not pass rates. No HumanEval pass@1 or functional quality
+claim is made in this revision.
+
+### 9.31 M22A–M22E compression-quality investigation
+
+M22A confirmed that standardized layers 01–47 share rank, dimensions, format,
+calibration scheme and 4096-token held-out splits. The complete held-out test
+MLP errors show substantial layer dependence:
+
+| Layer | Complete MLP L2 | Gate RMSE | Up RMSE | Mean cosine |
+|---:|---:|---:|---:|---:|
+| 4 | 5.25% | 3.84% | 14.87% | 0.9581 |
+| 5 | 5.81% | 5.24% | 28.20% | 0.9324 |
+| 6 | 46.81% | 6.19% | 28.68% | 0.9105 |
+| 27 | 38.55% | 36.34% | 51.69% | 0.8033 |
+| 38 | 61.06% | 37.15% | 54.23% | 0.7936 |
+| 41 | 68.96% | 43.00% | 57.28% | 0.7387 |
+| 42 | 69.45% | 43.82% | 57.42% | 0.7406 |
+| 43 | 67.20% | 42.22% | 55.28% | 0.7591 |
+| 47 | 35.27% | 25.15% | 26.63% | 0.9165 |
+
+The layer 05→06 discontinuity and contiguous 38–44 difficult region are
+supported layer-dependent behavior, not evidence of a single indexing or
+serialization defect. Layer 42 changes only from 69.14% compensated FP32 MLP
+error to 69.45% compensated INT4 G32 error; layer 04 changes from 3.79% to
+5.25%. Thus binary factor/SwiGLU approximation dominates difficult layers,
+while down INT4 is a secondary cost for already-good layers.
+
+M22D independently reproduced the V1 aggregate metrics on layers 04, 05, 06,
+27, 42 and 47. It also separated aggregate hidden/final MLP L2 from mean
+per-token error, median, RMS, P95/P99 and cosine. For example, layer 05 final
+aggregate L2 is 5.81% while mean token error is 36.23%; layer 42 remains
+broadly bad after high-energy exclusions. These metrics are not interchangeable.
+
+M22C found strong differences in teacher activation energy distributions. The
+top 1% of hidden-output energy accounts for approximately 99.47% of layer 04
+energy, 98.70% of layer 05 energy, 19.51% of layer 06 energy and 3.10% of
+layer 42 energy. Excluding the top 1% or 5% changes layer 04/05 mean token
+error by less than 0.5 percentage points, so energy concentration is
+diagnostic but not a complete explanation of the layer discontinuity.
+
+The V1 projection, joint SwiGLU and dense-down objectives all normalize global
+MSE by teacher energy and select checkpoints by aggregate relative L2. M22C
+prepared global, token-normalized, combined and combined-plus-cosine
+objectives, with near-zero norm guards and expanded checkpoint metrics.
+These objectives are experimental; no claim is made that token normalization
+is universally superior.
+
+M22E independently substituted packed gate/up branches using the same layer-04
+coding activations and the original frozen dense down projection. The complete
+projection A/B table is:
+
+| Split | Gate A | Up B | Hidden relative L2 | Hidden cosine | Final MLP relative L2 | MLP cosine |
+|---|---|---:|---:|---:|---:|---:|
+| validation | V1 | V1 | 25.9946% | 0.834076 | 27.8915% | 0.887500 |
+| validation | token-normalized | V1 | **15.0372%** | 0.834898 | **16.3627%** | 0.888881 |
+| validation | V1 | token-normalized | 26.4692% | 0.836054 | 28.3910% | 0.887484 |
+| validation | token-normalized | token-normalized | 15.5446% | **0.837244** | 16.9395% | 0.888866 |
+| test | V1 | V1 | 25.6070% | 0.822912 | 27.5897% | 0.881047 |
+| test | token-normalized | V1 | **15.3473%** | 0.821751 | **16.7652%** | 0.882439 |
+| test | V1 | token-normalized | 26.0417% | 0.824282 | 28.0141% | 0.880555 |
+| test | token-normalized | token-normalized | 15.8161% | 0.824353 | 17.2567% | 0.882296 |
+
+The gate token-normalized checkpoint accounts for nearly all of the
+independent-substitution improvement. Relative to V1/V1 on the test split,
+token-normalized gate gives approximately 40.1% lower hidden error and 39.2%
+lower final MLP error. Its standalone gate reconstruction metrics are
+marginally worse, demonstrating that projection error alone is a poor
+predictor of downstream MLP quality. This is an independent substitution
+experiment with frozen original down weights; it is **not** a measured
+improvement over the fully joint-trained and compensated V1 MLP.
+
+M22E also recovered the retained continuous pre-binarization factors and
+training state for layer 04. Projection and joint checkpoints retain latent
+parameters, optimizer state, RNG state, batch ordering/cursor, configuration,
+validation history and selected metrics. The new isolated trainer separates
+compact deployment exports (`best.pt`, `final.pt`) from full training-state
+files (`best_training.pt`, `final_training.pt`).
+
+M22 diagnostics include Joint-ITQ convergence, bounded randomized spectral
+diagnostics, activation energy distributions, projection cross-substitution,
+independent reconstruction audits and controlled global-MSE versus
+token-normalized-MSE preparation. The randomized spectra cover only sampled
+leading singular values and are not an effective-rank proof. Spectral,
+activation-weighted and nonlinear interaction evidence must therefore be kept
+distinct.
+
+### 9.32 Mathematical interpretation and research hypothesis
+
+For SwiGLU hidden output
+
+$$h=\operatorname{SiLU}(g)\odot u,$$
+
+small gate and up perturbations obey the first-order approximation
+
+$$\delta h\approx
+\operatorname{diag}(u\odot\operatorname{SiLU}'(g))\,\delta g+
+\operatorname{diag}(\operatorname{SiLU}(g))\,\delta u.$$
+
+For a down projection $y=hW_d^T$, the corresponding first-order output error
+is
+
+$$\delta y\approx\delta hW_d^T+h\,\delta W_d^T.$$
+
+The diagonal coefficients depend on the teacher gate and up activations.
+Consequently, a modest projection error can be amplified for some tokens,
+attenuated for others, or partially cancelled between branches. This explains
+why standalone gate/up reconstruction metrics and aggregate MLP error can
+rank candidates differently.
+
+Downstream-aware projection objectives, including token-normalized,
+activation-weighted, gate/up interaction-aware or direct MLP-loss objectives,
+are therefore research hypotheses. M22E does not establish a production
+design improvement, and the proposed objectives must be tested through
+faithful joint retraining, down compensation and full-model validation.
+
+### 9.33 Training-state and activation reproducibility policy
+
+Compact deployment archives are not sufficient for faithful retraining. When
+retraining is required, preserve continuous pre-binarization latent factors
+for U, V and all scale vectors, optimizer state, RNG states, deterministic
+batch ordering and cursor, exact configuration, activation manifests,
+calibration parameters, checkpoint-selection metrics and the selected
+checkpoint itself. Packed signs alone cannot reconstruct the original
+optimization state.
+
+The automated cleanup pipeline intentionally retains compact manifests,
+validation results, packed weights, logs and held-out test activations while
+removing many intermediate checkpoints and train/validation tensors after
+successful export. Missing activation tensors must be regenerated from the
+same corpus and manifest; regeneration is not equivalent to retaining the
+original tensor files unless provenance, ordering, tokenizer and extraction
+settings are independently verified.
+
+### 9.34 Updated research priorities
+
+Compression quality is now the critical path. The immediate experiments are:
+
+1. M22F faithful joint retraining with preserved continuous factors and
+   controlled objective comparison.
+2. Down compensation against the resulting joint activations.
+3. Compact export, independent reload and held-out validation.
+
+HumanEval completion and functional scoring follow compact-quality validation.
+Physical LittleBit deployment on the AX8850 remains a subsequent milestone;
+component-level NPU evidence must not be promoted to full-model deployment
+evidence. The validated conventional persistent-KV runtime and all historical
+measurements remain preserved.
+
 ## 10. Reproducibility
 
 The following paths refer to the experimenter's existing `~/dev/littlebit.axcl` workspace, not files bundled with this report. Preserve the original scripts, checkpoints and logs before publication. The commands below reconstruct the build and benchmark workflow using those existing files.
@@ -1212,10 +1456,22 @@ For publication, archive exact compiler configs, model and script hashes, random
 6. Complete literature, authorship and licensing review. LittleBit repository identifies CC BY-NC 4.0; commercial permission must not be assumed.
 
 7. Paging-free 42-layer residency and repeated generation are now demonstrated. Validate full CPU layer and actual-hidden-state head fidelity, inspect raw telemetry, complete matched 256-token coding evaluations, profile the latency gap, and measure longer-context and sustained thermal/power behavior. Retain distinct raw benchmark outputs.
+8. The standardized compact archives are software deployment artifacts, not
+   proof of physical full-model NPU deployment. Layer zero remains legacy and
+   is not included in the standardized 01–47 storage ratio.
+9. HumanEval generation is incomplete and functionally unscored in v0.15.
+   Generation counts must not be reported as pass rates.
+10. M22 activation-tail, spectral and objective results are bounded evidence.
+    The retained test split is development evidence for these diagnostics;
+    full-model sensitivity and fresh file-disjoint quality evaluation remain
+    outstanding.
+11. Faithful M22F retraining requires continuous latent factors and complete
+    training/activation state. Cleaned train/validation tensors and deleted
+    checkpoints cannot be inferred from packed deployment files.
 
 ## 12. Conclusion
 
-Real-activation-trained LittleBit-2 gate and up projections execute simultaneously on AX8850 with 138 resident packed buffers. Joint calibration reduces paired SwiGLU NPU/student error from 18.804% to 2.800%. Binary down QAT fails the selected fidelity gates, whereas dense compensation and two-pass INT8 residual execution enable a complete layer-zero hybrid MLP with 14.716% teacher-relative error, mean cosine 0.989881, 70.153 ms mean latency and 93 MiB incremental CMM. This historical v1 milestone had one acceptance criterion unmet. The v2 direct-FP32 hybrid reduces hardware/student error to 1.6324%, teacher error to 12.8722%, and latency to 68.860 ms at unchanged 93 MiB incremental CMM; all seven checks pass. Four S4 layers compile and execute together, but full residency exceeds the extrapolated capacity. The subsequent original-checkpoint S4 build executes all 48 layers and generates a correct addition function with EOS on the Pi using partial residency. The separate layer-zero hybrid GPU evaluation preserves four of five decoded responses. The conventional CPU INT4 head increases measured NPU residency to 40 layers and improves paged decode throughput to 0.0493 tokens/s. The subsequent heterogeneous baseline executes 42 resident NPU layers and six CPU INT4 layers plus CPU head, achieving approximately 0.915 tokens/s with correct reproducible addition and stable CMM of 6701 MiB. This is approximately 29.5x faster than the original paged runtime. Five bounded coding prompts complete without NPU model paging; the subsequent persistent KV runtime exceeds the 1 token/s target at 1.772–1.774 tokens/s with exact matched logits on the tested sequences. Extended validation and broad coding quality remain pending. Layer-one joint functional QAT and compensated INT4 G32 down establish a simulated 54.936 MiB MLP payload; two-layer cumulative development test block error is 8.633%. Progressive down compensation yields only 0.100% relative improvement on that split, motivating independent training as the proposed default. M16 full-model coding evaluation remains pending. Full LittleBit transformer integration, independent final corpus evaluation, native binary arithmetic, practical interactive latency, energy advantage and broad 14B coding quality remain unestablished.
+Real-activation-trained LittleBit-2 gate and up projections execute simultaneously on AX8850 with 138 resident packed buffers. Joint calibration reduces paired SwiGLU NPU/student error from 18.804% to 2.800%. Binary down QAT fails the selected fidelity gates, whereas dense compensation and two-pass INT8 residual execution enable a complete layer-zero hybrid MLP with 14.716% teacher-relative error, mean cosine 0.989881, 70.153 ms mean latency and 93 MiB incremental CMM. This historical v1 milestone had one acceptance criterion unmet. The v2 direct-FP32 hybrid reduces hardware/student error to 1.6324%, teacher error to 12.8722%, and latency to 68.860 ms at unchanged 93 MiB incremental CMM; all seven checks pass. Four S4 layers compile and execute together, but full residency exceeds the extrapolated capacity. The subsequent original-checkpoint S4 build executes all 48 layers and generates a correct addition function with EOS on the Pi using partial residency. The separate layer-zero hybrid GPU evaluation preserves four of five decoded responses. The conventional CPU INT4 head increases measured NPU residency to 40 layers and improves paged decode throughput to 0.0493 tokens/s. The subsequent heterogeneous baseline executes 42 resident NPU layers and six CPU INT4 layers plus CPU head, achieving approximately 0.915 tokens/s with correct reproducible addition and stable CMM of 6701 MiB. This is approximately 29.5x faster than the original paged runtime. Five bounded coding prompts complete without NPU model paging; the subsequent persistent KV runtime exceeds the 1 token/s target at 1.772–1.774 tokens/s with exact matched logits on the tested sequences. Extended validation and broad coding quality remain pending. Layer-one joint functional QAT and compensated INT4 G32 down establish a simulated 54.936 MiB MLP payload; two-layer cumulative development test block error is 8.633%. Progressive down compensation yields only 0.100% relative improvement on that split. The v0.15 M22 evidence now identifies compression quality, faithful joint retraining and downstream-aware validation as the critical path. Full LittleBit transformer NPU integration, functional HumanEval scoring, native binary arithmetic, practical interactive latency, energy advantage and broad 14B coding quality remain unestablished.
 
 ## References and provenance
 
@@ -1605,3 +1861,46 @@ The selected layer-one representation uses joint step 2000, compensated down ste
 M16A is proposed: compact packed inference serialization, independent loading and numerical regression before scaling to four MLPs. Retain source, corpus manifests, calibration, evaluation results, logs and necessary best checkpoints; remove redundant final checkpoints and regenerable activation tensors after dependency verification. Cleanup has not been confirmed. The 54.936 MiB payload is theoretical until serialized and measured.
 
 Evidence: `evaluation/results/hybrid_two_layers_14b.json`, `training/logs/coding_two_layers_v1.log`, `evaluation/results/baseline_14b.log`. Extended Pi validation is still pending. Historical sections above preserve their original experiment cutoffs; this update supersedes earlier pending M16 status.
+
+## v0.15 update — full-model V1 consolidation and M22 quality evidence
+
+This revision supersedes the v0.14 statement that the compact payload was only
+theoretical. The standardized layers 01–47 now have measured serialized
+archives, manifests, checksums and independent reload validation. The compact
+software model integrates the legacy layer-zero implementation with compact
+layers 01–47 and has produced partial coding/HumanEval generation. This does
+not establish physical full-model AX8850 deployment.
+
+New evidence sources:
+
+| Workspace path | Purpose |
+|---|---|
+| `models/littlebit_compact_v1/layer_01/` … `layer_47/` | Standardized compact manifests, validation and packed weights |
+| `training/compress_all_layers.py` | Automated V1 stage order and cleanup policy |
+| `training/automation_v1/layer_04/` … `layer_47/` | Completion, checksum and cleanup records |
+| `training/checkpoints/layer_04/` | Retained continuous factors and training state for M22F recovery |
+| `evaluation/test_14b_fully_compressed.py` | Full software integration of legacy layer zero and compact layers 01–47 |
+| `evaluation/results/humaneval_v1/` | Partial BF16/LittleBit V1 generation evidence |
+| `research/m22a_layer_analysis/REPORT.md` | Layer-wise V1 quality, storage and pipeline audit |
+| `research/m22a_layer_analysis/layer_metrics.csv` | Complete machine-readable layer table |
+| `research/m22b_diagnostics/results/independent_audit_test.json` | Independent metric reproduction |
+| `research/m22b_diagnostics/results/activation_error_test.json` | Token, channel and teacher-energy diagnostics |
+| `research/m22b_diagnostics/results/cross_substitution_test.json` | Gate/up substitution and nonlinear interaction |
+| `research/m22b_diagnostics/results/rank_suitability.json` | Bounded spectral/rank diagnostics |
+| `research/m22c_energy_aware/REPORT.md` | Metric definitions, objective audit and experiment policy |
+| `research/m22c_energy_aware/M22D_REPORT.md` | CPU metric audit and training-state preparation |
+| `research/m22c_energy_aware/M22E_REPORT.md` | Layer-04 packed substitution and state recovery |
+| `research/m22c_energy_aware/results/packed_substitution_layer_04_{validation,test}.json` | Four-way substitution table |
+
+M22F is an ongoing GPU experiment owned by the research coordinator. The
+reports above are documentation and preparation evidence; this revision did
+not start, stop or alter any M22F workload. Future M22F results must append
+fresh evidence and preserve the historical tables above.
+
+**v0.15** — dated 2 December 2026. Consolidated measured standardized compact
+serialization for layers 01–47, legacy layer-zero/full software integration,
+partial HumanEval status, M22A–M22E layer-quality and objective diagnostics,
+the complete layer-04 gate/up substitution table, training-state retention
+policy, first-order SwiGLU error interpretation, and the M22F compression
+quality priorities. Historical AX8850 measurements and v0.14 evidence remain
+unchanged.
