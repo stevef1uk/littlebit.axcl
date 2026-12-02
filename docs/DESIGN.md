@@ -2,18 +2,34 @@
 status: Experimental technical report; not peer reviewed
 subtitle: An experimental LittleBit-2 deployment study for resource-constrained coding language models
 title: Packed Binary Weight Inference on the Axera AX8850 NPU
-version: 0.16
+version: 0.17
 ---
 
 # Packed Binary Weight Inference on the Axera AX8850 NPU
 
-**Version 0.16 · 2 December 2026 · Experimental technical report**
+**Version 0.17 · 2 December 2026 · Experimental technical report**
 
 **Authorship:** To be supplied by the project owner before publication. Experimental development and drafting were assisted by ChatGPT.
 
 ## Abstract
 
-This report records device-resident packed binary projection experiments and a conventional, paging-free Qwen2.5-Coder-14B runtime on the M5Stack LLM-8850AI (Axera AX8850, reported as AX650N). Historical component tests show that packed factors can execute in compiled graphs, but do not establish native binary arithmetic or a full-model LittleBit deployment. M22F-M22M research found useful operation-aware objectives in layer 04 but no transferable solution for difficult layers 06 and 42; FP32 controls retain a substantial representation-quality advantage. M23 therefore changes the optimization target from uniform LittleBit compression to model-level coding quality and total resource efficiency. On a five-sequence teacher-forced smoke screen, restoring BF16 MLPs in layers 38–44 recovered 31.83% of the fully compressed V1 NLL deficit, versus 9.38% for layer 42 alone and 2.66% for layers 04–05. This is a sensitivity result, not final model selection. The accepted physical baseline is the conventional 42-NPU/6-CPU persistent-KV runtime at 1.81–1.83 warm decode tokens/s and 6658/7040 MiB runtime CMM; it is not a fully compressed LittleBit model. The first M23 physical LittleBit hybrid experiment remains proposed only: one CPU tail-layer MLP would be replaced by CompactMLPPhysical, with a provisional 128 MiB CMM reserve. No hybrid has yet been physically integrated or validated.
+This report records substantial LittleBit MLP weight compression and physical
+packed-factor execution on the AX8850, alongside a conventional
+paging-free Qwen2.5-Coder-14B runtime on Raspberry Pi. Uniform aggressive
+binary factorization introduces a significant model-level quality penalty:
+the recovered-corpus Pareto screen improved from LittleBit V1 target NLL
+2.095555 to 1.394926 for full dense INT4, recovering 97.90% of the V1
+deficit. Conventional INT4 is therefore a substantially stronger quality
+baseline than originally anticipated. Reduced serialized weight storage has
+not yet translated into a demonstrated integrated inference, memory or energy
+advantage: the corrected single-layer LittleBit hybrid runs at 1.600
+tokens/s versus 1.838 tokens/s for the conventional persistent-KV baseline,
+with CMM increasing from 6658 to 6680 MiB. Further LittleBit V1 training and
+split-layer engineering are suspended pending a compelling measurable
+advantage. The immediate objective is a usable local AI coding assistant on
+Raspberry Pi and AX8850, prioritizing coding quality, practical context,
+latency, memory stability, thermal behavior and energy per token over
+parameter count or compression ratio.
 
 **Keywords:** edge AI, LittleBit-2, binary weights, AX8850, AXCL, Pulsar2, Joint-ITQ, quantization-aware training, coding LLMs.
 
@@ -44,7 +60,7 @@ not evidence of improvement over the fully joint-trained and compensated V1
 MLP. Faithful M22F joint retraining, down compensation and compact export
 validation are the immediate next experiments.
 
-### v0.16 abstract addendum
+### v0.16 abstract addendum (historical; superseded by v0.17)
 
 This revision consolidates M22F-M22M and the initial M23 evidence through
 2 December 2026. M22F/M22G show that operation-aware, token-normalized or
@@ -67,11 +83,40 @@ correct addition, reset reproducibility, 1.81–1.83 tokens/s warm decode,
 7529 MiB post-run host RAM. These results establish priorities, not a final
 hybrid model.
 
+### v0.17 abstract addendum
+
+This revision consolidates the completed 32-sequence recovered-corpus M23
+Pareto results, corrected physical layer-47 integration, six-instance
+allocation evidence and conventional 14B residency analysis. BF16 target NLL
+is 1.379922, LittleBit V1 is 2.095555, and full dense INT4 is 1.394926;
+the BF16 top-1 transcription is corrected to 1.0000. The final five-task
+functional evaluation is still pending, so no coding success rate or
+statistical equivalence claim is made. The corrected physical hybrid reaches
+1.600 tokens/s and 624.97 ms/token versus 1.838 tokens/s and 544.15 ms/token
+for the conventional baseline, with measured CMM of 6680 versus 6658 MiB.
+These results suspend further LittleBit development and redirect effort to
+conventional 14B bounded optimization and a conventional Qwen2.5-Coder-7B
+fallback.
+
+## Contents
+
+- [1. Motivation and scope](#1-motivation-and-scope)
+- [9.34–9.40 Historical M23 decision record](#934-updated-research-priorities-historical-superseded-by-section-945)
+- [9.41 Completed M23 Pareto results](#941-completed-m23-recovered-corpus-pareto-results)
+- [9.42 Storage and deployment accounting](#942-storage-residency-and-deployment-accounting)
+- [9.43 Physical LittleBit execution](#943-physical-littlebit-execution-and-scaling)
+- [9.44 Conventional 14B residency](#944-conventional-14b-residency-constraints)
+- [9.45 Current priorities](#945-revised-project-priorities-and-practical-success-criteria)
+- [9.46 Research lessons](#946-research-lessons)
+- [10. Reproducibility](#10-reproducibility)
+- [11. Limitations and future work](#11-limitations-and-future-work)
+- [12. Conclusion](#12-conclusion)
+
 ## 1. Motivation and scope
 
 Large language models are constrained by weight storage, activation and KV-cache memory, memory bandwidth and compute. A small accelerator with several GiB of device memory cannot simply host arbitrary BF16 checkpoints. Low-rank binary factorization offers a way to reduce storage, but conventional NPU compilers typically expand weights to supported integer formats. Our question is whether packed factors can instead remain compressed until execution inside a compiled graph.
 
-This report distinguishes three experimental results: (1) a working conventional S4 coding-model runtime, (2) approximation and training of individual LittleBit-2 projections, and (3) dynamic packed-weight NPU kernels. The training and packed deployment paths are now integrated with a dense compensated down projection in a complete layer-zero hybrid MLP; full binary LLM integration remains future work. We do not claim priority over existing binary-network deployment methods; a systematic literature review is pending.
+This report distinguishes four experimental results: (1) a working conventional S4 coding-model runtime with all 48 software MLPs integrated, (2) approximation and training of individual LittleBit-2 projections, (3) dynamic packed-weight NPU kernels, and (4) successful physical integration of exactly one LittleBit MLP at the layer-47 CPU tail boundary. The completed software integration is not a full physical LittleBit deployment: conventional compiled transformer layers, attention/KV handling and the output head remain in the validated runtime, and multi-layer physical selective deployment is unverified. Full physical LittleBit deployment is no longer an active priority. We do not claim priority over existing binary-network deployment methods; a systematic literature review is pending.
 
 ## 2. Experimental platform
 
@@ -1322,7 +1367,13 @@ same corpus and manifest; regeneration is not equivalent to retaining the
 original tensor files unless provenance, ordering, tokenizer and extraction
 settings are independently verified.
 
-### 9.34 Updated research priorities
+### 9.34 Updated research priorities (historical; superseded by Section 9.45)
+
+The following Sections 9.34–9.40 preserve the M23 planning record at its
+earlier evidence cutoff. Their proposals and present-tense priorities are
+historical; completed M23 results and the current deployment direction are
+recorded in Sections 9.41–9.46. The earlier cutoff predates the finalized
+Pareto and physical reports dated 2 December 2026.
 
 Compression quality is now the critical path. The immediate experiments are:
 
@@ -1337,7 +1388,7 @@ component-level NPU evidence must not be promoted to full-model deployment
 evidence. The validated conventional persistent-KV runtime and all historical
 measurements remain preserved.
 
-### 9.35 M22F-M22M consolidation and strategic stop
+### 9.35 M22F-M22M consolidation and strategic stop (historical record)
 
 M22F-M22M are now a closed, bounded research record. They should not be
 treated as a single successful optimization line:
@@ -1400,7 +1451,7 @@ open-ended local factorization no longer the critical path. Further work must
 earn its cost by improving full-model coding quality or deployment resources,
 not only local projection metrics.
 
-### 9.36 M23 objective and initial software evidence
+### 9.36 M23 objective and initial software evidence (historical; superseded)
 
 M23 changes the primary objective to a useful, resource-efficient
 Qwen2.5-Coder-14B coding model on Raspberry Pi and AX8850. Uniform LittleBit
@@ -1509,7 +1560,7 @@ with FP32 scales or 5,613,649,920 bytes (5.2281 GiB) with FP16 scales. It
 must be evaluated alongside all-V1 and layer-dependent hybrids before a
 deployment choice.
 
-### 9.37 Accepted physical baseline and M23 deployment policy
+### 9.37 Accepted physical baseline and M23 deployment policy (historical proposal)
 
 The latest accepted Pi persistent-KV smoke test is the conventional
 42-NPU/6-CPU baseline, not a fully compressed LittleBit model. It used the
@@ -1542,7 +1593,7 @@ required; the nominal additional allocation budget is 254 MiB against the
 6658 MiB baseline, giving a 6912 MiB planning point below the 7040 MiB limit.
 This is a budget, not an integration result.
 
-### 9.38 Vendor AX-LLM audit and runtime decision
+### 9.38 Vendor AX-LLM audit and runtime decision (historical audit retained)
 
 The read-only audit in `M23_VENDOR_RUNTIME_AUDIT.md` covers
 `AXERA-TECH/ax-llm`, branch `axllm`, revision `c4cb2e2`. The vendor runtime
@@ -1559,7 +1610,7 @@ runtime migration. A future complete-layer replacement would need matching
 prefill/decode groups, hidden-state IO, masks, indices and KV inputs/outputs;
 no such graph is validated.
 
-### 9.39 Retention and reproducibility after cleanup
+### 9.39 Retention and reproducibility after cleanup (historical cutoff retained)
 
 The completed cleanup is recorded in
 `research/m22c_energy_aware/M22_CHECKPOINT_CLEANUP_LEDGER.md`. It deleted the
@@ -1579,17 +1630,256 @@ visible when interpreting M22 comparisons. Selected models, teacher
 checkpoints, deployed artifacts, corpus provenance, scripts, metrics and
 necessary training states remain protected.
 
-### 9.40 Current decision gates
+### 9.40 Historical M23 decision gates — superseded by Section 9.45
 
-- **OMEN gate:** establish the smallest quality-preserving hybrid using a
-  representative teacher-forced corpus, independent coding validation and
-  exact storage/resource accounting. Suspend open-ended M22 factorization.
-- **Pi gate:** establish correct physical single-MLP integration at the
-  existing persistent-KV boundary, then compare measured CMM, host RAM,
+- **OMEN gate (historical):** establish the smallest quality-preserving hybrid
+  using a representative teacher-forced corpus, independent coding validation
+  and exact storage/resource accounting.
+- **Pi gate (historical):** establish correct physical single-MLP integration
+  at the existing persistent-KV boundary, then compare measured CMM, host RAM,
   throughput, power and cleanup against the conventional baseline.
-- **Deployment gate:** do not call the proposed hybrid validated until both
-  model-level quality and physical resource measurements pass; do not infer
-  physical success from software payloads or component graph tests.
+- **Deployment gate (historical):** do not call the proposed hybrid validated
+  until both model-level quality and physical resource measurements pass; do
+  not infer physical success from software payloads or component graph tests.
+
+### 9.41 Completed M23 recovered-corpus Pareto results
+
+The authoritative `research/m22c_energy_aware/M23_HYBRID_PARETO_RESULTS.md`
+screen used 32 sequences from the recovered M22H corpus, with a fresh
+subprocess for each model load. These are teacher-forced continuation-token
+measurements, not functional coding success rates:
+
+The corpus is recovered from the earlier M22H Python and system-header
+activation datasets. Its provenance, file hashes, split manifests and
+tokenization settings are retained in the M22 records, but independence from
+the original training and development datasets has not been established.
+The source split used only three validation files and three test files, so
+near-duplicate leakage and representativeness remain unresolved. These 32
+sequences are therefore a recovered development/regression corpus, not an
+independent final coding benchmark.
+
+| Configuration | Target NLL | V1 deficit recovered | KL | Top-1 agreement |
+|---|---:|---:|---:|---:|
+| BF16 | 1.379922 | 100% | 0 | 1.0000 |
+| LittleBit V1 | 2.095555 | 0% | 0.748596 | 0.7146 |
+| 6 INT4 layers | 1.741928 | 49.41% | 0.427752 | 0.7740 |
+| 12 INT4 layers | 1.662410 | 60.53% | 0.335608 | 0.8027 |
+| 24 INT4 layers | 1.538702 | 77.81% | 0.193938 | 0.8505 |
+| 36 INT4 layers | 1.432342 | 92.68% | 0.068823 | 0.9144 |
+| Full dense INT4 | 1.394926 | 97.90% | 0.022831 | 0.9488 |
+
+Relative to the BF16 target, the NLL percentage increase is
+`100 * (NLL - 1.379922) / 1.379922`. Using the exact restored layer indices
+from the authoritative artifact, and FP16 group scales for the dense
+INT4-G32 payload, the corresponding storage accounting is:
+
+| Configuration | Restored INT4 MLP layers | NLL | NLL increase vs BF16 | Standardized theoretical MLP payload (bytes) | Actual serialized research artifacts (bytes) |
+|---|---|---:|---:|---:|---:|
+| LittleBit V1 | none; LittleBit at all 48 layers in the theoretical basis | 2.095555 | 51.8604% | 2,764,996,608 | 3,858,256,200 |
+| 6-layer INT4 hybrid | 42–47 | 1.741928 | 26.2338% | 3,136,008,192 | 4,229,241,416 |
+| 12-layer INT4 hybrid | 36–47 | 1.662410 | 20.4713% | 3,507,019,776 | 4,600,226,629 |
+| 24-layer INT4 hybrid | 12–23 and 36–47 | 1.538702 | 11.5064% | 4,249,042,944 | 5,342,197,052 |
+| 36-layer INT4 hybrid | 12–47 | 1.432342 | 3.7988% | 4,991,066,112 | 6,084,167,466 |
+| Full dense INT4 | 0–47 | 1.394926 | 1.0873% | 5,733,089,280 | 5,733,219,230 |
+
+The theoretical basis treats layer zero as a standardized 57,604,096-byte
+LittleBit MLP payload. The actual LittleBit V1 and selective-hybrid artifact
+totals instead include the legacy layer-zero implementation
+(`1,150,529,862` bytes), including its dense compensating down checkpoint.
+Thus the actual V1 total is derived from the 47 standardized archives plus
+that legacy layer-zero artifact; it is not comparable to the standardized
+layer-zero payload without this qualification. Actual serialized totals
+exclude complete compiled model storage, host resident memory, CMM, runtime
+buffers and KV cache.
+
+The BF16 top-1 value is corrected here to `1.0000`. The earlier `0.9488`
+transcription belonged to the full dense INT4 candidate, not the teacher;
+the evaluator and candidate measurements were not changed. The NLL deficit
+recovery remains
+
+$$
+R(c)=100\frac{NLL_\mathrm{V1}-NLL_c}
+{NLL_\mathrm{V1}-NLL_\mathrm{BF16}}.
+$$
+
+The five-task functional evaluation was not complete at this evidence cutoff.
+It remains pending, and the two identical short physical coding responses do
+not constitute a coding success rate or statistical equivalence test. The
+Pareto table establishes model-level teacher-forced quality ordering and
+storage/quality candidates; it does not by itself establish interactive
+coding quality.
+
+The 24-layer candidate remains a credible quality/storage candidate, while
+the 36-layer candidate is the leading selective quality point. No additional
+LittleBit V1 training or split-layer engineering is justified by this screen
+alone.
+
+The dense INT4-G32 values in this section are a software quality and storage
+reference using exported signed INT4 group weights. They are distinct from
+the physically deployed Pulsar2 S4 transformer layers in the conventional
+Pi runtime. No numerical equivalence between the software dense INT4-G32
+reference and the compiled S4 path is assumed without a matched validation.
+
+### 9.42 Storage, residency and deployment accounting
+
+Storage quantities in this report refer to different resources and must not
+be conflated:
+
+| Quantity | Meaning |
+|---|---|
+| Standardized theoretical MLP payload | Dimension/format arithmetic for comparable 01–47 MLPs; excludes metadata and runtime allocation |
+| Serialized research artifacts | Actual NPZ/checkpoint/archive bytes, including legacy anomalies and archive overhead |
+| Complete compiled model storage | Layer AXModels, output head, embeddings and tokenizer on disk |
+| Host resident memory | Mapped or allocated CPU weights, intermediates, runtime state and process overhead |
+| Accelerator CMM | AXCL device allocation for loaded graphs, buffers and runtime state |
+| Runtime buffers and KV cache | Prefill/decode workspaces, persistent K/V state and other allocations not represented by weight archives |
+
+The 47 standardized LittleBit archives occupy **2,707,726,338 bytes**.
+The legacy layer-zero software V1 checkpoint is anomalous: two packed
+projection archives total 17,794,948 bytes, but the retained dense
+compensating down checkpoint is 1,132,734,914 bytes, so layer zero contributes
+**1,150,529,862 bytes** to selective serialized-artifact totals. It is not
+representative of the standardized 01–47 LittleBit format. The full dense
+INT4 research artifact is separately measured and must not be inferred from
+the theoretical payload.
+
+On the standardized theoretical basis with FP16 INT4 group scales, a hybrid
+containing 12 LittleBit MLPs and 36 conventional INT4 MLPs saves approximately
+**742,023,168 bytes (707.65 MiB, approximately 708 MiB)** relative to 48
+dense INT4 MLPs. This is a standardized MLP payload comparison, not a
+whole-model compression ratio. Equivalent savings in compiled model storage,
+host resident memory, accelerator CMM, runtime buffers or KV cache have not
+been demonstrated.
+
+The conventional compiled 14B artifact occupies approximately **9.3 GiB** on
+disk and includes 48 S4 transformer AXModels, the S8 output graph and the
+host-mapped BF16 embedding table. The validated runtime measures approximately
+6658 MiB CMM, not 9.3 GiB, because disk artifacts, host mappings and device
+allocations are different resources.
+
+### 9.43 Physical LittleBit execution and scaling
+
+The finalized `M23_PHYSICAL_HYBRID_REPORT.md` and
+`M23_PHYSICAL_SCALING_REPORT.md` establish successful physical integration of
+layer 47 only. Conventional NPU layers 0–41, CPU attention/KV handling,
+conventional CPU layers 42–46 and the CPU INT4 output head remain unchanged;
+only the layer-47 CPU MLP is replaced by `CompactMLPPhysical`.
+
+The four existing packed factor AXModels were reused without recompilation.
+Layer-47 packed weights, scales and down weights were independently staged
+from its manifest and verified against an independent NumPy packed-factor
+reference. Physical output relative L2 was 0.0087615, mean row cosine
+0.9999614 and maximum absolute difference 0.123137. The factor graphs
+uploaded 17,580,032 bytes; the complete layer payload remained 57,604,096
+bytes. Isolated MLP mean latency was 82.23 ms and isolated CMM increased
+from 18 to 40 MiB, a 22 MiB delta.
+
+The first integrated comparison inherited the nonpersistent `HybridLLM`
+instead of the accepted `PersistentHybrid`, causing an approximately
+1148.5 ms/token result. That runtime inheritance error was corrected; the
+matched persistent-KV comparison is:
+
+| Measurement | Conventional baseline | Corrected layer-47 hybrid |
+|---|---:|---:|
+| Decode mean | 544.15 ms/token | 624.97 ms/token |
+| Sustained decode | 1.838 tokens/s | 1.600 tokens/s |
+| Runtime CMM | 6658 MiB | 6680 MiB |
+| NPU execute total | 3916.88 ms | 3914.20 ms |
+
+The corrected hybrid adds approximately 80.82 ms/token of host-mediated
+LittleBit/compact execution overhead while NPU execution remains nearly
+unchanged. The integrated layer-47 run passed reset reproducibility and
+matched the short measured output, but it does not establish broad coding
+quality.
+
+Six independent LittleBit MLP instances for layers 42–47 also passed
+numerical checks, repeat digests and cross-instance resident-weight isolation.
+Measured idle CMM was 18 MiB, six-instance peak was 151 MiB and incremental
+peak was 133 MiB, within the provisional 254 MiB budget. This demonstrates
+isolated allocation feasibility only. It does not establish six-layer
+full-model integration, throughput, memory benefit or energy benefit. No
+current LittleBit implementation has demonstrated an integrated performance,
+memory or energy advantage over the conventional runtime.
+
+### 9.44 Conventional 14B residency constraints
+
+The accepted conventional build uses:
+
+- S4 transformer weights;
+- S8 compiled output head in the original artifact, with the validated
+  runtime using the CPU INT4 output head;
+- BF16 hidden states;
+- KV capacity of approximately 1024 positions (`kv_cache_len=1023`);
+- prefill length 128;
+- 48 compiled transformer layers;
+- exactly **157,701,456 bytes per layer AXModel**;
+- 42 NPU-resident layers and six CPU INT4 layers in the validated runtime;
+- host-mapped BF16 embeddings;
+- approximately 6658 MiB measured CMM out of 7040 MiB available.
+
+The six remaining compiled layer files require approximately 902 MiB before
+runtime overhead. Linear extrapolation from the measured 42-layer allocation
+places all 48 transformer layers near **7560 MiB**, excluding the accelerator
+output head; these are estimates, not measured full-residency results. With a
+256 MiB safety reserve, the estimated shortfall is approximately **776 MiB**.
+The 42-layer allocation and six-layer CPU tail are measured; the 48-layer
+extrapolation is not.
+
+Reducing KV capacity alone cannot solve the residency problem: reducing from
+1023 to 511 positions saves approximately 84 MiB for 42 resident layers or
+96 MiB for 48 layers, far below the estimated gap. Reducing prefill length
+may save additional workspace, but its effect is unmeasured and shorter
+context or chunking is undesirable for a coding assistant. The decision is
+therefore not to launch reduced-context compilation. The validated compiled
+artifacts and persistent-KV runtime remain unchanged.
+
+### 9.45 Revised project priorities and practical success criteria
+
+**Priority A — conventional 14B performance.** Preserve the validated model
+and runtime. Profile NPU execution, CPU tail MLPs, the output head, host-device
+transfers and synchronization. Pursue only measurable, bounded opportunities,
+including vendor AX-LLM compatibility investigation without assuming that
+the vendor complete-layer interface can accept LittleBit factor graphs.
+Establish a realistic hardware performance ceiling.
+
+**Priority B — conventional 7B fallback.** Use Qwen2.5-Coder-7B-Instruct.
+The original Hugging Face checkpoint download is currently incomplete.
+Complete verification, then perform conventional quantization and Pulsar2
+compilation, preferring full accelerator residency where feasible. Investigate
+practical context capacities of 2048, 4096 and 8192 tokens and compare
+functional coding quality against conventional 14B. Measure physical
+performance before selecting the deployment model.
+
+**Priority C — LittleBit research.** Preserve research artifacts, code,
+reports and experimental findings. Suspend further factorization training
+and split-layer engineering. Resume only if a credible new approach offers a
+measurable advantage over conventional quantization.
+
+The following are provisional engineering objectives, not achieved results:
+
+- 14B: initial improvement target of 3 tokens/s; preferred target of 5 tokens/s;
+- 7B: investigate whether 8–10 tokens/s is achievable;
+- preserve useful coding intelligence and practical context capacity;
+- maintain stable memory usage and thermal behavior;
+- measure energy per generated token where possible;
+- prioritize time to a correct coding solution over parameter count or
+  compression ratio.
+
+If conventional 14B cannot reach acceptable usability within a bounded
+optimization effort, prioritize the conventional 7B deployment.
+
+### 9.46 Research lessons
+
+The completed work supports these maintenance principles:
+
+1. Compression ratio is not a sufficient optimization objective.
+2. Local reconstruction metrics cannot replace model-level quality evaluation.
+3. Conventional quantization must be established as a strong baseline early.
+4. Smaller serialized weights do not guarantee lower resident memory or faster
+   inference.
+5. Negative experimental results are valuable and should redirect research.
+6. Engineering effort should be proportional to demonstrated practical
+   benefit.
 
 ## 10. Reproducibility
 
@@ -1736,7 +2026,11 @@ For publication, archive exact compiler configs, model and script hashes, random
 | `research/m22c_energy_aware/M22L_REPORT.md` | Storage-constrained rank, nonuniform allocation and two-bit codebook screen |
 | `research/m22c_energy_aware/M22M_REPORT.md` | Two-bit initialization root-cause and bounded CPU diagnostics |
 | `research/m22c_energy_aware/M23_INITIAL_RESULTS.md` | Finalized five-sequence teacher-forced screen and paired HumanEval diagnostic |
+| `research/m22c_energy_aware/M23_HYBRID_PARETO_RESULTS.md` | Authoritative 32-sequence recovered-corpus Pareto screen and storage audit |
 | `M23_VENDOR_RUNTIME_AUDIT.md` | Read-only AX-LLM branch/revision audit and runtime decision |
+| `M23_PHYSICAL_HYBRID_REPORT.md` | Layer-47 physical integration, numerical verification and matched baseline |
+| `M23_PHYSICAL_SCALING_REPORT.md` | Corrected persistent-KV timing and six-instance allocation test |
+| `CONVENTIONAL_14B_COMPILATION_PLAN.md` | Conventional build, CMM residency estimate and context decision |
 | `research/m22c_energy_aware/M22_CHECKPOINT_CLEANUP_LEDGER.md` | Exact deletion set, hashes, retained evidence and post-cleanup verification |
 | `runtime/qwen14b_hybrid_persistent_kv.py` | Accepted conventional physical baseline runtime |
 
@@ -1746,74 +2040,83 @@ experiments are excluded from this revision.
 
 ## 11. Limitations and future work
 
+### Active conventional deployment work
+
 1. Expand source diversity and report file-level uncertainty; the current held-out set uses only three files. Treat the examined test subset as development data; collect a fresh file-disjoint final test set.
 2. Verify exact latent checkpoint restoration, improve hybrid MLP tail errors and teacher cosine, and evaluate transformer residual outputs before attention and deeper layers.
 3. Reuse resident graph shapes where compatible; verify buffer sizes and avoid overwriting resident inputs. Replace private AXCL bindings with documented interfaces if feasible.
 4. Establish full-model memory budget and latency targets; investigate Gather expansion, DDR spills, static S4 alternatives and mixed precision. Do not extrapolate single-projection fidelity into coding accuracy.
 5. Repeat hardware sessions, verify post-exit cleanup, measure peak memory, power and raw timing distributions; evaluate perplexity and executable coding tasks before deployment claims.
 6. Complete literature, authorship and licensing review. LittleBit repository identifies CC BY-NC 4.0; commercial permission must not be assumed.
-
 7. Paging-free 42-layer residency and repeated generation are now demonstrated. Validate full CPU layer and actual-hidden-state head fidelity, inspect raw telemetry, complete matched 256-token coding evaluations, profile the latency gap, and measure longer-context and sustained thermal/power behavior. Retain distinct raw benchmark outputs.
-8. The standardized compact archives are software deployment artifacts, not
-   proof of physical full-model NPU deployment. Layer zero remains legacy and
-   is not included in the standardized 01–47 storage ratio.
-9. HumanEval remains a partial diagnostic with a high malformed-output rate
-   and unresolved prompting/extraction methodology. The 26 matched tasks
-   cannot establish a LittleBit advantage over BF16 or select a model.
-10. M22 activation-tail, spectral and objective results are bounded evidence.
+8. Power, energy per token and sustained thermal behavior are not yet
+   measured for the conventional deployment candidates. Dynamic vendor
+   loading is source-audited but not benchmarked on this deployment.
+9. Conventional 14B full residency values near 7560 MiB are extrapolations
+   from measured 42-layer CMM and exact layer file sizes. They exclude the
+   accelerator output head and are not a measured full-residency result.
+10. Conventional 7B checkpoint acquisition is incomplete; its quantization,
+    compilation, context capacity, quality and performance remain unmeasured.
+
+### Suspended LittleBit research opportunities
+
+11. The standardized compact archives are software deployment artifacts, not
+    proof of physical full-model NPU deployment. Layer zero remains legacy and
+    is not included in the standardized 01–47 storage ratio.
+12. Selective dense-INT4/LittleBit software hybrids have been built and
+    evaluated, and the single-tail-layer physical experiment is complete.
+    Full physical selective-hybrid deployment remains unverified; theoretical
+    payload accounting must not be read as measured resident RAM or CMM.
+13. The accepted 42-NPU/6-CPU physical baseline is conventional and does not
+    validate full-model LittleBit integration. Single-layer physical
+    integration is complete, but multi-layer selective deployment remains
+    unverified and is not an active priority.
+14. HumanEval remains a partial diagnostic with a high malformed-output rate
+    and unresolved prompting/extraction methodology. The 26 matched tasks
+    cannot establish a LittleBit advantage over BF16 or select a model.
+15. M22 activation-tail, spectral and objective results are bounded evidence.
     The retained test split is development evidence for these diagnostics;
     full-model sensitivity, a larger file-disjoint corpus and independent
     coding validation remain outstanding.
-11. Faithful M22F retraining requires continuous latent factors and complete
+16. Faithful M22F retraining requires continuous latent factors and complete
     training/activation state. Cleaned train/validation tensors and deleted
     checkpoints cannot be inferred from packed deployment files.
-12. The proposed M23 hybrid has not been built, serialized, evaluated as a
-    dense-INT4 model or physically deployed. Theoretical payload accounting
-    must not be read as measured archive size, resident RAM or CMM.
-13. The accepted 42-NPU/6-CPU physical baseline is conventional and does not
-    validate LittleBit full-model integration. The single-tail-layer physical
-    experiment still depends on artifact staging, graph reuse and numerical
-    validation.
-14. Power, energy per token and sustained thermal behavior are not yet
-    measured for the M23 candidates. Dynamic vendor loading is source-audited
-    but not benchmarked on this deployment.
+17. The 32-sequence Pareto results are teacher-forced measurements. The final
+    five-task functional evaluation is pending and cannot establish a coding
+    success rate or statistical equivalence.
+18. The layer-47 physical hybrid proves one-layer mixed execution and
+    numerical agreement, not multi-layer LittleBit deployment or a full-model
+    quality result. Six-instance allocation feasibility is an isolated
+    capacity test.
 
 ## 12. Conclusion
 
-Historical component evidence still establishes useful packed factor execution:
-real-activation-trained gate and up projections run together on AX8850, and the
-layer-zero v2 hybrid MLP reaches 1.6324% hardware/student error,
-12.8722% teacher error, 68.860 ms mean latency and 93 MiB incremental CMM.
-Those results remain valuable engineering evidence, but they do not establish
-native binary arithmetic or a full-model LittleBit deployment.
+LittleBit has demonstrated substantial MLP weight compression, packed-factor
+execution and successful physical one-layer execution on AX8850. Those are
+real engineering achievements. However, the completed M23 recovered-corpus
+Pareto screen shows a significant model-level penalty for uniform aggressive
+binary factorization: LittleBit V1 target NLL is 2.095555, while full dense
+INT4 reaches 1.394926 and recovers 97.90% of the V1 deficit. Conventional
+INT4 is a much stronger quality baseline than the original research plan
+anticipated.
 
-The M22F-M22M record now shows why uniform factorization is not the critical
-path: layer-04 operation-aware objectives help, difficult layers 06 and 42 do
-not generalize the gain, FP32 factor controls remain much better on layer 42,
-and the tested initialization, optimizer, rank and two-bit alternatives do not
-close that gap. M23 therefore selects at model level. Its initial
-teacher-forced smoke screen identifies layers 38–44 as the strongest tested
-sensitivity group, recovering 31.83% of the V1 NLL deficit when restored to
-BF16, but the corpus is too small for final selection and the paired
-HumanEval diagnostic is confounded by malformed output.
+The current physical evidence does not show a deployment advantage from
+LittleBit. Corrected persistent-KV timing is 1.838 tokens/s and 544.15
+ms/token for the conventional runtime versus 1.600 tokens/s and 624.97
+ms/token for the layer-47 hybrid, with CMM increasing from 6658 to 6680 MiB.
+Six independent LittleBit instances fit in an isolated allocation test, but
+that does not establish full-model integration, lower CMM, higher throughput
+or lower energy. Serialized MLP savings are not whole-model savings and have
+not translated into equivalent deployment-resource savings.
 
-The accepted physical control is the conventional 42-NPU/6-CPU persistent-KV
-runtime: correct addition and reset reproducibility, 1.81–1.83 warm decode
-tokens/s, 6658/7040 MiB runtime CMM, 382 MiB remaining CMM, 18 MiB
-post-cleanup CMM and 7529 MiB post-run host RAM. The first proposed physical
-LittleBit experiment is one CPU tail-layer MLP replacement, with a
-provisional 128 MiB reserve and a nominal 254 MiB additional allocation
-budget. It is not yet integrated.
-
-The current decision is to suspend open-ended M22 research. OMEN must
-establish the smallest quality-preserving LittleBit/INT4 hybrid with
-independent coding validation and measured storage/resource tradeoffs. Pi
-must establish correct single-MLP physical integration, then compare memory,
-throughput, power and deployment complexity against the conventional baseline.
-The vendor AX-LLM audit does not change this plan: retain
-`runtime/qwen14b_hybrid_persistent_kv.py` and borrow only useful protection
-concepts. Broad coding quality, physical hybrid integration, energy advantage
-and complete model deployment remain unestablished.
+Further LittleBit V1 training and split-layer engineering are suspended
+pending a compelling, measurable reason to resume. The immediate project is
+a usable local AI coding assistant on Raspberry Pi and AX8850. Priority is
+bounded optimization of the validated conventional 14B runtime, followed by
+a conventional Qwen2.5-Coder-7B fallback if 14B cannot reach acceptable
+usability. The target is time to a correct coding solution with practical
+context, stable memory and thermal behavior, and measured energy—not
+parameter count or compression ratio alone.
 
 ## References and provenance
 
@@ -1822,7 +2125,7 @@ These are upstream project and documentation links used or identified during dev
 1.  SamsungLabs, [LittleBit repository](https://github.com/SamsungLabs/LittleBit), inspected revision `ef9ec70`; LittleBit and LittleBit-2 implementation and README.
 2.  M5Stack, [LLM-8850AI card documentation](https://docs.m5stack.com/en/compute/llm_8850_card/overview).
 3.  AXERA-TECH, [Pulsar2 4.2 distribution](https://huggingface.co/AXERA-TECH/Pulsar2/tree/main/4.2) and [compiler documentation](https://pulsar2-docs.readthedocs.io/en/latest/).
-4.  Qwen, [Qwen2.5-Coder-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct) and [Qwen2.5-Coder-14B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct).
+4.  Qwen, [Qwen2.5-Coder-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct), [Qwen2.5-Coder-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct) and [Qwen2.5-Coder-14B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct).
 5.  AXERA-TECH, [Qwen3-1.7B deployment](https://huggingface.co/AXERA-TECH/Qwen3-1.7B), reference runtime and model layout.
 6.  PiSugar, [LLM8850 integration wiki](https://github.com/PiSugar/whisplay-ai-chatbot/wiki/LLM8850-Integration), contextual integration reference; wiki contents were not independently retrieved.
 
@@ -2263,3 +2566,18 @@ single-tail-layer physical LittleBit experiment with its provisional memory
 budget. Historical measurements, reproduction instructions, licensing,
 authorship and redistribution cautions remain in force. No commit or push was
 performed for this documentation update.
+
+## v0.17 update — research conclusions and practical deployment strategy
+
+**v0.17** — dated 2 December 2026. Consolidated the authoritative 32-sequence
+M23 recovered-corpus Pareto screen, including full dense INT4 as the quality
+reference; corrected the BF16 top-1 transcription; and kept the final
+five-task functional evaluation explicitly pending. Added the corrected
+persistent-KV layer-47 physical integration, the nonpersistent-runtime
+inheritance correction, six-instance isolated allocation results and the
+absence of a demonstrated integrated LittleBit advantage. Added conventional
+14B compilation and residency constraints, declined reduced-context
+compilation, and set priorities for bounded conventional 14B optimization,
+conventional Qwen2.5-Coder-7B fallback evaluation and preservation/suspension
+of LittleBit research. Historical methodology, measurements, evidence
+cutoffs, licensing, authorship and redistribution cautions remain in force.
