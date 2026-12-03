@@ -2,12 +2,12 @@
 status: Experimental technical report; not peer reviewed
 subtitle: An experimental LittleBit-2 deployment study for resource-constrained coding language models
 title: Packed Binary Weight Inference on the Axera AX8850 NPU
-version: 0.21
+version: 0.22
 ---
 
 # Packed Binary Weight Inference on the Axera AX8850 NPU
 
-**Version 0.21 · 3 December 2026 · Experimental technical report**
+**Version 0.22 · 3 December 2026 · Experimental technical report**
 
 **Authorship:** To be supplied by the project owner before publication. Experimental development and drafting were assisted by ChatGPT.
 
@@ -58,9 +58,13 @@ smoke test and 3.728 tokens/s for the original warm 7B profile. These
 cross-run comparisons correspond to 41.2% and 61.8% higher throughput;
 the matched M40 optimization control is 5.572 tokens/s. Co-resident target
 and draft use 4862 MiB sampled CMM, returning to 18 MiB after cleanup.
-Independent coding quality, batched vocabulary projection, 8K equivalence,
-sustained energy and the 8–10 tokens/s objective remain unverified. M41
-prioritizes software-only draft runtime optimization.
+M41E reaches 6.625 tokens/s and M44C native integration reaches 7.774
+tokens/s over 177 exact reference token IDs on three coding prompts. An
+interactive 256-token response reaches 8.024 tokens/s; a 512-token API
+request reaches 7.552 tokens/s. These are bounded demonstrations, not
+sustained 8 tokens/s across contexts. Independent coding quality, 8K
+equivalence, full 14B residency and energy remain unverified. M45 draft
+RTN conversion has passed packing checks; compilation is pending results.
 
 **Keywords:** edge AI, LittleBit-2, binary weights, AX8850, AXCL, Pulsar2, Joint-ITQ, quantization-aware training, coding LLMs, speculative decoding, multi-token verification.
 
@@ -162,7 +166,12 @@ fallback.
 - [9.67 M39 pending-token-first scheduling](#967-m39-pending-token-first-scheduling)
 - [9.68 M40 controlled runtime optimization](#968-m40-controlled-runtime-optimization)
 - [9.69 Remaining latency budget](#969-remaining-latency-budget)
-- [9.70 Active roadmap](#970-active-roadmap)
+- [9.70 Historical roadmap](#970-active-roadmap-historical)
+- [9.71 M41 draft optimization](#971-m41-draft-optimization)
+- [9.72 M42 head feasibility](#972-m42-head-feasibility)
+- [9.73 M44 native runtime](#973-m44-native-runtime)
+- [9.74 API deployment](#974-api-deployment)
+- [9.75 M45 and 14B roadmap](#975-m45-and-14b-roadmap)
 - [10. Reproducibility](#10-reproducibility)
 - [11. Limitations and future work](#11-limitations-and-future-work)
 - [12. Conclusion](#12-conclusion)
@@ -2605,7 +2614,7 @@ These estimates combine measurements from different experiments and must
 be replaced by matched complete-cycle profiles. No new build is authorized
 by this budget.
 
-### 9.70 Active roadmap
+### 9.70 Active roadmap (historical)
 
 1. M41 (pending): profile M32 draft decode by execution, hidden transfers,
    mask/index uploads, KV copies, head and host overhead. Independently test
@@ -2635,6 +2644,52 @@ LittleBit V1 research remains suspended. Reuse existing compiled artifacts,
 conserve implementation-assistant credits and preserve raw evidence. M41
 requires no compilation, downloads, installations or quantization changes.
 Obtain explicit owner approval before expensive builds or material changes.
+
+### 9.71 M41 draft optimization
+
+M41A/B shared-buffer aliasing in Python failed with invalid-free errors; no valid timing result. Session-owned input ownership was a suspected cause, not independently proven. M41C retains owned buffers and validates logical rollback including nonzero rejected suffixes and repeated rejection. Draft profile: 54.312 ms total, NPU 19.342, KV copies 7.923, H2D 13.668, hidden D2H 4.361, head 8.398, host 0.620 ms. Matched M40 AB control 5.976 versus logical rollback 6.032 tokens/s, exact outputs and proposals. M41D uses D2D copies into owned inputs: isolated draft 53.679 to 48.986 ms; end-to-end 5.926 to 6.204 tokens/s also includes logical rollback, so is not an isolated D2D gain.
+
+M41E defers the last proposal decode until acceptance is known and uses cache-only decode on full acceptance. Matched D2D/rollback control 6.276 versus 6.625 tokens/s; cycle 486.23 to 460.63 ms, draft 173.80 to 148.60 ms, verification 281.44 to 281.26 ms. 25 unnecessary decodes eliminated. Both return 177 exact M31 token IDs, acceptance 68.97%; rollback checks pass and cleanup returns CMM to 18 MiB. The 19-minute benchmark incurred repeated model loads; future tests should reuse resident models where safe. Historical throttle flags do not establish active throttling.
+
+### 9.72 M42 head feasibility
+
+Standalone batched vocabulary projection is suspended: no verified supported generic compiler path reproduces the existing BF16-input S8 head, and no supported extraction of compiled head weights/scales was established. This is not proof of impossibility. Raw combined target/draft BF16 KV payload is 68 KiB/token, or 544 MiB at 8192 tokens, excluding allocation overhead. Existing M29 long-context results remain a negative strict equivalence result.
+
+### 9.73 M44 native runtime
+
+M44A native C++ uses explicit owned AXCL buffers and synchronous execution. All 23 fixed-position vocabulary outputs match Python bitwise. Python 48.654 ms versus native 44.848 ms (22.297 tokens/s). M44B tests four modes with one resident draft load:
+
+| Mode | Mean ms | Tokens/s |
+|---|---:|---:|
+| Control | 44.5825 | 22.4303 |
+| Shared mask/index | 36.5915 | 27.3287 |
+| Direct hidden chaining | 41.2867 | 24.2209 |
+| Combined | 33.2668 | 30.0600 |
+
+All modes match raw control outputs bitwise; combined also matches the Python reference. Original buffers remain allocated; IO handles are destroyed before shared buffer owners. CMM returns to 18 MiB. This is a fixed sequential draft test, not a full speculative rate.
+
+M44C combines native target and draft, mmap embeddings, tensor contract checks, persistent KV, shared mask/index, direct hidden chaining, contiguous commitment, pending-first scheduling, early heads and deferred last draft decode. No AXModels changed. Reported CMM 4892/7040 MiB (2148 MiB headroom), 45 C snapshot. Three regression prompts match archived M31 IDs exactly:
+
+| Prompt | Returned tokens | Decode tokens/s | Total seconds |
+|---|---:|---:|---:|
+| add_numbers | 17 | 8.344 | 9.31 |
+| task_manager | 80 | 8.014 | 31.76 |
+| csv_parser | 80 | 7.442 | 23.09 |
+| Aggregate | 177 | 7.774 | — |
+
+Aggregate rate is 17.3% higher than historical M41E and 2.085x original 7B warm profile, not a matched timing comparison. M44C raw logits/proposals and cleanup were not independently tested in the supplied session. Interactive LRU-cache request returns 256 tokens at 8.024 tokens/s, 39.03 s total; truncated output lacks requested tests and is not a functional pass. No general quality claim follows.
+
+### 9.74 API deployment
+
+The operator-supplied source snapshot is retained under `benchmarks/m44c/` with build and deployment instructions. It implements a resident native worker and Python HTTP server, serialized requests, text chat templates, greedy decoding, bearer authentication for LAN exposure, SSE and non-streaming responses. API model ID is `qwen2.5-coder-7b`. API default output limit is 1024; interactive launcher default remains 256 and always validates at startup. No sampling or tool calling is implemented. HTTP is not encrypted. Keep credentials outside the repository.
+
+An operator API request reports 36 prompt tokens, 512 completion tokens, 67.7975 s decode (7.5519 tokens/s), 74.5757 s total and 7.1876 s first token. Subtraction gives 6.7782 s and 5.311 tokens/s estimated prompt processing, including host overhead. The supplied native source emits only DONE count and decode seconds; the server supports an extended protocol but currently uses its estimated timing fallback. Stop reason is inferred and acceptance counters are unavailable. The target prompt is ingested sequentially; draft uses an initial 128-row prefill followed by sequential ingestion. Speculation is restricted to prefix capacity 512, with conventional fallback. Total request budget is 2047 tokens; boundary behavior and long-context quality are not validated. Direct native prefill timing, reliable stop reasons, acceptance counters and faster prompt processing remain work items.
+
+### 9.75 M45 and 14B roadmap
+
+M45 applies the M31 groupwise RTN INT4 G128 legacy GPTQ representation to the original 24-layer 0.5B checkpoint (hidden 896, vocabulary 151936). Conversion saves 794 tensors and 459383592 bytes; packed round-trip checks pass. This is not calibrated GPTQ or evidence of acceptance equivalence. Planned/launched compilation uses Pulsar2 7.0-patch1, BF16 hidden, S4 weights, S8 head, KV 1023, prefill 128, AX650, parallel 4, check level 0. Build completion is not yet reported. Preserve the existing draft and compare native speed, tensor contracts, target output IDs, acceptance and complete-cycle throughput before switching. Reuse resident models where safe.
+
+Next revisit 14B with the proven native techniques and newer weight representation. Full residency remains unresolved: previous 42-NPU/6-CPU baseline is 1.838 tokens/s and the old extrapolation exceeds device CMM before head. Calculate weight and cache allocation budget before authorizing a costly build; do not assume 7B gains transfer. Preserve minimum 7B capability, target 8–10 tokens/s and practical 8K context without substantial quality loss. Independent executable coding evaluation, boundary correctness, matched timing, sustained memory/thermal/power evidence remain outstanding. LittleBit research remains suspended. Obtain owner approval before material changes or expensive compilation.
 
 ## 10. Reproducibility
 
@@ -2815,7 +2870,9 @@ experiments are excluded from this revision.
     unverified. M34B validates full-model m4 verification for one sequence, but
     complete speculative generation is now demonstrated on three prompts by
     M37–M40. M29 failed strict long-context hidden-state equality. M40 AB
-    reaches 6.031 tokens/s, below the 8 tokens/s minimum. M41 is pending.
+    reaches 6.031 tokens/s historically. M44C reaches 7.774 tokens/s on three
+    reference prompts and 8.024 on one interactive response; sustained 8
+    tokens/s is not established. M45 is in progress.
     Broader output equivalence, matched throughput, context-boundary fallback
     and independent target coding quality remain unverified.
 
@@ -2892,8 +2949,10 @@ agreement against M31 on three coding prompts and 4862 MiB sampled resident
 CMM. The matched M40 baseline is 5.572 tokens/s; the historical M31 and
 original 7B rates are 4.270 and 3.728 tokens/s respectively. These results
 establish a working speculative acceleration strategy, not broad coding
-quality equivalence. The 8–10 tokens/s objective remains unachieved. M41
-prioritizes software-only draft optimization. Independent coding quality,
+quality equivalence. M41E reaches 6.625 tokens/s; M44C reaches 7.774 tokens/s across three
+reference prompts and 8.024 tokens/s on one interactive response. The
+API is operational in a bounded test. Sustained 8–10 tokens/s remains
+unverified. M45 optimizes the draft before revisiting 14B residency. Independent coding quality,
 longer-context equivalence, matched sequential throughput and sustained
 energy remain outstanding. Alternative hardware remains an option if a
 credible execution strategy cannot meet the requirement. Time to a correct
@@ -3469,3 +3528,7 @@ Evidence cutoff: M40 operator-reported results and subsequent M41 planning.
 The document editor has not independently rerun hardware tests or audited
 all raw JSON/log files. Derived budgets are explicitly conditional. No
 repository changes, compilation, commit or push were performed by the editor.
+
+## v0.22 update — M41–M45 native inference and API
+
+**v0.22** — 3 December 2026. Adds M41 optimization, suspended M42 head work, M44 native draft and integrated inference, API deployment and M45 conversion status. Historical cutoffs retained. Source snapshot supplied directly by operator: `benchmarks/m44c/native.cpp`, `run.py`, `server.py`, `reference.json`; new `README.md` documents actual interfaces. Python syntax and reference JSON checked; no new hardware run or native compilation performed by editor. Operator-reported timings are not independently audited. M45 build results pending. No commit or push performed by editor.
