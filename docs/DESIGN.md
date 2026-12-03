@@ -2,12 +2,12 @@
 status: Experimental technical report; not peer reviewed
 subtitle: An experimental LittleBit-2 deployment study for resource-constrained coding language models
 title: Packed Binary Weight Inference on the Axera AX8850 NPU
-version: 0.18
+version: 0.20
 ---
 
 # Packed Binary Weight Inference on the Axera AX8850 NPU
 
-**Version 0.18 · 2 December 2026 · Experimental technical report**
+**Version 0.20 · 3 December 2026 · Experimental technical report**
 
 **Authorship:** To be supplied by the project owner before publication. Experimental development and drafting were assisted by ChatGPT.
 
@@ -36,10 +36,25 @@ transformer layers and the S8 output head on the accelerator at 3.72–3.77
 tokens/s, using 4354 MiB CMM. An 80-token warm profile establishes an
 optimistic runtime-only ceiling of 4.26 tokens/s for the existing compiled
 graphs. The minimum acceptable target is 7B capability and 8 tokens/s,
-preferably 10 or more. Speculative verification is the next bounded
-feasibility investigation; no acceleration from it has yet been demonstrated.
+preferably 10 or more. Four-token speculative verification is now the primary engineering direction.
+On reduced two-layer probes using real 7B weights in RTN-generated GPTQ format,
+M27 demonstrates bitwise agreement with sequential execution on two individual
+layers. M28 validates selective prefix capacities of 4, 128 and 512 and all
+30 variable-prefix/padding cases on layer zero. Four-token execution takes
+approximately 5.80–6.10 ms per layer versus 24.68 ms for four sequential calls.
+Measured incremental CMM is 139–140 MiB for one layer. M31 subsequently establishes full 28-layer residency with RTN-generated
+INT4 weights and sequential throughput of 4.27 tokens/s. M33 demonstrates
+co-residency with a 0.5B draft and 83.71% next-token agreement over 178
+coding-trace positions. M34B establishes bitwise-exact four-position hidden
+states, device K/V and logits for one coding sequence across all 28 layers.
+M34C measures 314.279 ms verification latency excluding heads, including
+172.741 ms NPU execution and 112.266 ms host-to-device transfers. The active
+M35 investigation targets redundant transfers using resident device caches.
+End-to-end speculative acceleration, batched vocabulary projection, 8K
+context equivalence and independent coding quality remain unverified. The
+8–10 tokens/s objective is not an achieved result.
 
-**Keywords:** edge AI, LittleBit-2, binary weights, AX8850, AXCL, Pulsar2, Joint-ITQ, quantization-aware training, coding LLMs.
+**Keywords:** edge AI, LittleBit-2, binary weights, AX8850, AXCL, Pulsar2, Joint-ITQ, quantization-aware training, coding LLMs, speculative decoding, multi-token verification.
 
 ### v0.15 abstract addendum (historical; superseded by v0.16)
 
@@ -119,7 +134,20 @@ fallback.
 - [9.47 Conventional CPU optimization](#947-conventional-cpu-optimization)
 - [9.48 Fully resident 7B deployment](#948-fully-resident-7b-deployment)
 - [9.49 Decode profile and performance ceiling](#949-decode-profile-and-performance-ceiling)
-- [9.50 Active engineering priorities](#950-active-engineering-priorities)
+- [9.50 Historical engineering priorities](#950-active-engineering-priorities-historical-superseded-by-956)
+- [9.51 Bounded negative acceleration results](#951-bounded-negative-acceleration-results)
+- [9.52 M26 prequantized-format probe](#952-m26-prequantized-format-probe)
+- [9.53 M27 four-token verification](#953-m27-four-token-verification)
+- [9.54 M28 selective capacities and variable prefixes](#954-m28-selective-capacities-and-variable-prefixes)
+- [9.55 Speculative runtime design and budget](#955-speculative-runtime-design-and-budget)
+- [9.56 Historical roadmap](#956-active-roadmap-and-acceptance-gates-historical-superseded-by-963)
+- [9.57 M29 long-context verification](#957-m29-long-context-verification)
+- [9.58 M30–M32 target and draft deployment](#958-m30m32-target-and-draft-deployment)
+- [9.59 M33 co-residency and acceptance](#959-m33-co-residency-and-acceptance)
+- [9.60 M34 and M34B correctness](#960-m34-and-m34b-correctness)
+- [9.61 M34C timing](#961-m34c-timing)
+- [9.62 Updated throughput budget](#962-updated-throughput-budget)
+- [9.63 Active roadmap](#963-active-roadmap)
 - [10. Reproducibility](#10-reproducibility)
 - [11. Limitations and future work](#11-limitations-and-future-work)
 - [12. Conclusion](#12-conclusion)
@@ -1962,7 +1990,7 @@ the measured profile; 10 tokens/s requires 100 ms/token. Suspend standalone
 transfer, allocator and runtime migration optimizations as primary speedup
 strategies. They may become enabling work for a different execution design.
 
-### 9.50 Active engineering priorities
+### 9.50 Active engineering priorities (historical; superseded by 9.56)
 
 The owner accepts 8 tokens/s as the minimum usable throughput, preferably
 10 or more, with a target model of at least 7B and preferably 14B or larger.
@@ -1987,6 +2015,419 @@ cache rollback implementation or speedup has yet been validated. Do not
 compile or implement until feasibility is established. If no credible path
 meets the minimum, reconsider accelerator hardware rather than target-model
 capability. LittleBit training and split-layer engineering remain suspended.
+
+### 9.51 Bounded negative acceleration results
+
+The conventional 7B sequential baseline remains the deployment control. The
+following experiments do not establish an alternative meeting the owner’s
+minimum 8 tokens/s requirement.
+
+| Experiment | Measured result | Decision |
+|---|---|---|
+| M24 native C++ two-layer chain, Pulsar2 4.2 | Host-mediated 15.166 ms; direct synchronous 14.806 ms; asynchronous chain 14.775 ms | 2.58% latency reduction; defer standalone runtime migration |
+| M25 equivalent Pulsar2 7.0-patch1 build | Asynchronous two-layer chain 14.810 ms versus 14.775 ms | No meaningful improvement from compiler upgrade alone |
+| Lossless weight compression | Best tested DEFLATE-6 ratio 1.196 including scales; simple byte RLE 0.519 | Insufficient benefit; no demonstrated inline decompression |
+| Causal n-gram draft replay | Best accepted-token coverage 15.25%; approximately 1.18 emitted tokens/cycle | Reject tested n-gram strategy; learned draft remains open |
+
+M24 uses two layers, fixed position zero, real embedding input and unchanged
+KV. Twenty warmups and 200 timed calls per mode were used. All six output
+tensors matched within each build before and after timing. This is not a
+cross-compiler quality test or a complete native runtime. M25 used the same
+hardware and existing driver/firmware, without upgrades. Pulsar2 7.0-patch1
+(commit 29f4c81a) is retained for new experiments alongside 4.2.
+
+The compression experiment samples original BF16 matrices at layers 0, 14
+and 27, synthesizes symmetric INT4 G128 weights and FP16 scales, and tests
+packed bytes and bitplanes. It does not inspect actual compiled S4 weight
+streams. DEFLATE-6 decoding on OMEN is approximately 304–329 MB/s; the
+16.4% storage reduction including scales is not an inference speedup.
+The n-gram experiment is retrospective causal replay on three coding traces,
+not an integrated speculative decoder. Neither result excludes all possible
+compression or drafting methods.
+
+The independent Axera-AX8850-GGUF-Support project motivated native chaining,
+prequantized INT4 and chunk verification experiments. Its small-model
+throughput is not a measured 7B result. The inspected revision was `3d6b719`.
+
+### 9.52 M26 prequantized-format probe
+
+A reduced checkpoint retains actual Qwen2.5-Coder-7B layers 0 and 1, hidden
+3584, intermediate 18944, 28 query heads and four KV heads. Vocabulary is
+truncated to 4096 for this probe only. All fourteen projection matrices use
+symmetric round-to-nearest INT4 G128, FP16 scales and legacy GPTQ-format
+qweight/qzeros/g_idx packing. Packing round-trip passed. This is not a
+calibrated GPTQ checkpoint or a deployable coding model. The probe safetensors
+file is 301,255,024 bytes. No full GPTQ checkpoint was downloaded.
+
+Pulsar2 7.0 `llm_build2`, max_context 2048, prefill_len 128 and
+prefill_step_size 64, BF16 hidden, S4 weights and S8 head, produced two
+137,557,811-byte layer graphs. Decode and two m64 prefill groups were exposed;
+the continuation group has a fixed 64-token prefix capacity.
+
+| Two-layer execution mode | M26 mean (ms) |
+|---|---:|
+| Synchronous host-mediated | 12.662 |
+| Synchronous device chain | 12.304 |
+| Async with per-layer wait | 12.607 |
+| Async chained | 12.387 |
+
+Within-build output checks passed. Best latency is 16.9% lower than the
+M25 best (14.810 ms), or 20.4% higher throughput. Quantization, builder and
+shape configuration changed together; causation cannot be isolated. A
+sequential 28-layer extrapolation plus the old 26.38 ms head is approximately
+198.6 ms/token (5.03 tokens/s), excluding other overhead. No full-model
+quality or residency conclusion follows.
+
+### 9.53 M27 four-token verification
+
+The same probe was built using `llm_build2 --max_context 2048 --prefill_len 8
+--prefill_step_size 4`, retaining S4/BF16/S8 settings. Three shape groups
+provide m1 decode, initial m4 and m4 with a fixed four-token prefix. Each
+verification call returns all four hidden rows and four new K/V rows.
+Separate exact-size IO buffers are allocated per group.
+
+The Pi benchmark compares eight sequential positions with two four-token
+calls using real BF16 embedding rows. On each of layers 0 and 1 independently,
+all hidden and K/V elements agree bitwise (36,864 elements per layer across
+eight rows), with no unwritten or invalid outputs. Reference-prefix replay
+also agrees, while replacing valid prefix K/V with zeros changes hidden
+outputs substantially. The layers were not chained in this test.
+
+| Layer | Warm m1 (ms) | Warm m4 initial (ms) | Warm m4 prefix (ms) | Four-m1 / m4 prefix |
+|---|---:|---:|---:|---:|
+| 0 | 6.156006 | 5.795512 | 5.785365 | 4.256261 |
+| 1 | 6.149395 | 5.796629 | 5.786303 | 4.251001 |
+
+Timing is execute-call only, after ten warmups and 100 timed calls. This
+establishes working m4 outputs for this geometry and compiler configuration,
+not a universal result for all architectures or compiler paths. CMM returned
+to 18 MiB after each run.
+
+### 9.54 M28 selective capacities and variable prefixes
+
+The older `llm_build` interface in 7.0-patch1 accepts repeated
+`--last_kv_cache_len` arguments. M28A used the same reduced checkpoint,
+`--kv_cache_len 2047 --prefill_len 4 --last_kv_cache_len 4
+--last_kv_cache_len 128 --last_kv_cache_len 512`, BF16/S4/S8, AX650,
+parallel 2 and check level 0. Compilation and compiler check completed.
+Inspection confirms exactly five groups, without intermediate capacities.
+
+| Group | New rows | Prefix capacity | Mask width |
+|---|---:|---:|---:|
+| 0 | 1 | 2047 | 2048 |
+| 1 | 4 | Dummy | 4 |
+| 2 | 4 | 4 | 8 |
+| 3 | 4 | 128 | 132 |
+| 4 | 4 | 512 | 516 |
+
+Verification hidden tensors are [1,4,3584], new K/V [1,4,512], indices
+[1,4] uint32 and mask [1,4,capacity+4] BF16. The prefix tensors are
+[1,capacity,512] BF16. Actual RoPE indices are logical token positions,
+not bucket offsets. The mask exposes only valid cached positions and causal
+new-token positions at columns capacity through capacity+3. Unused cached
+positions and future new-token positions are masked with BF16 -65536.
+
+M28B generates a 516-position sequential reference on layer zero, using
+real embedding rows in a deterministic synthetic sequence. For each of 15
+prefix/capacity combinations, unused cache positions are tested with zero
+and finite nonzero padding. Outputs are poisoned before execution. Hidden,
+K and V outputs must match the sequential reference bitwise, and padding
+must not change any output. All 30 cases passed. Full-capacity cases have
+no unused padding and therefore are duplicate padding controls.
+
+| Capacity | Tested logical prefixes | Mean execute (approx. ms) | Four sequential / batch |
+|---:|---|---:|---:|
+| 4 | 0, 1, 2, 3, 4 | 5.798 | 4.26x |
+| 128 | 4, 32, 80, 127, 128 | 5.872 | 4.20x |
+| 512 | 4, 128, 256, 511, 512 | 6.098 | 4.05x |
+
+Sequential mean execute is 6.170233 ms. Each verification timing uses ten
+warmups and 50 calls. The increase from capacity 4 to 512 is approximately
+5.2%. No full-model or transfer-inclusive throughput was measured.
+
+| Memory observation | CMM MiB |
+|---|---:|
+| Idle | 18 |
+| Loaded layer and decode buffers | 157 |
+| Group 2 active | 157 |
+| Group 3 active | 157 |
+| Group 4 active | 158 |
+| After cleanup | 18 |
+
+The compiler-reported requirement is 673,237,144 bytes (642.05 MiB), not
+measured resident memory. Actual incremental sampled CMM is 139–140 MiB.
+The layer file is approximately 134 MiB versus 132 MiB for M27. These
+observations support shared resident weights across groups but do not prove
+all internal allocation lifetimes or simultaneous full-model residency.
+Groups were allocated individually alongside decode buffers. Temperature
+snapshots reached 48 C; no sustained power or peak-memory trace was taken.
+The AXCL log permission warning was nonfatal.
+
+### 9.55 Speculative runtime design and budget
+
+The proposed runtime retains a conventional quantized target of at least
+7B parameters. A smaller learned draft proposes tokens only; it never
+replaces target verification. Existing 0.5B and 7B tokenizer files were
+reported byte-identical, but padded vocabulary sizes differ (151936 versus
+152064); special IDs and valid token ranges must be enforced. Draft and
+target caches are independent.
+
+For greedy decoding, maintain a committed prefix and a pending target token.
+A four-row target call can consume the pending token plus three draft tokens;
+compare each proposed token against the preceding target logit row. Commit
+only the consumed pending token and matching draft prefix, discard rejected
+KV rows, and emit the target correction or bonus token as appropriate.
+The newly emitted correction/bonus remains pending until consumed. This
+alignment must be verified against ordinary greedy generation, including EOS,
+context boundaries, reset and rejection at every position. Stochastic
+sampling would require a separate exact speculative acceptance algorithm.
+
+The batched head must return per-row full-vocabulary logits or demonstrably
+equivalent greedy argmax results. Do not truncate vocabulary to improve
+speed. Use device-resident KV and hidden chaining where beneficial, and
+measure cache commitment, mask preparation, transfers and draft execution.
+The current m4 proof uses isolated layers, not a transactional cache runtime.
+
+At capacity 512, 28 x 6.098 ms = 170.744 ms projected transformer execution
+per cycle. Assuming (not measuring) 35 ms batched head and 40 ms draft plus
+runtime overhead yields 245.744 ms/cycle. For mean emitted tokens A, speed
+is 1000A/245.744; 8 tokens/s requires A >= 1.966 and 10 requires A >= 2.458.
+These are conditional budgets, not measured generation rates. A sequential
+head called four times may materially reduce the benefit.
+
+Indicative CMM budget: 28 x 140 + 567 + 18 = 4505 MiB, leaving 2535 MiB of
+7040 MiB. The 567 MiB term is the approximate existing S8 head file size,
+not a measured batched-head allocation. Additional context buffers, draft,
+workspace, fragmentation and transient peaks must be measured. BF16 KV
+payload for 28 layers at 8192 positions is 448 MiB (two tensors, 512
+values/position, two bytes/value); do not double count caches already included
+in measured layer allocations. This budget does not establish residency.
+
+### 9.56 Active roadmap and acceptance gates (historical; superseded by 9.63)
+
+LittleBit V1 training and split-layer engineering remain suspended. The
+primary development direction is exact greedy speculative verification of a
+conventional target of at least 7B, preferably 14B or larger, without
+substantial coding-quality degradation. Minimum usable throughput is 8
+emitted tokens/s, preferably 10 or more. Context 4096–8192 is a proposed
+engineering goal, not an already demonstrated capability.
+
+1. M29 (planned, not validated): reduced-probe build with decode cache 8191,
+   m4 prefill and selected prefix capacities 128, 512, 1024, 2048, 4096 and
+   8188. Inspect actual geometry; test logical prefixes, nonzero masked
+   padding, boundary positions, timing and resident memory. No full model
+   build is authorized by this result alone.
+2. Establish a full-vocabulary m4 head and compare every row against the
+   sequential head. Measure actual latency and memory. A reduced-vocabulary
+   probe cannot establish full-head performance.
+3. Measure learned draft acceptance and complete draft cost on independent
+   coding prompts; do not infer acceptance from isolated verification speed.
+4. Validate target quantization quality versus the existing conventional 7B
+   and BF16 references. Select a production checkpoint only after quality
+   evidence; RTN packing is not calibrated GPTQ.
+5. Integrate and validate multi-layer target execution, transactional cache
+   commitment and greedy token equivalence. Measure simultaneous residency,
+   cleanup and peak memory before sustained deployment.
+6. Measure end-to-end emitted tokens/s, time to first token, time to correct
+   coding solution, context scaling, energy and thermal stability. Require
+   at least 8 tokens/s without substantial quality degradation. If no credible
+   path meets the requirement, reconsider hardware rather than target size.
+
+Preserve original compiler logs, probe generation source, benchmark sources
+and raw results on OMEN and Pi. Synchronize only selected evidence; avoid
+committing model weights, compiled graphs, binaries or unrelated working-tree
+changes. No firmware changes or additional checkpoint downloads are required
+for the immediate reduced-probe tests.
+
+### 9.57 M29 long-context verification
+
+A reduced two-layer RTN-format checkpoint was compiled with decode capacity
+8191, four-position prefill and prefix capacities 128, 512, 1024, 2048,
+4096 and 8188. Layer zero was tested against sequential execution over 8192
+positions. All 38 K/V and padding-invariance checks passed; 32 hidden-state
+comparisons differed and six passed exactly. Relative L2 differences were
+approximately 0.00349–0.00735, cosine 0.999973–0.999994, maximum absolute
+error 0.03125. The strict bitwise gate failed. This does not establish a
+functional quality loss, but does not authorize an 8K production build.
+
+| Prefix capacity | Approximate m4 layer execution (ms) |
+|---:|---:|
+| 128 | 5.87 |
+| 512 | 6.10 |
+| 1024 | 6.90 |
+| 2048 | 8.52 |
+| 4096 | 12.57 |
+| 8188 | 19.79 |
+
+Sequential mean was 8.808 ms/layer over the long reference. Live CMM was
+181–197 MiB, returning to 18 MiB. Longer context increases verification
+cost substantially. Long-context work is deferred until short-context
+speculation is validated and its speed measured. Evidence:
+`benchmarks/m29/verify_long_prefix.cpp`, `experiments/m29/build.log`.
+
+### 9.58 M30–M32 target and draft deployment
+
+M30 used the existing BF16 0.5B checkpoint on OMEN to teacher-force an
+80-token coding trace from the original compiled 7B target. Top-1 agreement
+was 81.25%; simulated k=1,2,3 emitted tokens/cycle were 1.756, 2.469, 2.926.
+This was a single trace, not measured speculative execution.
+
+M31 converted all 28 layers of Qwen2.5-Coder-7B-Instruct to groupwise
+RTN INT4 (group 128, symmetric, legacy GPTQ packing). This is not calibrated
+GPTQ. Full vocabulary 152064, hidden 3584, KV width 512, BF16 hidden states,
+S8 head, decode capacity 2047, m4 prefix groups 4/128/512. Pulsar2
+7.0-patch1 compiled the model with the following historical command:
+
+```bash
+pulsar2 llm_build --input_path checkpoints/m31_qwen7b_rtn_int4 \
+  --output_path compiled/m31_qwen7b_m4_ctx2048 \
+  --hidden_state_type bf16 --weight_type s4 --post_weight_type s8 \
+  --kv_cache_len 2047 --prefill_len 4 \
+  --last_kv_cache_len 4 --last_kv_cache_len 128 --last_kv_cache_len 512 \
+  --chip AX650 --parallel 2 --check_level 0
+```
+
+This records the actual historical build, not a recommendation to change
+established parallelism. Compilation took about 176 minutes after preparation;
+29 AXModels totalled 4,520,400,507 bytes and passed transfer SHA256 checks.
+Layer-zero M28-style verification passed all 30 cases. The full model loaded
+in 90.7 s, occupied 4481 MiB CMM, and returned to 18 MiB after cleanup.
+The 39-token add_numbers prompt generated 17 correct completion tokens at
+4.270 tokens/s (234.179 ms/token). Prompt ingestion used sequential decode
+including unnecessary per-token head calls (TTFT 9.459 s), not optimized
+prefill. The original embedding file was reused; exact equivalence to the
+RTN checkpoint's FP16-converted embedding has not been independently checked.
+HumanEval quality evaluation on OMEN was blocked by missing GPTQ loading
+support; no quality equivalence claim is made.
+
+M32 reused the existing compiled Qwen2.5-Coder-0.5B-Instruct model (24 layers,
+hidden 896, KV width 128, decode capacity 1023, vocabulary 151936) with a
+separate persistent-KV runtime. The same 39-token prompt took 0.498 s to
+first token; 64 generated tokens averaged 52.913 ms/token (18.899 tokens/s).
+The draft produced correct simple code followed by unwanted explanation.
+CMM was 399 MiB resident, 18 MiB after cleanup. The draft is a proposal
+mechanism only, not a replacement for the minimum 7B target.
+
+### 9.59 M33 co-residency and acceptance
+
+Both models ran in one process with independent caches. Resident CMM was
+4862 MiB (2178 MiB headroom), cleanup 18 MiB. Three coding traces supplied
+178 prediction comparisons, 149 matching (83.71%). Mean target decode
+235.245 ms, draft decode 54.862 ms, vocabulary head 27.774 ms. Teacher-forced
+acceptance replay is not a live speculative loop.
+
+| Draft proposals k | Accepted proposal fraction | Mean emitted tokens/cycle |
+|---:|---:|---:|
+| 1 | 83.67% | 1.806 |
+| 2 | 74.83% | 2.458 |
+| 3 | 71.35% | 3.052 |
+
+Initial throughput estimates omitted the full 28-layer cost and undercounted
+head calls. Those estimates were rejected and corrected in the saved M33
+report. Draft resynchronization, cache commitment and orchestration costs
+remain unmeasured. Acceptance on these three traces is not a population
+estimate for arbitrary coding workloads.
+
+### 9.60 M34 and M34B correctness
+
+M34 initially produced NaNs on synthetic token streams and finite but
+incorrect outputs on the real coding prompt. The source review identified
+host-array snapshots in place of authoritative device-resident K/V, group-0
+IO reuse for group-4 execution, host-only immutability checks, and an
+incorrect same-position proposal comparison. These invalidated the original
+comparison. M34B used dedicated exact-sized group-specific IO, actual device
+cache reads and corrected comparison shapes and token alignment.
+
+For the 39-token add_numbers prompt and candidate IDs
+`[73594, 12669, 198, 750]`, M34B passed layer zero, then all 28 layers and
+four positions: hidden states, K/V and vocabulary logits matched exactly;
+committed device cache remained unchanged; all outputs were finite.
+Resident CMM was 4511 MiB (30 MiB above M31), cleanup 18 MiB. Sequential
+latency was approximately 232.7 ms/candidate; head latency 27.9 ms/call.
+The reported early rejection at index zero required one head call rather
+than four for that test. This is not an aggregate acceptance measurement.
+The original synthetic NaN behavior was not independently isolated.
+
+This is full-model verification correctness for one tested sequence, not
+proof of arbitrary-prefix equivalence or a complete speculative generation
+algorithm. In particular, it does not establish BF16 coding-quality parity.
+
+### 9.61 M34C timing
+
+M34C preserved the validated M34B path, using one load, three warm-ups and
+ten measured cycles as requested. The operator reported correctness before
+and after timing. Dedicated group-4 execution used fresh exact-sized cache
+and input buffers. Loading, correctness checks and vocabulary heads were
+excluded from full verification timing.
+
+| Metric | Mean ms | Median ms | P95 ms |
+|---|---:|---:|---:|
+| Full verification excluding heads | 314.279 | 314.352 | 314.966 |
+| Cache management | 12.429 | 12.446 | 12.627 |
+| Host-to-device | 112.266 | 112.354 | 112.436 |
+| NPU execution | 172.741 | 172.747 | 172.900 |
+| Device-to-host | 16.615 | 16.560 | 16.980 |
+| Vocabulary head | 27.725 | 27.776 | 27.897 |
+
+Phase means sum to 314.051 ms; residual 0.228 ms is unassigned overhead.
+NPU execution accounts for 55.0%, host-to-device 35.7%, and total
+non-execution time 45.0%. CMM was 4511 MiB resident and 18 MiB after cleanup.
+The principal measured software optimization opportunity is redundant cache
+transfer. Not all non-execution time is necessarily removable.
+
+### 9.62 Updated throughput budget
+
+For k=3 proposals, use M33 draft cost 3 × 54.862 = 164.586 ms and mean
+3.052 emitted tokens/cycle. The pending authoritative token plus three draft
+proposals consume four target positions. With the M34C measurements, the
+illustrative cycle cost is
+
+`164.586 + 172.741 + verification_overhead + head_calls * 27.725` ms.
+
+| Scenario | Cycle ms | Projected tokens/s |
+|---|---:|---:|
+| Measured verification, four heads | 589.765 | 5.18 |
+| Measured verification, estimated 3.052 heads | 563.482 | 5.42 |
+| Zero verification overhead, estimated 3.052 heads | 421.944 | 7.23 |
+| 15 ms verification overhead, hypothetical one-head-equivalent batch | 380.052 | 8.03 |
+| Zero verification overhead, zero head cost | 337.327 | 9.05 |
+
+The early-head count is an illustrative approximation, not a measured
+aggregate head count; actual acceptance and EOS alignment must be replayed.
+All scenarios exclude additional draft catch-up, cache commit/discard and
+loop overhead. A batched head taking one sequential-head latency is an
+unverified assumption, not a benchmark. The 8 tokens/s budget is 381.5 ms;
+10 tokens/s allows 305.2 ms. With the measured serial draft and NPU costs
+alone, 10 tokens/s is infeasible at this acceptance rate. Reaching 8 may
+require both transfer optimization and head acceleration or other changes.
+No end-to-end speculative throughput has been measured.
+
+### 9.63 Active roadmap
+
+1. M35 (pending): persistent exact-sized group-4 IO and device-to-device
+   prefix K/V copying, avoiding redundant host transfers. Initially retain
+   hidden-state transfer path to isolate the KV change. Match M34C prompt,
+   candidates and timing protocol; require exact hidden/K/V/logit equality
+   and device-cache immutability before and after timing. Record phase
+   timings, residency and cleanup. No new compilation required.
+2. Reassess the measured cycle budget before further engineering. If useful,
+   validate hidden chaining and head optimization separately. A batched
+   full-vocabulary head requires a justified, separately approved build.
+3. Implement a complete greedy speculative loop only when the budget is
+   credible. Validate preceding-logit alignment, pending token, rejection,
+   EOS, draft catch-up, transactional cache commitment and context limits.
+   Compare emitted IDs with ordinary M31 generation on independent prompts.
+4. Evaluate independent executable coding tasks against the original 7B
+   and BF16 references. Preserve raw and normalized scoring separately.
+5. Revisit at least 8K practical context, sustained thermals, power, energy
+   and time to correct solution. Minimum target 7B, preferably 14B or larger;
+   minimum 8 tokens/s, preferred 10 or more, without substantial quality loss.
+   Reconsider hardware if these requirements cannot be met.
+
+LittleBit V1 research remains suspended. Do not silently change material
+build parameters, model selection, quantization or context. Reuse existing
+artifacts and obtain owner approval before expensive compilation. Preserve
+raw evidence and use scoped changes; do not commit or push unrelated files.
 
 ## 10. Reproducibility
 
@@ -2163,9 +2604,12 @@ experiments are excluded from this revision.
    from measured 42-layer CMM and exact layer file sizes. They exclude the
    accelerator output head and are not a measured full-residency result.
 10. Conventional 7B compilation and fully resident deployment are complete.
-    Independent coding quality, longer contexts, sustained energy and
-    speculative verification remain unverified. The existing sequential
-    graphs cannot meet the minimum throughput through runtime-only changes.
+    Independent coding quality, longer contexts and sustained energy remain
+    unverified. M34B validates full-model m4 verification for one sequence, but
+    complete speculative generation remains unverified. M29 failed strict
+    long-context hidden-state equality. M34C exposes transfer overhead; M35
+    is pending. The existing sequential graphs cannot meet the minimum
+    throughput through routine runtime-only changes.
 
 ### Suspended LittleBit research opportunities
 
@@ -2221,9 +2665,21 @@ not translated into equivalent deployment-resource savings.
 Further LittleBit V1 training and split-layer engineering remain suspended.
 The fully resident conventional 7B model is a working baseline at 3.728
 tokens/s in the warm profile, but its approximately 4.26 tokens/s runtime-only
-ceiling falls short of the owner's minimum 8 tokens/s. The next investigation
-is speculative verification feasibility, not further target-model downsizing
-or routine runtime tuning. Alternative hardware remains an option if a
+ceiling falls short of the owner's minimum 8 tokens/s. M24–M26 show that native chaining, compiler upgrade alone and the faster
+prequantized-format sequential probe are insufficient to meet the target.
+M27–M28 establish four-token verification with bitwise agreement on tested
+individual layers and variable-prefix masking through capacity 512. The
+measured 139–140 MiB incremental single-layer CMM supports further study.
+The active direction is speculative decoding, not further target-model
+downsizing. M31 establishes a fully resident RTN INT4 target at 4.27 tokens/s;
+M32 establishes a fast 0.5B draft; M33 demonstrates co-residency and promising
+coding-trace agreement. M34B establishes full-model bitwise verification
+for one sequence, and M34C identifies substantial redundant transfer cost.
+M35 targets this cost without recompilation. The 8–10 tokens/s objective
+remains unachieved; 8 is conditional on further optimization and 10 exceeds
+the current serial draft-plus-verification budget. Independent coding
+quality, longer-context equivalence, complete speculative generation and
+energy remain unverified. Alternative hardware remains an option if a
 credible execution strategy cannot meet the requirement. Time to a correct
 coding solution, practical context, stable memory, thermal behavior and
 measured energy remain the governing objectives.
@@ -2715,3 +3171,59 @@ feasibility investigation. Historical research and licensing restrictions
 remain in force. No new hardware experiments or independent raw-data audit
 were performed for this revision. The final M23 functional evaluation remains
 unresolved in the supplied evidence; no functional equivalence is claimed.
+
+## v0.19 update — M24–M28 speculative verification
+
+**v0.19** — dated 3 December 2026. Consolidates bounded negative native-runtime,
+compiler-only, lossless-compression and n-gram results; documents the M26
+RTN-generated GPTQ-format probe, M27 individual-layer m4 equivalence, M28
+selective prefix groups and 30 passing variable-prefix/padding cases.
+Distinguishes sampled CMM from compiler-reported requirements and measured
+layer execution from projected complete-cycle throughput. M29 is planned.
+Historical results, licensing and authorship restrictions remain in force.
+
+| Workspace path | Evidence |
+|---|---|
+| `CONVENTIONAL_7B_NGRAM_SPECULATIVE_REPORT.md` | Draft replay |
+| `test_weight_compression.py`, `weight_compression_results.json` | Synthetic INT4 lossless compression |
+| `benchmarks/m24/chain_benchmark.cpp` | Native chain benchmark (Pi) |
+| `benchmarks/m24/chain_benchmark.log`, `chain_benchmark_v7.log`, `chain_benchmark_m26.log` | M24–M26 timing (Pi, same directory) |
+| `experiments/m26/make_probe.py`, `experiments/m26/build.log` | Probe construction and compilation (OMEN) |
+| `experiments/m27/build.log`, `experiments/m28/build.log` | Verification compilation (OMEN) |
+| `benchmarks/m27/verify_m4.cpp`, `verify_m4.log`, `verify_m4_layer1.log` | M27 source and results (Pi, same directory) |
+| `benchmarks/m28/verify_prefix.cpp`, `verify_prefix.log` | M28B source and results (Pi, same directory) |
+
+Additional upstream reference: [Axera-AX8850-GGUF-Support](https://github.com/woolcoxm/Axera-AX8850-GGUF-Support), inspected revision `3d6b719`, and its linked llama.cpp fork. These are engineering references, not independently reproduced small-model performance claims.
+
+Evidence cutoff: M28B operator terminal output on 3 December 2026. The editor
+has not rerun hardware experiments or independently audited all raw files.
+No commit or push was performed. M29 results were not supplied.
+
+
+## v0.20 update — M29–M34C full-model speculative verification
+
+**v0.20** — dated 3 December 2026. Records the negative strict 8K test,
+learned draft replay, full RTN target build and smoke test, draft deployment,
+co-residency, corrected M34 benchmark, exact full-model verification and
+measured timing breakdown. M35 is pending. Historical v0.19 cutoff statements
+are retained as historical records. Evidence is operator-reported, with
+selected source and terminal transcripts reviewed; raw M34B/C JSON files
+have not been independently audited. No hardware experiments, commit or
+push were performed by the document editor.
+
+| Workspace path | Evidence |
+|---|---|
+| `experiments/m30/draft_acceptance.py`, `draft_acceptance.json` | OMEN draft replay (same directory) |
+| `experiments/m31/make_full_checkpoint.py`, `build.log` | OMEN RTN conversion and build (same directory) |
+| `M31_QUALITY_REPORT.md` | Blocked quality evaluation |
+| `runtime/qwen7b_m31_persistent_kv.py` | Pi target runtime |
+| `runtime/qwen05b_m32_persistent_kv.py` | Pi draft runtime |
+| `benchmarks/m31/verify_prefix_layer0.log`, `first_generation.log` | Target validation (same directory) |
+| `benchmarks/m32/draft_generation.log` | Draft validation |
+| `benchmarks/m33/M33_REPORT.md`, `m33_results.json` | Co-residency and corrected projections (same directory) |
+| `benchmarks/m34/m34_full_verification.py`, `M34_CODING_FAILURE_REPORT.md` | Invalid initial benchmark and failure record (same directory) |
+| `benchmarks/m34/M34B_REPORT.md`, `m34b_full_results.json`, `m34b_full_cleanup.json` | Corrected verification (same directory) |
+| `benchmarks/m34/M34C_REPORT.md`, `m34c_timing_results.json`, `m34c_timing_cleanup.json` | Timing and cleanup (same directory) |
+
+Evidence cutoff: M34C operator timing report, 3 December 2026. M35 results
+were not supplied at this cutoff.
