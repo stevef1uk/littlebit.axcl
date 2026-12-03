@@ -2,12 +2,12 @@
 status: Experimental technical report; not peer reviewed
 subtitle: An experimental LittleBit-2 deployment study for resource-constrained coding language models
 title: Packed Binary Weight Inference on the Axera AX8850 NPU
-version: 0.22
+version: 0.23
 ---
 
 # Packed Binary Weight Inference on the Axera AX8850 NPU
 
-**Version 0.22 · 3 December 2026 · Experimental technical report**
+**Version 0.23 · 3 December 2026 · Experimental technical report**
 
 **Authorship:** To be supplied by the project owner before publication. Experimental development and drafting were assisted by ChatGPT.
 
@@ -63,8 +63,7 @@ tokens/s over 177 exact reference token IDs on three coding prompts. An
 interactive 256-token response reaches 8.024 tokens/s; a 512-token API
 request reaches 7.552 tokens/s. These are bounded demonstrations, not
 sustained 8 tokens/s across contexts. Independent coding quality, 8K
-equivalence, full 14B residency and energy remain unverified. M45 draft
-RTN conversion has passed packing checks; compilation is pending results.
+equivalence, full 14B residency and energy remain unverified. M45 draft RTN compilation and reference validation are complete, but no material matched throughput improvement is established. M48 demonstrates structured OpenAI-compatible function calling and a complete client-executed live weather tool round trip, with 9.525 and 8.006 tokens/s generation in the respective stages. Prompt processing dominates these short agent requests. General agent reliability remains unverified.
 
 **Keywords:** edge AI, LittleBit-2, binary weights, AX8850, AXCL, Pulsar2, Joint-ITQ, quantization-aware training, coding LLMs, speculative decoding, multi-token verification.
 
@@ -171,7 +170,11 @@ fallback.
 - [9.72 M42 head feasibility](#972-m42-head-feasibility)
 - [9.73 M44 native runtime](#973-m44-native-runtime)
 - [9.74 API deployment](#974-api-deployment)
-- [9.75 M45 and 14B roadmap](#975-m45-and-14b-roadmap)
+- [9.75 M45 and 14B roadmap (historical)](#975-m45-and-14b-roadmap-historical)
+- [9.76 M45 deployment results](#976-m45-deployment-results)
+- [9.77 M46–M47 context and larger-model feasibility](#977-m46m47-context-and-larger-model-feasibility)
+- [9.78 M48 tool calling](#978-m48-tool-calling)
+- [9.79 Current engineering priorities](#979-current-engineering-priorities)
 - [10. Reproducibility](#10-reproducibility)
 - [11. Limitations and future work](#11-limitations-and-future-work)
 - [12. Conclusion](#12-conclusion)
@@ -2681,15 +2684,60 @@ Aggregate rate is 17.3% higher than historical M41E and 2.085x original 7B warm 
 
 ### 9.74 API deployment
 
-The operator-supplied source snapshot is retained under `benchmarks/m44c/` with build and deployment instructions. It implements a resident native worker and Python HTTP server, serialized requests, text chat templates, greedy decoding, bearer authentication for LAN exposure, SSE and non-streaming responses. API model ID is `qwen2.5-coder-7b`. API default output limit is 1024; interactive launcher default remains 256 and always validates at startup. No sampling or tool calling is implemented. HTTP is not encrypted. Keep credentials outside the repository.
+The operator-supplied source snapshot is retained under `benchmarks/m44c/` with build and deployment instructions. It implements a resident native worker and Python HTTP server, serialized requests, text chat templates, greedy decoding, bearer authentication for LAN exposure, SSE and non-streaming responses. API model ID is `qwen2.5-coder-7b`. API default output limit is 1024; interactive launcher default remains 256 and always validates at startup. At the v0.22 cutoff no sampling or tool calling was implemented; M48 supersedes the tool-calling limitation. HTTP is not encrypted. Keep credentials outside the repository.
 
 An operator API request reports 36 prompt tokens, 512 completion tokens, 67.7975 s decode (7.5519 tokens/s), 74.5757 s total and 7.1876 s first token. Subtraction gives 6.7782 s and 5.311 tokens/s estimated prompt processing, including host overhead. The supplied native source emits only DONE count and decode seconds; the server supports an extended protocol but currently uses its estimated timing fallback. Stop reason is inferred and acceptance counters are unavailable. The target prompt is ingested sequentially; draft uses an initial 128-row prefill followed by sequential ingestion. Speculation is restricted to prefix capacity 512, with conventional fallback. Total request budget is 2047 tokens; boundary behavior and long-context quality are not validated. Direct native prefill timing, reliable stop reasons, acceptance counters and faster prompt processing remain work items.
 
-### 9.75 M45 and 14B roadmap
+### 9.75 M45 and 14B roadmap (historical)
 
 M45 applies the M31 groupwise RTN INT4 G128 legacy GPTQ representation to the original 24-layer 0.5B checkpoint (hidden 896, vocabulary 151936). Conversion saves 794 tensors and 459383592 bytes; packed round-trip checks pass. This is not calibrated GPTQ or evidence of acceptance equivalence. Planned/launched compilation uses Pulsar2 7.0-patch1, BF16 hidden, S4 weights, S8 head, KV 1023, prefill 128, AX650, parallel 4, check level 0. Build completion is not yet reported. Preserve the existing draft and compare native speed, tensor contracts, target output IDs, acceptance and complete-cycle throughput before switching. Reuse resident models where safe.
 
 Next revisit 14B with the proven native techniques and newer weight representation. Full residency remains unresolved: previous 42-NPU/6-CPU baseline is 1.838 tokens/s and the old extrapolation exceeds device CMM before head. Calculate weight and cache allocation budget before authorizing a costly build; do not assume 7B gains transfer. Preserve minimum 7B capability, target 8–10 tokens/s and practical 8K context without substantial quality loss. Independent executable coding evaluation, boundary correctness, matched timing, sustained memory/thermal/power evidence remain outstanding. LittleBit research remains suspended. Obtain owner approval before material changes or expensive compilation.
+
+### 9.76 M45 deployment results
+
+The 0.5B RTN INT4 G128 draft build completed in 8 min 24.832 s using the configuration in section 9.75. All 25 AXModels were transferred and checksum-verified by the operator. The new directory is `models/m45_qwen05b_s4_ctx1024`; existing draft embeddings and tokenizer are reused. Compiled size is approximately 347 MiB versus 343 MiB for the original draft. This is not a storage reduction.
+
+The native worker now reports measured combined target/draft prefill time, decode time, accepted/proposed counters and stop reason. Both launchers accept `--draft-model`; the API default remains the original draft unless explicitly selected. The M45 reference validation returned all 177 archived M31 token IDs, at 7.752 tokens/s versus historical M44C 7.774. Cleanup returned to 18 MiB CMM. This does not demonstrate a material draft optimization benefit or broad quality equivalence.
+
+| API run | Prompt tokens | Completion tokens | Decode tokens/s | Stop |
+|---|---:|---:|---:|---|
+| Original draft, long request 1 | 39 | 1024 | 5.947 | Limit |
+| Original draft, long request 2 | 39 | 1024 | 5.952 | Limit |
+| M45 draft, long request | 39 | 1007 | 6.073 | EOS |
+
+M45 long request: native prefill 7.28464 s (5.354 tokens/s), decode 165.824 s, total 173.110 s, TTFT 7.683 s; 343/393 proposals accepted (87.28%). The returned binary-search implementation and seven tests appeared complete on inspection but were not executed. The approximately 2% throughput difference is not a matched comparison because output lengths differ. Speculation remains limited to prefix 512; subsequent conventional decoding depresses long-request average throughput. No separate phase timing or matched draft-only speed measurement establishes the cause or size of any M45 gain.
+
+### 9.77 M46–M47 context and larger-model feasibility
+
+M46 is a proposed extension of speculative context, not a completed build. The M29 strict long-context hidden-state mismatch and increasing verification latency remain unresolved. The 8K objective is not met. No new long-context compilation is authorized at this cutoff.
+
+For Qwen2.5-Coder-14B, 48 layers with eight KV heads of dimension 128 require 192 KiB/token of raw BF16 K/V, or 1536 MiB at 8192 tokens. This excludes graph workspaces and allocation overhead. Previous 42-layer CMM and file-size extrapolation do not establish full residency; no verified sub-4-bit or quantized-KV compiler route has been identified. Do not equate AXModel file size with resident weight bytes.
+
+M47 investigates Qwen3.5-9B as an alternative, not a proven replacement for 14B. Its inspected configuration has 32 layers (24 linear-attention and eight full-attention), hidden 4096, intermediate 12288, four full-attention KV heads of dimension 256, vocabulary 248320 and untied embeddings. Raw full-attention BF16 KV is 32 KiB/token (256 MiB at 8K); FP32 recurrent state is approximately 48 MiB plus convolution state. Compiler layout, actual allocation, coding quality and speed are unverified. Hybrid attention may reduce context memory but does not guarantee faster decoding. Upstream small-model m32 verification reports do not establish m4 support or useful 9B speculation.
+
+Candidate `wizardeur/Qwen3.5-9B-GPTQ-marlin` advertises legacy GPTQ, INT4 G128, symmetric, no activation ordering, int32 packing. The index includes quantized major linear-attention projections and full-attention/MLP projections, with separate extra weights. Packing convention and compiler compatibility remain to be verified. The three remote weight files total approximately 10.37 GiB; the operator reported only 37 GiB free on OMEN. HTTP-range tensor-header inventory completed without downloading weight payloads (`experiments/m47/m47_tensor_inventory.json`); the complete inventory has not been supplied for review. No full model download or compilation is recorded. Do not assume vision/MTP removal is compiler-compatible.
+
+### 9.78 M48 tool calling
+
+M48 extends the Python API layer, not the native inference engine or compiled graphs. The original deployed server rejected tools and accepted only text roles. The patch adds `tool_protocol.py` and updates `server.py` to translate OpenAI-style tool definitions and histories into model prompts, parse generated calls, validate basic arguments and return structured `tool_calls` with unique IDs and `finish_reason: tool_calls`. Tool execution remains client-side. Existing authentication, serialized resident-worker access, context limits, model selection and timing metrics are retained. The initial implementation supports one generated call per response, basic rather than full JSON Schema validation, and buffered tool-enabled SSE; broad SDK/agent compatibility is untested.
+
+| Experiment | Prompt tokens | Output tokens | Decode tokens/s | Accepted/proposed | Result |
+|---|---:|---:|---:|---:|---|
+| M48A prompted JSON tool selection | 70 | 12 | 9.620 | 9/9 | Correct weather tool and Paris argument |
+| M48B simulated tool result | 97 | 22 | 7.998 | 16/21 | Correct 7°C, light rain, 85% humidity |
+| M48C structured API call | 120 | 24 | 9.525 | 18/18 | Valid function call, null content, tool_calls finish |
+| M48D final answer after live tool result | 294 | 38 | 8.006 | 27/36 | Correct live values and units |
+
+M48D completes an actual client-executed external tool round trip. The MacBook calls the resident Pi API, receives `get_weather` with city Paris, queries Open-Meteo geocoding and forecast endpoints, then appends the assistant call and a `role: tool` message referencing its call ID. The returned data at timestamp 2026-12-03T19:45 (provider timestamp as supplied) reports 8.7°C, 83% relative humidity and 4.2 km/h wind. The final model response accurately reproduces these three values and units. These are historical test readings, not a current forecast. External service data were operator-reported, not independently queried by the editor.
+
+M48C native prefill 22.0727 s (5.437 tokens/s), decode 2.5196 s, total 24.5928 s, TTFT 22.4733 s. M48D final stage prefill 57.6302 s (5.101 tokens/s), decode 4.74638 s, total 62.3771 s, TTFT 58.0318 s. The M48C timing is a separate successful request, not a measured first-stage duration for M48D. Prompt ingestion dominates latency; the 100% acceptance observations are short samples, not a general acceptance rate. No new NPU compilation was required. The model does not itself execute external code or access the internet; the client executes an explicitly selected tool. This is one successful real agent interaction, not proof of arbitrary tool reliability or secure autonomous execution.
+
+Reproduce using the existing Pi server with `--draft-model m45_qwen05b_s4_ctx1024`, a bearer key held outside Git, and POST `/v1/chat/completions` with `tools` containing a function definition (`get_weather`, required string `city`), `tool_choice: auto`, `stream: false`. Execute only allowlisted functions with validated arguments, append the returned assistant message and a tool message containing the matching `tool_call_id` and serialized result, then submit the conversation again. Do not commit credentials. HTTP LAN transport remains unencrypted. The operator transferred `native.cpp`, `run.py`, `server.py`, `tool_protocol.py` to OMEN; commit/push completion is not confirmed in supplied evidence.
+
+### 9.79 Current engineering priorities
+
+Preserve the working native 7B API. Prioritize prompt processing, longer-context correctness and practical end-to-end task latency; investigate prefix reuse and chunked prefill without assuming existing graphs support them. Continue M47 header-based feasibility before any costly larger-model build. Obtain owner approval for material configuration changes and compilation. Retain the minimum 7B capability, 8–10 tokens/s objective and practical 8K context. Broad executable coding evaluation, multi-tool tests, context-boundary behavior, matched timing, energy and sustained thermal measurements remain outstanding. LittleBit V1 research remains suspended.
 
 ## 10. Reproducibility
 
@@ -2907,6 +2955,8 @@ experiments are excluded from this revision.
     quality result. Six-instance allocation feasibility is an isolated
     capacity test.
 
+19. M48 establishes one successful live client-side tool interaction. Full schema validation, multiple calls, tool failure handling, streaming interoperability, prompt injection resistance and agent reliability remain unverified. Prompt processing dominates the observed agent latency.
+
 ## 12. Conclusion
 
 LittleBit has demonstrated substantial MLP weight compression, packed-factor
@@ -2951,8 +3001,7 @@ original 7B rates are 4.270 and 3.728 tokens/s respectively. These results
 establish a working speculative acceleration strategy, not broad coding
 quality equivalence. M41E reaches 6.625 tokens/s; M44C reaches 7.774 tokens/s across three
 reference prompts and 8.024 tokens/s on one interactive response. The
-API is operational in a bounded test. Sustained 8–10 tokens/s remains
-unverified. M45 optimizes the draft before revisiting 14B residency. Independent coding quality,
+API now supports structured tool calls and one successful live client-executed weather interaction (M48). Sustained 8–10 tokens/s remains unverified. M45 is deployed but has not demonstrated a material matched speed gain; M47 investigates larger-model feasibility without a full build. Independent coding quality,
 longer-context equivalence, matched sequential throughput and sustained
 energy remain outstanding. Alternative hardware remains an option if a
 credible execution strategy cannot meet the requirement. Time to a correct
@@ -3532,3 +3581,8 @@ repository changes, compilation, commit or push were performed by the editor.
 ## v0.22 update — M41–M45 native inference and API
 
 **v0.22** — 3 December 2026. Adds M41 optimization, suspended M42 head work, M44 native draft and integrated inference, API deployment and M45 conversion status. Historical cutoffs retained. Source snapshot supplied directly by operator: `benchmarks/m44c/native.cpp`, `run.py`, `server.py`, `reference.json`; new `README.md` documents actual interfaces. Python syntax and reference JSON checked; no new hardware run or native compilation performed by editor. Operator-reported timings are not independently audited. M45 build results pending. No commit or push performed by editor.
+
+
+## v0.23 update — M45–M48 draft deployment, feasibility and tools
+
+**v0.23** — 3 December 2026. Records completed M45 build and reference validation, long-request measurements, native timing protocol, proposed M46 context work, M47 header-only inventory status and M48A–D tool calling. Evidence includes operator terminal transcripts and deployed Python source; no independent hardware rerun, external weather query, full inventory audit or repository push by the editor. Historical cutoffs retained. No credentials included.
