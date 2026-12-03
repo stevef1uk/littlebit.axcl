@@ -2,12 +2,12 @@
 status: Experimental technical report; not peer reviewed
 subtitle: An experimental LittleBit-2 deployment study for resource-constrained coding language models
 title: Packed Binary Weight Inference on the Axera AX8850 NPU
-version: 0.17
+version: 0.18
 ---
 
 # Packed Binary Weight Inference on the Axera AX8850 NPU
 
-**Version 0.17 · 2 December 2026 · Experimental technical report**
+**Version 0.18 · 2 December 2026 · Experimental technical report**
 
 **Authorship:** To be supplied by the project owner before publication. Experimental development and drafting were assisted by ChatGPT.
 
@@ -30,6 +30,14 @@ advantage. The immediate objective is a usable local AI coding assistant on
 Raspberry Pi and AX8850, prioritizing coding quality, practical context,
 latency, memory stability, thermal behavior and energy per token over
 parameter count or compression ratio.
+
+The conventional Qwen2.5-Coder-7B-Instruct deployment now runs all 28
+transformer layers and the S8 output head on the accelerator at 3.72–3.77
+tokens/s, using 4354 MiB CMM. An 80-token warm profile establishes an
+optimistic runtime-only ceiling of 4.26 tokens/s for the existing compiled
+graphs. The minimum acceptable target is 7B capability and 8 tokens/s,
+preferably 10 or more. Speculative verification is the next bounded
+feasibility investigation; no acceleration from it has yet been demonstrated.
 
 **Keywords:** edge AI, LittleBit-2, binary weights, AX8850, AXCL, Pulsar2, Joint-ITQ, quantization-aware training, coding LLMs.
 
@@ -83,7 +91,7 @@ correct addition, reset reproducibility, 1.81–1.83 tokens/s warm decode,
 7529 MiB post-run host RAM. These results establish priorities, not a final
 hybrid model.
 
-### v0.17 abstract addendum
+### v0.17 abstract addendum (historical; superseded by v0.18)
 
 This revision consolidates the completed 32-sequence recovered-corpus M23
 Pareto results, corrected physical layer-47 integration, six-instance
@@ -106,8 +114,12 @@ fallback.
 - [9.42 Storage and deployment accounting](#942-storage-residency-and-deployment-accounting)
 - [9.43 Physical LittleBit execution](#943-physical-littlebit-execution-and-scaling)
 - [9.44 Conventional 14B residency](#944-conventional-14b-residency-constraints)
-- [9.45 Current priorities](#945-revised-project-priorities-and-practical-success-criteria)
+- [9.45 Historical priorities](#945-revised-project-priorities-and-practical-success-criteria-historical-superseded-by-950)
 - [9.46 Research lessons](#946-research-lessons)
+- [9.47 Conventional CPU optimization](#947-conventional-cpu-optimization)
+- [9.48 Fully resident 7B deployment](#948-fully-resident-7b-deployment)
+- [9.49 Decode profile and performance ceiling](#949-decode-profile-and-performance-ceiling)
+- [9.50 Active engineering priorities](#950-active-engineering-priorities)
 - [10. Reproducibility](#10-reproducibility)
 - [11. Limitations and future work](#11-limitations-and-future-work)
 - [12. Conclusion](#12-conclusion)
@@ -1833,7 +1845,7 @@ context or chunking is undesirable for a coding assistant. The decision is
 therefore not to launch reduced-context compilation. The validated compiled
 artifacts and persistent-KV runtime remain unchanged.
 
-### 9.45 Revised project priorities and practical success criteria
+### 9.45 Revised project priorities and practical success criteria (historical; superseded by 9.50)
 
 **Priority A — conventional 14B performance.** Preserve the validated model
 and runtime. Profile NPU execution, CPU tail MLPs, the output head, host-device
@@ -1880,6 +1892,101 @@ The completed work supports these maintenance principles:
 5. Negative experimental results are valuable and should redirect research.
 6. Engineering effort should be proportional to demonstrated practical
    benefit.
+
+### 9.47 Conventional CPU optimization
+
+The isolated 14B INT4 workspace-reuse implementation preserves exact layer
+and head outputs (maximum absolute difference zero) and identical smoke-test
+token IDs. It removes allocation churn without reducing arithmetic or weight
+traffic. At two threads the original and workspace paths measured 542.84 and
+547.19 ms/token; a second decode-only pair measured 547.21 and 542.93 ms/token.
+The sign reversal indicates no repeatable speedup. Four threads were slower
+than two in the matched control run (551.25 versus 542.84 ms/token). Retain
+the original two-thread runtime; do not adopt the experimental workspace path.
+CMM remained 6658 MiB and no throttling was reported.
+
+### 9.48 Fully resident 7B deployment
+
+The verified Qwen2.5-Coder-7B-Instruct checkpoint was compiled with Pulsar2
+4.2, BF16 hidden states, S4 transformer weights (compiler group size 128),
+S8 post weights, prefill length 128, KV capacity 2047, AX650 target, four
+parallel workers and check level zero. This physical S4 path is distinct
+from the software dense INT4-G32 quality reference in M23.
+Compilation completed in approximately 62 minutes, including 51:39 for
+28 transformer layers and 10:05 for the post layer. Each transformer AXModel
+is 133,896,748 bytes; total AXModels occupy 4,343,157,808 bytes. The exported
+BF16 embedding table has shape (152064, 3584) and 1,089,994,752 bytes.
+All 30 AXModel/embedding SHA-256 checks passed after transfer to the Pi.
+
+The isolated `runtime/qwen7b_persistent_kv.py` loads all 28 layers and the
+S8 NPU head, with hidden size 3584, KV width 512 and persistent device KV.
+
+| Metric | Result |
+|---|---:|
+| Loaded CMM | 4354 MiB |
+| Remaining CMM | 2686 MiB |
+| Cleanup CMM | 18 MiB |
+| Model load time | 97.6 s |
+| TTFT, 39-token prompt | 1.571 s |
+| Smoke decode | 3.767 tokens/s |
+| Coding decode | 3.721 tokens/s |
+| Coding decode mean | 268.8 ms/token |
+
+The 64-token generation request ended naturally after 17 generated tokens,
+producing the correct addition function. It is not a 64-token sustained run
+or a representative coding-quality benchmark. Reported NPU temperature was
+43–44 C, CPU temperature 47–51 C and throttling 0x0. Energy was not measured.
+The earlier 14B benchmark remains a historical reference; its Pi model files
+were targeted for removal to make space, not a simultaneous resident baseline.
+
+### 9.49 Decode profile and performance ceiling
+
+A separate warm 80-token profile reports 268.25 ms/token (3.728 tokens/s).
+
+| Phase | ms/token |
+|---|---:|
+| Transformer NPU execution | 208.58 |
+| S8 head NPU execution | 26.38 |
+| Hidden-state H2D/D2H | 21.70 |
+| Persistent KV D2D | 9.18 |
+| Host/sampling | 1.24 |
+| Unaccounted difference | 1.17 |
+| Total | 268.25 |
+
+The reported NPU-only sum is approximately 234.96 ms/token (4.256 tokens/s;
+the reported unrounded sum is 234.95 ms). Even eliminating all other time
+would not reach 8 tokens/s. This is an optimistic runtime-only ceiling for
+unchanged sequential single-token graphs, not a universal AX8850 hardware
+limit. The 8-token/s requirement implies 125 ms/token, a 53.4% reduction from
+the measured profile; 10 tokens/s requires 100 ms/token. Suspend standalone
+transfer, allocator and runtime migration optimizations as primary speedup
+strategies. They may become enabling work for a different execution design.
+
+### 9.50 Active engineering priorities
+
+The owner accepts 8 tokens/s as the minimum usable throughput, preferably
+10 or more, with a target model of at least 7B and preferably 14B or larger.
+Do not substitute a smaller target model. Preserve coding quality; practical
+context (4096–8192 tokens as a proposed engineering goal), memory stability,
+thermal behavior and energy per token remain important. Only 2048-class
+context is currently demonstrated for the 7B deployment.
+
+The next step is a bounded read-only speculative decoding feasibility audit:
+inspect Pulsar2 multi-token verification, continuation prefill against existing
+KV, per-position logits, causal masking, selective KV commitment/rollback,
+and vendor AX-LLM support. Check tokenizer compatibility and memory/latency
+cost of the existing 0.5B draft candidate. A draft model is not a replacement
+for the target. Greedy verification must reproduce the target token sequence;
+quantized multi-token graph equivalence must be tested rather than assumed.
+
+For average emitted tokens A and complete cycle latency T milliseconds,
+throughput is 1000A/T. Reaching 8 tokens/s requires T <= 125A, including draft,
+verification, transfers and cache management. Measure acceptance on realistic
+coding prompts before claiming benefit. No speculative graph, acceptance rate,
+cache rollback implementation or speedup has yet been validated. Do not
+compile or implement until feasibility is established. If no credible path
+meets the minimum, reconsider accelerator hardware rather than target-model
+capability. LittleBit training and split-layer engineering remain suspended.
 
 ## 10. Reproducibility
 
@@ -2043,9 +2150,9 @@ experiments are excluded from this revision.
 ### Active conventional deployment work
 
 1. Expand source diversity and report file-level uncertainty; the current held-out set uses only three files. Treat the examined test subset as development data; collect a fresh file-disjoint final test set.
-2. Verify exact latent checkpoint restoration, improve hybrid MLP tail errors and teacher cosine, and evaluate transformer residual outputs before attention and deeper layers.
+2. Latent restoration and hybrid MLP quality improvements are suspended LittleBit research, not active conventional deployment work.
 3. Reuse resident graph shapes where compatible; verify buffer sizes and avoid overwriting resident inputs. Replace private AXCL bindings with documented interfaces if feasible.
-4. Establish full-model memory budget and latency targets; investigate Gather expansion, DDR spills, static S4 alternatives and mixed precision. Do not extrapolate single-projection fidelity into coding accuracy.
+4. Establish alternative execution feasibility and complete-cycle latency budgets. Gather expansion and LittleBit mixed precision remain suspended. Do not extrapolate single-projection fidelity into coding accuracy.
 5. Repeat hardware sessions, verify post-exit cleanup, measure peak memory, power and raw timing distributions; evaluate perplexity and executable coding tasks before deployment claims.
 6. Complete literature, authorship and licensing review. LittleBit repository identifies CC BY-NC 4.0; commercial permission must not be assumed.
 7. Paging-free 42-layer residency and repeated generation are now demonstrated. Validate full CPU layer and actual-hidden-state head fidelity, inspect raw telemetry, complete matched 256-token coding evaluations, profile the latency gap, and measure longer-context and sustained thermal/power behavior. Retain distinct raw benchmark outputs.
@@ -2055,8 +2162,10 @@ experiments are excluded from this revision.
 9. Conventional 14B full residency values near 7560 MiB are extrapolations
    from measured 42-layer CMM and exact layer file sizes. They exclude the
    accelerator output head and are not a measured full-residency result.
-10. Conventional 7B checkpoint acquisition is incomplete; its quantization,
-    compilation, context capacity, quality and performance remain unmeasured.
+10. Conventional 7B compilation and fully resident deployment are complete.
+    Independent coding quality, longer contexts, sustained energy and
+    speculative verification remain unverified. The existing sequential
+    graphs cannot meet the minimum throughput through runtime-only changes.
 
 ### Suspended LittleBit research opportunities
 
@@ -2109,14 +2218,15 @@ that does not establish full-model integration, lower CMM, higher throughput
 or lower energy. Serialized MLP savings are not whole-model savings and have
 not translated into equivalent deployment-resource savings.
 
-Further LittleBit V1 training and split-layer engineering are suspended
-pending a compelling, measurable reason to resume. The immediate project is
-a usable local AI coding assistant on Raspberry Pi and AX8850. Priority is
-bounded optimization of the validated conventional 14B runtime, followed by
-a conventional Qwen2.5-Coder-7B fallback if 14B cannot reach acceptable
-usability. The target is time to a correct coding solution with practical
-context, stable memory and thermal behavior, and measured energy—not
-parameter count or compression ratio alone.
+Further LittleBit V1 training and split-layer engineering remain suspended.
+The fully resident conventional 7B model is a working baseline at 3.728
+tokens/s in the warm profile, but its approximately 4.26 tokens/s runtime-only
+ceiling falls short of the owner's minimum 8 tokens/s. The next investigation
+is speculative verification feasibility, not further target-model downsizing
+or routine runtime tuning. Alternative hardware remains an option if a
+credible execution strategy cannot meet the requirement. Time to a correct
+coding solution, practical context, stable memory, thermal behavior and
+measured energy remain the governing objectives.
 
 ## References and provenance
 
@@ -2581,3 +2691,27 @@ compilation, and set priorities for bounded conventional 14B optimization,
 conventional Qwen2.5-Coder-7B fallback evaluation and preservation/suspension
 of LittleBit research. Historical methodology, measurements, evidence
 cutoffs, licensing, authorship and redistribution cautions remain in force.
+
+## v0.18 update — conventional 7B deployment and throughput decision
+
+Evidence additions (operator-reported; raw files not independently audited):
+
+| Workspace path | Purpose |
+|---|---|
+| `CONVENTIONAL_14B_CPU_OPTIMIZATION_REPORT.md` | Negative workspace optimization result |
+| `CONVENTIONAL_7B_BASELINE_REPORT.md` | Fully resident physical baseline |
+| `CONVENTIONAL_7B_DECODE_PROFILE.md` | Warm decode phase measurements |
+| `benchmarks/qwen7b_decode_profile.json` | Profile evidence |
+| `benchmarks/profile_qwen7b_decode.py` | Profile implementation |
+| `runtime/qwen7b_persistent_kv.py` | Isolated 7B runtime |
+| `export/export_7b_embeddings.py` | BF16 embedding export |
+| `training/logs/qwen_coder_7b_s4_ctx2048.log` | Compiler transcript |
+
+**v0.18** — dated 2 December 2026 local time. Records completed conventional
+7B compilation, transfer integrity, residency and coding smoke tests, negative
+14B CPU workspace results and the measured sequential-graph runtime ceiling.
+Sets the minimum 7B / 8 tokens/s requirement and bounded speculative decoding
+feasibility investigation. Historical research and licensing restrictions
+remain in force. No new hardware experiments or independent raw-data audit
+were performed for this revision. The final M23 functional evaluation remains
+unresolved in the supplied evidence; no functional equivalence is claimed.
