@@ -1,66 +1,48 @@
 # LittleBit.AXCL roadmap
 
-Updated: 2026-12-01
+**Updated: 3 December 2026.** This is a research prioritization document, **not authorization to run expensive compilations, modify firmware, train models or deploy changes.** Actual measurements and design decisions are in [DESIGN v0.23](DESIGN.md).
 
-## Goal
+## Current working result
 
-Make capable coding models accessible on inexpensive Raspberry Pi hardware, with or without an AX8850 accelerator. Preserve accuracy while reducing memory requirements and improving inference speed.
+The single-AX8850 Pi runs fully NPU-resident Qwen2.5-Coder-7B with a resident 0.5B speculative draft, native C++ AXCL inference and an OpenAI-compatible API. M44C achieved **7.774 decode t/s across three reference prompts** with 177 token IDs identical to M31; M48A–D verified one complete external tool round trip. Performance is workload- and prefix-dependent. 8 t/s at 8K context is not yet proven.
 
-This roadmap describes priorities, not authorization to start workloads. See [NEXT_TASK.md](NEXT_TASK.md) for immediate tasks, [HANDOVER.md](HANDOVER.md) for current state, and [DESIGN.md](DESIGN.md) for technical evidence.
+## 1. Preserve and make the 7B service reproducible — current
 
-## 1. Qwen2.5-Coder-14B compression — in progress
+- Preserve the validated `benchmarks/m44c/native.cpp`, Python server, tool protocol and 177-token `reference.json`. Regression mismatch is a failure, never an invitation to rewrite reference IDs.
+- Document the optional M45 RTN-INT4 draft accurately: successful build and reference validation, but no meaningful matched end-to-end throughput improvement demonstrated.
+- Improve one-request prompt prefill latency and reduce repeated tokenizer/template processing only when controlled measurements justify work; 294-token tool replies currently require long native prefill.
+- Maintain clear metrics: prompt vs decode t/s, total and TTFT, speculative acceptance, CMM, cleanup and thermal conditions.
+- Keep API secret private; tool execution must stay with client unless explicitly designed and permissioned. Test additional tool-calling cases and agent interoperability with bounded costs.
 
-- Complete and verify compact MLP artifacts for all 48 layers, accounting for the legacy layer-zero format.
-- Evaluate cumulative error, held-out language-model accuracy and coding ability against the original model.
-- Identify sensitive layers and adjust rank or precision if necessary.
-- Preserve reproducible validation and weight checksums.
+## 2. Longer useful context and consistent throughput — next hypothesis
 
-## 2. AX8850 acceleration — next, compilation gated
+- Goal: at least **8 tokens/s at 8K context**, preferably 10, with capable coding quality; an 8K service matters more than a short-context peak.
+- Investigate 512-position speculative-prefix ceiling and correct KV/prefix updates first. Do not equate 2K target capacity with an 8K deliverable.
+- Prior long-prefix group tests at 8K showed small hidden-state numerical differences and increasing latency. Resolve those before claiming long-context correctness.
+- New full model/large prefix compilations need a clear unanswered question, expected cost and explicit approval. Preserve existing settings; do not change parallelism, quantization or context silently.
 
-- Preserve the validated paging-free baseline: 42 resident NPU layers, six ARM INT4 layers, CPU output head, persistent device KV, 1.795 warm decode tokens/s.
-- Compare runtime-packed binary Gather, constant packed binary, constant S8 factors, dense S4 control, documented native lower-bit operators and constant S4 factors where accessible.
-- Investigate duplicate V passes, fusion, tiling and NPU INT4 down projection.
-- Measure physical latency, CMM, accuracy, thermal stability and compiled storage separately from compiler cost estimates.
-- Target all 48 layers resident on the NPU, no paging, and throughput exceeding the baseline. Consider NPU output head if memory and performance permit.
-- Do not assume compact NPZ storage translates directly into CMM savings or native binary execution.
-- New Pulsar2 builds require explicit approval after compression completes; coordinate OMEN GPU and disk access.
+## 3. Larger models: feasibility before compilation — active M47
 
-## 3. Qwen2.5-Coder-7B-Instruct — planned after 14B
+- Prefer a capable model larger than 7B, ideally 14B or better, without sacrificing usable speed or broad coding quality.
+- Historical compiled Qwen2.5-Coder-14B full48+head cannot fit the AX8850 entirely resident with its original weights and buffers; 42 NPU+6 CPU sustained roughly 1.795 t/s.
+- M47 Qwen3.5-9B GPTQ checkpoint metadata has been inspected **by safetensors headers only**. Vision/MTP separation, Qwen3.5 hybrid architecture compatibility, full-vocabulary head placement and actual device footprint are unverified.
+- Before any overnight build: verify downloaded checkpoint hashes/packing, inspect supported compiler architectures, make a small representative build only if likely to answer a material unknown, then estimate memory and performance from actual loaded graphs.
+- Do not infer inference feasibility solely from checkpoint file sizes or projected NPU bandwidth. Avoid changing drivers/firmware or involving multiple accelerators.
 
-- Establish a conventional S4 baseline on the AX8850.
-- Adapt LittleBit rank, calibration and training to the 28-layer architecture.
-- Compare conventional and compressed 7B and 14B models using consistent accuracy, throughput and memory benchmarks.
+## 4. Learned LittleBit compression — suspended, preserved
 
-## 4. N7 model — planned
+- Historical 14B layer-wise binary-factor compression produced compact MLP payloads, but later-layer quality and physical integration did not support a practical full 14B service.
+- Preserve source, manifests, representative data and negative results. Resume training or graph work only when there is a measured path to system-level quality and throughput improvements, with explicit approval.
 
-- Retain N7 as an explicit research target (not N8).
-- Recover earlier N7 requirements and confirm the exact checkpoint and architecture before implementation.
-- Assess LittleBit compression, AX8850 compatibility and CPU-only feasibility.
-- Detailed N7 specifications remain to be confirmed.
+## 5. CPU-only / portable backends — not current priority
 
-## 5. Raspberry Pi CPU-only backend — planned after NPU proof
+- CPU-only accelerated binary and INT4 kernels exist as research components; a complete competitive CPU-only 7B/14B inference service is not validated here.
+- Consider a common artifact format and portable runtime later, without derailing the single-AX8850 performance goal.
 
-- Support Raspberry Pi users without an NPU.
-- Reuse existing packed binary ARM NEON kernels, INT4 attention/down/head kernels and CPU KV handling.
-- Preserve packed weights; avoid full-model FP32 expansion.
-- Validate complete CPU-only inference and sustained memory bandwidth, thermal behavior, accuracy and throughput for 7B and 14B; assess N7 when specified.
-- Existing isolated ARM MLP measurements are comparative evidence, not full-model performance.
-- Do not resume ARM optimization during the current AX8850 milestone.
+## 6. Documentation and distribution
 
-## 6. Unified portable runtime — planned
+- Keep [README](../README.md), [overview](OVERVIEW.md), [results](RESULTS_SUMMARY.md), [deployment](RPI_DEPLOYMENT.md), [getting started](../GETTING_STARTED.md), [reproducibility](../REPRODUCIBILITY.md) and [native runtime](../benchmarks/m44c/README.md) consistent.
+- Publish reproducibility **scripts and evidence**, not model weights or vendor binaries without explicit redistribution rights; keep API keys and private data out of git.
+- Continue to distinguish a working prototype from a supported product, and exact M31 regression agreement from independent model-quality evaluation.
 
-- Share a canonical compact weight format, with backend-specific compiled or repacked representations.
-- Provide consistent inference interfaces, hardware detection and explicit backend selection.
-- Validate numerical agreement and document backend-specific limitations.
-
-## 7. Deployment and publication — planned
-
-- Reproducible benchmarks, installation instructions and hardware requirements.
-- Review upstream licenses and vendor redistribution permissions before releasing weights or compiled models.
-- Eventual chatbot integration, without disrupting existing services.
-
-## Working arrangements
-
-ChatGPT guides user-executed OMEN compression and accuracy research. Copilot handles Raspberry Pi/AX8850 investigations and authorized compiler experiments, coordinated with OMEN workloads. Keep validated runtimes and evidence intact. No service changes, dependency upgrades or publication without approval.
-
-Update this roadmap after major milestones or agreed changes in direction.
+Historical handover/next-task documents should not be treated as operational authority; the live design record and current operator instructions supersede them.

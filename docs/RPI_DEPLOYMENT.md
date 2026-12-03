@@ -1,69 +1,47 @@
-# Raspberry Pi Deployment
+# Raspberry Pi deployment — current 7B M44C service
 
-## Validated hardware
+**Updated 3 December 2026.** The old paged 14B deployment is a **historical research benchmark**, not the recommended way to start LittleBit today. See [Getting started](../GETTING_STARTED.md) and the [M44C native guide](../benchmarks/m44c/README.md) for fuller model prerequisites.
 
-- Raspberry Pi 5, 8 GB RAM
-- M5Stack LLM-8850AI M.2
-- Axera AX8850 (reported as AX650N)
-- PCIe Gen2 x1
-- Accelerator CMM: 7040 MiB
+## Verified test environment
 
-## Validated software
+- Raspberry Pi 5, 8 GB RAM; one M5Stack LLM-8850AI / AX8850 (AXCL presents AX650N).
+- Debian 13 ARM64, AXCL firmware/driver 3.6.4 and axclhost 3.6.5 in the reported tests.
+- 7,040 MiB accelerator CMM; native 7B target + 0.5B draft previously loaded at 4,892 MiB, returning to 18 MiB after cleanup.
+- Native C++ runtime linked to installed AXCL headers and `/usr/lib/axcl/libaxcl_rt.so`, and Python 3/Transformers for API/tokenization.
 
-- Debian 13 ARM64
-- Kernel 6.12.47+rpt-rpi-2712
-- Python 3.13.5
-- AXCL firmware/driver 3.6.4
-- axclhost package 3.6.5
-- Pulsar2 compiler 4.2
+The actual model binaries are *not* in Git. Required model directories are `models/m31_qwen7b_m4_ctx2048` (28 p4 AXModels, target head, BF16 embeddings, tokenizer) and `models/qwen_coder_05b_s4_ctx1024` (24 p128 AXModels, head, embedding, tokenizer). The independently verified `models/m45_qwen05b_s4_ctx1024` is an optional 0.5B draft substitute, not an automatic speed improvement. Consult the corresponding compile provenance rather than guessing filenames or settings.
 
-Python dependency versions are recorded in
-requirements-rpi.txt.
+## Build and validate on the Pi
 
-AXCL drivers and AXEngine must be obtained through
-the appropriate vendor distribution.
+```bash
+cd ~/dev/littlebit.axcl
+export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"
+/usr/bin/python3 -c 'import transformers; print(transformers.__version__)'
+scripts/check_environment.sh pi
+scripts/build_runtime.sh
+scripts/benchmark.sh
+```
 
-## Full 14B S4 inference
+Run only after the required model artifacts are installed and no other AX8850 worker is active. The native build compiles `benchmarks/m44c/native.cpp`, **not** the model AXModels. `scripts/benchmark.sh` loads the models and compares 177 generated token IDs over three prompts to the archived M31 reference. Historical aggregate was 7.774 decode t/s with the original draft; a local result can differ with hardware conditions. Verify native worker shutdown and idle CMM before restarting.
 
-The runtime expects compiled model artifacts under:
+## Start the OpenAI-compatible API
 
-models/qwen_coder_14b_s4_ctx1024/
+```bash
+cd ~/dev/littlebit.axcl
+umask 077
+if [ ! -e ~/.m44c_api.env ]; then
+  printf 'export M44C_API_KEY=%q\n' "$(openssl rand -hex 24)" > ~/.m44c_api.env
+fi
+scripts/start_server.sh --host 0.0.0.0 --port 8000 \
+  --draft-model m45_qwen05b_s4_ctx1024
+```
 
-From the repository root, using the configured
-Python environment:
+Use `--draft-model qwen_coder_05b_s4_ctx1024` for the original draft. If M45 has not been installed, omit the flag (the original is the default). The API URL is `http://PI_HOST:8000/v1`, model name `qwen2.5-coder-7b`. The source script reads the private key file. Clients must supply a matching bearer token; **do not paste API keys into logs, GitHub or public messages**. Only use this unencrypted HTTP service on a trusted LAN or behind a secured gateway; don't expose to the internet.
 
-    export PYTHONPATH="$PWD"
-    export OPENBLAS_NUM_THREADS=1
-    export OMP_NUM_THREADS=1
+Supported: text chat completions, SSE streaming, basic OpenAI-style `tools`/`tool_choice`/`tool_calls` and `tool` results, native prompt/decode timing and acceptance counts. Tools execute on the **client**, never automatically on the Pi. Limits: one generated tool call per reply, simple schema checks, greedy sampling, one resident worker, total target prompt+new tokens at most 2,047; speculative acceleration only inside first ~512 prefix positions. Broad model quality, long-context correctness, service recovery and full agent-framework compatibility are not proven.
 
-    python -u runtime/qwen14b_paged.py \
-        --resident-layers 35 \
-        --max-new-tokens 24 \
-        --repeat 1
+## Historical 14B demonstration (not current)
 
-## Validated performance
+Older `runtime/qwen14b_paged.py` used 35 resident and 13 paged 14B layers and achieved **0.0310 decode tokens/s** on a test. Later 42 NPU + 6 CPU INT4 layers with persistent KV achieved around **1.795 t/s** in a sustained experiment. Both were important research steps; neither is today's 7B native service. See [dated evidence](RESULTS_HYBRID_CPU_20261201.md) and [DESIGN](DESIGN.md).
 
-- All 48 transformer layers executed.
-- 35 layers and the output head resident.
-- 13 transformer layers paged.
-- Mean decode latency: 32.233 seconds/token.
-- Decode throughput: 0.0310 tokens/second.
-- Correct Python addition function generated.
-- Successful EOS termination.
-- Accelerator memory returned to baseline after exit.
-
-## Limitations
-
-The runtime uses private AXEngine interfaces for
-resident buffers and explicit model unloading.
-
-Compatibility with other AXEngine versions has not
-been established.
-
-The requirements file records tested package versions,
-not a complete independently validated installation.
-
-Compiled model artifacts are not yet distributed.
-
-The current paged runtime is a research demonstrator,
-not a production interactive coding assistant.
+Vendor firmware/drivers are external; do not install or flash them based on this document. Compiled AXModels and model weights are not redistributed. The complete setup has not been independently repeated on a clean Pi.

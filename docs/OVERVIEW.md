@@ -1,228 +1,90 @@
-# LittleBit.AXCL
+# LittleBit.AXCL — architecture and project overview
 
-## Architecture & project overview
+**Status: 3 December 2026 · Current deployment M44C/M45/M48 · Experimental**
 
-**Version 0.1 · 1 December 2026 · Experimental research**
+LittleBit.AXCL began as a 14B learned-weight-compression project. The currently usable result is instead a **fully NPU-resident 7B coding model with a smaller resident speculative draft**, native AXCL inference and an OpenAI-compatible API on one Raspberry Pi 5 / M5Stack AX8850. [DESIGN v0.23](DESIGN.md) preserves the complete research history. Historical results must not be read as the currently deployed architecture.
 
-> Bringing a 14-billion-parameter coding language model to a Raspberry Pi 5 with an Axera AX8850 accelerator, through memory-efficient execution and learned weight compression.
-
-| Working Pi runtime | Compression research | Coding regression |
-| :---: | :---: | :---: |
-| **1.774 tokens/s** | **7.37×** smaller layer-one MLP weight payload | **4/5** with two compressed MLPs |
-| Measured decode | Simulated packed representation | Same score as historical BF16 baseline |
-
-## 1. The challenge
-
-Qwen2.5-Coder-14B-Instruct has 48 transformer blocks. Its original BF16 weights alone require roughly 28 GB of storage. The Raspberry Pi and accelerator have separate, limited memory pools. Even conventional four-bit weights do not make the entire compiled model fit in accelerator memory.
-
-LittleBit.AXCL addresses two different bottlenecks: moving data efficiently during inference, and reducing the amount of weight data that needs to be stored. Neither solution alone guarantees fast, accurate generation.
-
-```mermaid
-flowchart LR
-    A[14B coding model] --> B[Memory capacity]
-    A --> C[Data movement]
-    B --> D[Learned weight compression]
-    C --> E[Resident execution and KV cache]
-    D -.-> F[Future integrated edge runtime]
-    E -.-> F
-    classDef target fill:#e0e7ff,stroke:#6366f1,color:#172554
-    class F target
-```
-
-## 2. Hardware and development environment
-
-```mermaid
-flowchart LR
-    subgraph OMEN[OMEN — training and compilation]
-        G[RTX 4070 SUPER<br/>12 GB VRAM]
-        T[PyTorch QAT<br/>Pulsar2 compilation]
-        G --- T
-    end
-    subgraph PI[Raspberry Pi 5 — deployment]
-        P[ARM CPU<br/>8 GB host RAM]
-        S[PCIe Gen2 x1 switch]
-        N[AX8850 NPU<br/>7040 MiB device CMM]
-        D[NVMe storage]
-        P --- S
-        S --- N
-        S --- D
-    end
-    T -->|Model artifacts| P
-```
-
-The M5Stack LLM-8850AI M.2 accelerator is reported as AX650N by AXCL. NVMe and accelerator share the PCIe link through an ASMedia switch. Host RAM and device CMM are not a single interchangeable memory pool. Training takes place on OMEN; the Pi executes compiled models and ARM kernels.
-
-## 3. What works today: paging-free hybrid inference
-
-The working conventional runtime divides the 48 transformer layers between the accelerator and the ARM CPU. It avoids repeatedly loading model layers during generation.
+## 1. What runs today
 
 ```mermaid
 flowchart TD
-    A[User coding prompt] --> B[Tokenizer and embedding — Pi]
-    B --> C[AX8850: layers 0–41<br/>42 resident conventional S4 blocks]
-    K[(Persistent device KV cache)] <-->|Device-local updates| C
-    C --> D[ARM: layers 42–47<br/>6 INT4 transformer blocks]
-    H[(CPU KV cache)] <--> D
-    D --> E[CPU final norm and INT4 output head]
-    E --> F[Greedy token selection]
-    F --> G[Generated code]
-    F -->|Next token| B
-    classDef npu fill:#dbeafe,stroke:#2563eb,color:#172554
-    classDef cpu fill:#dcfce7,stroke:#15803d,color:#14532d
-    class C,K npu
-    class B,D,H,E,F cpu
+  U[Client: chat, coding application or agent] -->|HTTP /v1/chat/completions| P[Pi Python server]
+  P -->|Prompt token IDs / output token IDs| N[Resident C++ AXCL worker]
+  N --> T[Qwen2.5-Coder-7B target\n28 S4 AXModels + output head]
+  N --> D[Qwen2.5-Coder-0.5B draft\n24 S4 AXModels + output head]
+  T <-->|Pending-token speculative verification\ncommitted KV and temporary candidates| D
+  P --> U
+  U -->|Tool call| X[Client-managed external tool]
+  X -->|Tool result| U
 ```
 
-**Measured:** 6701 MiB device CMM, 42 resident NPU layers, six CPU layers, no model paging during generation. The corrected persistent-cache implementation achieves 1.772–1.774 decode tokens/s. Twelve matched logit comparisons are exactly equal to the conventional cache-transfer control. Extended prompt, boundary and sustained-run validation remains pending in the evidence available for this overview.
+All 28 target transformer layers and the target output head run on the AX8850. The draft's 24 layers and head also run on the AX8850. BF16 embeddings and the API/tokenizer are host-side. Native C++ uses resident model sessions and buffers, shared per-layer mask/index inputs, device-to-device hidden-state chaining, resident KV caches, logical rollback and multi-token verification. The deployed **M31 target** uses groupwise RTN INT4 converted into legacy GPTQ form and compiled with Pulsar2 7.0-patch1; this is **not calibrated GPTQ** and broad model-quality equivalence is not proven. The original draft uses separately compiled S4 artifacts; an M45 RTN-INT4 draft is an optional tested variant, not proven materially faster.
 
-### Why persistent KV matters
+### Measured throughput: do not mix workloads
 
-The key/value cache stores attention history. Previously, the host repeatedly uploaded the full cache for every NPU layer and generated token. The new runtime keeps it on the accelerator and updates the relevant slot locally.
+| Configuration / observation | Tokens/s | Evidence boundary |
+|---|---:|---|
+| Original 7B S4 conventional runtime | 3.728 | 80 warm decode tokens |
+| M31 7B full NPU smoke | 4.270 | 17-token example, different quantization/build |
+| M44C native 7B+0.5B speculative | **7.774** | Three prompts, 177 total tokens, exact token-ID match to M31 |
+| M44C interactive prompt | 8.024 | One 256-token run |
+| M45 optional draft, 1,007-token API response | 6.073 | One long request, 7.285 s native prefill |
+| M48C structured tool call | 9.525 | 24 tokens, 100% accepted draft proposals in this one call |
+| M48D final answer after live tool result | 8.006 | 38 tokens, 75% proposal acceptance |
+
+Original conventional 7B vs M44C's three-prompt average is **2.09×** on the same single accelerator, but compiled weights, timing conditions and workloads differ. The exact-generation regression is **M44C against M31**, not against the older Pulsar2 4.2 conventional build. Results above are not estimates of guaranteed service throughput. One observed M44C load occupied **4,892 MiB of the 7,040 MiB accelerator CMM**, with cleanup returning to 18 MiB in that session. This is measured occupancy, not a guaranteed peak or an 8K-context budget.
+
+## 2. Why it is faster
+
+The original 7B decoder spent most time inside NPU layers, so Python-only tuning could not double speed. Research milestones established, separately, correct multi-token prefix verification, persistent verification buffers, direct device hidden-state chaining, logical draft rollback and delayed last-draft-token execution. A carefully tested native implementation combined these methods. In the isolated 0.5B M44B benchmark, sharing mask/index and chaining hidden state improved native draft decoding from **22.43 to 30.06 tokens/s** on the tested positions with bytewise-identical output. This isolated measurement is **not** full-service throughput.
 
 ```mermaid
 flowchart LR
-    subgraph BEFORE[Before — repeated transfers]
-        A[Host full KV cache] -->|Every token| B[NPU layer]
-        B -->|New KV entry| A
-    end
-    subgraph AFTER[After — persistent cache]
-        C[Host hidden state<br/>index and mask] --> D[NPU layer]
-        D -->|Hidden output| C
-        D -->|New KV entry| E[(Device KV cache)]
-        E --> D
-    end
+  A[0.5B proposes up to 3 tokens] --> B[7B checks pending token + proposals\nin one 4-position NPU pass]
+  B --> C{Accepted prefix?}
+  C -->|Accept| D[Commit target KV slots]
+  C -->|Reject| E[Keep accepted prefix and correction]
+  D --> F[Emit target-greedy identical IDs]
+  E --> F
+  F --> A
 ```
 
-| Runtime evolution | Decode tokens/s |
-|---|---:|
-| 35 resident / 13 paged | 0.031 |
-| 40 resident / 8 paged + CPU head | 0.0493 |
-| 42 resident / 6 CPU, paging-free | 0.915 |
-| Persistent device KV cache | **1.774** |
+The implementation currently stops speculative verification after a **512-position prefix** and falls back to sequential target decoding; the overall target prompt-plus-output budget is **2,047 tokens**. This explains why long-response throughput may be lower than short-reference results. Draft acceptance varies by prompt; no universal acceptance rate is claimed.
 
-Approximately 57× faster than the original paged configuration and 1.94× faster than the paging-free control. These are historical measured configurations, not a single-variable benchmark across all four rows. The initial 1 token/s target has been achieved; 2 tokens/s is a stretch target.
+## 3. API and real tool-use demonstration
 
-## 4. What we are developing: LittleBit-compressed MLPs
+The HTTP server exposes `GET /v1/models`, `GET /health`, and `POST /v1/chat/completions`, with ordinary responses, SSE streaming, measured native prefill/decode timing and an optional M45 draft flag. M48 added basic OpenAI-style `tools`, `tool_choice`, assistant `tool_calls` and `tool` result messages. One client-driven loop completed successfully on 3 December 2026:
 
-The feed-forward MLP is the initial compression target because its three large projections account for roughly 69% of the original model weights. Attention remains conventional for now.
+1. User asks for Paris weather; 7B returns `get_weather({"city":"Paris"})` as a structured function call.
+2. A MacBook client, **not the Pi API**, fetches live data from Open-Meteo: 8.7°C, 83% relative humidity, 4.2 km/h wind at the timestamp in the test.
+3. The client submits the result as a tool message; 7B answers with the three supplied measurements.
 
-```mermaid
-flowchart TD
-    X[Transformer input] --> A[Conventional attention and residual]
-    A --> N[Post-attention normalization]
-    N --> G[Gate: packed binary V and U]
-    N --> U[Up: packed binary V and U]
-    G --> S[SiLU]
-    S --> M[Elementwise product]
-    U --> M
-    M --> D[Compensated INT4 down projection]
-    D --> R[Residual addition]
-    A --> R
-    R --> Y[Next transformer block]
-    classDef compressed fill:#dbeafe,stroke:#2563eb,color:#172554
-    class G,U,D compressed
-```
+This proves **one complete tool round trip**, not general autonomous execution. Current function-calling limitations include a single generated call per response, simple argument checks rather than full JSON Schema, buffered generation before tool-stream output, and no server-side tool execution. Greedy only, no multimodal inputs and no broad agent-library certification. API access must be protected; HTTP on a LAN is unencrypted.
 
-Instead of storing a full dense gate or up matrix, LittleBit-2 uses two learned binary factors and scale vectors. Joint-ITQ initializes the factors; quantization-aware training (QAT) adapts them to real coding activations. Joint functional QAT optimizes the combined SwiGLU operation rather than merely matching each projection independently. A compensated down projection restores some lost accuracy.
-
-### Layer-one weight budget
-
-| Component | Original BF16 | Proposed packed payload |
-|---|---:|---:|
-| Gate | 135 MiB | 8.483 MiB |
-| Up | 135 MiB | 8.483 MiB |
-| Down | 135 MiB | 37.969 MiB |
-| **Total** | **405 MiB** | **54.936 MiB** |
-
-Gate/up use rank 3712, binary factors and FP32 scales (1.0054 bits per original weight). Down uses signed INT4 weights with FP16 scales in groups of 32. The complete layer-one MLP is approximately 2.17 effective bits per weight. The 7.37× reduction is weight-payload accounting, not a measured compiled model or device allocation.
-
-### How packed weights execute on the NPU
+## 4. Hardware and software boundaries
 
 ```mermaid
 flowchart LR
-    A[(Resident packed signs)] --> B[Lookup-table expansion]
-    B --> C[Supported INT8 MatMul]
-    X[Quantized activations] --> C
-    C --> D[FP32 scaled output]
-    D --> E[Scale and combine]
+  O[OMEN: checkpoint preparation\nPulsar2 4.2 / 7.0 builds] -->|Compiled AXModel + embeddings + tokenizer| P[Raspberry Pi 5, 8GB]
+  P --> N[One AX8850 / AX650N\n7040 MiB CMM]
+  P --> H[Host CPU / RAM / NVMe]
 ```
 
-Physical layer-zero experiments establish that binary factors can remain packed in device memory and be expanded inside the graph at execution. This is not native one-bit arithmetic. FP32 outputs and residual activation quantization improve numerical fidelity. Layer-one residual V arithmetic and grouped INT4 down remain software simulations; the physical layer-zero MLP uses a different dense down implementation.
+Use system `/usr/bin/python3` on the tested Pi because the local virtual environment may not expose `axengine`. For repository imports set `PYTHONPATH` to the repository root. Native M44C specifically uses compiled `native.cpp` with the AXCL runtime library. Don't start a second worker while one holds NPU sessions. Do not change driver or firmware without a separate compatibility case. See [Raspberry Pi deployment](RPI_DEPLOYMENT.md), [Getting started](../GETTING_STARTED.md) and the [M44C runtime guide](../benchmarks/m44c/README.md).
 
-## 5. Two independent workstreams, one eventual architecture
+## 5. Research history, not today's deployment
 
-```mermaid
-flowchart TD
-    A[LittleBit.AXCL] --> B[Pi deployment track<br/>Copilot]
-    A --> C[OMEN compression track<br/>Operator and ChatGPT]
-    B --> D[Conventional S4 + CPU INT4<br/>Persistent KV cache]
-    C --> E[Binary gate/up<br/>Compensated down]
-    D -.-> F[Integration gate]
-    E -.-> F
-    F -.-> G[Conventional attention<br/>Packed MLP execution<br/>Persistent KV cache]
-    G -.-> H[Measure quality, memory and latency]
-    classDef future fill:#e0e7ff,stroke:#6366f1,color:#172554,stroke-dasharray: 5 5
-    class F,G,H future
-```
+**14B conventional hybrid:** 42 AX8850 layers, 6 CPU INT4 layers plus CPU head, persistent KV; historical warm decode around **1.795 tokens/s** in a 30-minute experiment. The entire 48-layer 14B model did **not** fit resident in the original compiled configuration. Initial paging experiments were much slower. These results remain in [the dated report](RESULTS_HYBRID_CPU_20261201.md).
 
-The future runtime requires an attention-only execution boundary, compatible packed kernels, validated down-projection arithmetic and measured end-to-end memory and latency. The eventual CPU/NPU layer allocation is not fixed. The current 1.774 tokens/s runtime does **not** use the new LittleBit MLP compression.
+**Learned LittleBit MLP compression:** packed binary gate/up factors and INT4 compensated down reduced one calculated MLP payload from roughly 405 MiB BF16 to 54.936 MiB. Isolated physical kernels and limited software/model-quality tests were performed; a reliable, accurate all-48-layer integrated compressed 14B model was **not** demonstrated. Training/compression was paused after later-layer quality and integration limits; see [DESIGN](DESIGN.md). The learned LittleBit factors are **not used in the deployed M44C 7B target**.
 
-### Why pursue compression if the Pi already works?
+**Larger models:** Qwen3.5-9B header-only GPTQ inventory was inspected in M47, with a potential ~3.44 GiB of transformer tensor storage and substantial unquantized host embedding/head and optional vision/MTP sections. This is a feasibility study, **not a compiled, resident or validated inference system**. The previously compiled 14B remains insufficiently resident. Compilations and any material configuration changes require explicit approval.
 
-| All 48 MLPs — weight budget only | GiB |
-|---|---:|
-| Original BF16 | 18.98 |
-| Ideal INT4, excluding scales | 4.75 |
-| Layer-one hybrid extrapolation | 2.58 |
+## 6. What remains unproven
 
-The last row assumes every layer can use the same rank and down group size as layer one. It excludes attention, embeddings, head, KV cache, runtime buffers and metadata. It suggests a possible 86.4% MLP payload reduction versus BF16, not proof that the full model will fit in device memory.
+- Sustained 8–10 decode tokens/s at 8K context, and correct operation beyond the tested short/speculative boundaries.
+- Broad independent coding quality and cross-quantization equivalence to original BF16 or official GPTQ models.
+- Robust concurrent users, interruption/restart, production authentication, encrypted transport and unrestricted agent-framework compatibility.
+- Full native compilers/residency for 9B or 14B candidates, and accurate 8K-context memory/performance budgets.
 
-Compression also has a cost: the physical layer-zero hybrid MLP takes 68.86 ms on average. Repeating that latency across 48 layers would take about 3.31 seconds per token for MLPs alone. Kernel efficiency is therefore a major integration challenge, not an automatic benefit of smaller weights.
-
-## 6. Evidence at a glance
-
-| Result | Evidence | Status |
-|---|---|---|
-| Complete conventional 14B generation on Pi | Physical execution | Demonstrated |
-| Persistent KV decode at 1.774 tokens/s | Physical execution | Initial validation passed |
-| Packed layer-zero hybrid MLP | Physical execution, 4096 validation rows | Demonstrated |
-| Layer-one MLP at 54.936 MiB | Simulated arithmetic and payload accounting | Demonstrated in software |
-| Layer-one isolated test MLP error 15.88% | Relative L2 against teacher | Aspirational 12% target not met |
-| Two-layer cumulative block error 8.63% | Development test split | Measured in simulation |
-| Progressive compensation benefit 0.10% relative | Held-out comparison | Not adopted by default |
-| Two compressed MLPs in complete 14B model | OMEN greedy generation | 4/5 coding smoke-test score |
-| All 48 LittleBit MLPs on Pi | Future integration | Not demonstrated |
-
-The two-layer coding run completed addition, binary search, palindrome and factorial correctly. LRU cache failed the O(1) requirement, as in the historical BF16 baseline. All five generated token counts match the historical baseline, but exact decoded-response equivalence is pending recovery from the surviving baseline log; the baseline JSON currently contains only one record. Five prompts are not a comprehensive coding benchmark. The repeatedly examined development test corpus is not an untouched final test set.
-
-## 7. Roadmap and engineering gates
-
-```mermaid
-flowchart LR
-    A[M16<br/>2 MLPs] --> B[M16A<br/>Compact export]
-    B --> C[M17<br/>4 MLPs]
-    C --> D[M18<br/>8 MLPs]
-    D --> E[M19<br/>16 MLPs]
-    E --> F[M20<br/>32 MLPs]
-    F --> G[M21<br/>48 MLPs]
-    classDef done fill:#dcfce7,stroke:#15803d,color:#14532d
-    classDef next fill:#dbeafe,stroke:#2563eb,color:#172554
-    class A done
-    class B next
-```
-
-M16 software experiments are complete; historical evidence reconciliation remains outstanding. M16A is a proposed compact inference serialization step, not a completed export. Subsequent milestones require layer-specific calibration, cumulative quality checks and increasingly representative executable coding tests. Final integration needs a fresh independent corpus and physical hardware validation.
-
-The research workflow is sequential: extract teacher activations, train binary factors, optimize the functional MLP, calibrate accelerator arithmetic, compensate down, validate, export and clean up ephemeral training files. Independent compression is the default; progressive correction is reserved for cases where cumulative degradation warrants it. Retain source, manifests, best weights, calibration, logs and evaluation results. Delete redundant or regenerable tensors only after dependency checks. No cleanup is assumed completed.
-
-## 8. Where to read more
-
-- **DESIGN v0.14:** comprehensive technical report, equations, experiment history, reproducibility and licensing. The report includes the M16 coding result and proposed retention policy.
-- `docs/RESULTS_HYBRID_CPU_20261201.md`: conventional heterogeneous Pi runtime results.
-- `evaluation/results/hybrid_two_layers_14b.json`: completed two-layer coding run.
-- `evaluation/results/baseline_14b.log`: historical baseline log, awaiting full comparison.
-- `training/evaluation/progressive_two_layers_heldout_v1/results.json`: cumulative and progressive comparison.
-
-Repository: https://github.com/stevef1uk/littlebit.axcl
-
-**Research and licensing note:** Experimental, not peer reviewed. Upstream LittleBit is CC BY-NC 4.0 at the inspected revision; Qwen2.5-Coder-14B-Instruct is Apache 2.0. Vendor redistribution permissions remain unresolved. This overview does not authorize distribution of trained weights or compiled vendor artifacts. See DESIGN for attribution and publication constraints.
+Start with [README](../README.md), [Reproducibility](../REPRODUCIBILITY.md), [Results](RESULTS_SUMMARY.md) and the complete [DESIGN v0.23](DESIGN.md). All third-party assets retain upstream licenses; no weights or vendor binaries are distributed.
