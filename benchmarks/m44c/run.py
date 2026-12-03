@@ -9,15 +9,15 @@ DRAFT=ROOT/'models/qwen_coder_05b_s4_ctx1024'
 def tokenizer(p):
     return AutoTokenizer.from_pretrained(p/'tokenizer' if (p/'tokenizer').exists() else p,local_files_only=True)
 def main():
-    ap=argparse.ArgumentParser(); ap.add_argument('--max-new-tokens',type=int,default=256); ap.add_argument('--validate-only',action='store_true'); a=ap.parse_args()
+    ap=argparse.ArgumentParser(); ap.add_argument('--max-new-tokens',type=int,default=256); ap.add_argument('--validate-only',action='store_true'); ap.add_argument('--draft-model',choices=['qwen_coder_05b_s4_ctx1024','m45_qwen05b_s4_ctx1024'],default=DRAFT.name); a=ap.parse_args(); draft=DRAFT.parent/a.draft_model
     if a.max_new_tokens<1: ap.error('positive token limit required')
-    tok=tokenizer(TARGET); dt=tokenizer(DRAFT)
+    tok=tokenizer(TARGET); dt=tokenizer(draft)
     if tok.get_vocab()!=dt.get_vocab(): raise RuntimeError('tokenizer mismatch')
     with tempfile.TemporaryDirectory() as tmp:
         files=[]
         for n,v in [('target',152064),('draft',151936)]:
             p=pathlib.Path(tmp)/n; p.write_text('\n'.join(map(str,sorted({i for i in tok.get_vocab().values() if 0<=i<v})))+'\n'); files.append(str(p))
-        proc=subprocess.Popen([str(HERE/'native'),str(TARGET),str(DRAFT),*files],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,bufsize=1)
+        proc=subprocess.Popen([str(HERE/'native'),str(TARGET),str(draft),*files],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,bufsize=1)
         def line():
             s=proc.stdout.readline()
             if not s: raise RuntimeError(f'native worker exited: {proc.poll()}')
