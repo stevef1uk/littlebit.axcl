@@ -2,12 +2,12 @@
 status: Experimental technical report; not peer reviewed
 subtitle: An experimental LittleBit-2 deployment study for resource-constrained coding language models
 title: Packed Binary Weight Inference on the Axera AX8850 NPU
-version: 0.20
+version: 0.21
 ---
 
 # Packed Binary Weight Inference on the Axera AX8850 NPU
 
-**Version 0.20 · 3 December 2026 · Experimental technical report**
+**Version 0.21 · 3 December 2026 · Experimental technical report**
 
 **Authorship:** To be supplied by the project owner before publication. Experimental development and drafting were assisted by ChatGPT.
 
@@ -48,11 +48,19 @@ co-residency with a 0.5B draft and 83.71% next-token agreement over 178
 coding-trace positions. M34B establishes bitwise-exact four-position hidden
 states, device K/V and logits for one coding sequence across all 28 layers.
 M34C measures 314.279 ms verification latency excluding heads, including
-172.741 ms NPU execution and 112.266 ms host-to-device transfers. The active
-M35 investigation targets redundant transfers using resident device caches.
-End-to-end speculative acceleration, batched vocabulary projection, 8K
-context equivalence and independent coding quality remain unverified. The
-8–10 tokens/s objective is not an achieved result.
+172.741 ms NPU execution and 112.266 ms host-to-device transfers. M35 and M36 reduce verification latency excluding heads to 193.907 ms
+through persistent group-specific buffers, device-to-device KV copies and
+hidden-state chaining. M37–M40 establish complete greedy speculative decoding
+with exact generated token-ID equality against M31 on three coding prompts.
+M40 reaches 6.031 tokens/s, including draft generation, verification, heads,
+cache commitment and rollback, versus 4.270 tokens/s for the sequential M31
+smoke test and 3.728 tokens/s for the original warm 7B profile. These
+cross-run comparisons correspond to 41.2% and 61.8% higher throughput;
+the matched M40 optimization control is 5.572 tokens/s. Co-resident target
+and draft use 4862 MiB sampled CMM, returning to 18 MiB after cleanup.
+Independent coding quality, batched vocabulary projection, 8K equivalence,
+sustained energy and the 8–10 tokens/s objective remain unverified. M41
+prioritizes software-only draft runtime optimization.
 
 **Keywords:** edge AI, LittleBit-2, binary weights, AX8850, AXCL, Pulsar2, Joint-ITQ, quantization-aware training, coding LLMs, speculative decoding, multi-token verification.
 
@@ -147,7 +155,14 @@ fallback.
 - [9.60 M34 and M34B correctness](#960-m34-and-m34b-correctness)
 - [9.61 M34C timing](#961-m34c-timing)
 - [9.62 Updated throughput budget](#962-updated-throughput-budget)
-- [9.63 Active roadmap](#963-active-roadmap)
+- [9.63 Historical roadmap](#963-active-roadmap-historical-superseded-by-970)
+- [9.64 M35–M36 resident verification](#964-m35m36-resident-verification)
+- [9.65 M37 end-to-end correctness and performance failure](#965-m37-end-to-end-correctness-and-performance-failure)
+- [9.66 M38 draft rollback](#966-m38-draft-rollback)
+- [9.67 M39 pending-token-first scheduling](#967-m39-pending-token-first-scheduling)
+- [9.68 M40 controlled runtime optimization](#968-m40-controlled-runtime-optimization)
+- [9.69 Remaining latency budget](#969-remaining-latency-budget)
+- [9.70 Active roadmap](#970-active-roadmap)
 - [10. Reproducibility](#10-reproducibility)
 - [11. Limitations and future work](#11-limitations-and-future-work)
 - [12. Conclusion](#12-conclusion)
@@ -2400,9 +2415,9 @@ unverified assumption, not a benchmark. The 8 tokens/s budget is 381.5 ms;
 10 tokens/s allows 305.2 ms. With the measured serial draft and NPU costs
 alone, 10 tokens/s is infeasible at this acceptance rate. Reaching 8 may
 require both transfer optimization and head acceleration or other changes.
-No end-to-end speculative throughput has been measured.
+At the v0.20 cutoff, no end-to-end speculative throughput had been measured; Sections 9.65–9.68 supersede that status.
 
-### 9.63 Active roadmap
+### 9.63 Active roadmap (historical; superseded by 9.70)
 
 1. M35 (pending): persistent exact-sized group-4 IO and device-to-device
    prefix K/V copying, avoiding redundant host transfers. Initially retain
@@ -2428,6 +2443,198 @@ LittleBit V1 research remains suspended. Do not silently change material
 build parameters, model selection, quantization or context. Reuse existing
 artifacts and obtain owner approval before expensive compilation. Preserve
 raw evidence and use scoped changes; do not commit or push unrelated files.
+
+### 9.64 M35–M36 resident verification
+
+M35 retains dedicated exact-size group-4 buffers, copies committed prefix
+K/V directly on device and avoids repeated allocation and unchanged
+mask/index transfers. M36 additionally binds consecutive transformer hidden
+states on device. Both retain the M31 compiled target and M34B correctness
+reference. All 28 layers, four positions, hidden states, K/V outputs and logits
+remain exact in the tested sequence, with finite outputs and unchanged
+committed device cache before and after timing.
+
+| Mean phase latency (ms) | M34C | M35 | M36 |
+|---|---:|---:|---:|
+| Verification excluding heads | 314.279 | 206.503 | 193.907 |
+| NPU execution | 172.741 | 172.514 | 172.619 |
+| Prefix KV preparation/copy | 12.429 | 10.235 | 10.472 |
+| H2D | 112.266 | 7.507 | 0.288 |
+| D2H | 16.615 | 16.139 | 10.414 |
+| Vocabulary head per call | 27.725 | 27.733 | 27.740 |
+
+Phase timings are host-observed; residual overhead and measurement boundaries
+prevent assuming exact additivity. M35 median/P95 verification is
+206.483/206.703 ms; M36 is 194.202/194.523 ms. M36 reduces mean verification
+latency by 38.3% relative to M34C. NPU execution remains approximately 89%
+of verification time excluding heads. Four separate head calls cost about
+111 ms, not 27.740 ms in total (clarified by M37). Both experiments report
+4511 MiB resident CMM and 18 MiB after cleanup. These are sampled allocations,
+not transient peaks. Neither experiment alone measures generation throughput.
+
+### 9.65 M37 end-to-end correctness and performance failure
+
+M37 integrates the resident M31 target and M32 draft into a complete greedy
+speculative loop. All three M33 coding prompts reproduce conventional M31
+output token IDs exactly. However, the initial implementation reaches only
+1.863 tokens/s. Source review identifies rejection-triggered full-prefix
+draft replay, inefficient candidate ordering (proposals followed by the
+pending authoritative token), separate target correction decode and four
+unconditional vocabulary heads. The fourth head is unused in that schedule.
+
+| Metric | M37 |
+|---|---:|
+| Accepted/proposed draft tokens | 149/216 |
+| Acceptance | 68.981% |
+| Cycles accepting 0/1/2/3 proposals | 15/7/8/42 |
+| Mean emitted tokens/cycle | 2.458 |
+| Mean/median/P95 cycle (ms) | 1319.651/499.399/4840.017 |
+| Mean draft replay (ms) | 733.539 |
+| Mean target verification plus heads (ms) | 307.301 |
+| Mean draft generation (ms) | 164.619 |
+| Mean target correction (ms) | 94.351 |
+| Mean KV commit (ms) | 17.256 |
+| Resident/cleanup CMM (MiB) | 4862/18 |
+
+Replay accounts for 55.6% of mean cycle latency. The acceptance histogram
+counts accepted proposals, not necessarily returned tokens; the emitted
+count must be taken from actual generation accounting, not inferred as
+accepted proposals plus cycles. M37 is a correctness milestone and a negative
+performance result, not a demonstration of acceleration.
+
+### 9.66 M38 draft rollback
+
+M38 replaces full-prefix draft replay after rejection with logical rollback
+to the accepted prefix and processing of the authoritative correction token.
+Validation is exact against the replay reference for rejection positions
+0–2, repeated rejections and prefixes exceeding 128 tokens. The existing
+M37 scheduling and four heads are retained to isolate the change.
+
+| Metric | M37 | M38 |
+|---|---:|---:|
+| Throughput (tokens/s) | 1.863 | 4.045 |
+| Mean cycle (ms) | 1319.651 | 607.787 |
+| Median cycle (ms) | 499.399 | 496.451 |
+| P95 cycle (ms) | 4840.017 | 784.267 |
+| Draft replay or rollback/correction (ms) | 733.539 | 25.503 |
+
+Acceptance and emitted-token statistics are unchanged; all three outputs
+remain exact against conventional M31. Resident/cleanup CMM is 4862/18 MiB.
+Throughput improves 2.17x, but remains below the earlier 4.270 tokens/s M31
+smoke-test rate. The implementation still clears rejected draft slots;
+removal of this clearing is a separate, unvalidated optimization.
+
+### 9.67 M39 pending-token-first scheduling
+
+Maintain a target committed prefix excluding the pending authoritative token.
+Condition the draft on that token, generate three proposals and verify
+[pending, proposal1, proposal2, proposal3] in a single four-position target
+pass. Compare each proposal against the preceding row's target prediction.
+Commit the pending token and accepted proposal prefix only. Carry the
+correction prediction (or the final row prediction on full acceptance) as
+the next pending token, eliminating a separate target correction decode.
+Use validated draft rollback and catch-up to maintain alignment. Handle EOS
+and output limits without counting unreturned tokens.
+
+M39 reports exact generated IDs on all three prompts and passes the M38
+rollback validation cases. Acceptance is 120/174 (68.966%), with 0/1/2/3
+accepted proposals in 11/7/7/33 cycles. Mean emitted tokens/cycle is 3.052;
+mean draft calls/cycle is 4.017. Mean/median/P95 cycle latency is
+554.432/555.958/611.768 ms. Target correction decode is eliminated (0 ms).
+End-to-end decode throughput is 5.504 tokens/s, 28.9% above the earlier
+M31 sequential smoke-test rate. Resident/cleanup CMM remains 4862/18 MiB.
+This is the first reported complete speculative acceleration in this project;
+the comparison with the earlier smoke test is not a matched speed trial.
+
+### 9.68 M40 controlled runtime optimization
+
+M40 isolates early vocabulary-head termination (A) and contiguous accepted
+KV-prefix commitment (B), then combines them (AB). A executes only the heads
+needed to determine the accepted prefix and next pending token. B replaces
+individual row copies with a contiguous accepted-prefix copy per K/V tensor
+per layer. The M39 schedule, model artifacts and rollback remain unchanged.
+
+| Configuration | Heads/cycle | Mean KV commit (ms) | Mean cycle (ms) | Tokens/s |
+|---|---:|---:|---:|---:|
+| Baseline | 4.000 | 24.800 | 547.675 | 5.572 |
+| A | 3.052 | 24.777 | 522.295 | 5.843 |
+| B | 4.000 | 8.835 | 531.319 | 5.744 |
+| AB | 3.052 | 8.841 | 506.038 | 6.031 |
+
+All four configurations reproduce conventional M31 token IDs exactly on
+all three prompts. Acceptance remains 120/174 (68.966%), emitted tokens/cycle
+3.052 and draft calls/cycle 4.017. Resident CMM remains 4862 MiB, leaving
+2178 MiB of the reported 7040 MiB total; cleanup returns to 18 MiB.
+A saves 25.380 ms and B saves 16.356 ms per cycle. AB saves 41.637 ms,
+within 0.099 ms of the sum of the individual savings. The combined matched
+throughput gain is 8.24% over the M40 baseline. This is a controlled
+configuration comparison, not a statistical confidence interval.
+
+| Historical measured decode result | Tokens/s |
+|---|---:|
+| Original conventional 7B warm profile | 3.728 |
+| M31 sequential smoke test | 4.270 |
+| M37 speculative | 1.863 |
+| M38 speculative | 4.045 |
+| M39 speculative | 5.504 |
+| M40 AB speculative | 6.031 |
+
+M40 AB is the new reference speculative implementation. Relative to the
+historical sequential rates, the throughput gains are 41.2% over M31 and
+61.8% over the original conventional 7B. Those cross-run comparisons are
+not controlled quality or matched throughput comparisons. Exact output
+preservation is relative to the RTN INT4 M31 target on the tested prompts,
+not proof of equivalence to the original quantized or BF16 checkpoint.
+
+### 9.69 Remaining latency budget
+
+At 3.052 emitted tokens/cycle, 8 tokens/s requires 381.5 ms/cycle and
+10 tokens/s requires 305.2 ms/cycle. Relative to M40 AB's 506.038 ms, the
+required savings are 124.538 ms (24.6%) and 200.838 ms (39.7%).
+
+Using the earlier 27.740 ms single-head timing, the 3.052 heads/cycle
+represent approximately 84.7 ms. A hypothetical batched head taking 27.740 ms
+would save approximately 56.9 ms and yield about 6.80 tokens/s, holding
+all other costs and acceptance fixed. This is not a measured batched-head
+result or a guarantee of equivalent logits. Using the earlier draft latency
+54.862 ms and 4.017 calls/cycle gives approximately 220.4 ms of draft work.
+Draft-only optimization would need to save about 31.0 ms/call to reach 8
+or 50.0 ms/call to reach 10. Combining the hypothetical batched head with
+about 16.8 ms/call draft savings could reach 8 under the same assumptions.
+These estimates combine measurements from different experiments and must
+be replaced by matched complete-cycle profiles. No new build is authorized
+by this budget.
+
+### 9.70 Active roadmap
+
+1. M41 (pending): profile M32 draft decode by execution, hidden transfers,
+   mask/index uploads, KV copies, head and host overhead. Independently test
+   device-resident hidden chaining, logical rollback without zeroing rejected
+   slots (including deliberately nonzero masked suffixes), and shared
+   device-resident mask/index buffers where existing bindings permit.
+   Validate sizes, ownership and lifetimes; require exact draft logits and
+   proposals, then exact target output IDs on the three M40 prompts. Combine
+   only correct, beneficial changes. Preserve M40 AB as the control.
+2. Reassess the measured complete-cycle budget, including draft catch-up.
+   Consider a batched vocabulary head only if its expected benefit justifies
+   compilation time and owner approval. Do not silently change quantization,
+   parallelism, model selection or context capacity.
+3. Run matched conventional M31 versus speculative throughput tests and
+   independent executable coding evaluation against original 7B and BF16.
+   Report raw and normalized scoring separately, prompt processing and time
+   to correct solution as well as decode throughput.
+4. Revisit practical context of at least 8K. M29 failed strict hidden-state
+   equality; the current selective speculative prefix capacities end at 512.
+   Validate boundary behavior and fallback before claiming general context
+   support. Measure sustained thermals, peak memory, power and energy/token.
+5. Retain the minimum 7B capability and 8 tokens/s requirement, preferably
+   14B or larger and 10 tokens/s or more, without substantial quality loss.
+   Consider alternative hardware if a credible route cannot meet these goals.
+
+LittleBit V1 research remains suspended. Reuse existing compiled artifacts,
+conserve implementation-assistant credits and preserve raw evidence. M41
+requires no compilation, downloads, installations or quantization changes.
+Obtain explicit owner approval before expensive builds or material changes.
 
 ## 10. Reproducibility
 
@@ -2606,10 +2813,11 @@ experiments are excluded from this revision.
 10. Conventional 7B compilation and fully resident deployment are complete.
     Independent coding quality, longer contexts and sustained energy remain
     unverified. M34B validates full-model m4 verification for one sequence, but
-    complete speculative generation remains unverified. M29 failed strict
-    long-context hidden-state equality. M34C exposes transfer overhead; M35
-    is pending. The existing sequential graphs cannot meet the minimum
-    throughput through routine runtime-only changes.
+    complete speculative generation is now demonstrated on three prompts by
+    M37–M40. M29 failed strict long-context hidden-state equality. M40 AB
+    reaches 6.031 tokens/s, below the 8 tokens/s minimum. M41 is pending.
+    Broader output equivalence, matched throughput, context-boundary fallback
+    and independent target coding quality remain unverified.
 
 ### Suspended LittleBit research opportunities
 
@@ -2675,11 +2883,19 @@ downsizing. M31 establishes a fully resident RTN INT4 target at 4.27 tokens/s;
 M32 establishes a fast 0.5B draft; M33 demonstrates co-residency and promising
 coding-trace agreement. M34B establishes full-model bitwise verification
 for one sequence, and M34C identifies substantial redundant transfer cost.
-M35 targets this cost without recompilation. The 8–10 tokens/s objective
-remains unachieved; 8 is conditional on further optimization and 10 exceeds
-the current serial draft-plus-verification budget. Independent coding
-quality, longer-context equivalence, complete speculative generation and
-energy remain unverified. Alternative hardware remains an option if a
+M35–M36 reduce verification overhead without recompilation. M37 establishes
+end-to-end greedy output equality but exposes costly draft replay. M38
+eliminates full-prefix replay, M39 eliminates separate target correction
+decode, and M40 independently validates early heads and contiguous KV commits.
+The resulting M40 AB runtime reaches 6.031 tokens/s with exact token-ID
+agreement against M31 on three coding prompts and 4862 MiB sampled resident
+CMM. The matched M40 baseline is 5.572 tokens/s; the historical M31 and
+original 7B rates are 4.270 and 3.728 tokens/s respectively. These results
+establish a working speculative acceleration strategy, not broad coding
+quality equivalence. The 8–10 tokens/s objective remains unachieved. M41
+prioritizes software-only draft optimization. Independent coding quality,
+longer-context equivalence, matched sequential throughput and sustained
+energy remain outstanding. Alternative hardware remains an option if a
 credible execution strategy cannot meet the requirement. Time to a correct
 coding solution, practical context, stable memory, thermal behavior and
 measured energy remain the governing objectives.
@@ -3227,3 +3443,29 @@ push were performed by the document editor.
 
 Evidence cutoff: M34C operator timing report, 3 December 2026. M35 results
 were not supplied at this cutoff.
+
+
+## v0.21 update — M35–M40 complete speculative decoding
+
+**v0.21** — dated 3 December 2026. Consolidates persistent verification
+buffers, device hidden chaining, the initial negative end-to-end performance
+result, draft rollback, pending-token-first scheduling and controlled early
+head/contiguous KV commitment optimization. Records M40 AB at 6.031 tokens/s
+and exact output IDs on three tested prompts. M41 is pending. Historical
+cutoffs, methodology, authorship and licensing restrictions remain in force.
+
+Evidence inventory (reported Pi workspace paths under `benchmarks/m34/`):
+
+| Report | Associated evidence in the same directory |
+|---|---|
+| `M35_REPORT.md` | `m35_timing_results.json`, `m35_timing_cleanup.json` |
+| `M36_REPORT.md` | M36 timing and cleanup artifacts |
+| `M37_REPORT.md` | `m37_speculative.py`, `m37_results.json`, `m37_run.log` |
+| `M38_REPORT.md` | `m38_speculative.py`, `m38_results.json`, `m38_run.log` |
+| `M39_REPORT.md` | `m39_speculative.py`, `m39_results.json`, `m39_run.log` |
+| `M40_REPORT.md` | `m40_speculative.py`, `m40_results.json`, `m40_run.log` |
+
+Evidence cutoff: M40 operator-reported results and subsequent M41 planning.
+The document editor has not independently rerun hardware tests or audited
+all raw JSON/log files. Derived budgets are explicitly conditional. No
+repository changes, compilation, commit or push were performed by the editor.
