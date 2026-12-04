@@ -1,0 +1,95 @@
+{
+  "experiment": "m23_layer47_physical_mlp",
+  "layer": 47,
+  "rows": 4,
+  "threads": 2,
+  "manifest_sha256": "a0da6191a0180921f188908b6716de775057bd62fba625034d39bb9a8b440584",
+  "weights_sha256": "c181edde5bf3f11041021cdf2318fd316272a5843617f56808d6660f8a0c2583",
+  "compiled_graphs": [
+    "/home/stevef/m23_layer47_20261202/compiled/swiglu_fp32_v1/gate/U/gate14b_factor_U_fp32.axmodel",
+    "/home/stevef/m23_layer47_20261202/compiled/swiglu_fp32_v1/gate/V/gate14b_factor_V_fp32.axmodel",
+    "/home/stevef/m23_layer47_20261202/compiled/swiglu_fp32_v1/gate/gate14b_factor_U_fp32.axmodel",
+    "/home/stevef/m23_layer47_20261202/compiled/swiglu_fp32_v1/gate/gate14b_factor_V_fp32.axmodel",
+    "/home/stevef/m23_layer47_20261202/compiled/swiglu_fp32_v1/up/U/gate14b_factor_U_fp32.axmodel",
+    "/home/stevef/m23_layer47_20261202/compiled/swiglu_fp32_v1/up/V/gate14b_factor_V_fp32.axmodel",
+    "/home/stevef/m23_layer47_20261202/compiled/swiglu_fp32_v1/up/gate14b_factor_U_fp32.axmodel",
+    "/home/stevef/m23_layer47_20261202/compiled/swiglu_fp32_v1/up/gate14b_factor_V_fp32.axmodel"
+  ],
+  "graph_count": 4,
+  "manifest_payload_bytes": 57604096,
+  "factor_upload_bytes": 17580032,
+  "runtime_array_bytes": 57604096,
+  "switch": {
+    "layer": 47,
+    "milliseconds": 271.49146600004315,
+    "factor_uploads": 4,
+    "weight_bytes": 17580032,
+    "state_reset": true
+  },
+  "software_reference": {
+    "implementation": "independent NumPy packed-factor reference",
+    "input_seed": 20261202
+  },
+  "metrics_vs_software_reference": {
+    "relative_l2": 0.008761510810119378,
+    "mean_row_cosine": 0.999961384779159,
+    "max_absolute": 0.12313699722290039
+  },
+  "forward_latency_ms": {
+    "values": [
+      81.60088499994345,
+      83.64107300008072,
+      81.59395899997435,
+      82.09759999999733
+    ],
+    "mean": 82.23337924999896,
+    "p95": 83.40955205006821
+  },
+  "safety_gate": {
+    "baseline_cmm_mib": 18,
+    "peak_isolated_cmm_mib": 40,
+    "isolated_delta_mib": 22,
+    "expected_integration_overhead_mib": 64,
+    "nominal_budget_mib": 254,
+    "projected_total_delta_mib": 86,
+    "passed": true
+  },
+  "snapshots": {
+    "before": {
+      "cmm_used_mib": 18,
+      "cmm_total_mib": 7040,
+      "rss_mib": 466.328125,
+      "max_rss_mib": 1125.25,
+      "throttled": "throttled=0x0"
+    },
+    "graphs_loaded": {
+      "cmm_used_mib": 40,
+      "cmm_total_mib": 7040,
+      "rss_mib": 467.40625,
+      "max_rss_mib": 1125.25,
+      "throttled": "throttled=0x0"
+    },
+    "weights_loaded": {
+      "cmm_used_mib": 40,
+      "cmm_total_mib": 7040,
+      "rss_mib": 556.796875,
+      "max_rss_mib": 1125.25,
+      "throttled": "throttled=0x0"
+    },
+    "after_forwards": {
+      "cmm_used_mib": 40,
+      "cmm_total_mib": 7040,
+      "rss_mib": 556.8125,
+      "max_rss_mib": 1125.25,
+      "throttled": "throttled=0x0"
+    },
+    "after_cleanup": {
+      "cmm_used_mib": 18,
+      "cmm_total_mib": 7040,
+      "rss_mib": 481.546875,
+      "max_rss_mib": 1125.25,
+      "throttled": "throttled=0x0"
+    }
+  },
+  "cmm_cleanup_delta_mib": 0
+}

@@ -1,0 +1,28 @@
+{
+  "config": "C",
+  "best_step": 1000,
+  "validation_fp32": {
+    "relative_l2": 0.04159938544034958,
+    "mean_token_error": 0.2443707436323166,
+    "p95_token_error": 0.4452824294567108,
+    "cosine": 0.9679810404777527
+  },
+  "test_fp32": {
+    "relative_l2": 0.03366844728589058,
+    "mean_token_error": 0.25806334614753723,
+    "p95_token_error": 0.4599250555038452,
+    "cosine": 0.9642012119293213
+  },
+  "validation_int4_g32": {
+    "relative_l2": 0.05486978217959404,
+    "mean_token_error": 0.25689008831977844,
+    "p95_token_error": 0.44985172152519226,
+    "cosine": 0.965244710445404
+  },
+  "test_int4_g32": {
+    "relative_l2": 0.04878983274102211,
+    "mean_token_error": 0.26874351501464844,
+    "p95_token_error": 0.4647955298423767,
+    "cosine": 0.9615775346755981
+  }
+}

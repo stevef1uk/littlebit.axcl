@@ -1,0 +1,178 @@
+[
+  {
+    "layer": 4,
+    "tokens": 4096,
+    "method": "symmetric RTN, FP16 scales, FP32 dequantized arithmetic",
+    "configs": {
+      "int4_g128": {
+        "relative_l2": 0.04532868042588234,
+        "cosine": 0.9991167783737183,
+        "mean_token_relative_l2": 0.18556049466133118,
+        "mlp_payload_bytes": 109486080
+      },
+      "int4_g32": {
+        "relative_l2": 0.03758459910750389,
+        "cosine": 0.9992966651916504,
+        "mean_token_relative_l2": 0.1478807032108307,
+        "mlp_payload_bytes": 119439360
+      },
+      "int3_g128": {
+        "relative_l2": 0.06451638787984848,
+        "cosine": 0.9983375072479248,
+        "mean_token_relative_l2": 0.4148609936237335,
+        "mlp_payload_bytes": 82944000
+      },
+      "int3_g32": {
+        "relative_l2": 0.056515518575906754,
+        "cosine": 0.9987891912460327,
+        "mean_token_relative_l2": 0.34134507179260254,
+        "mlp_payload_bytes": 92897280
+      },
+      "int2_g128": {
+        "relative_l2": 0.25462284684181213,
+        "cosine": 0.9913650751113892,
+        "mean_token_relative_l2": 1.807088017463684,
+        "mlp_payload_bytes": 56401920
+      },
+      "int2_g32": {
+        "relative_l2": 0.14791204035282135,
+        "cosine": 0.9958929419517517,
+        "mean_token_relative_l2": 1.3729805946350098,
+        "mlp_payload_bytes": 66355200
+      }
+    },
+    "seconds": 1.2700357271824032
+  },
+  {
+    "layer": 6,
+    "tokens": 4096,
+    "method": "symmetric RTN, FP16 scales, FP32 dequantized arithmetic",
+    "configs": {
+      "int4_g128": {
+        "relative_l2": 0.16825023293495178,
+        "cosine": 0.9860676527023315,
+        "mean_token_relative_l2": 0.21027331054210663,
+        "mlp_payload_bytes": 109486080
+      },
+      "int4_g32": {
+        "relative_l2": 0.13576291501522064,
+        "cosine": 0.9908348321914673,
+        "mean_token_relative_l2": 0.1682109236717224,
+        "mlp_payload_bytes": 119439360
+      },
+      "int3_g128": {
+        "relative_l2": 0.3808535635471344,
+        "cosine": 0.9301940202713013,
+        "mean_token_relative_l2": 0.4582763910293579,
+        "mlp_payload_bytes": 82944000
+      },
+      "int3_g32": {
+        "relative_l2": 0.3122095465660095,
+        "cosine": 0.9536235332489014,
+        "mean_token_relative_l2": 0.37963229417800903,
+        "mlp_payload_bytes": 92897280
+      },
+      "int2_g128": {
+        "relative_l2": 1.1883031129837036,
+        "cosine": 0.4574194848537445,
+        "mean_token_relative_l2": 1.5598304271697998,
+        "mlp_payload_bytes": 56401920
+      },
+      "int2_g32": {
+        "relative_l2": 1.03498113155365,
+        "cosine": 0.6292215585708618,
+        "mean_token_relative_l2": 1.272063970565796,
+        "mlp_payload_bytes": 66355200
+      }
+    },
+    "seconds": 1.041338732931763
+  },
+  {
+    "layer": 27,
+    "tokens": 4096,
+    "method": "symmetric RTN, FP16 scales, FP32 dequantized arithmetic",
+    "configs": {
+      "int4_g128": {
+        "relative_l2": 0.1207285076379776,
+        "cosine": 0.9929484128952026,
+        "mean_token_relative_l2": 0.18048301339149475,
+        "mlp_payload_bytes": 109486080
+      },
+      "int4_g32": {
+        "relative_l2": 0.09729959070682526,
+        "cosine": 0.9952583312988281,
+        "mean_token_relative_l2": 0.14311982691287994,
+        "mlp_payload_bytes": 119439360
+      },
+      "int3_g128": {
+        "relative_l2": 0.2938763499259949,
+        "cosine": 0.9661888480186462,
+        "mean_token_relative_l2": 0.42525655031204224,
+        "mlp_payload_bytes": 82944000
+      },
+      "int3_g32": {
+        "relative_l2": 0.22071580588817596,
+        "cosine": 0.976543664932251,
+        "mean_token_relative_l2": 0.3382127285003662,
+        "mlp_payload_bytes": 92897280
+      },
+      "int2_g128": {
+        "relative_l2": 0.8711151480674744,
+        "cosine": 0.5113504528999329,
+        "mean_token_relative_l2": 1.008711814880371,
+        "mlp_payload_bytes": 56401920
+      },
+      "int2_g32": {
+        "relative_l2": 0.7371149063110352,
+        "cosine": 0.6900360584259033,
+        "mean_token_relative_l2": 0.9422286748886108,
+        "mlp_payload_bytes": 66355200
+      }
+    },
+    "seconds": 1.0528881759382784
+  },
+  {
+    "layer": 42,
+    "tokens": 4096,
+    "method": "symmetric RTN, FP16 scales, FP32 dequantized arithmetic",
+    "configs": {
+      "int4_g128": {
+        "relative_l2": 0.18854159116744995,
+        "cosine": 0.9826789498329163,
+        "mean_token_relative_l2": 0.18527168035507202,
+        "mlp_payload_bytes": 109486080
+      },
+      "int4_g32": {
+        "relative_l2": 0.15381939709186554,
+        "cosine": 0.9883929491043091,
+        "mean_token_relative_l2": 0.15085099637508392,
+        "mlp_payload_bytes": 119439360
+      },
+      "int3_g128": {
+        "relative_l2": 0.45197969675064087,
+        "cosine": 0.9111989140510559,
+        "mean_token_relative_l2": 0.4428600072860718,
+        "mlp_payload_bytes": 82944000
+      },
+      "int3_g32": {
+        "relative_l2": 0.36799177527427673,
+        "cosine": 0.9391357898712158,
+        "mean_token_relative_l2": 0.36027777194976807,
+        "mlp_payload_bytes": 92897280
+      },
+      "int2_g128": {
+        "relative_l2": 1.2094618082046509,
+        "cosine": 0.429598331451416,
+        "mean_token_relative_l2": 1.1868717670440674,
+        "mlp_payload_bytes": 56401920
+      },
+      "int2_g32": {
+        "relative_l2": 1.1335831880569458,
+        "cosine": 0.5847810506820679,
+        "mean_token_relative_l2": 1.1025347709655762,
+        "mlp_payload_bytes": 66355200
+      }
+    },
+    "seconds": 1.0376940029673278
+  }
+]

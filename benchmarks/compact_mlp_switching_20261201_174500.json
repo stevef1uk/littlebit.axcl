@@ -1,0 +1,70 @@
+[INFO] Available providers:  ['AXCLRTExecutionProvider']
+[INFO] Using provider: AXCLRTExecutionProvider
+[INFO] SOC Name: AX650N
+[INFO] VNPU type: VNPUType.DISABLED
+[INFO] Compiler version: 4.2 751f68f9
+[INFO] Using provider: AXCLRTExecutionProvider
+[INFO] SOC Name: AX650N
+[INFO] VNPU type: VNPUType.DISABLED
+[INFO] Compiler version: 4.2 751f68f9
+[INFO] Using provider: AXCLRTExecutionProvider
+[INFO] SOC Name: AX650N
+[INFO] VNPU type: VNPUType.DISABLED
+[INFO] Compiler version: 4.2 751f68f9
+[INFO] Using provider: AXCLRTExecutionProvider
+[INFO] SOC Name: AX650N
+[INFO] VNPU type: VNPUType.DISABLED
+[INFO] Compiler version: 4.2 751f68f9
+{
+  "experiment": "compact_mlp_weight_switching",
+  "compatibility": {
+    "same_dimensions": true,
+    "layer1": 1,
+    "layer2": 2,
+    "layer2_reference_validation": "not_claimed"
+  },
+  "snapshots": [
+    {
+      "layer": "1",
+      "switch": {
+        "layer": 1,
+        "milliseconds": 277.73814800002583,
+        "factor_uploads": 4,
+        "weight_bytes": 17580032,
+        "state_reset": true
+      },
+      "total_switch_and_rows_ms": 1054.8696949999794,
+      "cmm_mib": 87
+    },
+    {
+      "layer": "2",
+      "switch": {
+        "layer": 2,
+        "milliseconds": 272.07406000025003,
+        "factor_uploads": 4,
+        "weight_bytes": 17580032,
+        "state_reset": true
+      },
+      "total_switch_and_rows_ms": 1007.3587100000623,
+      "cmm_mib": 87
+    },
+    {
+      "layer": "1",
+      "switch": {
+        "layer": 1,
+        "milliseconds": 272.02538900019135,
+        "factor_uploads": 4,
+        "weight_bytes": 17580032,
+        "state_reset": true
+      },
+      "total_switch_and_rows_ms": 1049.3674190001911,
+      "cmm_mib": 87
+    }
+  ],
+  "total_weight_transfer_bytes": 52740096,
+  "layer1_repeat_max_absolute_difference": 0.0,
+  "stale_state_check": {
+    "passed": true,
+    "meaning": "same layer reloaded after layer2 reproduced its output"
+  }
+}

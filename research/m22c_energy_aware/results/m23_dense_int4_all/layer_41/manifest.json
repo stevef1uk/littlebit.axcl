@@ -1,0 +1,67 @@
+{
+  "layer": 41,
+  "format": "dense_int4_g32",
+  "group_size": 32,
+  "code_range": [
+    -7,
+    7
+  ],
+  "weights_sha256": "d200cacad35443581876afb3d4d374abfdf371394e3066f06375a5fba4bd8024",
+  "relative_weight_errors": {
+    "gate": 0.09799125045537949,
+    "up": 0.09781791269779205,
+    "down": 0.0978558287024498
+  },
+  "arrays": {
+    "gate_packed": {
+      "shape": [
+        13824,
+        2560
+      ],
+      "dtype": "uint8",
+      "bytes": 35389440
+    },
+    "gate_scales": {
+      "shape": [
+        13824,
+        160
+      ],
+      "dtype": "float16",
+      "bytes": 4423680
+    },
+    "up_packed": {
+      "shape": [
+        13824,
+        2560
+      ],
+      "dtype": "uint8",
+      "bytes": 35389440
+    },
+    "up_scales": {
+      "shape": [
+        13824,
+        160
+      ],
+      "dtype": "float16",
+      "bytes": 4423680
+    },
+    "down_packed": {
+      "shape": [
+        5120,
+        6912
+      ],
+      "dtype": "uint8",
+      "bytes": 35389440
+    },
+    "down_scales": {
+      "shape": [
+        5120,
+        432
+      ],
+      "dtype": "float16",
+      "bytes": 4423680
+    }
+  },
+  "packed_bytes": 119439360,
+  "npz_bytes": 119440898
+}

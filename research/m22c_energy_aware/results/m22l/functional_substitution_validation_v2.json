@@ -1,0 +1,79 @@
+{
+  "schema": "m22l_functional_substitution_v1",
+  "layer": 42,
+  "down": "frozen teacher FP32 down projection",
+  "rows": [
+    {
+      "case": "A_historical_gate_historical_up",
+      "split": "validation",
+      "hidden": {
+        "relative_l2": 0.6736278878331226,
+        "cosine": 0.7360560428351164
+      },
+      "mlp_frozen_teacher_down": {
+        "relative_l2": 0.6664134755896034,
+        "cosine": 0.7475568326190114
+      }
+    },
+    {
+      "case": "B_mixed_gate_historical_up",
+      "split": "validation",
+      "hidden": {
+        "relative_l2": 0.7004288288104653,
+        "cosine": 0.707861166447401
+      },
+      "mlp_frozen_teacher_down": {
+        "relative_l2": 0.6936286922964889,
+        "cosine": 0.7201752224937081
+      }
+    },
+    {
+      "case": "C_historical_gate_mixed_up",
+      "split": "validation",
+      "hidden": {
+        "relative_l2": 0.6991468105436971,
+        "cosine": 0.7072662133723497
+      },
+      "mlp_frozen_teacher_down": {
+        "relative_l2": 0.6911238386284632,
+        "cosine": 0.7212676526978612
+      }
+    },
+    {
+      "case": "D_mixed_gate_mixed_up",
+      "split": "validation",
+      "hidden": {
+        "relative_l2": 0.7226481944899688,
+        "cosine": 0.6808090331032872
+      },
+      "mlp_frozen_teacher_down": {
+        "relative_l2": 0.7147580009729657,
+        "cosine": 0.6955583468079567
+      }
+    },
+    {
+      "case": "E_binary_gate3328_up4096",
+      "split": "validation",
+      "hidden": {
+        "relative_l2": 0.6768541239435172,
+        "cosine": 0.7335917549207807
+      },
+      "mlp_frozen_teacher_down": {
+        "relative_l2": 0.6696509364361183,
+        "cosine": 0.7451395820826292
+      }
+    },
+    {
+      "case": "F_binary_gate4096_up3328",
+      "split": "validation",
+      "hidden": {
+        "relative_l2": 0.6756338288294716,
+        "cosine": 0.732673542574048
+      },
+      "mlp_frozen_teacher_down": {
+        "relative_l2": 0.6676394404186428,
+        "cosine": 0.7455021506175399
+      }
+    }
+  ]
+}

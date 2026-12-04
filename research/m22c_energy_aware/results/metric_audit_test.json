@@ -1,0 +1,3473 @@
+{
+  "schema": "m22d_metric_audit_v1",
+  "rows": [
+    {
+      "layer": 4,
+      "split": "test",
+      "hidden": {
+        "aggregate_relative_l2": 0.05105673521757126,
+        "mean_token_relative_l2": 0.3793918788433075,
+        "median_token_relative_l2": 0.37722882628440857,
+        "token_rms_relative_l2": 0.3949809968471527,
+        "p95_token_relative_l2": 0.5558921098709106,
+        "p99_token_relative_l2": 0.6358394622802734,
+        "mean_cosine": 0.9256618618965149,
+        "aggregate_l2_excluding_top_1pct_energy": 0.3733797073364258,
+        "mean_token_l2_excluding_top_1pct_energy": 0.38062524795532227,
+        "aggregate_l2_excluding_top_5pct_energy": 0.3894810676574707,
+        "mean_token_l2_excluding_top_5pct_energy": 0.38419869542121887,
+        "top_energy_positions_zero_based": [
+          3900,
+          0,
+          2876,
+          512,
+          1024,
+          2365,
+          2048,
+          3388,
+          1536,
+          2384,
+          2548,
+          2052,
+          2546,
+          2368,
+          2091,
+          2377,
+          2556,
+          2193,
+          2132,
+          2378
+        ],
+        "top_energy_fraction_top_1pct": 0.9946702718734741
+      },
+      "final_mlp": {
+        "aggregate_relative_l2": 0.05251883715391159,
+        "mean_token_relative_l2": 0.27959752082824707,
+        "median_token_relative_l2": 0.25836092233657837,
+        "token_rms_relative_l2": 0.29974597692489624,
+        "p95_token_relative_l2": 0.4839065670967102,
+        "p99_token_relative_l2": 0.5974677205085754,
+        "mean_cosine": 0.9580751061439514,
+        "aggregate_l2_excluding_top_1pct_energy": 0.33244559168815613,
+        "mean_token_l2_excluding_top_1pct_energy": 0.2799186706542969,
+        "aggregate_l2_excluding_top_5pct_energy": 0.33164945244789124,
+        "mean_token_l2_excluding_top_5pct_energy": 0.27942782640457153,
+        "top_energy_positions_zero_based": [
+          3900,
+          0,
+          2876,
+          512,
+          1024,
+          3388,
+          2365,
+          2048,
+          1536,
+          2384,
+          2548,
+          2546,
+          2052,
+          2368,
+          2556,
+          2377,
+          2193,
+          2091,
+          2378,
+          2132
+        ],
+        "top_energy_fraction_top_1pct": 0.9977195858955383
+      },
+      "cross_exclusion": {
+        "hidden_energy_on_final": {
+          "1": 0.33244559168815613,
+          "5": 0.33164945244789124
+        },
+        "final_energy_on_hidden": {
+          "1": 0.37299853563308716,
+          "5": 0.38993459939956665
+        }
+      },
+      "dominant_token_provenance": [
+        {
+          "energy": "hidden",
+          "tokens": [
+            {
+              "position": 3900,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 2048,
+                "token_count": 196,
+                "activation_offset": 3900,
+                "sequence_sha256": "a83d88d6d796c48288923bc461a9c94a4d3069e9c3efa2cd76b3ad3dda2e1911"
+              }
+            },
+            {
+              "position": 0,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 4608,
+                "token_count": 512,
+                "activation_offset": 0,
+                "sequence_sha256": "c98818067b37bfae3cc83fc3a86e3b394ea9fa3168f70e1444f2aed04fac9a5e"
+              }
+            },
+            {
+              "position": 2876,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 512,
+                "activation_offset": 2876,
+                "sequence_sha256": "47c50b31bb0e16f17dd662f988b98cd0c29a6f10e85ad22b85787e71ecf4d8dd"
+              }
+            },
+            {
+              "position": 512,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 2048,
+                "token_count": 512,
+                "activation_offset": 512,
+                "sequence_sha256": "a76f5060823207a0bb76f73527c8642cd37e8c195db35f4a63fd3291173ed020"
+              }
+            },
+            {
+              "position": 1024,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 1024,
+                "token_count": 512,
+                "activation_offset": 1024,
+                "sequence_sha256": "f40b417cb71605f63a2a9e89fb939aeb94bf13c96fb97c5afc3a811903d9bf80"
+              }
+            },
+            {
+              "position": 2365,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 2048,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 316,
+                "activation_offset": 2048,
+                "sequence_sha256": "00bf9eeed3d8f73b775be7ff051184449994cb38fc5359be3c87f19fde23bc2f"
+              }
+            },
+            {
+              "position": 3388,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 1536,
+                "token_count": 512,
+                "activation_offset": 3388,
+                "sequence_sha256": "b1c204cd2e6fcbfbbb65677d05b1b3b89b656d2e2a3e50394b41f18493189671"
+              }
+            },
+            {
+              "position": 1536,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 4096,
+                "token_count": 512,
+                "activation_offset": 1536,
+                "sequence_sha256": "3f7977bfe875cca11493a0527a43bfa61ac1ad3bc9c9257678f8c0f14209c827"
+              }
+            },
+            {
+              "position": 2384,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 2548,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 2052,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 316,
+                "activation_offset": 2048,
+                "sequence_sha256": "00bf9eeed3d8f73b775be7ff051184449994cb38fc5359be3c87f19fde23bc2f"
+              }
+            },
+            {
+              "position": 2546,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 2368,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 2091,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 316,
+                "activation_offset": 2048,
+                "sequence_sha256": "00bf9eeed3d8f73b775be7ff051184449994cb38fc5359be3c87f19fde23bc2f"
+              }
+            },
+            {
+              "position": 2377,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 2556,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 2193,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 316,
+                "activation_offset": 2048,
+                "sequence_sha256": "00bf9eeed3d8f73b775be7ff051184449994cb38fc5359be3c87f19fde23bc2f"
+              }
+            },
+            {
+              "position": 2132,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 316,
+                "activation_offset": 2048,
+                "sequence_sha256": "00bf9eeed3d8f73b775be7ff051184449994cb38fc5359be3c87f19fde23bc2f"
+              }
+            },
+            {
+              "position": 2378,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            }
+          ]
+        },
+        {
+          "energy": "final",
+          "tokens": [
+            {
+              "position": 3900,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 2048,
+                "token_count": 196,
+                "activation_offset": 3900,
+                "sequence_sha256": "a83d88d6d796c48288923bc461a9c94a4d3069e9c3efa2cd76b3ad3dda2e1911"
+              }
+            },
+            {
+              "position": 0,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 4608,
+                "token_count": 512,
+                "activation_offset": 0,
+                "sequence_sha256": "c98818067b37bfae3cc83fc3a86e3b394ea9fa3168f70e1444f2aed04fac9a5e"
+              }
+            },
+            {
+              "position": 2876,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 512,
+                "activation_offset": 2876,
+                "sequence_sha256": "47c50b31bb0e16f17dd662f988b98cd0c29a6f10e85ad22b85787e71ecf4d8dd"
+              }
+            },
+            {
+              "position": 512,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 2048,
+                "token_count": 512,
+                "activation_offset": 512,
+                "sequence_sha256": "a76f5060823207a0bb76f73527c8642cd37e8c195db35f4a63fd3291173ed020"
+              }
+            },
+            {
+              "position": 1024,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 1024,
+                "token_count": 512,
+                "activation_offset": 1024,
+                "sequence_sha256": "f40b417cb71605f63a2a9e89fb939aeb94bf13c96fb97c5afc3a811903d9bf80"
+              }
+            },
+            {
+              "position": 3388,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 1536,
+                "token_count": 512,
+                "activation_offset": 3388,
+                "sequence_sha256": "b1c204cd2e6fcbfbbb65677d05b1b3b89b656d2e2a3e50394b41f18493189671"
+              }
+            },
+            {
+              "position": 2365,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 2048,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 316,
+                "activation_offset": 2048,
+                "sequence_sha256": "00bf9eeed3d8f73b775be7ff051184449994cb38fc5359be3c87f19fde23bc2f"
+              }
+            },
+            {
+              "position": 1536,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 4096,
+                "token_count": 512,
+                "activation_offset": 1536,
+                "sequence_sha256": "3f7977bfe875cca11493a0527a43bfa61ac1ad3bc9c9257678f8c0f14209c827"
+              }
+            },
+            {
+              "position": 2384,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 2548,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 2546,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 2052,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 316,
+                "activation_offset": 2048,
+                "sequence_sha256": "00bf9eeed3d8f73b775be7ff051184449994cb38fc5359be3c87f19fde23bc2f"
+              }
+            },
+            {
+              "position": 2368,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 2556,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 2377,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 2193,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 316,
+                "activation_offset": 2048,
+                "sequence_sha256": "00bf9eeed3d8f73b775be7ff051184449994cb38fc5359be3c87f19fde23bc2f"
+              }
+            },
+            {
+              "position": 2091,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 316,
+                "activation_offset": 2048,
+                "sequence_sha256": "00bf9eeed3d8f73b775be7ff051184449994cb38fc5359be3c87f19fde23bc2f"
+              }
+            },
+            {
+              "position": 2378,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 2132,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 316,
+                "activation_offset": 2048,
+                "sequence_sha256": "00bf9eeed3d8f73b775be7ff051184449994cb38fc5359be3c87f19fde23bc2f"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layer": 5,
+      "split": "test",
+      "hidden": {
+        "aggregate_relative_l2": 0.058602526783943176,
+        "mean_token_relative_l2": 0.42738115787506104,
+        "median_token_relative_l2": 0.43078476190567017,
+        "token_rms_relative_l2": 0.4435124397277832,
+        "p95_token_relative_l2": 0.6233687400817871,
+        "p99_token_relative_l2": 0.6898685693740845,
+        "mean_cosine": 0.9063722491264343,
+        "aggregate_l2_excluding_top_1pct_energy": 0.44813916087150574,
+        "mean_token_l2_excluding_top_1pct_energy": 0.42767152190208435,
+        "aggregate_l2_excluding_top_5pct_energy": 0.438942015171051,
+        "mean_token_l2_excluding_top_5pct_energy": 0.42668116092681885,
+        "top_energy_positions_zero_based": [
+          0,
+          512,
+          2365,
+          2048,
+          1536,
+          1024,
+          3388,
+          2876,
+          3900,
+          2541,
+          3225,
+          2364,
+          3492,
+          2930,
+          2965,
+          2571,
+          3224,
+          3103,
+          2368,
+          3360
+        ],
+        "top_energy_fraction_top_1pct": 0.9870415925979614
+      },
+      "final_mlp": {
+        "aggregate_relative_l2": 0.05812535807490349,
+        "mean_token_relative_l2": 0.3623393774032593,
+        "median_token_relative_l2": 0.35351353883743286,
+        "token_rms_relative_l2": 0.3811778426170349,
+        "p95_token_relative_l2": 0.5781559348106384,
+        "p99_token_relative_l2": 0.6534907817840576,
+        "mean_cosine": 0.9323686361312866,
+        "aggregate_l2_excluding_top_1pct_energy": 0.42143866419792175,
+        "mean_token_l2_excluding_top_1pct_energy": 0.36183691024780273,
+        "aggregate_l2_excluding_top_5pct_energy": 0.40631821751594543,
+        "mean_token_l2_excluding_top_5pct_energy": 0.3587394058704376,
+        "top_energy_positions_zero_based": [
+          0,
+          512,
+          2365,
+          2048,
+          1536,
+          1024,
+          3388,
+          2876,
+          3900,
+          2541,
+          3225,
+          2364,
+          3492,
+          2930,
+          2965,
+          2571,
+          3224,
+          3103,
+          3360,
+          3250
+        ],
+        "top_energy_fraction_top_1pct": 0.9905458688735962
+      },
+      "cross_exclusion": {
+        "hidden_energy_on_final": {
+          "1": 0.42143866419792175,
+          "5": 0.40631821751594543
+        },
+        "final_energy_on_hidden": {
+          "1": 0.4464111924171448,
+          "5": 0.43946579098701477
+        }
+      },
+      "dominant_token_provenance": [
+        {
+          "energy": "hidden",
+          "tokens": [
+            {
+              "position": 0,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 4608,
+                "token_count": 512,
+                "activation_offset": 0,
+                "sequence_sha256": "c98818067b37bfae3cc83fc3a86e3b394ea9fa3168f70e1444f2aed04fac9a5e"
+              }
+            },
+            {
+              "position": 512,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 2048,
+                "token_count": 512,
+                "activation_offset": 512,
+                "sequence_sha256": "a76f5060823207a0bb76f73527c8642cd37e8c195db35f4a63fd3291173ed020"
+              }
+            },
+            {
+              "position": 2365,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 2048,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 316,
+                "activation_offset": 2048,
+                "sequence_sha256": "00bf9eeed3d8f73b775be7ff051184449994cb38fc5359be3c87f19fde23bc2f"
+              }
+            },
+            {
+              "position": 1536,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 4096,
+                "token_count": 512,
+                "activation_offset": 1536,
+                "sequence_sha256": "3f7977bfe875cca11493a0527a43bfa61ac1ad3bc9c9257678f8c0f14209c827"
+              }
+            },
+            {
+              "position": 1024,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 1024,
+                "token_count": 512,
+                "activation_offset": 1024,
+                "sequence_sha256": "f40b417cb71605f63a2a9e89fb939aeb94bf13c96fb97c5afc3a811903d9bf80"
+              }
+            },
+            {
+              "position": 3388,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 1536,
+                "token_count": 512,
+                "activation_offset": 3388,
+                "sequence_sha256": "b1c204cd2e6fcbfbbb65677d05b1b3b89b656d2e2a3e50394b41f18493189671"
+              }
+            },
+            {
+              "position": 2876,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 512,
+                "activation_offset": 2876,
+                "sequence_sha256": "47c50b31bb0e16f17dd662f988b98cd0c29a6f10e85ad22b85787e71ecf4d8dd"
+              }
+            },
+            {
+              "position": 3900,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 2048,
+                "token_count": 196,
+                "activation_offset": 3900,
+                "sequence_sha256": "a83d88d6d796c48288923bc461a9c94a4d3069e9c3efa2cd76b3ad3dda2e1911"
+              }
+            },
+            {
+              "position": 2541,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 3225,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 512,
+                "activation_offset": 2876,
+                "sequence_sha256": "47c50b31bb0e16f17dd662f988b98cd0c29a6f10e85ad22b85787e71ecf4d8dd"
+              }
+            },
+            {
+              "position": 2364,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 3492,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 1536,
+                "token_count": 512,
+                "activation_offset": 3388,
+                "sequence_sha256": "b1c204cd2e6fcbfbbb65677d05b1b3b89b656d2e2a3e50394b41f18493189671"
+              }
+            },
+            {
+              "position": 2930,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 512,
+                "activation_offset": 2876,
+                "sequence_sha256": "47c50b31bb0e16f17dd662f988b98cd0c29a6f10e85ad22b85787e71ecf4d8dd"
+              }
+            },
+            {
+              "position": 2965,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 512,
+                "activation_offset": 2876,
+                "sequence_sha256": "47c50b31bb0e16f17dd662f988b98cd0c29a6f10e85ad22b85787e71ecf4d8dd"
+              }
+            },
+            {
+              "position": 2571,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 3224,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 512,
+                "activation_offset": 2876,
+                "sequence_sha256": "47c50b31bb0e16f17dd662f988b98cd0c29a6f10e85ad22b85787e71ecf4d8dd"
+              }
+            },
+            {
+              "position": 3103,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 512,
+                "activation_offset": 2876,
+                "sequence_sha256": "47c50b31bb0e16f17dd662f988b98cd0c29a6f10e85ad22b85787e71ecf4d8dd"
+              }
+            },
+            {
+              "position": 2368,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 3360,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 512,
+                "activation_offset": 2876,
+                "sequence_sha256": "47c50b31bb0e16f17dd662f988b98cd0c29a6f10e85ad22b85787e71ecf4d8dd"
+              }
+            }
+          ]
+        },
+        {
+          "energy": "final",
+          "tokens": [
+            {
+              "position": 0,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 4608,
+                "token_count": 512,
+                "activation_offset": 0,
+                "sequence_sha256": "c98818067b37bfae3cc83fc3a86e3b394ea9fa3168f70e1444f2aed04fac9a5e"
+              }
+            },
+            {
+              "position": 512,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 2048,
+                "token_count": 512,
+                "activation_offset": 512,
+                "sequence_sha256": "a76f5060823207a0bb76f73527c8642cd37e8c195db35f4a63fd3291173ed020"
+              }
+            },
+            {
+              "position": 2365,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 2048,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 316,
+                "activation_offset": 2048,
+                "sequence_sha256": "00bf9eeed3d8f73b775be7ff051184449994cb38fc5359be3c87f19fde23bc2f"
+              }
+            },
+            {
+              "position": 1536,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 4096,
+                "token_count": 512,
+                "activation_offset": 1536,
+                "sequence_sha256": "3f7977bfe875cca11493a0527a43bfa61ac1ad3bc9c9257678f8c0f14209c827"
+              }
+            },
+            {
+              "position": 1024,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 1024,
+                "token_count": 512,
+                "activation_offset": 1024,
+                "sequence_sha256": "f40b417cb71605f63a2a9e89fb939aeb94bf13c96fb97c5afc3a811903d9bf80"
+              }
+            },
+            {
+              "position": 3388,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 1536,
+                "token_count": 512,
+                "activation_offset": 3388,
+                "sequence_sha256": "b1c204cd2e6fcbfbbb65677d05b1b3b89b656d2e2a3e50394b41f18493189671"
+              }
+            },
+            {
+              "position": 2876,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 512,
+                "activation_offset": 2876,
+                "sequence_sha256": "47c50b31bb0e16f17dd662f988b98cd0c29a6f10e85ad22b85787e71ecf4d8dd"
+              }
+            },
+            {
+              "position": 3900,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 2048,
+                "token_count": 196,
+                "activation_offset": 3900,
+                "sequence_sha256": "a83d88d6d796c48288923bc461a9c94a4d3069e9c3efa2cd76b3ad3dda2e1911"
+              }
+            },
+            {
+              "position": 2541,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 3225,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 512,
+                "activation_offset": 2876,
+                "sequence_sha256": "47c50b31bb0e16f17dd662f988b98cd0c29a6f10e85ad22b85787e71ecf4d8dd"
+              }
+            },
+            {
+              "position": 2364,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 3492,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 1536,
+                "token_count": 512,
+                "activation_offset": 3388,
+                "sequence_sha256": "b1c204cd2e6fcbfbbb65677d05b1b3b89b656d2e2a3e50394b41f18493189671"
+              }
+            },
+            {
+              "position": 2930,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 512,
+                "activation_offset": 2876,
+                "sequence_sha256": "47c50b31bb0e16f17dd662f988b98cd0c29a6f10e85ad22b85787e71ecf4d8dd"
+              }
+            },
+            {
+              "position": 2965,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 512,
+                "activation_offset": 2876,
+                "sequence_sha256": "47c50b31bb0e16f17dd662f988b98cd0c29a6f10e85ad22b85787e71ecf4d8dd"
+              }
+            },
+            {
+              "position": 2571,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 3224,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 512,
+                "activation_offset": 2876,
+                "sequence_sha256": "47c50b31bb0e16f17dd662f988b98cd0c29a6f10e85ad22b85787e71ecf4d8dd"
+              }
+            },
+            {
+              "position": 3103,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 512,
+                "activation_offset": 2876,
+                "sequence_sha256": "47c50b31bb0e16f17dd662f988b98cd0c29a6f10e85ad22b85787e71ecf4d8dd"
+              }
+            },
+            {
+              "position": 3360,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 512,
+                "activation_offset": 2876,
+                "sequence_sha256": "47c50b31bb0e16f17dd662f988b98cd0c29a6f10e85ad22b85787e71ecf4d8dd"
+              }
+            },
+            {
+              "position": 3250,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 512,
+                "activation_offset": 2876,
+                "sequence_sha256": "47c50b31bb0e16f17dd662f988b98cd0c29a6f10e85ad22b85787e71ecf4d8dd"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layer": 6,
+      "split": "test",
+      "hidden": {
+        "aggregate_relative_l2": 0.5081189274787903,
+        "mean_token_relative_l2": 0.48548564314842224,
+        "median_token_relative_l2": 0.4881364703178406,
+        "token_rms_relative_l2": 0.5022820234298706,
+        "p95_token_relative_l2": 0.6990748643875122,
+        "p99_token_relative_l2": 0.8053075075149536,
+        "mean_cosine": 0.8768983483314514,
+        "aggregate_l2_excluding_top_1pct_energy": 0.5118246674537659,
+        "mean_token_l2_excluding_top_1pct_energy": 0.48557642102241516,
+        "aggregate_l2_excluding_top_5pct_energy": 0.5060402750968933,
+        "mean_token_l2_excluding_top_5pct_energy": 0.4848951995372772,
+        "top_energy_positions_zero_based": [
+          2364,
+          1753,
+          1348,
+          1033,
+          1343,
+          1338,
+          1834,
+          1381,
+          1364,
+          340,
+          1445,
+          1429,
+          1397,
+          1413,
+          109,
+          226,
+          838,
+          1541,
+          1484,
+          1050
+        ],
+        "top_energy_fraction_top_1pct": 0.1950993835926056
+      },
+      "final_mlp": {
+        "aggregate_relative_l2": 0.46808144450187683,
+        "mean_token_relative_l2": 0.41269451379776,
+        "median_token_relative_l2": 0.40214666724205017,
+        "token_rms_relative_l2": 0.43336883187294006,
+        "p95_token_relative_l2": 0.6474764347076416,
+        "p99_token_relative_l2": 0.7764816880226135,
+        "mean_cosine": 0.9104524850845337,
+        "aggregate_l2_excluding_top_1pct_energy": 0.4858412742614746,
+        "mean_token_l2_excluding_top_1pct_energy": 0.41348743438720703,
+        "aggregate_l2_excluding_top_5pct_energy": 0.46611258387565613,
+        "mean_token_l2_excluding_top_5pct_energy": 0.40946537256240845,
+        "top_energy_positions_zero_based": [
+          2364,
+          1536,
+          512,
+          2365,
+          3388,
+          0,
+          3900,
+          1024,
+          2876,
+          2048,
+          1753,
+          1348,
+          1033,
+          1343,
+          1834,
+          340,
+          1338,
+          1381,
+          1364,
+          1445
+        ],
+        "top_energy_fraction_top_1pct": 0.2261222004890442
+      },
+      "cross_exclusion": {
+        "hidden_energy_on_final": {
+          "1": 0.4858412742614746,
+          "5": 0.46611258387565613
+        },
+        "final_energy_on_hidden": {
+          "1": 0.5178784132003784,
+          "5": 0.5068383812904358
+        }
+      },
+      "dominant_token_provenance": [
+        {
+          "energy": "hidden",
+          "tokens": [
+            {
+              "position": 2364,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 1753,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 4096,
+                "token_count": 512,
+                "activation_offset": 1536,
+                "sequence_sha256": "3f7977bfe875cca11493a0527a43bfa61ac1ad3bc9c9257678f8c0f14209c827"
+              }
+            },
+            {
+              "position": 1348,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 1024,
+                "token_count": 512,
+                "activation_offset": 1024,
+                "sequence_sha256": "f40b417cb71605f63a2a9e89fb939aeb94bf13c96fb97c5afc3a811903d9bf80"
+              }
+            },
+            {
+              "position": 1033,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 1024,
+                "token_count": 512,
+                "activation_offset": 1024,
+                "sequence_sha256": "f40b417cb71605f63a2a9e89fb939aeb94bf13c96fb97c5afc3a811903d9bf80"
+              }
+            },
+            {
+              "position": 1343,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 1024,
+                "token_count": 512,
+                "activation_offset": 1024,
+                "sequence_sha256": "f40b417cb71605f63a2a9e89fb939aeb94bf13c96fb97c5afc3a811903d9bf80"
+              }
+            },
+            {
+              "position": 1338,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 1024,
+                "token_count": 512,
+                "activation_offset": 1024,
+                "sequence_sha256": "f40b417cb71605f63a2a9e89fb939aeb94bf13c96fb97c5afc3a811903d9bf80"
+              }
+            },
+            {
+              "position": 1834,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 4096,
+                "token_count": 512,
+                "activation_offset": 1536,
+                "sequence_sha256": "3f7977bfe875cca11493a0527a43bfa61ac1ad3bc9c9257678f8c0f14209c827"
+              }
+            },
+            {
+              "position": 1381,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 1024,
+                "token_count": 512,
+                "activation_offset": 1024,
+                "sequence_sha256": "f40b417cb71605f63a2a9e89fb939aeb94bf13c96fb97c5afc3a811903d9bf80"
+              }
+            },
+            {
+              "position": 1364,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 1024,
+                "token_count": 512,
+                "activation_offset": 1024,
+                "sequence_sha256": "f40b417cb71605f63a2a9e89fb939aeb94bf13c96fb97c5afc3a811903d9bf80"
+              }
+            },
+            {
+              "position": 340,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 4608,
+                "token_count": 512,
+                "activation_offset": 0,
+                "sequence_sha256": "c98818067b37bfae3cc83fc3a86e3b394ea9fa3168f70e1444f2aed04fac9a5e"
+              }
+            },
+            {
+              "position": 1445,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 1024,
+                "token_count": 512,
+                "activation_offset": 1024,
+                "sequence_sha256": "f40b417cb71605f63a2a9e89fb939aeb94bf13c96fb97c5afc3a811903d9bf80"
+              }
+            },
+            {
+              "position": 1429,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 1024,
+                "token_count": 512,
+                "activation_offset": 1024,
+                "sequence_sha256": "f40b417cb71605f63a2a9e89fb939aeb94bf13c96fb97c5afc3a811903d9bf80"
+              }
+            },
+            {
+              "position": 1397,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 1024,
+                "token_count": 512,
+                "activation_offset": 1024,
+                "sequence_sha256": "f40b417cb71605f63a2a9e89fb939aeb94bf13c96fb97c5afc3a811903d9bf80"
+              }
+            },
+            {
+              "position": 1413,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 1024,
+                "token_count": 512,
+                "activation_offset": 1024,
+                "sequence_sha256": "f40b417cb71605f63a2a9e89fb939aeb94bf13c96fb97c5afc3a811903d9bf80"
+              }
+            },
+            {
+              "position": 109,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 4608,
+                "token_count": 512,
+                "activation_offset": 0,
+                "sequence_sha256": "c98818067b37bfae3cc83fc3a86e3b394ea9fa3168f70e1444f2aed04fac9a5e"
+              }
+            },
+            {
+              "position": 226,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 4608,
+                "token_count": 512,
+                "activation_offset": 0,
+                "sequence_sha256": "c98818067b37bfae3cc83fc3a86e3b394ea9fa3168f70e1444f2aed04fac9a5e"
+              }
+            },
+            {
+              "position": 838,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 2048,
+                "token_count": 512,
+                "activation_offset": 512,
+                "sequence_sha256": "a76f5060823207a0bb76f73527c8642cd37e8c195db35f4a63fd3291173ed020"
+              }
+            },
+            {
+              "position": 1541,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 4096,
+                "token_count": 512,
+                "activation_offset": 1536,
+                "sequence_sha256": "3f7977bfe875cca11493a0527a43bfa61ac1ad3bc9c9257678f8c0f14209c827"
+              }
+            },
+            {
+              "position": 1484,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 1024,
+                "token_count": 512,
+                "activation_offset": 1024,
+                "sequence_sha256": "f40b417cb71605f63a2a9e89fb939aeb94bf13c96fb97c5afc3a811903d9bf80"
+              }
+            },
+            {
+              "position": 1050,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 1024,
+                "token_count": 512,
+                "activation_offset": 1024,
+                "sequence_sha256": "f40b417cb71605f63a2a9e89fb939aeb94bf13c96fb97c5afc3a811903d9bf80"
+              }
+            }
+          ]
+        },
+        {
+          "energy": "final",
+          "tokens": [
+            {
+              "position": 2364,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 1536,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 4096,
+                "token_count": 512,
+                "activation_offset": 1536,
+                "sequence_sha256": "3f7977bfe875cca11493a0527a43bfa61ac1ad3bc9c9257678f8c0f14209c827"
+              }
+            },
+            {
+              "position": 512,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 2048,
+                "token_count": 512,
+                "activation_offset": 512,
+                "sequence_sha256": "a76f5060823207a0bb76f73527c8642cd37e8c195db35f4a63fd3291173ed020"
+              }
+            },
+            {
+              "position": 2365,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 3388,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 1536,
+                "token_count": 512,
+                "activation_offset": 3388,
+                "sequence_sha256": "b1c204cd2e6fcbfbbb65677d05b1b3b89b656d2e2a3e50394b41f18493189671"
+              }
+            },
+            {
+              "position": 0,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 4608,
+                "token_count": 512,
+                "activation_offset": 0,
+                "sequence_sha256": "c98818067b37bfae3cc83fc3a86e3b394ea9fa3168f70e1444f2aed04fac9a5e"
+              }
+            },
+            {
+              "position": 3900,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 2048,
+                "token_count": 196,
+                "activation_offset": 3900,
+                "sequence_sha256": "a83d88d6d796c48288923bc461a9c94a4d3069e9c3efa2cd76b3ad3dda2e1911"
+              }
+            },
+            {
+              "position": 1024,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 1024,
+                "token_count": 512,
+                "activation_offset": 1024,
+                "sequence_sha256": "f40b417cb71605f63a2a9e89fb939aeb94bf13c96fb97c5afc3a811903d9bf80"
+              }
+            },
+            {
+              "position": 2876,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 512,
+                "activation_offset": 2876,
+                "sequence_sha256": "47c50b31bb0e16f17dd662f988b98cd0c29a6f10e85ad22b85787e71ecf4d8dd"
+              }
+            },
+            {
+              "position": 2048,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 316,
+                "activation_offset": 2048,
+                "sequence_sha256": "00bf9eeed3d8f73b775be7ff051184449994cb38fc5359be3c87f19fde23bc2f"
+              }
+            },
+            {
+              "position": 1753,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 4096,
+                "token_count": 512,
+                "activation_offset": 1536,
+                "sequence_sha256": "3f7977bfe875cca11493a0527a43bfa61ac1ad3bc9c9257678f8c0f14209c827"
+              }
+            },
+            {
+              "position": 1348,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 1024,
+                "token_count": 512,
+                "activation_offset": 1024,
+                "sequence_sha256": "f40b417cb71605f63a2a9e89fb939aeb94bf13c96fb97c5afc3a811903d9bf80"
+              }
+            },
+            {
+              "position": 1033,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 1024,
+                "token_count": 512,
+                "activation_offset": 1024,
+                "sequence_sha256": "f40b417cb71605f63a2a9e89fb939aeb94bf13c96fb97c5afc3a811903d9bf80"
+              }
+            },
+            {
+              "position": 1343,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 1024,
+                "token_count": 512,
+                "activation_offset": 1024,
+                "sequence_sha256": "f40b417cb71605f63a2a9e89fb939aeb94bf13c96fb97c5afc3a811903d9bf80"
+              }
+            },
+            {
+              "position": 1834,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 4096,
+                "token_count": 512,
+                "activation_offset": 1536,
+                "sequence_sha256": "3f7977bfe875cca11493a0527a43bfa61ac1ad3bc9c9257678f8c0f14209c827"
+              }
+            },
+            {
+              "position": 340,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 4608,
+                "token_count": 512,
+                "activation_offset": 0,
+                "sequence_sha256": "c98818067b37bfae3cc83fc3a86e3b394ea9fa3168f70e1444f2aed04fac9a5e"
+              }
+            },
+            {
+              "position": 1338,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 1024,
+                "token_count": 512,
+                "activation_offset": 1024,
+                "sequence_sha256": "f40b417cb71605f63a2a9e89fb939aeb94bf13c96fb97c5afc3a811903d9bf80"
+              }
+            },
+            {
+              "position": 1381,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 1024,
+                "token_count": 512,
+                "activation_offset": 1024,
+                "sequence_sha256": "f40b417cb71605f63a2a9e89fb939aeb94bf13c96fb97c5afc3a811903d9bf80"
+              }
+            },
+            {
+              "position": 1364,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 1024,
+                "token_count": 512,
+                "activation_offset": 1024,
+                "sequence_sha256": "f40b417cb71605f63a2a9e89fb939aeb94bf13c96fb97c5afc3a811903d9bf80"
+              }
+            },
+            {
+              "position": 1445,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 1024,
+                "token_count": 512,
+                "activation_offset": 1024,
+                "sequence_sha256": "f40b417cb71605f63a2a9e89fb939aeb94bf13c96fb97c5afc3a811903d9bf80"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layer": 27,
+      "split": "test",
+      "hidden": {
+        "aggregate_relative_l2": 0.46490389108657837,
+        "mean_token_relative_l2": 0.6231191158294678,
+        "median_token_relative_l2": 0.6253464221954346,
+        "token_rms_relative_l2": 0.62510085105896,
+        "p95_token_relative_l2": 0.6907801628112793,
+        "p99_token_relative_l2": 0.7156721949577332,
+        "mean_cosine": 0.7807936072349548,
+        "aggregate_l2_excluding_top_1pct_energy": 0.6275611519813538,
+        "mean_token_l2_excluding_top_1pct_energy": 0.6245949268341064,
+        "aggregate_l2_excluding_top_5pct_energy": 0.6275203824043274,
+        "mean_token_l2_excluding_top_5pct_energy": 0.6245160698890686,
+        "top_energy_positions_zero_based": [
+          2365,
+          1536,
+          512,
+          2876,
+          3388,
+          1024,
+          3900,
+          2048,
+          0,
+          2364,
+          2829,
+          3559,
+          1511,
+          1687,
+          1669,
+          564,
+          2159,
+          1891,
+          1016,
+          2613
+        ],
+        "top_energy_fraction_top_1pct": 0.4602300226688385
+      },
+      "final_mlp": {
+        "aggregate_relative_l2": 0.3854752779006958,
+        "mean_token_relative_l2": 0.5930159091949463,
+        "median_token_relative_l2": 0.5961751937866211,
+        "token_rms_relative_l2": 0.5956757068634033,
+        "p95_token_relative_l2": 0.6732558608055115,
+        "p99_token_relative_l2": 0.7000093460083008,
+        "mean_cosine": 0.8033044338226318,
+        "aggregate_l2_excluding_top_1pct_energy": 0.5981875658035278,
+        "mean_token_l2_excluding_top_1pct_energy": 0.5943598747253418,
+        "aggregate_l2_excluding_top_5pct_energy": 0.5981497168540955,
+        "mean_token_l2_excluding_top_5pct_energy": 0.5942726731300354,
+        "top_energy_positions_zero_based": [
+          2365,
+          1536,
+          512,
+          2876,
+          3388,
+          1024,
+          2048,
+          3900,
+          0,
+          2364,
+          2829,
+          1687,
+          2159,
+          1511,
+          3538,
+          3559,
+          2103,
+          2830,
+          2097,
+          2063
+        ],
+        "top_energy_fraction_top_1pct": 0.5942100286483765
+      },
+      "cross_exclusion": {
+        "hidden_energy_on_final": {
+          "1": 0.5981875658035278,
+          "5": 0.5981497168540955
+        },
+        "final_energy_on_hidden": {
+          "1": 0.6274831891059875,
+          "5": 0.6273467540740967
+        }
+      },
+      "dominant_token_provenance": [
+        {
+          "energy": "hidden",
+          "tokens": [
+            {
+              "position": 2365,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 1536,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 4096,
+                "token_count": 512,
+                "activation_offset": 1536,
+                "sequence_sha256": "3f7977bfe875cca11493a0527a43bfa61ac1ad3bc9c9257678f8c0f14209c827"
+              }
+            },
+            {
+              "position": 512,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 2048,
+                "token_count": 512,
+                "activation_offset": 512,
+                "sequence_sha256": "a76f5060823207a0bb76f73527c8642cd37e8c195db35f4a63fd3291173ed020"
+              }
+            },
+            {
+              "position": 2876,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 512,
+                "activation_offset": 2876,
+                "sequence_sha256": "47c50b31bb0e16f17dd662f988b98cd0c29a6f10e85ad22b85787e71ecf4d8dd"
+              }
+            },
+            {
+              "position": 3388,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 1536,
+                "token_count": 512,
+                "activation_offset": 3388,
+                "sequence_sha256": "b1c204cd2e6fcbfbbb65677d05b1b3b89b656d2e2a3e50394b41f18493189671"
+              }
+            },
+            {
+              "position": 1024,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 1024,
+                "token_count": 512,
+                "activation_offset": 1024,
+                "sequence_sha256": "f40b417cb71605f63a2a9e89fb939aeb94bf13c96fb97c5afc3a811903d9bf80"
+              }
+            },
+            {
+              "position": 3900,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 2048,
+                "token_count": 196,
+                "activation_offset": 3900,
+                "sequence_sha256": "a83d88d6d796c48288923bc461a9c94a4d3069e9c3efa2cd76b3ad3dda2e1911"
+              }
+            },
+            {
+              "position": 2048,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 316,
+                "activation_offset": 2048,
+                "sequence_sha256": "00bf9eeed3d8f73b775be7ff051184449994cb38fc5359be3c87f19fde23bc2f"
+              }
+            },
+            {
+              "position": 0,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 4608,
+                "token_count": 512,
+                "activation_offset": 0,
+                "sequence_sha256": "c98818067b37bfae3cc83fc3a86e3b394ea9fa3168f70e1444f2aed04fac9a5e"
+              }
+            },
+            {
+              "position": 2364,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 2829,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 3559,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 1536,
+                "token_count": 512,
+                "activation_offset": 3388,
+                "sequence_sha256": "b1c204cd2e6fcbfbbb65677d05b1b3b89b656d2e2a3e50394b41f18493189671"
+              }
+            },
+            {
+              "position": 1511,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 1024,
+                "token_count": 512,
+                "activation_offset": 1024,
+                "sequence_sha256": "f40b417cb71605f63a2a9e89fb939aeb94bf13c96fb97c5afc3a811903d9bf80"
+              }
+            },
+            {
+              "position": 1687,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 4096,
+                "token_count": 512,
+                "activation_offset": 1536,
+                "sequence_sha256": "3f7977bfe875cca11493a0527a43bfa61ac1ad3bc9c9257678f8c0f14209c827"
+              }
+            },
+            {
+              "position": 1669,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 4096,
+                "token_count": 512,
+                "activation_offset": 1536,
+                "sequence_sha256": "3f7977bfe875cca11493a0527a43bfa61ac1ad3bc9c9257678f8c0f14209c827"
+              }
+            },
+            {
+              "position": 564,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 2048,
+                "token_count": 512,
+                "activation_offset": 512,
+                "sequence_sha256": "a76f5060823207a0bb76f73527c8642cd37e8c195db35f4a63fd3291173ed020"
+              }
+            },
+            {
+              "position": 2159,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 316,
+                "activation_offset": 2048,
+                "sequence_sha256": "00bf9eeed3d8f73b775be7ff051184449994cb38fc5359be3c87f19fde23bc2f"
+              }
+            },
+            {
+              "position": 1891,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 4096,
+                "token_count": 512,
+                "activation_offset": 1536,
+                "sequence_sha256": "3f7977bfe875cca11493a0527a43bfa61ac1ad3bc9c9257678f8c0f14209c827"
+              }
+            },
+            {
+              "position": 1016,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 2048,
+                "token_count": 512,
+                "activation_offset": 512,
+                "sequence_sha256": "a76f5060823207a0bb76f73527c8642cd37e8c195db35f4a63fd3291173ed020"
+              }
+            },
+            {
+              "position": 2613,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            }
+          ]
+        },
+        {
+          "energy": "final",
+          "tokens": [
+            {
+              "position": 2365,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 1536,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 4096,
+                "token_count": 512,
+                "activation_offset": 1536,
+                "sequence_sha256": "3f7977bfe875cca11493a0527a43bfa61ac1ad3bc9c9257678f8c0f14209c827"
+              }
+            },
+            {
+              "position": 512,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 2048,
+                "token_count": 512,
+                "activation_offset": 512,
+                "sequence_sha256": "a76f5060823207a0bb76f73527c8642cd37e8c195db35f4a63fd3291173ed020"
+              }
+            },
+            {
+              "position": 2876,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 512,
+                "activation_offset": 2876,
+                "sequence_sha256": "47c50b31bb0e16f17dd662f988b98cd0c29a6f10e85ad22b85787e71ecf4d8dd"
+              }
+            },
+            {
+              "position": 3388,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 1536,
+                "token_count": 512,
+                "activation_offset": 3388,
+                "sequence_sha256": "b1c204cd2e6fcbfbbb65677d05b1b3b89b656d2e2a3e50394b41f18493189671"
+              }
+            },
+            {
+              "position": 1024,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 1024,
+                "token_count": 512,
+                "activation_offset": 1024,
+                "sequence_sha256": "f40b417cb71605f63a2a9e89fb939aeb94bf13c96fb97c5afc3a811903d9bf80"
+              }
+            },
+            {
+              "position": 2048,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 316,
+                "activation_offset": 2048,
+                "sequence_sha256": "00bf9eeed3d8f73b775be7ff051184449994cb38fc5359be3c87f19fde23bc2f"
+              }
+            },
+            {
+              "position": 3900,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 2048,
+                "token_count": 196,
+                "activation_offset": 3900,
+                "sequence_sha256": "a83d88d6d796c48288923bc461a9c94a4d3069e9c3efa2cd76b3ad3dda2e1911"
+              }
+            },
+            {
+              "position": 0,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 4608,
+                "token_count": 512,
+                "activation_offset": 0,
+                "sequence_sha256": "c98818067b37bfae3cc83fc3a86e3b394ea9fa3168f70e1444f2aed04fac9a5e"
+              }
+            },
+            {
+              "position": 2364,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 2829,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 1687,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 4096,
+                "token_count": 512,
+                "activation_offset": 1536,
+                "sequence_sha256": "3f7977bfe875cca11493a0527a43bfa61ac1ad3bc9c9257678f8c0f14209c827"
+              }
+            },
+            {
+              "position": 2159,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 316,
+                "activation_offset": 2048,
+                "sequence_sha256": "00bf9eeed3d8f73b775be7ff051184449994cb38fc5359be3c87f19fde23bc2f"
+              }
+            },
+            {
+              "position": 1511,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 1024,
+                "token_count": 512,
+                "activation_offset": 1024,
+                "sequence_sha256": "f40b417cb71605f63a2a9e89fb939aeb94bf13c96fb97c5afc3a811903d9bf80"
+              }
+            },
+            {
+              "position": 3538,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 1536,
+                "token_count": 512,
+                "activation_offset": 3388,
+                "sequence_sha256": "b1c204cd2e6fcbfbbb65677d05b1b3b89b656d2e2a3e50394b41f18493189671"
+              }
+            },
+            {
+              "position": 3559,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 1536,
+                "token_count": 512,
+                "activation_offset": 3388,
+                "sequence_sha256": "b1c204cd2e6fcbfbbb65677d05b1b3b89b656d2e2a3e50394b41f18493189671"
+              }
+            },
+            {
+              "position": 2103,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 316,
+                "activation_offset": 2048,
+                "sequence_sha256": "00bf9eeed3d8f73b775be7ff051184449994cb38fc5359be3c87f19fde23bc2f"
+              }
+            },
+            {
+              "position": 2830,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 2097,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 316,
+                "activation_offset": 2048,
+                "sequence_sha256": "00bf9eeed3d8f73b775be7ff051184449994cb38fc5359be3c87f19fde23bc2f"
+              }
+            },
+            {
+              "position": 2063,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 316,
+                "activation_offset": 2048,
+                "sequence_sha256": "00bf9eeed3d8f73b775be7ff051184449994cb38fc5359be3c87f19fde23bc2f"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layer": 42,
+      "split": "test",
+      "hidden": {
+        "aggregate_relative_l2": 0.7012966275215149,
+        "mean_token_relative_l2": 0.6718987822532654,
+        "median_token_relative_l2": 0.6914840340614319,
+        "token_rms_relative_l2": 0.6790801286697388,
+        "p95_token_relative_l2": 0.8040896058082581,
+        "p99_token_relative_l2": 0.8341935276985168,
+        "mean_cosine": 0.7324591875076294,
+        "aggregate_l2_excluding_top_1pct_energy": 0.7009735703468323,
+        "mean_token_l2_excluding_top_1pct_energy": 0.6715218424797058,
+        "aggregate_l2_excluding_top_5pct_energy": 0.6989200711250305,
+        "mean_token_l2_excluding_top_5pct_energy": 0.6696373224258423,
+        "top_energy_positions_zero_based": [
+          1037,
+          3649,
+          1778,
+          1779,
+          1259,
+          2268,
+          1244,
+          2546,
+          2189,
+          2277,
+          1777,
+          3277,
+          1756,
+          824,
+          2475,
+          1273,
+          2843,
+          2503,
+          2754,
+          1510
+        ],
+        "top_energy_fraction_top_1pct": 0.030982594937086105
+      },
+      "final_mlp": {
+        "aggregate_relative_l2": 0.6945159435272217,
+        "mean_token_relative_l2": 0.6616198420524597,
+        "median_token_relative_l2": 0.6803721189498901,
+        "token_rms_relative_l2": 0.6694959998130798,
+        "p95_token_relative_l2": 0.8009623289108276,
+        "p99_token_relative_l2": 0.8323559761047363,
+        "mean_cosine": 0.7405595779418945,
+        "aggregate_l2_excluding_top_1pct_energy": 0.6940531730651855,
+        "mean_token_l2_excluding_top_1pct_energy": 0.6611689925193787,
+        "aggregate_l2_excluding_top_5pct_energy": 0.6919506788253784,
+        "mean_token_l2_excluding_top_5pct_energy": 0.6591350436210632,
+        "top_energy_positions_zero_based": [
+          1037,
+          1779,
+          1778,
+          1259,
+          1244,
+          3122,
+          2546,
+          3649,
+          3277,
+          824,
+          2189,
+          2268,
+          1777,
+          2843,
+          1756,
+          1510,
+          1273,
+          809,
+          2107,
+          2277
+        ],
+        "top_energy_fraction_top_1pct": 0.03135494887828827
+      },
+      "cross_exclusion": {
+        "hidden_energy_on_final": {
+          "1": 0.6940531730651855,
+          "5": 0.6919506788253784
+        },
+        "final_energy_on_hidden": {
+          "1": 0.700884997844696,
+          "5": 0.6991150379180908
+        }
+      },
+      "dominant_token_provenance": [
+        {
+          "energy": "hidden",
+          "tokens": [
+            {
+              "position": 1037,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 1024,
+                "token_count": 512,
+                "activation_offset": 1024,
+                "sequence_sha256": "f40b417cb71605f63a2a9e89fb939aeb94bf13c96fb97c5afc3a811903d9bf80"
+              }
+            },
+            {
+              "position": 3649,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 1536,
+                "token_count": 512,
+                "activation_offset": 3388,
+                "sequence_sha256": "b1c204cd2e6fcbfbbb65677d05b1b3b89b656d2e2a3e50394b41f18493189671"
+              }
+            },
+            {
+              "position": 1778,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 4096,
+                "token_count": 512,
+                "activation_offset": 1536,
+                "sequence_sha256": "3f7977bfe875cca11493a0527a43bfa61ac1ad3bc9c9257678f8c0f14209c827"
+              }
+            },
+            {
+              "position": 1779,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 4096,
+                "token_count": 512,
+                "activation_offset": 1536,
+                "sequence_sha256": "3f7977bfe875cca11493a0527a43bfa61ac1ad3bc9c9257678f8c0f14209c827"
+              }
+            },
+            {
+              "position": 1259,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 1024,
+                "token_count": 512,
+                "activation_offset": 1024,
+                "sequence_sha256": "f40b417cb71605f63a2a9e89fb939aeb94bf13c96fb97c5afc3a811903d9bf80"
+              }
+            },
+            {
+              "position": 2268,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 316,
+                "activation_offset": 2048,
+                "sequence_sha256": "00bf9eeed3d8f73b775be7ff051184449994cb38fc5359be3c87f19fde23bc2f"
+              }
+            },
+            {
+              "position": 1244,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 1024,
+                "token_count": 512,
+                "activation_offset": 1024,
+                "sequence_sha256": "f40b417cb71605f63a2a9e89fb939aeb94bf13c96fb97c5afc3a811903d9bf80"
+              }
+            },
+            {
+              "position": 2546,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 2189,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 316,
+                "activation_offset": 2048,
+                "sequence_sha256": "00bf9eeed3d8f73b775be7ff051184449994cb38fc5359be3c87f19fde23bc2f"
+              }
+            },
+            {
+              "position": 2277,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 316,
+                "activation_offset": 2048,
+                "sequence_sha256": "00bf9eeed3d8f73b775be7ff051184449994cb38fc5359be3c87f19fde23bc2f"
+              }
+            },
+            {
+              "position": 1777,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 4096,
+                "token_count": 512,
+                "activation_offset": 1536,
+                "sequence_sha256": "3f7977bfe875cca11493a0527a43bfa61ac1ad3bc9c9257678f8c0f14209c827"
+              }
+            },
+            {
+              "position": 3277,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 512,
+                "activation_offset": 2876,
+                "sequence_sha256": "47c50b31bb0e16f17dd662f988b98cd0c29a6f10e85ad22b85787e71ecf4d8dd"
+              }
+            },
+            {
+              "position": 1756,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 4096,
+                "token_count": 512,
+                "activation_offset": 1536,
+                "sequence_sha256": "3f7977bfe875cca11493a0527a43bfa61ac1ad3bc9c9257678f8c0f14209c827"
+              }
+            },
+            {
+              "position": 824,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 2048,
+                "token_count": 512,
+                "activation_offset": 512,
+                "sequence_sha256": "a76f5060823207a0bb76f73527c8642cd37e8c195db35f4a63fd3291173ed020"
+              }
+            },
+            {
+              "position": 2475,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 1273,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 1024,
+                "token_count": 512,
+                "activation_offset": 1024,
+                "sequence_sha256": "f40b417cb71605f63a2a9e89fb939aeb94bf13c96fb97c5afc3a811903d9bf80"
+              }
+            },
+            {
+              "position": 2843,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 2503,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 2754,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 1510,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 1024,
+                "token_count": 512,
+                "activation_offset": 1024,
+                "sequence_sha256": "f40b417cb71605f63a2a9e89fb939aeb94bf13c96fb97c5afc3a811903d9bf80"
+              }
+            }
+          ]
+        },
+        {
+          "energy": "final",
+          "tokens": [
+            {
+              "position": 1037,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 1024,
+                "token_count": 512,
+                "activation_offset": 1024,
+                "sequence_sha256": "f40b417cb71605f63a2a9e89fb939aeb94bf13c96fb97c5afc3a811903d9bf80"
+              }
+            },
+            {
+              "position": 1779,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 4096,
+                "token_count": 512,
+                "activation_offset": 1536,
+                "sequence_sha256": "3f7977bfe875cca11493a0527a43bfa61ac1ad3bc9c9257678f8c0f14209c827"
+              }
+            },
+            {
+              "position": 1778,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 4096,
+                "token_count": 512,
+                "activation_offset": 1536,
+                "sequence_sha256": "3f7977bfe875cca11493a0527a43bfa61ac1ad3bc9c9257678f8c0f14209c827"
+              }
+            },
+            {
+              "position": 1259,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 1024,
+                "token_count": 512,
+                "activation_offset": 1024,
+                "sequence_sha256": "f40b417cb71605f63a2a9e89fb939aeb94bf13c96fb97c5afc3a811903d9bf80"
+              }
+            },
+            {
+              "position": 1244,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 1024,
+                "token_count": 512,
+                "activation_offset": 1024,
+                "sequence_sha256": "f40b417cb71605f63a2a9e89fb939aeb94bf13c96fb97c5afc3a811903d9bf80"
+              }
+            },
+            {
+              "position": 3122,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 512,
+                "activation_offset": 2876,
+                "sequence_sha256": "47c50b31bb0e16f17dd662f988b98cd0c29a6f10e85ad22b85787e71ecf4d8dd"
+              }
+            },
+            {
+              "position": 2546,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 3649,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 1536,
+                "token_count": 512,
+                "activation_offset": 3388,
+                "sequence_sha256": "b1c204cd2e6fcbfbbb65677d05b1b3b89b656d2e2a3e50394b41f18493189671"
+              }
+            },
+            {
+              "position": 3277,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 512,
+                "activation_offset": 2876,
+                "sequence_sha256": "47c50b31bb0e16f17dd662f988b98cd0c29a6f10e85ad22b85787e71ecf4d8dd"
+              }
+            },
+            {
+              "position": 824,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 2048,
+                "token_count": 512,
+                "activation_offset": 512,
+                "sequence_sha256": "a76f5060823207a0bb76f73527c8642cd37e8c195db35f4a63fd3291173ed020"
+              }
+            },
+            {
+              "position": 2189,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 316,
+                "activation_offset": 2048,
+                "sequence_sha256": "00bf9eeed3d8f73b775be7ff051184449994cb38fc5359be3c87f19fde23bc2f"
+              }
+            },
+            {
+              "position": 2268,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 316,
+                "activation_offset": 2048,
+                "sequence_sha256": "00bf9eeed3d8f73b775be7ff051184449994cb38fc5359be3c87f19fde23bc2f"
+              }
+            },
+            {
+              "position": 1777,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 4096,
+                "token_count": 512,
+                "activation_offset": 1536,
+                "sequence_sha256": "3f7977bfe875cca11493a0527a43bfa61ac1ad3bc9c9257678f8c0f14209c827"
+              }
+            },
+            {
+              "position": 2843,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 1756,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 4096,
+                "token_count": 512,
+                "activation_offset": 1536,
+                "sequence_sha256": "3f7977bfe875cca11493a0527a43bfa61ac1ad3bc9c9257678f8c0f14209c827"
+              }
+            },
+            {
+              "position": 1510,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 1024,
+                "token_count": 512,
+                "activation_offset": 1024,
+                "sequence_sha256": "f40b417cb71605f63a2a9e89fb939aeb94bf13c96fb97c5afc3a811903d9bf80"
+              }
+            },
+            {
+              "position": 1273,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 1024,
+                "token_count": 512,
+                "activation_offset": 1024,
+                "sequence_sha256": "f40b417cb71605f63a2a9e89fb939aeb94bf13c96fb97c5afc3a811903d9bf80"
+              }
+            },
+            {
+              "position": 809,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 2048,
+                "token_count": 512,
+                "activation_offset": 512,
+                "sequence_sha256": "a76f5060823207a0bb76f73527c8642cd37e8c195db35f4a63fd3291173ed020"
+              }
+            },
+            {
+              "position": 2107,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 316,
+                "activation_offset": 2048,
+                "sequence_sha256": "00bf9eeed3d8f73b775be7ff051184449994cb38fc5359be3c87f19fde23bc2f"
+              }
+            },
+            {
+              "position": 2277,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 316,
+                "activation_offset": 2048,
+                "sequence_sha256": "00bf9eeed3d8f73b775be7ff051184449994cb38fc5359be3c87f19fde23bc2f"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layer": 47,
+      "split": "test",
+      "hidden": {
+        "aggregate_relative_l2": 0.4169361889362335,
+        "mean_token_relative_l2": 0.42576342821121216,
+        "median_token_relative_l2": 0.409278005361557,
+        "token_rms_relative_l2": 0.43948283791542053,
+        "p95_token_relative_l2": 0.6357238292694092,
+        "p99_token_relative_l2": 0.7095677256584167,
+        "mean_cosine": 0.8973120450973511,
+        "aggregate_l2_excluding_top_1pct_energy": 0.4244975447654724,
+        "mean_token_l2_excluding_top_1pct_energy": 0.4266616106033325,
+        "aggregate_l2_excluding_top_5pct_energy": 0.4331558346748352,
+        "mean_token_l2_excluding_top_5pct_energy": 0.4297562837600708,
+        "top_energy_positions_zero_based": [
+          3900,
+          2365,
+          0,
+          2876,
+          3388,
+          2048,
+          1536,
+          512,
+          1024,
+          2739,
+          1022,
+          2805,
+          2661,
+          2964,
+          2104,
+          2754,
+          3380,
+          1611,
+          2139,
+          2220
+        ],
+        "top_energy_fraction_top_1pct": 0.08369077742099762
+      },
+      "final_mlp": {
+        "aggregate_relative_l2": 0.35274606943130493,
+        "mean_token_relative_l2": 0.3869423270225525,
+        "median_token_relative_l2": 0.3732163906097412,
+        "token_rms_relative_l2": 0.4009602665901184,
+        "p95_token_relative_l2": 0.5807041525840759,
+        "p99_token_relative_l2": 0.6748727560043335,
+        "mean_cosine": 0.9164981842041016,
+        "aggregate_l2_excluding_top_1pct_energy": 0.3848554193973541,
+        "mean_token_l2_excluding_top_1pct_energy": 0.3883736729621887,
+        "aggregate_l2_excluding_top_5pct_energy": 0.39076900482177734,
+        "mean_token_l2_excluding_top_5pct_energy": 0.390217125415802,
+        "top_energy_positions_zero_based": [
+          3900,
+          2365,
+          0,
+          2876,
+          2048,
+          3388,
+          512,
+          1536,
+          1024,
+          2364,
+          2470,
+          2526,
+          2805,
+          2739,
+          2538,
+          1022,
+          2907,
+          2426,
+          3380,
+          2104
+        ],
+        "top_energy_fraction_top_1pct": 0.20913928747177124
+      },
+      "cross_exclusion": {
+        "hidden_energy_on_final": {
+          "1": 0.3848554193973541,
+          "5": 0.39076900482177734
+        },
+        "final_energy_on_hidden": {
+          "1": 0.42451488971710205,
+          "5": 0.4239058494567871
+        }
+      },
+      "dominant_token_provenance": [
+        {
+          "energy": "hidden",
+          "tokens": [
+            {
+              "position": 3900,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 2048,
+                "token_count": 196,
+                "activation_offset": 3900,
+                "sequence_sha256": "a83d88d6d796c48288923bc461a9c94a4d3069e9c3efa2cd76b3ad3dda2e1911"
+              }
+            },
+            {
+              "position": 2365,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 0,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 4608,
+                "token_count": 512,
+                "activation_offset": 0,
+                "sequence_sha256": "c98818067b37bfae3cc83fc3a86e3b394ea9fa3168f70e1444f2aed04fac9a5e"
+              }
+            },
+            {
+              "position": 2876,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 512,
+                "activation_offset": 2876,
+                "sequence_sha256": "47c50b31bb0e16f17dd662f988b98cd0c29a6f10e85ad22b85787e71ecf4d8dd"
+              }
+            },
+            {
+              "position": 3388,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 1536,
+                "token_count": 512,
+                "activation_offset": 3388,
+                "sequence_sha256": "b1c204cd2e6fcbfbbb65677d05b1b3b89b656d2e2a3e50394b41f18493189671"
+              }
+            },
+            {
+              "position": 2048,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 316,
+                "activation_offset": 2048,
+                "sequence_sha256": "00bf9eeed3d8f73b775be7ff051184449994cb38fc5359be3c87f19fde23bc2f"
+              }
+            },
+            {
+              "position": 1536,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 4096,
+                "token_count": 512,
+                "activation_offset": 1536,
+                "sequence_sha256": "3f7977bfe875cca11493a0527a43bfa61ac1ad3bc9c9257678f8c0f14209c827"
+              }
+            },
+            {
+              "position": 512,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 2048,
+                "token_count": 512,
+                "activation_offset": 512,
+                "sequence_sha256": "a76f5060823207a0bb76f73527c8642cd37e8c195db35f4a63fd3291173ed020"
+              }
+            },
+            {
+              "position": 1024,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 1024,
+                "token_count": 512,
+                "activation_offset": 1024,
+                "sequence_sha256": "f40b417cb71605f63a2a9e89fb939aeb94bf13c96fb97c5afc3a811903d9bf80"
+              }
+            },
+            {
+              "position": 2739,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 1022,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 2048,
+                "token_count": 512,
+                "activation_offset": 512,
+                "sequence_sha256": "a76f5060823207a0bb76f73527c8642cd37e8c195db35f4a63fd3291173ed020"
+              }
+            },
+            {
+              "position": 2805,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 2661,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 2964,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 512,
+                "activation_offset": 2876,
+                "sequence_sha256": "47c50b31bb0e16f17dd662f988b98cd0c29a6f10e85ad22b85787e71ecf4d8dd"
+              }
+            },
+            {
+              "position": 2104,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 316,
+                "activation_offset": 2048,
+                "sequence_sha256": "00bf9eeed3d8f73b775be7ff051184449994cb38fc5359be3c87f19fde23bc2f"
+              }
+            },
+            {
+              "position": 2754,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 3380,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 512,
+                "activation_offset": 2876,
+                "sequence_sha256": "47c50b31bb0e16f17dd662f988b98cd0c29a6f10e85ad22b85787e71ecf4d8dd"
+              }
+            },
+            {
+              "position": 1611,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 4096,
+                "token_count": 512,
+                "activation_offset": 1536,
+                "sequence_sha256": "3f7977bfe875cca11493a0527a43bfa61ac1ad3bc9c9257678f8c0f14209c827"
+              }
+            },
+            {
+              "position": 2139,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 316,
+                "activation_offset": 2048,
+                "sequence_sha256": "00bf9eeed3d8f73b775be7ff051184449994cb38fc5359be3c87f19fde23bc2f"
+              }
+            },
+            {
+              "position": 2220,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 316,
+                "activation_offset": 2048,
+                "sequence_sha256": "00bf9eeed3d8f73b775be7ff051184449994cb38fc5359be3c87f19fde23bc2f"
+              }
+            }
+          ]
+        },
+        {
+          "energy": "final",
+          "tokens": [
+            {
+              "position": 3900,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 2048,
+                "token_count": 196,
+                "activation_offset": 3900,
+                "sequence_sha256": "a83d88d6d796c48288923bc461a9c94a4d3069e9c3efa2cd76b3ad3dda2e1911"
+              }
+            },
+            {
+              "position": 2365,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 0,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 4608,
+                "token_count": 512,
+                "activation_offset": 0,
+                "sequence_sha256": "c98818067b37bfae3cc83fc3a86e3b394ea9fa3168f70e1444f2aed04fac9a5e"
+              }
+            },
+            {
+              "position": 2876,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 512,
+                "activation_offset": 2876,
+                "sequence_sha256": "47c50b31bb0e16f17dd662f988b98cd0c29a6f10e85ad22b85787e71ecf4d8dd"
+              }
+            },
+            {
+              "position": 2048,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 316,
+                "activation_offset": 2048,
+                "sequence_sha256": "00bf9eeed3d8f73b775be7ff051184449994cb38fc5359be3c87f19fde23bc2f"
+              }
+            },
+            {
+              "position": 3388,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 1536,
+                "token_count": 512,
+                "activation_offset": 3388,
+                "sequence_sha256": "b1c204cd2e6fcbfbbb65677d05b1b3b89b656d2e2a3e50394b41f18493189671"
+              }
+            },
+            {
+              "position": 512,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 2048,
+                "token_count": 512,
+                "activation_offset": 512,
+                "sequence_sha256": "a76f5060823207a0bb76f73527c8642cd37e8c195db35f4a63fd3291173ed020"
+              }
+            },
+            {
+              "position": 1536,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 4096,
+                "token_count": 512,
+                "activation_offset": 1536,
+                "sequence_sha256": "3f7977bfe875cca11493a0527a43bfa61ac1ad3bc9c9257678f8c0f14209c827"
+              }
+            },
+            {
+              "position": 1024,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 1024,
+                "token_count": 512,
+                "activation_offset": 1024,
+                "sequence_sha256": "f40b417cb71605f63a2a9e89fb939aeb94bf13c96fb97c5afc3a811903d9bf80"
+              }
+            },
+            {
+              "position": 2364,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 2470,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 2526,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 2805,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 2739,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 2538,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 1022,
+              "manifest": {
+                "path": "/usr/local/lib/python3.12/_strptime.py",
+                "sha256": "dcec0ad5efc41dd29fb125b477530ef22c70da117b59fa49cec39aae04e1f868",
+                "category": "python",
+                "token_start": 2048,
+                "token_count": 512,
+                "activation_offset": 512,
+                "sequence_sha256": "a76f5060823207a0bb76f73527c8642cd37e8c195db35f4a63fd3291173ed020"
+              }
+            },
+            {
+              "position": 2907,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 512,
+                "activation_offset": 2876,
+                "sequence_sha256": "47c50b31bb0e16f17dd662f988b98cd0c29a6f10e85ad22b85787e71ecf4d8dd"
+              }
+            },
+            {
+              "position": 2426,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 0,
+                "token_count": 512,
+                "activation_offset": 2364,
+                "sequence_sha256": "aedb2bbd2650e8ae76567be5b6838cf6f5db84e6ef983ce23ced805cf0f926f4"
+              }
+            },
+            {
+              "position": 3380,
+              "manifest": {
+                "path": "/usr/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h",
+                "sha256": "6f2f5ddaf96d0f8b9789b3b150cd586e1d2b61f06476eec9eb0407bbcf279f2c",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 512,
+                "activation_offset": 2876,
+                "sequence_sha256": "47c50b31bb0e16f17dd662f988b98cd0c29a6f10e85ad22b85787e71ecf4d8dd"
+              }
+            },
+            {
+              "position": 2104,
+              "manifest": {
+                "path": "/usr/include/opencv4/opencv2/core/opencl/runtime/autogenerated/opencl_gl.hpp",
+                "sha256": "1b496c1015cb6ee9db7068bd3a6c6da80729d7ee815a15de93dbf9cee1da5d37",
+                "category": "headers",
+                "token_start": 512,
+                "token_count": 316,
+                "activation_offset": 2048,
+                "sequence_sha256": "00bf9eeed3d8f73b775be7ff051184449994cb38fc5359be3c87f19fde23bc2f"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

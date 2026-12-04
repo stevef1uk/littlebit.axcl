@@ -1,0 +1,235 @@
+{
+  "experiment": "M55C",
+  "layer": 27,
+  "dataset": {
+    "source": "training/activations/layer_27/real_coding_v1/test.pt",
+    "fit_range": [
+      0,
+      1024
+    ],
+    "validation_range": [
+      1024,
+      2048
+    ],
+    "evaluation_range": [
+      2048,
+      4096
+    ],
+    "fit_tokens": 1024,
+    "validation_tokens": 1024,
+    "evaluation_tokens": 2048,
+    "historical_reuse": true,
+    "note": "Disjoint ranges from historical test.pt; evaluation is not an independent final test."
+  },
+  "baselines": {
+    "dense_fp32": {
+      "relative_l2": 0.0,
+      "mean_token_relative_l2": 0.0,
+      "token_p50_relative_l2": 0.0,
+      "token_p95_relative_l2": 0.0,
+      "token_max_relative_l2": 0.0,
+      "mean_token_cosine": 1.0
+    },
+    "dense_int4_g128": {
+      "relative_l2": 0.1173822283744812,
+      "mean_token_relative_l2": 0.18073110282421112,
+      "token_p50_relative_l2": 0.18190300464630127,
+      "token_p95_relative_l2": 0.1933652013540268,
+      "token_max_relative_l2": 0.20330557227134705,
+      "mean_token_cosine": 0.9840095043182373
+    },
+    "dense_int4_per_output_channel": {
+      "relative_l2": 0.2162545919418335,
+      "mean_token_relative_l2": 0.3027704358100891,
+      "token_p50_relative_l2": 0.30360275506973267,
+      "token_p95_relative_l2": 0.3254152834415436,
+      "token_max_relative_l2": 0.34863319993019104,
+      "mean_token_cosine": 0.9561675786972046
+    }
+  },
+  "gate3_thresholds": {
+    "relative_l2": 0.1467277854681015,
+    "mean_token_relative_l2": 0.2259138785302639
+  },
+  "configs": [
+    {
+      "name": "block_butterfly_b128_s2",
+      "block_width": 128,
+      "stages": 2,
+      "storage_bytes": 8148480,
+      "payload_reduction": 0.9255753269231781,
+      "macs_per_token": 15728640,
+      "init_fp32": {
+        "relative_l2": 1.0000059604644775,
+        "mean_token_relative_l2": 0.999999463558197,
+        "token_p50_relative_l2": 0.9999996423721313,
+        "token_p95_relative_l2": 1.0000423192977905,
+        "token_max_relative_l2": 1.0001168251037598,
+        "mean_token_cosine": 0.0011448684381321073
+      },
+      "init_int4": {
+        "relative_l2": 1.0000057220458984,
+        "mean_token_relative_l2": 1.0,
+        "token_p50_relative_l2": 1.000000238418579,
+        "token_p95_relative_l2": 1.0000441074371338,
+        "token_max_relative_l2": 1.0001215934753418,
+        "mean_token_cosine": 0.0008659146260470152
+      },
+      "val_best_fp32_rel_l2": 0.6576123833656311,
+      "fitted_fp32": {
+        "relative_l2": 0.6366782188415527,
+        "mean_token_relative_l2": 1.0085983276367188,
+        "token_p50_relative_l2": 1.01177978515625,
+        "token_p95_relative_l2": 1.0302860736846924,
+        "token_max_relative_l2": 1.0681546926498413,
+        "mean_token_cosine": 0.08885081112384796
+      },
+      "fitted_int4": {
+        "relative_l2": 0.6853230595588684,
+        "mean_token_relative_l2": 1.0147854089736938,
+        "token_p50_relative_l2": 1.0166730880737305,
+        "token_p95_relative_l2": 1.036509394645691,
+        "token_max_relative_l2": 1.0830458402633667,
+        "mean_token_cosine": 0.07046975195407867
+      },
+      "passes_gate3": false
+    },
+    {
+      "name": "block_butterfly_b128_s3",
+      "block_width": 128,
+      "stages": 3,
+      "storage_bytes": 12234240,
+      "payload_reduction": 0.8882577717140647,
+      "macs_per_token": 23592960,
+      "init_fp32": {
+        "relative_l2": 1.000383973121643,
+        "mean_token_relative_l2": 0.9999488592147827,
+        "token_p50_relative_l2": 0.9999470114707947,
+        "token_p95_relative_l2": 1.000025749206543,
+        "token_max_relative_l2": 1.000670313835144,
+        "mean_token_cosine": 0.019655397161841393
+      },
+      "init_int4": {
+        "relative_l2": 1.000389575958252,
+        "mean_token_relative_l2": 0.9999490976333618,
+        "token_p50_relative_l2": 0.9999483823776245,
+        "token_p95_relative_l2": 1.000024676322937,
+        "token_max_relative_l2": 1.0006797313690186,
+        "mean_token_cosine": 0.019236072897911072
+      },
+      "val_best_fp32_rel_l2": 0.9827909469604492,
+      "fitted_fp32": {
+        "relative_l2": 0.987578809261322,
+        "mean_token_relative_l2": 1.0063073635101318,
+        "token_p50_relative_l2": 1.0041152238845825,
+        "token_p95_relative_l2": 1.0230624675750732,
+        "token_max_relative_l2": 1.2029608488082886,
+        "mean_token_cosine": 0.05172515660524368
+      },
+      "fitted_int4": {
+        "relative_l2": 0.9993125200271606,
+        "mean_token_relative_l2": 0.9987926483154297,
+        "token_p50_relative_l2": 0.9988332986831665,
+        "token_p95_relative_l2": 0.9998013377189636,
+        "token_max_relative_l2": 1.0005438327789307,
+        "mean_token_cosine": 0.06342639774084091
+      },
+      "passes_gate3": false
+    },
+    {
+      "name": "block_butterfly_b256_s2",
+      "block_width": 256,
+      "stages": 2,
+      "storage_bytes": 16239360,
+      "payload_reduction": 0.8516767471998681,
+      "macs_per_token": 31457280,
+      "init_fp32": {
+        "relative_l2": 1.0000243186950684,
+        "mean_token_relative_l2": 1.0000174045562744,
+        "token_p50_relative_l2": 1.0000123977661133,
+        "token_p95_relative_l2": 1.0001648664474487,
+        "token_max_relative_l2": 1.0010462999343872,
+        "mean_token_cosine": 0.0005714277504011989
+      },
+      "init_int4": {
+        "relative_l2": 1.0000206232070923,
+        "mean_token_relative_l2": 1.000016689300537,
+        "token_p50_relative_l2": 1.0000121593475342,
+        "token_p95_relative_l2": 1.0001684427261353,
+        "token_max_relative_l2": 1.0012825727462769,
+        "mean_token_cosine": 0.0009346399456262589
+      },
+      "val_best_fp32_rel_l2": 0.6558405160903931,
+      "fitted_fp32": {
+        "relative_l2": 0.6392470002174377,
+        "mean_token_relative_l2": 1.0026986598968506,
+        "token_p50_relative_l2": 1.0063806772232056,
+        "token_p95_relative_l2": 1.0237605571746826,
+        "token_max_relative_l2": 1.0851117372512817,
+        "mean_token_cosine": 0.11334706842899323
+      },
+      "fitted_int4": {
+        "relative_l2": 0.6996936798095703,
+        "mean_token_relative_l2": 1.003202199935913,
+        "token_p50_relative_l2": 1.0058085918426514,
+        "token_p95_relative_l2": 1.0187716484069824,
+        "token_max_relative_l2": 1.0475847721099854,
+        "mean_token_cosine": 0.09520649909973145
+      },
+      "passes_gate3": false
+    }
+  ],
+  "best_int4": {
+    "name": "block_butterfly_b128_s2",
+    "block_width": 128,
+    "stages": 2,
+    "storage_bytes": 8148480,
+    "payload_reduction": 0.9255753269231781,
+    "macs_per_token": 15728640,
+    "init_fp32": {
+      "relative_l2": 1.0000059604644775,
+      "mean_token_relative_l2": 0.999999463558197,
+      "token_p50_relative_l2": 0.9999996423721313,
+      "token_p95_relative_l2": 1.0000423192977905,
+      "token_max_relative_l2": 1.0001168251037598,
+      "mean_token_cosine": 0.0011448684381321073
+    },
+    "init_int4": {
+      "relative_l2": 1.0000057220458984,
+      "mean_token_relative_l2": 1.0,
+      "token_p50_relative_l2": 1.000000238418579,
+      "token_p95_relative_l2": 1.0000441074371338,
+      "token_max_relative_l2": 1.0001215934753418,
+      "mean_token_cosine": 0.0008659146260470152
+    },
+    "val_best_fp32_rel_l2": 0.6576123833656311,
+    "fitted_fp32": {
+      "relative_l2": 0.6366782188415527,
+      "mean_token_relative_l2": 1.0085983276367188,
+      "token_p50_relative_l2": 1.01177978515625,
+      "token_p95_relative_l2": 1.0302860736846924,
+      "token_max_relative_l2": 1.0681546926498413,
+      "mean_token_cosine": 0.08885081112384796
+    },
+    "fitted_int4": {
+      "relative_l2": 0.6853230595588684,
+      "mean_token_relative_l2": 1.0147854089736938,
+      "token_p50_relative_l2": 1.0166730880737305,
+      "token_p95_relative_l2": 1.036509394645691,
+      "token_max_relative_l2": 1.0830458402633667,
+      "mean_token_cosine": 0.07046975195407867
+    },
+    "passes_gate3": false
+  },
+  "runtime_seconds": 5.166621952084824,
+  "resources_init": {
+    "mem_available_mib": 27495.39453125,
+    "gpu_free_mib": 11619.625,
+    "gpu_total_mib": 11867.125
+  },
+  "telemetry": {
+    "peak_rss_mib": 1271.171875,
+    "peak_cuda_allocated_mib": 2935.654296875,
+    "peak_cuda_reserved_mib": 3774.0
+  }
+}

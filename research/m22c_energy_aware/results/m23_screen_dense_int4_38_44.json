@@ -1,0 +1,70 @@
+{
+  "schema": "m23_initial_teacher_forced_screen_v1",
+  "corpus": "/home/stevef/dev/littlebit.axcl/research/m22c_energy_aware/results/teacher_forcing_corpus_v3.json",
+  "corpus_rows": 5,
+  "results": [
+    {
+      "student_target_nll": 0.5222845673561096,
+      "teacher_target_nll": 0.36374372243881226,
+      "nll_degradation": 0.15854084491729736,
+      "teacher_to_student_kl": 2.951409101486206,
+      "top1_agreement": 0.492000013589859,
+      "per_sequence": [
+        {
+          "index": 0,
+          "student_target_nll": 0.4296639859676361,
+          "teacher_target_nll": 0.4755544662475586,
+          "nll_degradation": -0.04589042440056801,
+          "teacher_to_student_kl": 0.15460063517093658,
+          "top1_agreement": 0.9230769276618958
+        },
+        {
+          "index": 1,
+          "student_target_nll": 0.18377724289894104,
+          "teacher_target_nll": 0.17287561297416687,
+          "nll_degradation": 0.010901601053774357,
+          "teacher_to_student_kl": 0.04762188717722893,
+          "top1_agreement": 0.9642857313156128
+        },
+        {
+          "index": 2,
+          "student_target_nll": 1.0953071117401123,
+          "teacher_target_nll": 0.5154727101325989,
+          "nll_degradation": 0.5798344612121582,
+          "teacher_to_student_kl": 0.4023782014846802,
+          "top1_agreement": 0.9032257795333862
+        },
+        {
+          "index": 3,
+          "student_target_nll": 0.7848479151725769,
+          "teacher_target_nll": 0.7505505084991455,
+          "nll_degradation": 0.03429734706878662,
+          "teacher_to_student_kl": 0.3338716924190521,
+          "top1_agreement": 0.9032257795333862
+        },
+        {
+          "index": 4,
+          "student_target_nll": 0.6390196084976196,
+          "teacher_target_nll": 0.2976427674293518,
+          "nll_degradation": 0.3413769006729126,
+          "teacher_to_student_kl": 0.25929367542266846,
+          "top1_agreement": 0.90625
+        }
+      ],
+      "name": "dense_int4_38_44",
+      "restored_layers": [
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "elapsed_seconds": 13.534140354953706,
+      "peak_rss_mib": 8277.234375,
+      "peak_vram_allocated_mib": 9473.20947265625
+    }
+  ],
+  "peak_rss_mib": 8277.234375
+}

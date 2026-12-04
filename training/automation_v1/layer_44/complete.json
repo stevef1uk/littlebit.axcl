@@ -1,0 +1,187 @@
+{
+  "layer": 44,
+  "weights_sha256": "1ab6c40fb87e91c10d3c0437454566cc875e47585856d55bcabf9af02988c30f",
+  "weights_bytes": 57607602,
+  "manifest": {
+    "format": "littlebit_compact_v1",
+    "layer": 44,
+    "hidden_size": 5120,
+    "intermediate_size": 13824,
+    "rank": 3712,
+    "joint_step": 2000,
+    "down_step": 1000,
+    "binary_encoding": "int32_lsb_first_0_positive",
+    "gate_up_scale_dtype": "float32",
+    "down_encoding": "signed_int4_even_low_nibble",
+    "down_group_size": 32,
+    "down_scale_dtype": "float16",
+    "weight_gain": 0.9960784902796149,
+    "passes": [
+      2,
+      1
+    ],
+    "gate_scales": [
+      0.03144010033194474,
+      0.007520216044009201
+    ],
+    "up_scales": [
+      0.017472676404817835,
+      0.007265162655687707
+    ],
+    "payload_bytes": 57604096,
+    "payload_mib": 54.935546875,
+    "weights_sha256": "1ab6c40fb87e91c10d3c0437454566cc875e47585856d55bcabf9af02988c30f",
+    "source_sha256": {
+      "joint": "c5e46954cea055e4b7bd999e6493a271beb6edaef1da7e21e04ad8df778b039f",
+      "down": "466141dc0675c43d0a625fd37e25a74e2734baf3b3c2d2d006e93f39e4bffbaa",
+      "calibration": "36cf136bf4a9b3c73a5877a37c0b58ed2a0c2b6be5527c32b4e396c00714d44c"
+    },
+    "arrays": {
+      "gate_U_packed": {
+        "shape": [
+          13824,
+          116
+        ],
+        "dtype": "int32",
+        "bytes": 6414336
+      },
+      "gate_V_packed": {
+        "shape": [
+          3712,
+          160
+        ],
+        "dtype": "int32",
+        "bytes": 2375680
+      },
+      "gate_u1": {
+        "shape": [
+          1,
+          13824
+        ],
+        "dtype": "float32",
+        "bytes": 55296
+      },
+      "gate_u2": {
+        "shape": [
+          1,
+          3712
+        ],
+        "dtype": "float32",
+        "bytes": 14848
+      },
+      "gate_v1": {
+        "shape": [
+          1,
+          3712
+        ],
+        "dtype": "float32",
+        "bytes": 14848
+      },
+      "gate_v2": {
+        "shape": [
+          1,
+          5120
+        ],
+        "dtype": "float32",
+        "bytes": 20480
+      },
+      "up_U_packed": {
+        "shape": [
+          13824,
+          116
+        ],
+        "dtype": "int32",
+        "bytes": 6414336
+      },
+      "up_V_packed": {
+        "shape": [
+          3712,
+          160
+        ],
+        "dtype": "int32",
+        "bytes": 2375680
+      },
+      "up_u1": {
+        "shape": [
+          1,
+          13824
+        ],
+        "dtype": "float32",
+        "bytes": 55296
+      },
+      "up_u2": {
+        "shape": [
+          1,
+          3712
+        ],
+        "dtype": "float32",
+        "bytes": 14848
+      },
+      "up_v1": {
+        "shape": [
+          1,
+          3712
+        ],
+        "dtype": "float32",
+        "bytes": 14848
+      },
+      "up_v2": {
+        "shape": [
+          1,
+          5120
+        ],
+        "dtype": "float32",
+        "bytes": 20480
+      },
+      "down_packed": {
+        "shape": [
+          5120,
+          6912
+        ],
+        "dtype": "uint8",
+        "bytes": 35389440
+      },
+      "down_scales": {
+        "shape": [
+          5120,
+          432
+        ],
+        "dtype": "float16",
+        "bytes": 4423680
+      }
+    }
+  },
+  "validation": {
+    "layer": 44,
+    "joint_step": 2000,
+    "down_step": 1000,
+    "weights_sha256": "1ab6c40fb87e91c10d3c0437454566cc875e47585856d55bcabf9af02988c30f",
+    "payload_bytes": 57604096,
+    "weights_exact": true,
+    "calibration_exact": true,
+    "tf32": false,
+    "batch_size": 64,
+    "splits": {
+      "validation": {
+        "tokens": 4096,
+        "swiglu_exact": true,
+        "mlp_exact": true,
+        "max_absolute_difference": 0.0,
+        "relative_error_vs_teacher": 0.5494488154848898,
+        "mean_cosine_vs_teacher": 0.8348716543987393
+      },
+      "test": {
+        "tokens": 4096,
+        "swiglu_exact": true,
+        "mlp_exact": true,
+        "max_absolute_difference": 0.0,
+        "relative_error_vs_teacher": 0.6146718351091961,
+        "mean_cosine_vs_teacher": 0.7939516445621848
+      }
+    },
+    "elapsed_seconds": 2.3024231920717284,
+    "peak_vram_mib": 2462.333984375
+  },
+  "seconds": 401.7086940269219,
+  "cleanup_requested": true
+}

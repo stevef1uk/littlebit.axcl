@@ -1,0 +1,68 @@
+{
+  "schema": "m23_initial_teacher_forced_screen_v1",
+  "corpus": "/home/stevef/dev/littlebit.axcl/research/m22c_energy_aware/results/teacher_forcing_corpus_v3.json",
+  "corpus_rows": 5,
+  "results": [
+    {
+      "student_target_nll": 0.6018173694610596,
+      "teacher_target_nll": 0.36374372243881226,
+      "nll_degradation": 0.23807364702224731,
+      "teacher_to_student_kl": 3.2295711040496826,
+      "top1_agreement": 0.492000013589859,
+      "per_sequence": [
+        {
+          "index": 0,
+          "student_target_nll": 0.40565502643585205,
+          "teacher_target_nll": 0.4755544662475586,
+          "nll_degradation": -0.06989941000938416,
+          "teacher_to_student_kl": 0.2547672390937805,
+          "top1_agreement": 0.9230769276618958
+        },
+        {
+          "index": 1,
+          "student_target_nll": 0.2573126256465912,
+          "teacher_target_nll": 0.17287561297416687,
+          "nll_degradation": 0.08443699032068253,
+          "teacher_to_student_kl": 0.12422697991132736,
+          "top1_agreement": 0.9404761791229248
+        },
+        {
+          "index": 2,
+          "student_target_nll": 1.1989014148712158,
+          "teacher_target_nll": 0.5154727101325989,
+          "nll_degradation": 0.6834286451339722,
+          "teacher_to_student_kl": 0.5446089506149292,
+          "top1_agreement": 0.8064516186714172
+        },
+        {
+          "index": 3,
+          "student_target_nll": 0.868337869644165,
+          "teacher_target_nll": 0.7505505084991455,
+          "nll_degradation": 0.11778735369443893,
+          "teacher_to_student_kl": 0.38712236285209656,
+          "top1_agreement": 0.9032257795333862
+        },
+        {
+          "index": 4,
+          "student_target_nll": 0.7492166757583618,
+          "teacher_target_nll": 0.2976427674293518,
+          "nll_degradation": 0.4515739679336548,
+          "teacher_to_student_kl": 0.39015090465545654,
+          "top1_agreement": 0.84375
+        }
+      ],
+      "name": "restored_6_11",
+      "restored_layers": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "elapsed_seconds": 14.684037005994469,
+      "peak_rss_mib": 11132.8359375
+    }
+  ],
+  "peak_rss_mib": 11132.8359375
+}

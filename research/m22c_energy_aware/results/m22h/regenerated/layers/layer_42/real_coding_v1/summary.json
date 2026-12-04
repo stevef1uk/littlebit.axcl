@@ -1,0 +1,59 @@
+{
+  "layer": 42,
+  "source": "training/activations/real_coding_v1",
+  "extractor": "streaming_teacher_v1",
+  "splits": {
+    "train": {
+      "tokens": 32768,
+      "shape": [
+        32768,
+        5120
+      ],
+      "dtype": "torch.float32",
+      "sequences": 74,
+      "source_files": 31,
+      "min": -23.25,
+      "max": 22.5,
+      "mean": 0.0007944696699269116,
+      "std": 0.7233400344848633,
+      "rms": 0.7233403921127319,
+      "storage_mib": 640.0,
+      "elapsed_seconds": 1.9819464340107515
+    },
+    "validation": {
+      "tokens": 4096,
+      "shape": [
+        4096,
+        5120
+      ],
+      "dtype": "torch.float32",
+      "sequences": 9,
+      "source_files": 3,
+      "min": -23.0,
+      "max": 22.125,
+      "mean": 0.0009078284492716193,
+      "std": 0.709107518196106,
+      "rms": 0.7091081142425537,
+      "storage_mib": 80.0,
+      "elapsed_seconds": 0.24005830800160766
+    },
+    "test": {
+      "tokens": 4096,
+      "shape": [
+        4096,
+        5120
+      ],
+      "dtype": "torch.float32",
+      "sequences": 9,
+      "source_files": 3,
+      "min": -23.375,
+      "max": 22.375,
+      "mean": -0.00038815438165329397,
+      "std": 0.6967867612838745,
+      "rms": 0.6967868804931641,
+      "storage_mib": 80.0,
+      "elapsed_seconds": 0.24671625695191324
+    }
+  },
+  "peak_gpu_mib": 675.51806640625
+}

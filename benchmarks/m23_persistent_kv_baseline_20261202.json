@@ -1,0 +1,258 @@
+{
+  "experiment": "m23_persistent_kv_layer47",
+  "mode": "baseline",
+  "prompt": "Write a Python function add_numbers(a, b) that returns their sum. Output only code.",
+  "max_new_tokens": 24,
+  "repeat": 2,
+  "threads": 2,
+  "reset_reproducibility": true,
+  "resource_snapshots": {
+    "before": {
+      "cmm_mib": 18,
+      "ram_used_mib": 1001.21875,
+      "ram_available_mib": 7061.796875,
+      "swap_used_mib": 52.0,
+      "cpu_temperatures_c": {
+        "thermal_zone0": 54.0
+      },
+      "npu_temperature_c": 44.0,
+      "throttling": "throttled=0x0"
+    },
+    "loaded": {
+      "cmm_mib": 6658,
+      "ram_used_mib": 988.078125,
+      "ram_available_mib": 7074.9375,
+      "swap_used_mib": 85.0,
+      "cpu_temperatures_c": {
+        "thermal_zone0": 47.95
+      },
+      "npu_temperature_c": 44.0,
+      "throttling": "throttled=0x0"
+    },
+    "after_generation": {
+      "cmm_mib": 6658,
+      "ram_used_mib": 1032.90625,
+      "ram_available_mib": 7030.109375,
+      "swap_used_mib": 162.0,
+      "cpu_temperatures_c": {
+        "thermal_zone0": 55.65
+      },
+      "npu_temperature_c": 46.0,
+      "throttling": "throttled=0x0"
+    },
+    "cleanup_before": {
+      "cmm_mib": 6658,
+      "ram_used_mib": 1030.109375,
+      "ram_available_mib": 7032.90625,
+      "swap_used_mib": 162.0,
+      "cpu_temperatures_c": {
+        "thermal_zone0": 54.55
+      },
+      "npu_temperature_c": 46.0,
+      "throttling": "throttled=0x0"
+    },
+    "cleanup_after": {
+      "cmm_mib": 18,
+      "ram_used_mib": 1029.09375,
+      "ram_available_mib": 7033.921875,
+      "swap_used_mib": 162.0,
+      "cpu_temperatures_c": {
+        "thermal_zone0": 54.0
+      },
+      "npu_temperature_c": 46.0,
+      "throttling": "throttled=0x0"
+    }
+  },
+  "runs": [
+    {
+      "run": "m23_baseline_20261202_130416_r1",
+      "raw_result": "/home/stevef/dev/littlebit.axcl/benchmarks/qwen14b_hybrid_cpu_runm23_baseline_20261202_130416_r1.json",
+      "elapsed_seconds_wrapper": 21.339003292000143,
+      "raw": {
+        "run": "m23_baseline_20261202_130416_r1",
+        "prompt": "Write a Python function add_numbers(a, b) that returns their sum. Output only code.",
+        "response": "```python\ndef add_numbers(a, b):\n    return a + b\n```",
+        "token_ids": [
+          73594,
+          12669,
+          198,
+          750,
+          912,
+          32964,
+          2877,
+          11,
+          293,
+          982,
+          262,
+          470,
+          264,
+          488,
+          293,
+          198,
+          73594
+        ],
+        "prefill_seconds": 9.230076883000038,
+        "time_to_first_token_seconds": 10.260789686999942,
+        "decode_seconds": [
+          0.5936041119998663,
+          0.543625554999835,
+          0.5411056859998098,
+          0.5440239029999248,
+          0.5421002479997696,
+          0.5403728129999763,
+          0.5394595870002377,
+          0.548824871999841,
+          0.5684267080000609,
+          0.5462366920000932,
+          0.5417278170002646,
+          0.5449868979999337,
+          0.5433823859998483,
+          0.5452180259999295,
+          0.5428889519998847,
+          0.5426820489997226,
+          0.5414659389998633
+        ],
+        "decode_stats": {
+          "mean_seconds": 0.5476548378234625,
+          "median_seconds": 0.5433823859998483,
+          "p95_seconds": 0.573462188800022,
+          "sustained_tokens_per_second": 1.8259676185355853
+        },
+        "visible_tokens": 17,
+        "position": 56,
+        "resident_npu_layers": 42,
+        "cpu_layers": [
+          42,
+          43,
+          44,
+          45,
+          46,
+          47
+        ],
+        "cmm_mib_after": 6658,
+        "total_seconds": 19.577113389999795,
+        "metrics_before": {
+          "cmm_mib": 6658,
+          "ram_used_mib": 1085.1875,
+          "ram_available_mib": 6977.828125,
+          "swap_used_mib": 85.0,
+          "cpu_temperatures_c": {
+            "thermal_zone0": 47.4
+          },
+          "npu_temperature_c": 44.0,
+          "throttling": "throttled=0x0"
+        },
+        "metrics_after": {
+          "cmm_mib": 6658,
+          "ram_used_mib": 1060.75,
+          "ram_available_mib": 7002.265625,
+          "swap_used_mib": 152.0,
+          "cpu_temperatures_c": {
+            "thermal_zone0": 54.55
+          },
+          "npu_temperature_c": 46.0,
+          "throttling": "throttled=0x0"
+        },
+        "npu_load_events_before_generation": 0,
+        "npu_load_events_after_generation": 0,
+        "npu_unload_events_before_generation": 0,
+        "npu_unload_events_after_generation": 0
+      }
+    },
+    {
+      "run": "m23_baseline_20261202_130416_r2",
+      "raw_result": "/home/stevef/dev/littlebit.axcl/benchmarks/qwen14b_hybrid_cpu_runm23_baseline_20261202_130416_r2.json",
+      "elapsed_seconds_wrapper": 18.23231838699985,
+      "raw": {
+        "run": "m23_baseline_20261202_130416_r2",
+        "prompt": "Write a Python function add_numbers(a, b) that returns their sum. Output only code.",
+        "response": "```python\ndef add_numbers(a, b):\n    return a + b\n```",
+        "token_ids": [
+          73594,
+          12669,
+          198,
+          750,
+          912,
+          32964,
+          2877,
+          11,
+          293,
+          982,
+          262,
+          470,
+          264,
+          488,
+          293,
+          198,
+          73594
+        ],
+        "prefill_seconds": 6.293980431999898,
+        "time_to_first_token_seconds": 7.320234230000096,
+        "decode_seconds": [
+          0.5412109809999492,
+          0.5413456830001451,
+          0.5422524310001791,
+          0.542961846000253,
+          0.5401858339996579,
+          0.541527314999712,
+          0.5439342059999035,
+          0.5478851469997608,
+          0.5424673959996653,
+          0.540234319999854,
+          0.5510507509998206,
+          0.539605851000033,
+          0.5413693799996508,
+          0.5398300159999962,
+          0.5816817950003497,
+          0.5431241159999445,
+          0.5408017440004187
+        ],
+        "decode_stats": {
+          "mean_seconds": 0.5447922830587819,
+          "median_seconds": 0.541527314999712,
+          "p95_seconds": 0.5571769597999264,
+          "sustained_tokens_per_second": 1.8355619767325195
+        },
+        "visible_tokens": 17,
+        "position": 56,
+        "resident_npu_layers": 42,
+        "cpu_layers": [
+          42,
+          43,
+          44,
+          45,
+          46,
+          47
+        ],
+        "cmm_mib_after": 6658,
+        "total_seconds": 16.587941448000038,
+        "metrics_before": {
+          "cmm_mib": 6658,
+          "ram_used_mib": 1073.75,
+          "ram_available_mib": 6989.265625,
+          "swap_used_mib": 162.0,
+          "cpu_temperatures_c": {
+            "thermal_zone0": 53.45
+          },
+          "npu_temperature_c": 46.0,
+          "throttling": "throttled=0x0"
+        },
+        "metrics_after": {
+          "cmm_mib": 6658,
+          "ram_used_mib": 1018.359375,
+          "ram_available_mib": 7044.65625,
+          "swap_used_mib": 162.0,
+          "cpu_temperatures_c": {
+            "thermal_zone0": 58.4
+          },
+          "npu_temperature_c": 46.0,
+          "throttling": "throttled=0x0"
+        },
+        "npu_load_events_before_generation": 0,
+        "npu_load_events_after_generation": 0,
+        "npu_unload_events_before_generation": 0,
+        "npu_unload_events_after_generation": 0
+      }
+    }
+  ]
+}

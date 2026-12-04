@@ -1,0 +1,758 @@
+{
+  "schema": "m22k_binary_audit_v1",
+  "surrogate_gradient": {
+    "forward": "sign(x), with zero mapped to +1",
+    "backward": "identity gradient for -1 < x < 1; zero outside and at endpoints"
+  },
+  "constraints": {
+    "latent_clipping": false,
+    "latent_projection_or_constraint": false,
+    "binary_signs_forward": true,
+    "learned_scale_parameters": [
+      "u1",
+      "u2",
+      "v1",
+      "v2"
+    ]
+  },
+  "configurations": {
+    "historical": {
+      "gate": {
+        "projection_best_step": 500,
+        "projection_best_validation_relative_l2": 0.3876110315322876,
+        "projection_final_step": 1000,
+        "projection_final_validation_relative_l2": 0.397241473197937,
+        "latent_at_projection_best": {
+          "U": {
+            "shape": [
+              13824,
+              3712
+            ],
+            "mean": 8.52905577630736e-06,
+            "std": 0.01636604405939579,
+            "min": -0.09314728528261185,
+            "max": 0.08893558382987976,
+            "mean_abs": 0.01280883513391018,
+            "ste_active_fraction": 1.0,
+            "positive_sign_fraction": 0.5001446604728699
+          },
+          "V": {
+            "shape": [
+              3712,
+              5120
+            ],
+            "mean": 1.0736793228716124e-05,
+            "std": 0.02543986402451992,
+            "min": -0.1097429096698761,
+            "max": 0.11344356089830399,
+            "mean_abs": 0.021334446966648102,
+            "ste_active_fraction": 1.0,
+            "positive_sign_fraction": 0.5002569556236267
+          },
+          "u1": {
+            "shape": [
+              1,
+              13824
+            ],
+            "mean": -0.08117304742336273,
+            "std": 0.005587174091488123,
+            "min": -0.13302379846572876,
+            "max": -0.05493290722370148,
+            "mean_abs": 0.08117304742336273,
+            "ste_active_fraction": 1.0,
+            "positive_sign_fraction": 0.0
+          },
+          "u2": {
+            "shape": [
+              1,
+              3712
+            ],
+            "mean": -0.15656501054763794,
+            "std": 0.0009850750211626291,
+            "min": -0.16000160574913025,
+            "max": -0.1530371457338333,
+            "mean_abs": 0.15656501054763794,
+            "ste_active_fraction": 1.0,
+            "positive_sign_fraction": 0.0
+          },
+          "v1": {
+            "shape": [
+              1,
+              3712
+            ],
+            "mean": -0.159033864736557,
+            "std": 0.00101745268329978,
+            "min": -0.16258490085601807,
+            "max": -0.15547168254852295,
+            "mean_abs": 0.159033864736557,
+            "ste_active_fraction": 1.0,
+            "positive_sign_fraction": 0.0
+          },
+          "v2": {
+            "shape": [
+              1,
+              5120
+            ],
+            "mean": -0.135049968957901,
+            "std": 0.004116878379136324,
+            "min": -0.15062923729419708,
+            "max": -0.0137553745880723,
+            "mean_abs": 0.135049968957901,
+            "ste_active_fraction": 1.0,
+            "positive_sign_fraction": 0.0
+          }
+        },
+        "sign_changes_projection_best_to_joint_best": {
+          "U": {
+            "fraction": 0.042630407959222794,
+            "count": 2187566
+          },
+          "V": {
+            "fraction": 0.01867128536105156,
+            "count": 354856
+          },
+          "u1": {
+            "fraction": 0.0,
+            "count": 0
+          },
+          "u2": {
+            "fraction": 0.0,
+            "count": 0
+          },
+          "v1": {
+            "fraction": 0.0,
+            "count": 0
+          },
+          "v2": {
+            "fraction": 0.0,
+            "count": 0
+          }
+        },
+        "trajectory_limitations": [
+          "Retained projection histories contain losses only, not per-step latent tensors.",
+          "Retained checkpoints contain no optimizer states or gradients.",
+          "Therefore exact sign-flip rates over training and gradient distributions cannot be recovered from these artifacts alone."
+        ],
+        "best_history_row": {
+          "step": 500,
+          "loss": 0.13961493968963623,
+          "validation_relative_l2": 0.3876110315322876
+        }
+      },
+      "up": {
+        "projection_best_step": 500,
+        "projection_best_validation_relative_l2": 0.5141385793685913,
+        "projection_final_step": 1000,
+        "projection_final_validation_relative_l2": 0.5216379761695862,
+        "latent_at_projection_best": {
+          "U": {
+            "shape": [
+              13824,
+              3712
+            ],
+            "mean": 1.8567122879176168e-06,
+            "std": 0.017014650627970695,
+            "min": -0.08642914891242981,
+            "max": 0.09723620116710663,
+            "mean_abs": 0.013214170932769775,
+            "ste_active_fraction": 1.0,
+            "positive_sign_fraction": 0.5000698566436768
+          },
+          "V": {
+            "shape": [
+              3712,
+              5120
+            ],
+            "mean": -4.096424163435586e-06,
+            "std": 0.026344913989305496,
+            "min": -0.11653532087802887,
+            "max": 0.11630548536777496,
+            "mean_abs": 0.021967263892292976,
+            "ste_active_fraction": 1.0,
+            "positive_sign_fraction": 0.4999561309814453
+          },
+          "u1": {
+            "shape": [
+              1,
+              13824
+            ],
+            "mean": -0.0810057669878006,
+            "std": 0.004310520365834236,
+            "min": -0.13161200284957886,
+            "max": -0.05329492688179016,
+            "mean_abs": 0.0810057669878006,
+            "ste_active_fraction": 1.0,
+            "positive_sign_fraction": 0.0
+          },
+          "u2": {
+            "shape": [
+              1,
+              3712
+            ],
+            "mean": -0.15911391377449036,
+            "std": 0.0009109549573622644,
+            "min": -0.16227911412715912,
+            "max": -0.15614907443523407,
+            "mean_abs": 0.15911391377449036,
+            "ste_active_fraction": 1.0,
+            "positive_sign_fraction": 0.0
+          },
+          "v1": {
+            "shape": [
+              1,
+              3712
+            ],
+            "mean": -0.16163645684719086,
+            "std": 0.0009435041574761271,
+            "min": -0.16478464007377625,
+            "max": -0.15785126388072968,
+            "mean_abs": 0.16163645684719086,
+            "ste_active_fraction": 1.0,
+            "positive_sign_fraction": 0.0
+          },
+          "v2": {
+            "shape": [
+              1,
+              5120
+            ],
+            "mean": -0.13743291795253754,
+            "std": 0.006394273601472378,
+            "min": -0.14544235169887543,
+            "max": -0.012866525910794735,
+            "mean_abs": 0.13743291795253754,
+            "ste_active_fraction": 1.0,
+            "positive_sign_fraction": 0.0
+          }
+        },
+        "sign_changes_projection_best_to_joint_best": {
+          "U": {
+            "fraction": 0.045400235801935196,
+            "count": 2329699
+          },
+          "V": {
+            "fraction": 0.02041962742805481,
+            "count": 388084
+          },
+          "u1": {
+            "fraction": 0.0,
+            "count": 0
+          },
+          "u2": {
+            "fraction": 0.0,
+            "count": 0
+          },
+          "v1": {
+            "fraction": 0.0,
+            "count": 0
+          },
+          "v2": {
+            "fraction": 0.0,
+            "count": 0
+          }
+        },
+        "trajectory_limitations": [
+          "Retained projection histories contain losses only, not per-step latent tensors.",
+          "Retained checkpoints contain no optimizer states or gradients.",
+          "Therefore exact sign-flip rates over training and gradient distributions cannot be recovered from these artifacts alone."
+        ],
+        "best_history_row": {
+          "step": 500,
+          "loss": 0.2323993444442749,
+          "validation_relative_l2": 0.5141385793685913
+        }
+      }
+    },
+    "activation_itq": {
+      "gate": {
+        "projection_best_step": 700,
+        "projection_best_validation_relative_l2": 0.40007448196411133,
+        "projection_final_step": 1000,
+        "projection_final_validation_relative_l2": 0.402704656124115,
+        "latent_at_projection_best": {
+          "U": {
+            "shape": [
+              13824,
+              3712
+            ],
+            "mean": -2.554704224166926e-05,
+            "std": 0.028205182403326035,
+            "min": -0.1378476321697235,
+            "max": 0.15229424834251404,
+            "mean_abs": 0.022882157936692238,
+            "ste_active_fraction": 1.0,
+            "positive_sign_fraction": 0.49963027238845825
+          },
+          "V": {
+            "shape": [
+              3712,
+              5120
+            ],
+            "mean": -3.551622853592562e-07,
+            "std": 0.0161969643086195,
+            "min": -0.08722151070833206,
+            "max": 0.08245870471000671,
+            "mean_abs": 0.012389958836138248,
+            "ste_active_fraction": 1.0,
+            "positive_sign_fraction": 0.49992790818214417
+          },
+          "u1": {
+            "shape": [
+              1,
+              13824
+            ],
+            "mean": -0.10759268701076508,
+            "std": 0.0070973047986626625,
+            "min": -0.17781369388103485,
+            "max": -0.07273995876312256,
+            "mean_abs": 0.10759268701076508,
+            "ste_active_fraction": 1.0,
+            "positive_sign_fraction": 0.0
+          },
+          "u2": {
+            "shape": [
+              1,
+              3712
+            ],
+            "mean": -0.20747952163219452,
+            "std": 0.001728949137032032,
+            "min": -0.21935158967971802,
+            "max": -0.20188608765602112,
+            "mean_abs": 0.20747952163219452,
+            "ste_active_fraction": 1.0,
+            "positive_sign_fraction": 0.0
+          },
+          "v1": {
+            "shape": [
+              1,
+              3712
+            ],
+            "mean": -0.1163371354341507,
+            "std": 0.0009884355822578073,
+            "min": -0.11967720836400986,
+            "max": -0.11225521564483643,
+            "mean_abs": 0.1163371354341507,
+            "ste_active_fraction": 1.0,
+            "positive_sign_fraction": 0.0
+          },
+          "v2": {
+            "shape": [
+              1,
+              5120
+            ],
+            "mean": -0.09776043891906738,
+            "std": 0.0030589401721954346,
+            "min": -0.10857845842838287,
+            "max": -0.016903284937143326,
+            "mean_abs": 0.09776043891906738,
+            "ste_active_fraction": 1.0,
+            "positive_sign_fraction": 0.0
+          }
+        },
+        "sign_changes_projection_best_to_joint_best": {
+          "U": {
+            "fraction": 0.025448931381106377,
+            "count": 1305904
+          },
+          "V": {
+            "fraction": 0.046759139746427536,
+            "count": 888678
+          },
+          "u1": {
+            "fraction": 0.0,
+            "count": 0
+          },
+          "u2": {
+            "fraction": 0.0,
+            "count": 0
+          },
+          "v1": {
+            "fraction": 0.0,
+            "count": 0
+          },
+          "v2": {
+            "fraction": 0.0,
+            "count": 0
+          }
+        },
+        "trajectory_limitations": [
+          "Retained projection histories contain losses only, not per-step latent tensors.",
+          "Retained checkpoints contain no optimizer states or gradients.",
+          "Therefore exact sign-flip rates over training and gradient distributions cannot be recovered from these artifacts alone."
+        ],
+        "best_history_row": {
+          "step": 700,
+          "loss": 0.14620670676231384,
+          "validation_relative_l2": 0.40007448196411133
+        }
+      },
+      "up": {
+        "projection_best_step": 500,
+        "projection_best_validation_relative_l2": 0.5307120084762573,
+        "projection_final_step": 1000,
+        "projection_final_validation_relative_l2": 0.5361743569374084,
+        "latent_at_projection_best": {
+          "U": {
+            "shape": [
+              13824,
+              3712
+            ],
+            "mean": 5.0138678489020094e-06,
+            "std": 0.028889672830700874,
+            "min": -0.14589114487171173,
+            "max": 0.14455625414848328,
+            "mean_abs": 0.023827727884054184,
+            "ste_active_fraction": 1.0,
+            "positive_sign_fraction": 0.5000484585762024
+          },
+          "V": {
+            "shape": [
+              3712,
+              5120
+            ],
+            "mean": -1.8213279417977901e-06,
+            "std": 0.016114914789795876,
+            "min": -0.08989279717206955,
+            "max": 0.08564941585063934,
+            "mean_abs": 0.01229829341173172,
+            "ste_active_fraction": 1.0,
+            "positive_sign_fraction": 0.5000337958335876
+          },
+          "u1": {
+            "shape": [
+              1,
+              13824
+            ],
+            "mean": -0.10903561860322952,
+            "std": 0.005830452777445316,
+            "min": -0.17936919629573822,
+            "max": -0.07267701625823975,
+            "mean_abs": 0.10903561860322952,
+            "ste_active_fraction": 1.0,
+            "positive_sign_fraction": 0.0
+          },
+          "u2": {
+            "shape": [
+              1,
+              3712
+            ],
+            "mean": -0.21321530640125275,
+            "std": 0.0013316766126081347,
+            "min": -0.2190369963645935,
+            "max": -0.20840495824813843,
+            "mean_abs": 0.21321530640125275,
+            "ste_active_fraction": 1.0,
+            "positive_sign_fraction": 0.0
+          },
+          "v1": {
+            "shape": [
+              1,
+              3712
+            ],
+            "mean": -0.11711176484823227,
+            "std": 0.0009127473458647728,
+            "min": -0.12000183016061783,
+            "max": -0.11347143352031708,
+            "mean_abs": 0.11711176484823227,
+            "ste_active_fraction": 1.0,
+            "positive_sign_fraction": 0.0
+          },
+          "v2": {
+            "shape": [
+              1,
+              5120
+            ],
+            "mean": -0.0997152253985405,
+            "std": 0.004708799999207258,
+            "min": -0.10586544126272202,
+            "max": -0.010188553482294083,
+            "mean_abs": 0.0997152253985405,
+            "ste_active_fraction": 1.0,
+            "positive_sign_fraction": 0.0
+          }
+        },
+        "sign_changes_projection_best_to_joint_best": {
+          "U": {
+            "fraction": 0.019221728667616844,
+            "count": 986357
+          },
+          "V": {
+            "fraction": 0.04757027328014374,
+            "count": 904094
+          },
+          "u1": {
+            "fraction": 0.0,
+            "count": 0
+          },
+          "u2": {
+            "fraction": 0.0,
+            "count": 0
+          },
+          "v1": {
+            "fraction": 0.0,
+            "count": 0
+          },
+          "v2": {
+            "fraction": 0.0,
+            "count": 0
+          }
+        },
+        "trajectory_limitations": [
+          "Retained projection histories contain losses only, not per-step latent tensors.",
+          "Retained checkpoints contain no optimizer states or gradients.",
+          "Therefore exact sign-flip rates over training and gradient distributions cannot be recovered from these artifacts alone."
+        ],
+        "best_history_row": {
+          "step": 500,
+          "loss": 0.24647359549999237,
+          "validation_relative_l2": 0.5307120084762573
+        }
+      }
+    },
+    "activation_balance": {
+      "gate": {
+        "projection_best_step": 500,
+        "projection_best_validation_relative_l2": 0.3902004361152649,
+        "projection_final_step": 1000,
+        "projection_final_validation_relative_l2": 0.4000110924243927,
+        "latent_at_projection_best": {
+          "U": {
+            "shape": [
+              13824,
+              3712
+            ],
+            "mean": 2.458935159665998e-05,
+            "std": 0.0203013326972723,
+            "min": -0.09955904632806778,
+            "max": 0.10231609642505646,
+            "mean_abs": 0.016393782570958138,
+            "ste_active_fraction": 1.0,
+            "positive_sign_fraction": 0.500415563583374
+          },
+          "V": {
+            "shape": [
+              3712,
+              5120
+            ],
+            "mean": 5.369407745092758e-07,
+            "std": 0.02054092101752758,
+            "min": -0.10158461332321167,
+            "max": 0.09943252801895142,
+            "mean_abs": 0.016475776210427284,
+            "ste_active_fraction": 1.0,
+            "positive_sign_fraction": 0.5000237226486206
+          },
+          "u1": {
+            "shape": [
+              1,
+              13824
+            ],
+            "mean": -0.09208911657333374,
+            "std": 0.00639174971729517,
+            "min": -0.15053896605968475,
+            "max": -0.06209122762084007,
+            "mean_abs": 0.09208911657333374,
+            "ste_active_fraction": 1.0,
+            "positive_sign_fraction": 0.0
+          },
+          "u2": {
+            "shape": [
+              1,
+              3712
+            ],
+            "mean": -0.17766740918159485,
+            "std": 0.0009703750838525593,
+            "min": -0.18080992996692657,
+            "max": -0.17459586262702942,
+            "mean_abs": 0.17766740918159485,
+            "ste_active_fraction": 1.0,
+            "positive_sign_fraction": 0.0
+          },
+          "v1": {
+            "shape": [
+              1,
+              3712
+            ],
+            "mean": -0.13880230486392975,
+            "std": 0.0009763480047695339,
+            "min": -0.1418459564447403,
+            "max": -0.13514156639575958,
+            "mean_abs": 0.13880230486392975,
+            "ste_active_fraction": 1.0,
+            "positive_sign_fraction": 0.0
+          },
+          "v2": {
+            "shape": [
+              1,
+              5120
+            ],
+            "mean": -0.11809509992599487,
+            "std": 0.003383804112672806,
+            "min": -0.13070523738861084,
+            "max": -0.012842758558690548,
+            "mean_abs": 0.11809509992599487,
+            "ste_active_fraction": 1.0,
+            "positive_sign_fraction": 0.0
+          }
+        },
+        "sign_changes_projection_best_to_joint_best": {
+          "U": {
+            "fraction": 0.031065724790096283,
+            "count": 1594128
+          },
+          "V": {
+            "fraction": 0.033436425030231476,
+            "count": 635474
+          },
+          "u1": {
+            "fraction": 0.0,
+            "count": 0
+          },
+          "u2": {
+            "fraction": 0.0,
+            "count": 0
+          },
+          "v1": {
+            "fraction": 0.0,
+            "count": 0
+          },
+          "v2": {
+            "fraction": 0.0,
+            "count": 0
+          }
+        },
+        "trajectory_limitations": [
+          "Retained projection histories contain losses only, not per-step latent tensors.",
+          "Retained checkpoints contain no optimizer states or gradients.",
+          "Therefore exact sign-flip rates over training and gradient distributions cannot be recovered from these artifacts alone."
+        ],
+        "best_history_row": {
+          "step": 500,
+          "loss": 0.13981163501739502,
+          "validation_relative_l2": 0.3902004361152649
+        }
+      },
+      "up": {
+        "projection_best_step": 500,
+        "projection_best_validation_relative_l2": 0.51615309715271,
+        "projection_final_step": 1000,
+        "projection_final_validation_relative_l2": 0.5247534513473511,
+        "latent_at_projection_best": {
+          "U": {
+            "shape": [
+              13824,
+              3712
+            ],
+            "mean": -8.650702056911541e-07,
+            "std": 0.021145254373550415,
+            "min": -0.10419301688671112,
+            "max": 0.106473408639431,
+            "mean_abs": 0.016914095729589462,
+            "ste_active_fraction": 1.0,
+            "positive_sign_fraction": 0.5000091195106506
+          },
+          "V": {
+            "shape": [
+              3712,
+              5120
+            ],
+            "mean": 3.28430132867652e-06,
+            "std": 0.021228225901722908,
+            "min": -0.11045295000076294,
+            "max": 0.10570567101240158,
+            "mean_abs": 0.01696322113275528,
+            "ste_active_fraction": 1.0,
+            "positive_sign_fraction": 0.49999526143074036
+          },
+          "u1": {
+            "shape": [
+              1,
+              13824
+            ],
+            "mean": -0.09218507260084152,
+            "std": 0.004893278703093529,
+            "min": -0.14847007393836975,
+            "max": -0.06137798726558685,
+            "mean_abs": 0.09218507260084152,
+            "ste_active_fraction": 1.0,
+            "positive_sign_fraction": 0.0
+          },
+          "u2": {
+            "shape": [
+              1,
+              3712
+            ],
+            "mean": -0.1803652048110962,
+            "std": 0.0009760711691342294,
+            "min": -0.1837867945432663,
+            "max": -0.17639406025409698,
+            "mean_abs": 0.1803652048110962,
+            "ste_active_fraction": 1.0,
+            "positive_sign_fraction": 0.0
+          },
+          "v1": {
+            "shape": [
+              1,
+              3712
+            ],
+            "mean": -0.14090274274349213,
+            "std": 0.0009384019067510962,
+            "min": -0.1442023515701294,
+            "max": -0.13671185076236725,
+            "mean_abs": 0.14090274274349213,
+            "ste_active_fraction": 1.0,
+            "positive_sign_fraction": 0.0
+          },
+          "v2": {
+            "shape": [
+              1,
+              5120
+            ],
+            "mean": -0.11992178112268448,
+            "std": 0.005420162808150053,
+            "min": -0.12726424634456635,
+            "max": -0.015551470220088959,
+            "mean_abs": 0.11992178112268448,
+            "ste_active_fraction": 1.0,
+            "positive_sign_fraction": 0.0
+          }
+        },
+        "sign_changes_projection_best_to_joint_best": {
+          "U": {
+            "fraction": 0.03494564816355705,
+            "count": 1793225
+          },
+          "V": {
+            "fraction": 0.03429296985268593,
+            "count": 651753
+          },
+          "u1": {
+            "fraction": 0.0,
+            "count": 0
+          },
+          "u2": {
+            "fraction": 0.0,
+            "count": 0
+          },
+          "v1": {
+            "fraction": 0.0,
+            "count": 0
+          },
+          "v2": {
+            "fraction": 0.0,
+            "count": 0
+          }
+        },
+        "trajectory_limitations": [
+          "Retained projection histories contain losses only, not per-step latent tensors.",
+          "Retained checkpoints contain no optimizer states or gradients.",
+          "Therefore exact sign-flip rates over training and gradient distributions cannot be recovered from these artifacts alone."
+        ],
+        "best_history_row": {
+          "step": 500,
+          "loss": 0.23148533701896667,
+          "validation_relative_l2": 0.51615309715271
+        }
+      }
+    }
+  }
+}

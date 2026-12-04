@@ -1,0 +1,57 @@
+{
+  "run": "20261202_193001_r1",
+  "prompt": "Write a Python function add_numbers(a, b) that returns their sum. Output only code.",
+  "prompt_tokens": 39,
+  "response": "```python\ndef add_numbers(a,",
+  "token_ids": [
+    73594,
+    12669,
+    198,
+    750,
+    912,
+    32964,
+    2877,
+    11
+  ],
+  "prefill_seconds": 1.5654585710035462,
+  "time_to_first_token_seconds": 1.56603214200004,
+  "decode_seconds": [
+    0.2663206800025364,
+    0.2648627029993804,
+    0.26479087000188883,
+    0.2682481719966745,
+    0.2649582769990957,
+    0.26549057100055506,
+    0.26335613500123145
+  ],
+  "decode_stats": {
+    "mean_seconds": 0.2654324868573375,
+    "median_seconds": 0.2649582769990957,
+    "p95_seconds": 0.26766992439843307,
+    "sustained_tokens_per_second": 3.7674363520448493
+  },
+  "metrics_before": {
+    "cmm_mib": 4354,
+    "ram_used_mib": 952.875,
+    "ram_available_mib": 7110.140625,
+    "swap_used_mib": 191.0,
+    "cpu_temperatures_c": {
+      "thermal_zone0": 48.5
+    },
+    "npu_temperature_c": 43.0,
+    "throttling": "throttled=0x0"
+  },
+  "metrics_after": {
+    "cmm_mib": 4354,
+    "ram_used_mib": 931.359375,
+    "ram_available_mib": 7131.65625,
+    "swap_used_mib": 191.0,
+    "cpu_temperatures_c": {
+      "thermal_zone0": 49.05
+    },
+    "npu_temperature_c": 44.0,
+    "throttling": "throttled=0x0"
+  },
+  "cmm_mib": 4354,
+  "position": 46
+}

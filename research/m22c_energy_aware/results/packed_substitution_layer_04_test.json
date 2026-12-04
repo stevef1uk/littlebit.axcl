@@ -1,0 +1,57 @@
+{
+  "schema": "m22c_packed_substitution_v1",
+  "rows": [
+    {
+      "layer": 4,
+      "split": "test",
+      "case": "v1_gate_v1_up",
+      "hidden": {
+        "relative_l2": 0.25606990495409326,
+        "mean_cosine": 0.8229120960459113
+      },
+      "mlp_original_down": {
+        "relative_l2": 0.2758972948544078,
+        "mean_cosine": 0.8810473838821054
+      }
+    },
+    {
+      "layer": 4,
+      "split": "test",
+      "case": "token_gate_v1_up",
+      "hidden": {
+        "relative_l2": 0.15347312089519663,
+        "mean_cosine": 0.821751163341105
+      },
+      "mlp_original_down": {
+        "relative_l2": 0.16765220818003404,
+        "mean_cosine": 0.8824394671246409
+      }
+    },
+    {
+      "layer": 4,
+      "split": "test",
+      "case": "v1_gate_token_up",
+      "hidden": {
+        "relative_l2": 0.26041725766520674,
+        "mean_cosine": 0.8242821879684925
+      },
+      "mlp_original_down": {
+        "relative_l2": 0.2801413412332004,
+        "mean_cosine": 0.8805551752448082
+      }
+    },
+    {
+      "layer": 4,
+      "split": "test",
+      "case": "token_gate_token_up",
+      "hidden": {
+        "relative_l2": 0.15816119744164323,
+        "mean_cosine": 0.8243531063199043
+      },
+      "mlp_original_down": {
+        "relative_l2": 0.17256701775049998,
+        "mean_cosine": 0.8822964578866959
+      }
+    }
+  ]
+}

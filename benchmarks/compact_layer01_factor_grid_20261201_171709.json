@@ -1,0 +1,351 @@
+{
+  "experiment": "compact_layer01_factor_grid",
+  "interpretation": "Experimental reuse of the layer-zero FP32-output factor AXModels. Host quantization codes are mapped to the graph input grid; graph outputs are rescaled to the layer-one compact arithmetic. This does not alter compiled models.",
+  "rows": 2,
+  "sample_indices": [
+    0,
+    16
+  ],
+  "weights_sha256": "f1851baca3195f891c37b649ff8c6942ff4afe4ea02d6bc9f986915d9c7d849e",
+  "reference_sha256": "efceaab46cc142025959e9e9d8d8296e2b4917e81bdb7170bea3fd654d052045",
+  "graph_calibration": {
+    "search_samples": 1024,
+    "verification_samples": 1024,
+    "seed": 2032,
+    "weight_gain": 0.996078431372549,
+    "initial_search_error": 0.24700769782066345,
+    "optimized_search_error": 0.028463581576943398,
+    "verification_before": {
+      "relative_error": 0.24295976758003235,
+      "mean_token_error": 0.10195653885602951,
+      "median_token_error": 0.031822171062231064,
+      "p95_token_error": 0.39137277007102966,
+      "worst_token_error": 0.6789506077766418,
+      "mean_cosine": 0.9938989877700806,
+      "rms_ratio": 0.8709385991096497
+    },
+    "verification_after": {
+      "relative_error": 0.031186839565634727,
+      "mean_token_error": 0.03099268488585949,
+      "median_token_error": 0.02965722233057022,
+      "p95_token_error": 0.04689238592982292,
+      "worst_token_error": 0.16031934320926666,
+      "mean_cosine": 0.999620795249939,
+      "rms_ratio": 0.9827805161476135
+    },
+    "gate_scales": {
+      "V_input": 0.0011840399999999997,
+      "V_output": 0.041217,
+      "U_input": 0.000928,
+      "U_output": 0.4038034
+    },
+    "up_scales": {
+      "V_input": 0.0010846039151230194,
+      "V_output": 0.03967360624178188,
+      "U_input": 0.0009084612600446686,
+      "U_output": 0.3337513976209746
+    },
+    "gate_projection_before": {
+      "relative_error": 0.03060418926179409,
+      "mean_token_error": 0.03093862347304821,
+      "median_token_error": 0.03025037609040737,
+      "p95_token_error": 0.04182450473308563,
+      "worst_token_error": 0.05923957750201225,
+      "mean_cosine": 0.9995349645614624,
+      "rms_ratio": 0.9913458228111267
+    },
+    "gate_projection_after": {
+      "relative_error": 0.040867410600185394,
+      "mean_token_error": 0.04328610375523567,
+      "median_token_error": 0.04154800996184349,
+      "p95_token_error": 0.05799451097846031,
+      "worst_token_error": 0.06872403621673584,
+      "mean_cosine": 0.9990469813346863,
+      "rms_ratio": 0.9927599430084229
+    },
+    "up_projection_before": {
+      "relative_error": 0.03366551175713539,
+      "mean_token_error": 0.03475732356309891,
+      "median_token_error": 0.03341558575630188,
+      "p95_token_error": 0.048830412328243256,
+      "worst_token_error": 0.09552627056837082,
+      "mean_cosine": 0.9993951916694641,
+      "rms_ratio": 0.9916719794273376
+    },
+    "up_projection_after": {
+      "relative_error": 0.0418534129858017,
+      "mean_token_error": 0.0444062277674675,
+      "median_token_error": 0.042768314480781555,
+      "p95_token_error": 0.06011947989463806,
+      "worst_token_error": 0.0771235004067421,
+      "mean_cosine": 0.9989913702011108,
+      "rms_ratio": 0.993280291557312
+    },
+    "saturation_before": {
+      "gate": {
+        "V_input": 1.678466833254788e-05,
+        "V_output": 0.00010996851051459089,
+        "U_input": 6.235056935111061e-05,
+        "U_output": 3.376713357283734e-05
+      },
+      "up": {
+        "V_input": 4.76837158203125e-05,
+        "V_output": 9.234197932528332e-05,
+        "U_input": 2.5519009795971215e-05,
+        "U_output": 3.1506573577644303e-05
+      }
+    },
+    "saturation_after": {
+      "gate": {
+        "V_input": 2.86102294921875e-06,
+        "V_output": 0.00010812693653861061,
+        "U_input": 6.313981430139393e-05,
+        "U_output": 1.4128508496469294e-07
+      },
+      "up": {
+        "V_input": 1.1825562069134321e-05,
+        "V_output": 9.181581845041364e-05,
+        "U_input": 2.5782092052395456e-05,
+        "U_output": 7.064254532451741e-07
+      }
+    },
+    "history": [
+      {
+        "sweep": 1,
+        "relative_error": 0.02856169268488884,
+        "gate_scales": [
+          0.0010295999999999999,
+          0.041217,
+          0.000928,
+          0.4038034
+        ],
+        "up_scales": [
+          0.0010846039151230194,
+          0.03967360624178188,
+          0.0009084612600446686,
+          0.3337513976209746
+        ]
+      },
+      {
+        "sweep": 2,
+        "relative_error": 0.028463581576943398,
+        "gate_scales": [
+          0.0011840399999999997,
+          0.041217,
+          0.000928,
+          0.4038034
+        ],
+        "up_scales": [
+          0.0010846039151230194,
+          0.03967360624178188,
+          0.0009084612600446686,
+          0.3337513976209746
+        ]
+      },
+      {
+        "sweep": 3,
+        "relative_error": 0.028463581576943398,
+        "gate_scales": [
+          0.0011840399999999997,
+          0.041217,
+          0.000928,
+          0.4038034
+        ],
+        "up_scales": [
+          0.0010846039151230194,
+          0.03967360624178188,
+          0.0009084612600446686,
+          0.3337513976209746
+        ]
+      }
+    ],
+    "elapsed_seconds": 2.8893418830120936,
+    "peak_vram_mib": 1557.3701171875
+  },
+  "activation_mapping": {
+    "graph_input_zero_point": 0,
+    "matmul_weight_scale": 0.00784313725490196,
+    "graph_output": "FP32 accumulator, scale 1, zero point 0",
+    "input": "graph_input = integer_code * graph_input_scale",
+    "output": "layer1_output = graph_output * layer1_effective_activation_scale / graph_input_scale"
+  },
+  "gate": {
+    "metrics": {
+      "v_physical_vs_compact_stage": {
+        "relative_l2": 1.5373842001003272e-07,
+        "cosine": 0.9999999999999838,
+        "mean_absolute_error": 3.023296060213209e-06,
+        "maximum_absolute_error": 1.52587890625e-05
+      },
+      "u_physical_vs_software_same_input": {
+        "relative_l2": 1.429353253492828e-07,
+        "cosine": 0.9999999999999698,
+        "mean_absolute_error": 8.50664340153647e-07,
+        "maximum_absolute_error": 3.814697265625e-06
+      },
+      "software_branch_vs_frozen_reference": {
+        "relative_l2": 1.1896836652519357e-07,
+        "cosine": 0.9999999999999692,
+        "mean_absolute_error": 6.351752004034266e-07,
+        "maximum_absolute_error": 3.814697265625e-06
+      },
+      "physical_branch_vs_frozen_reference": {
+        "relative_l2": 1.1723099728882298e-07,
+        "cosine": 0.9999999999999692,
+        "mean_absolute_error": 6.282860138324193e-07,
+        "maximum_absolute_error": 4.291534423828125e-06
+      }
+    },
+    "timings": {
+      "V": {
+        "host_to_device_ms": {
+          "mean": 0.31973199992307855,
+          "p95": 0.38405319983212394
+        },
+        "engine_ms": {
+          "mean": 8.96015900002567,
+          "p95": 9.224821550083107
+        },
+        "device_to_host_ms": {
+          "mean": 0.24412025004494353,
+          "p95": 0.293409199935013
+        }
+      },
+      "U": {
+        "host_to_device_ms": {
+          "mean": 0.320388999853094,
+          "p95": 0.32435529985832545
+        },
+        "engine_ms": {
+          "mean": 24.23539900007654,
+          "p95": 24.75194950001196
+        },
+        "device_to_host_ms": {
+          "mean": 0.3240374999222695,
+          "p95": 0.33025424986590224
+        }
+      }
+    }
+  },
+  "up": {
+    "metrics": {
+      "v_physical_vs_compact_stage": {
+        "relative_l2": 1.889176427303533e-07,
+        "cosine": 0.99999999999998,
+        "mean_absolute_error": 1.0541502731563203e-06,
+        "maximum_absolute_error": 7.62939453125e-06
+      },
+      "u_physical_vs_software_same_input": {
+        "relative_l2": 1.2519341181833315e-07,
+        "cosine": 0.9999999999999813,
+        "mean_absolute_error": 3.447445127722791e-08,
+        "maximum_absolute_error": 1.9073486328125e-06
+      },
+      "software_branch_vs_frozen_reference": {
+        "relative_l2": 1.7627675569459134e-07,
+        "cosine": 0.9999999999999702,
+        "mean_absolute_error": 4.91337451054337e-08,
+        "maximum_absolute_error": 3.814697265625e-06
+      },
+      "physical_branch_vs_frozen_reference": {
+        "relative_l2": 1.600100306742802e-07,
+        "cosine": 0.9999999999999757,
+        "mean_absolute_error": 4.660542075719655e-08,
+        "maximum_absolute_error": 3.814697265625e-06
+      }
+    },
+    "timings": {
+      "V": {
+        "host_to_device_ms": {
+          "mean": 0.30103300008477163,
+          "p95": 0.3545947999668897
+        },
+        "engine_ms": {
+          "mean": 8.76159374990948,
+          "p95": 8.797874649883397
+        },
+        "device_to_host_ms": {
+          "mean": 0.20731025006170967,
+          "p95": 0.22584775003906543
+        }
+      },
+      "U": {
+        "host_to_device_ms": {
+          "mean": 0.32421350010736205,
+          "p95": 0.3341553501513772
+        },
+        "engine_ms": {
+          "mean": 20.658830499883152,
+          "p95": 21.16058904990723
+        },
+        "device_to_host_ms": {
+          "mean": 0.32119450008849526,
+          "p95": 0.332569150020845
+        }
+      }
+    }
+  },
+  "safety_snapshots": {
+    "gate": [],
+    "up": []
+  },
+  "swiglu_hidden_physical_vs_reference": {
+    "relative_l2": 8.004476478301137e-07,
+    "cosine": 0.9999999999997697,
+    "mean_absolute_error": 4.061880147304481e-09,
+    "maximum_absolute_error": 3.814697265625e-06
+  },
+  "snapshots": {
+    "before": {
+      "throttled": "throttled=0x0",
+      "cpu_temperature": "temp=53.8'C",
+      "npu_temperature_c": 45,
+      "cmm": {
+        "used_mib": 65,
+        "total_mib": 7040
+      },
+      "memory_bytes": {
+        "MemAvailable": 6846840832,
+        "SwapTotal": 10737385472,
+        "SwapFree": 10737385472
+      },
+      "axcl_smi": "+------------------------------------------------------------------------------------------------+\n| AXCL-SMI  V3.6.4_20250822020158                                  Driver  V3.6.4_20250822020158 |\n+-----------------------------------------+--------------+---------------------------------------+\n| Card  Name                     Firmware | Bus-Id       |                          Memory-Usage |\n| Fan   Temp                Pwr:Usage/Cap | CPU      NPU |                             CMM-Usage |\n|=========================================+==============+=======================================|\n|    0  AX650N                     V3.6.4 | 0001:03:00.0 |                162 MiB /      945 MiB |\n|   --   45C                      -- / -- | 2%        0% |                 65 MiB /     7040 MiB |\n+-----------------------------------------+--------------+---------------------------------------+\n\n+------------------------------------------------------------------------------------------------+\n| Processes:                                                                                     |\n| Card      PID  Process Name                                                   NPU Memory Usage |\n|================================================================================================|\n|    0     1352                                                                        43916 KiB |\n+------------------------------------------------------------------------------------------------+\n",
+      "axcl_smi_stderr": "file sink initialization failed: Failed opening file /tmp/axcl/axcl_logs.txt for writing: Permission denied\n"
+    },
+    "loaded": {
+      "throttled": "throttled=0x0",
+      "cpu_temperature": "temp=53.8'C",
+      "npu_temperature_c": 45,
+      "cmm": {
+        "used_mib": 87,
+        "total_mib": 7040
+      },
+      "memory_bytes": {
+        "MemAvailable": 6690324480,
+        "SwapTotal": 10737385472,
+        "SwapFree": 10737385472
+      },
+      "axcl_smi": "+------------------------------------------------------------------------------------------------+\n| AXCL-SMI  V3.6.4_20250822020158                                  Driver  V3.6.4_20250822020158 |\n+-----------------------------------------+--------------+---------------------------------------+\n| Card  Name                     Firmware | Bus-Id       |                          Memory-Usage |\n| Fan   Temp                Pwr:Usage/Cap | CPU      NPU |                             CMM-Usage |\n|=========================================+==============+=======================================|\n|    0  AX650N                     V3.6.4 | 0001:03:00.0 |                176 MiB /      945 MiB |\n|   --   45C                      -- / -- | 0%        0% |                 87 MiB /     7040 MiB |\n+-----------------------------------------+--------------+---------------------------------------+\n\n+------------------------------------------------------------------------------------------------+\n| Processes:                                                                                     |\n| Card      PID  Process Name                                                   NPU Memory Usage |\n|================================================================================================|\n|    0     1352                                                                        43916 KiB |\n|    0     2621  /usr/bin/python3.13                                                    5408 KiB |\n+------------------------------------------------------------------------------------------------+\n",
+      "axcl_smi_stderr": "file sink initialization failed: Failed opening file /tmp/axcl/axcl_logs.txt for writing: Permission denied\n"
+    },
+    "released": {
+      "throttled": "throttled=0x0",
+      "cpu_temperature": "temp=53.8'C",
+      "npu_temperature_c": 45,
+      "cmm": {
+        "used_mib": 65,
+        "total_mib": 7040
+      },
+      "memory_bytes": {
+        "MemAvailable": 6573686784,
+        "SwapTotal": 10737385472,
+        "SwapFree": 10737385472
+      },
+      "axcl_smi": "+------------------------------------------------------------------------------------------------+\n| AXCL-SMI  V3.6.4_20250822020158                                  Driver  V3.6.4_20250822020158 |\n+-----------------------------------------+--------------+---------------------------------------+\n| Card  Name                     Firmware | Bus-Id       |                          Memory-Usage |\n| Fan   Temp                Pwr:Usage/Cap | CPU      NPU |                             CMM-Usage |\n|=========================================+==============+=======================================|\n|    0  AX650N                     V3.6.4 | 0001:03:00.0 |                176 MiB /      945 MiB |\n|   --   45C                      -- / -- | 2%        7% |                 65 MiB /     7040 MiB |\n+-----------------------------------------+--------------+---------------------------------------+\n\n+------------------------------------------------------------------------------------------------+\n| Processes:                                                                                     |\n| Card      PID  Process Name                                                   NPU Memory Usage |\n|================================================================================================|\n|    0     1352                                                                        43916 KiB |\n|    0     2621  /usr/bin/python3.13                                                       0 KiB |\n+------------------------------------------------------------------------------------------------+\n",
+      "axcl_smi_stderr": "file sink initialization failed: Failed opening file /tmp/axcl/axcl_logs.txt for writing: Permission denied\n"
+    }
+  },
+  "sessions_loaded_and_unloaded": 4,
+  "result_arrays": "/home/stevef/dev/littlebit.axcl/benchmarks/compact_layer01_factor_grid_20261201_171709.npz",
+  "result_json": "/home/stevef/dev/littlebit.axcl/benchmarks/compact_layer01_factor_grid_20261201_171709.json"
+}

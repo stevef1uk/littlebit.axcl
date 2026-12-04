@@ -1,0 +1,414 @@
+[
+  {
+    "layer": 4,
+    "calibration": 2048,
+    "evaluation": 2048,
+    "configs": {
+      "energy_10368": {
+        "width": 10368,
+        "removed_fraction": 0.25,
+        "mlp_payload_bytes": 82114560,
+        "fp32": {
+          "relative_l2": 0.00042023739661090076,
+          "cosine": 0.9999998807907104,
+          "mean_token_relative_l2": 0.008963719941675663
+        },
+        "int4": {
+          "relative_l2": 0.04887690022587776,
+          "cosine": 0.9989262819290161,
+          "mean_token_relative_l2": 0.18612977862358093
+        }
+      },
+      "energy_6912": {
+        "width": 6912,
+        "removed_fraction": 0.5,
+        "mlp_payload_bytes": 54743040,
+        "fp32": {
+          "relative_l2": 0.013115759938955307,
+          "cosine": 0.999914288520813,
+          "mean_token_relative_l2": 0.15189972519874573
+        },
+        "int4": {
+          "relative_l2": 0.05055593326687813,
+          "cosine": 0.998866856098175,
+          "mean_token_relative_l2": 0.2483975738286972
+        }
+      },
+      "energy_5120": {
+        "width": 5120,
+        "removed_fraction": 0.6296296296296297,
+        "mlp_payload_bytes": 40550400,
+        "fp32": {
+          "relative_l2": 0.02104867808520794,
+          "cosine": 0.9997788667678833,
+          "mean_token_relative_l2": 0.23812207579612732
+        },
+        "int4": {
+          "relative_l2": 0.05302678421139717,
+          "cosine": 0.998730480670929,
+          "mean_token_relative_l2": 0.3135834038257599
+        }
+      },
+      "weighted_energy_10368": {
+        "width": 10368,
+        "removed_fraction": 0.25,
+        "mlp_payload_bytes": 82114560,
+        "fp32": {
+          "relative_l2": 0.00033744657412171364,
+          "cosine": 1.0,
+          "mean_token_relative_l2": 0.006966451182961464
+        },
+        "int4": {
+          "relative_l2": 0.04932994395494461,
+          "cosine": 0.9989057779312134,
+          "mean_token_relative_l2": 0.1861935406923294
+        }
+      },
+      "weighted_energy_6912": {
+        "width": 6912,
+        "removed_fraction": 0.5,
+        "mlp_payload_bytes": 54743040,
+        "fp32": {
+          "relative_l2": 0.010750770568847656,
+          "cosine": 0.9999426603317261,
+          "mean_token_relative_l2": 0.14789116382598877
+        },
+        "int4": {
+          "relative_l2": 0.050518427044153214,
+          "cosine": 0.9988727569580078,
+          "mean_token_relative_l2": 0.24465520679950714
+        }
+      },
+      "weighted_energy_5120": {
+        "width": 5120,
+        "removed_fraction": 0.6296296296296297,
+        "mlp_payload_bytes": 40550400,
+        "fp32": {
+          "relative_l2": 0.021074926480650902,
+          "cosine": 0.9997789263725281,
+          "mean_token_relative_l2": 0.2393176108598709
+        },
+        "int4": {
+          "relative_l2": 0.053080372512340546,
+          "cosine": 0.9987350106239319,
+          "mean_token_relative_l2": 0.3139181137084961
+        }
+      }
+    },
+    "dense_int4": {
+      "relative_l2": 0.04544113576412201,
+      "cosine": 0.999107301235199,
+      "mean_token_relative_l2": 0.18331566452980042
+    },
+    "seconds": 1.0418622179422528
+  },
+  {
+    "layer": 6,
+    "calibration": 2048,
+    "evaluation": 2048,
+    "configs": {
+      "energy_10368": {
+        "width": 10368,
+        "removed_fraction": 0.25,
+        "mlp_payload_bytes": 82114560,
+        "fp32": {
+          "relative_l2": 0.07216926664113998,
+          "cosine": 0.9973966479301453,
+          "mean_token_relative_l2": 0.07662732154130936
+        },
+        "int4": {
+          "relative_l2": 0.18158136308193207,
+          "cosine": 0.9835529923439026,
+          "mean_token_relative_l2": 0.21916089951992035
+        }
+      },
+      "energy_6912": {
+        "width": 6912,
+        "removed_fraction": 0.5,
+        "mlp_payload_bytes": 54743040,
+        "fp32": {
+          "relative_l2": 0.3173910081386566,
+          "cosine": 0.9483710527420044,
+          "mean_token_relative_l2": 0.206659197807312
+        },
+        "int4": {
+          "relative_l2": 0.35477402806282043,
+          "cosine": 0.9349848031997681,
+          "mean_token_relative_l2": 0.2993311583995819
+        }
+      },
+      "energy_5120": {
+        "width": 5120,
+        "removed_fraction": 0.6296296296296297,
+        "mlp_payload_bytes": 40550400,
+        "fp32": {
+          "relative_l2": 0.5122863054275513,
+          "cosine": 0.8591197729110718,
+          "mean_token_relative_l2": 0.3124698996543884
+        },
+        "int4": {
+          "relative_l2": 0.5329486131668091,
+          "cosine": 0.8461505174636841,
+          "mean_token_relative_l2": 0.3815385699272156
+        }
+      },
+      "weighted_energy_10368": {
+        "width": 10368,
+        "removed_fraction": 0.25,
+        "mlp_payload_bytes": 82114560,
+        "fp32": {
+          "relative_l2": 0.07463355362415314,
+          "cosine": 0.9972156286239624,
+          "mean_token_relative_l2": 0.079532191157341
+        },
+        "int4": {
+          "relative_l2": 0.18278171122074127,
+          "cosine": 0.98332679271698,
+          "mean_token_relative_l2": 0.22046855092048645
+        }
+      },
+      "weighted_energy_6912": {
+        "width": 6912,
+        "removed_fraction": 0.5,
+        "mlp_payload_bytes": 54743040,
+        "fp32": {
+          "relative_l2": 0.31701579689979553,
+          "cosine": 0.9485000371932983,
+          "mean_token_relative_l2": 0.20618775486946106
+        },
+        "int4": {
+          "relative_l2": 0.3545234203338623,
+          "cosine": 0.9350791573524475,
+          "mean_token_relative_l2": 0.2991076111793518
+        }
+      },
+      "weighted_energy_5120": {
+        "width": 5120,
+        "removed_fraction": 0.6296296296296297,
+        "mlp_payload_bytes": 40550400,
+        "fp32": {
+          "relative_l2": 0.5097463726997375,
+          "cosine": 0.860623836517334,
+          "mean_token_relative_l2": 0.30711138248443604
+        },
+        "int4": {
+          "relative_l2": 0.530431866645813,
+          "cosine": 0.8477305173873901,
+          "mean_token_relative_l2": 0.37717586755752563
+        }
+      }
+    },
+    "dense_int4": {
+      "relative_l2": 0.1666772961616516,
+      "cosine": 0.9862322807312012,
+      "mean_token_relative_l2": 0.2039361596107483
+    },
+    "seconds": 0.7857011409942061
+  },
+  {
+    "layer": 27,
+    "calibration": 2048,
+    "evaluation": 2048,
+    "configs": {
+      "energy_10368": {
+        "width": 10368,
+        "removed_fraction": 0.25,
+        "mlp_payload_bytes": 82114560,
+        "fp32": {
+          "relative_l2": 0.24713550508022308,
+          "cosine": 0.9690104722976685,
+          "mean_token_relative_l2": 0.3919476568698883
+        },
+        "int4": {
+          "relative_l2": 0.2696377635002136,
+          "cosine": 0.9630609750747681,
+          "mean_token_relative_l2": 0.4261206388473511
+        }
+      },
+      "energy_6912": {
+        "width": 6912,
+        "removed_fraction": 0.5,
+        "mlp_payload_bytes": 54743040,
+        "fp32": {
+          "relative_l2": 0.37590402364730835,
+          "cosine": 0.9267599582672119,
+          "mean_token_relative_l2": 0.5993463397026062
+        },
+        "int4": {
+          "relative_l2": 0.3877473771572113,
+          "cosine": 0.9217926263809204,
+          "mean_token_relative_l2": 0.6167626976966858
+        }
+      },
+      "energy_5120": {
+        "width": 5120,
+        "removed_fraction": 0.6296296296296297,
+        "mlp_payload_bytes": 40550400,
+        "fp32": {
+          "relative_l2": 0.4305083751678467,
+          "cosine": 0.902741551399231,
+          "mean_token_relative_l2": 0.688709020614624
+        },
+        "int4": {
+          "relative_l2": 0.4392082095146179,
+          "cosine": 0.8983874917030334,
+          "mean_token_relative_l2": 0.7013717293739319
+        }
+      },
+      "weighted_energy_10368": {
+        "width": 10368,
+        "removed_fraction": 0.25,
+        "mlp_payload_bytes": 82114560,
+        "fp32": {
+          "relative_l2": 0.23056378960609436,
+          "cosine": 0.9730827808380127,
+          "mean_token_relative_l2": 0.3703053891658783
+        },
+        "int4": {
+          "relative_l2": 0.2550261616706848,
+          "cosine": 0.9670445919036865,
+          "mean_token_relative_l2": 0.4067234992980957
+        }
+      },
+      "weighted_energy_6912": {
+        "width": 6912,
+        "removed_fraction": 0.5,
+        "mlp_payload_bytes": 54743040,
+        "fp32": {
+          "relative_l2": 0.3576394021511078,
+          "cosine": 0.9339472651481628,
+          "mean_token_relative_l2": 0.5731862187385559
+        },
+        "int4": {
+          "relative_l2": 0.37066102027893066,
+          "cosine": 0.9287980198860168,
+          "mean_token_relative_l2": 0.5923014283180237
+        }
+      },
+      "weighted_energy_5120": {
+        "width": 5120,
+        "removed_fraction": 0.6296296296296297,
+        "mlp_payload_bytes": 40550400,
+        "fp32": {
+          "relative_l2": 0.41969677805900574,
+          "cosine": 0.907801628112793,
+          "mean_token_relative_l2": 0.6707238554954529
+        },
+        "int4": {
+          "relative_l2": 0.42901065945625305,
+          "cosine": 0.9033092856407166,
+          "mean_token_relative_l2": 0.6842762231826782
+        }
+      }
+    },
+    "dense_int4": {
+      "relative_l2": 0.1173822283744812,
+      "cosine": 0.993340015411377,
+      "mean_token_relative_l2": 0.18073110282421112
+    },
+    "seconds": 0.7759519480168819
+  },
+  {
+    "layer": 42,
+    "calibration": 2048,
+    "evaluation": 2048,
+    "configs": {
+      "energy_10368": {
+        "width": 10368,
+        "removed_fraction": 0.25,
+        "mlp_payload_bytes": 82114560,
+        "fp32": {
+          "relative_l2": 0.46063709259033203,
+          "cosine": 0.8876004815101624,
+          "mean_token_relative_l2": 0.41973966360092163
+        },
+        "int4": {
+          "relative_l2": 0.48992717266082764,
+          "cosine": 0.8721586465835571,
+          "mean_token_relative_l2": 0.45329099893569946
+        }
+      },
+      "energy_6912": {
+        "width": 6912,
+        "removed_fraction": 0.5,
+        "mlp_payload_bytes": 54743040,
+        "fp32": {
+          "relative_l2": 0.6533066630363464,
+          "cosine": 0.7571288347244263,
+          "mean_token_relative_l2": 0.6006190776824951
+        },
+        "int4": {
+          "relative_l2": 0.6684618592262268,
+          "cosine": 0.7439842224121094,
+          "mean_token_relative_l2": 0.6187376976013184
+        }
+      },
+      "energy_5120": {
+        "width": 5120,
+        "removed_fraction": 0.6296296296296297,
+        "mlp_payload_bytes": 40550400,
+        "fp32": {
+          "relative_l2": 0.7343704700469971,
+          "cosine": 0.6788179874420166,
+          "mean_token_relative_l2": 0.6807493567466736
+        },
+        "int4": {
+          "relative_l2": 0.7453205585479736,
+          "cosine": 0.6668511033058167,
+          "mean_token_relative_l2": 0.6941774487495422
+        }
+      },
+      "weighted_energy_10368": {
+        "width": 10368,
+        "removed_fraction": 0.25,
+        "mlp_payload_bytes": 82114560,
+        "fp32": {
+          "relative_l2": 0.4573984444141388,
+          "cosine": 0.8892725706100464,
+          "mean_token_relative_l2": 0.41429123282432556
+        },
+        "int4": {
+          "relative_l2": 0.4869714379310608,
+          "cosine": 0.8738082647323608,
+          "mean_token_relative_l2": 0.44837623834609985
+        }
+      },
+      "weighted_energy_6912": {
+        "width": 6912,
+        "removed_fraction": 0.5,
+        "mlp_payload_bytes": 54743040,
+        "fp32": {
+          "relative_l2": 0.653532087802887,
+          "cosine": 0.7569324970245361,
+          "mean_token_relative_l2": 0.5998947620391846
+        },
+        "int4": {
+          "relative_l2": 0.6687685251235962,
+          "cosine": 0.7437101006507874,
+          "mean_token_relative_l2": 0.6181800961494446
+        }
+      },
+      "weighted_energy_5120": {
+        "width": 5120,
+        "removed_fraction": 0.6296296296296297,
+        "mlp_payload_bytes": 40550400,
+        "fp32": {
+          "relative_l2": 0.7336745262145996,
+          "cosine": 0.6795766353607178,
+          "mean_token_relative_l2": 0.6789084672927856
+        },
+        "int4": {
+          "relative_l2": 0.7446606159210205,
+          "cosine": 0.667577862739563,
+          "mean_token_relative_l2": 0.6924404501914978
+        }
+      }
+    },
+    "dense_int4": {
+      "relative_l2": 0.19022215902805328,
+      "cosine": 0.9823636412620544,
+      "mean_token_relative_l2": 0.18754303455352783
+    },
+    "seconds": 0.7764283719006926
+  }
+]

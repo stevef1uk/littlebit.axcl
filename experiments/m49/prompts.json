@@ -1,0 +1,50 @@
+[
+  {
+    "id": "A1",
+    "prompt": "Implement merge_intervals(intervals). Input is a list of [start,end] integer pairs, start <= end. Return sorted merged closed intervals as lists; merge overlapping or touching endpoints. Empty input returns [].\nReturn only Python code defining the requested function."
+  },
+  {
+    "id": "A2",
+    "prompt": "Implement first_unique(s): return the index of the first character occurring exactly once, or -1. Case sensitive.\nReturn only Python code defining the requested function."
+  },
+  {
+    "id": "A3",
+    "prompt": "Implement shortest(grid): rectangular nonempty grid of 0 (open) and 1 (blocked). Return minimum number of orthogonal moves from top left to bottom right, or -1 if impossible. Both endpoints must be open.\nReturn only Python code defining the requested function."
+  },
+  {
+    "id": "D1",
+    "prompt": "Fix this function so it returns the first index of x in sorted list a, or -1 if absent. def locate(a,x):\n lo,hi=0,len(a)-1\n while lo<hi:\n  mid=(lo+hi)//2\n  if a[mid]<x: lo=mid\n  else: hi=mid-1\n return lo\nReturn only Python code defining the requested function."
+  },
+  {
+    "id": "D2",
+    "prompt": "Fix def collect(x, items=[]):\n items.append(x)\n return items\n When items is omitted, each call must return a fresh list containing x. When a list is supplied, append x and return that list.\nReturn only Python code defining the requested function."
+  },
+  {
+    "id": "D3",
+    "prompt": "Fix def remove_even(a):\n for x in a:\n  if x%2==0: a.remove(x)\n return a\n Return a new list of odd integers in original order without changing a.\nReturn only Python code defining the requested function."
+  },
+  {
+    "id": "P1",
+    "prompt": "Implement totals(rows): rows are [name, integer_amount] pairs. Return a dictionary summing amounts per name, including zero totals.\nReturn only Python code defining the requested function."
+  },
+  {
+    "id": "P2",
+    "prompt": "Implement parse_fields(s): parse one CSV record with comma delimiter, double quote quoting, doubled quotes escaping a quote. Preserve whitespace and empty fields. Empty string returns []. Inputs are valid single records.\nReturn only Python code defining the requested function."
+  },
+  {
+    "id": "P3",
+    "prompt": "Implement top_words(s,k): split on whitespace, lowercase words, return up to k distinct words sorted by decreasing frequency then alphabetical order. k is nonnegative. Do not strip punctuation.\nReturn only Python code defining the requested function."
+  },
+  {
+    "id": "R1",
+    "prompt": "A tank starts with 17 litres. Each of 4 rounds adds 9 litres then removes 5 litres. How many litres remain? Return only the integer."
+  },
+  {
+    "id": "R2",
+    "prompt": "A precedes B, C follows B, D precedes A. All four occur exactly once. Return their order as four uppercase letters with no spaces."
+  },
+  {
+    "id": "R3",
+    "prompt": "A box contains 3 red and 2 blue balls. Draw two without replacement. What is the probability both are red? Return only a reduced fraction a/b."
+  }
+]

@@ -1,0 +1,611 @@
+{
+  "version": "M53-R1",
+  "layer": 6,
+  "candidate": {
+    "bits": 3,
+    "int4_fraction": 0.4,
+    "allocation": "G128"
+  },
+  "dataset": {
+    "source": "training/activations/layer_06/real_coding_v1/test.pt",
+    "fit_range": [
+      0,
+      1024
+    ],
+    "validation_range": [
+      1024,
+      2048
+    ],
+    "evaluation_range": [
+      2048,
+      4096
+    ],
+    "fit_tokens": 1024,
+    "validation_tokens": 1024,
+    "evaluation_tokens": 2048,
+    "historical_reuse": true,
+    "note": "Reuses historical test.pt; evaluation is disjoint but not an independent final test."
+  },
+  "baselines": {
+    "dense_int4_g128": {
+      "metrics": {
+        "relative_l2": 0.1666772961616516,
+        "cosine": 0.9862322807312012,
+        "mean_token_relative_l2": 0.2039361596107483
+      },
+      "storage": [
+        {
+          "shape": [
+            13824,
+            5120
+          ],
+          "payload_bytes": 35389440,
+          "scale_bytes": 1105920,
+          "header_bytes": 64,
+          "total_bytes": 36495424
+        },
+        {
+          "shape": [
+            13824,
+            5120
+          ],
+          "payload_bytes": 35389440,
+          "scale_bytes": 1105920,
+          "header_bytes": 64,
+          "total_bytes": 36495424
+        },
+        {
+          "shape": [
+            5120,
+            13824
+          ],
+          "payload_bytes": 35389440,
+          "scale_bytes": 1105920,
+          "header_bytes": 64,
+          "total_bytes": 36495424
+        }
+      ]
+    },
+    "dense_int4_per_output_channel": {
+      "metrics": {
+        "relative_l2": 0.2625456154346466,
+        "cosine": 0.9665835499763489,
+        "mean_token_relative_l2": 0.3280271887779236
+      },
+      "storage": [
+        {
+          "shape": [
+            13824,
+            5120
+          ],
+          "payload_bytes": 35389440,
+          "scale_bytes": 27648,
+          "header_bytes": 64,
+          "total_bytes": 35417152
+        },
+        {
+          "shape": [
+            13824,
+            5120
+          ],
+          "payload_bytes": 35389440,
+          "scale_bytes": 27648,
+          "header_bytes": 64,
+          "total_bytes": 35417152
+        },
+        {
+          "shape": [
+            5120,
+            13824
+          ],
+          "payload_bytes": 35389440,
+          "scale_bytes": 10240,
+          "header_bytes": 64,
+          "total_bytes": 35399744
+        }
+      ]
+    },
+    "uniform_int3": {
+      "metrics": {
+        "relative_l2": 0.37993931770324707,
+        "cosine": 0.9294286370277405,
+        "mean_token_relative_l2": 0.4530578851699829
+      },
+      "storage": [
+        {
+          "shape": [
+            13824,
+            5120
+          ],
+          "payload_bytes": 26542080,
+          "scale_bytes": 1105920,
+          "header_bytes": 64,
+          "total_bytes": 27648064
+        },
+        {
+          "shape": [
+            13824,
+            5120
+          ],
+          "payload_bytes": 26542080,
+          "scale_bytes": 1105920,
+          "header_bytes": 64,
+          "total_bytes": 27648064
+        },
+        {
+          "shape": [
+            5120,
+            13824
+          ],
+          "payload_bytes": 26542080,
+          "scale_bytes": 1105920,
+          "header_bytes": 64,
+          "total_bytes": 27648064
+        }
+      ]
+    },
+    "uncompensated_mixed": {
+      "metrics": {
+        "relative_l2": 0.2662850618362427,
+        "cosine": 0.9662103056907654,
+        "mean_token_relative_l2": 0.3090592324733734
+      },
+      "storage": [
+        {
+          "shape": [
+            13824,
+            5120
+          ],
+          "groups": 40,
+          "int4_groups": 221184,
+          "total_groups": 552960,
+          "payload_bytes": 30081024,
+          "scale_bytes": 1105920,
+          "mask_bytes": 69120,
+          "index_bytes": 884736,
+          "header_bytes": 64,
+          "total_bytes": 32140864
+        },
+        {
+          "shape": [
+            13824,
+            5120
+          ],
+          "groups": 40,
+          "int4_groups": 221184,
+          "total_groups": 552960,
+          "payload_bytes": 30081024,
+          "scale_bytes": 1105920,
+          "mask_bytes": 69120,
+          "index_bytes": 884736,
+          "header_bytes": 64,
+          "total_bytes": 32140864
+        },
+        {
+          "shape": [
+            5120,
+            13824
+          ],
+          "groups": 108,
+          "int4_groups": 221184,
+          "total_groups": 552960,
+          "payload_bytes": 30081024,
+          "scale_bytes": 1105920,
+          "mask_bytes": 69120,
+          "index_bytes": 884736,
+          "header_bytes": 64,
+          "total_bytes": 32140864
+        }
+      ]
+    }
+  },
+  "selection": {
+    "all_validation_trials": [
+      {
+        "method": "uncompensated_mixed",
+        "ratio": null,
+        "validation": {
+          "relative_l2": 0.2589980959892273,
+          "cosine": 0.968856692314148,
+          "mean_token_relative_l2": 0.3082951605319977
+        },
+        "deployable": true
+      },
+      {
+        "method": "regularised_down",
+        "ratio": 0.0001,
+        "validation": {
+          "relative_l2": 0.26179268956184387,
+          "cosine": 0.9680016040802002,
+          "mean_token_relative_l2": 0.29081180691719055
+        },
+        "deployable": true
+      },
+      {
+        "method": "regularised_down",
+        "ratio": 0.001,
+        "validation": {
+          "relative_l2": 0.2560742497444153,
+          "cosine": 0.9693223834037781,
+          "mean_token_relative_l2": 0.28515779972076416
+        },
+        "deployable": true
+      },
+      {
+        "method": "regularised_down",
+        "ratio": 0.01,
+        "validation": {
+          "relative_l2": 0.24964375793933868,
+          "cosine": 0.9707873463630676,
+          "mean_token_relative_l2": 0.28041768074035645
+        },
+        "deployable": true
+      },
+      {
+        "method": "regularised_down",
+        "ratio": 0.1,
+        "validation": {
+          "relative_l2": 0.248182013630867,
+          "cosine": 0.9711745977401733,
+          "mean_token_relative_l2": 0.2847632169723511
+        },
+        "deployable": true
+      },
+      {
+        "method": "regularised_down",
+        "ratio": 1.0,
+        "validation": {
+          "relative_l2": 0.2520275115966797,
+          "cosine": 0.9704843163490295,
+          "mean_token_relative_l2": 0.29660627245903015
+        },
+        "deployable": true
+      },
+      {
+        "method": "regularised_down",
+        "ratio": 10.0,
+        "validation": {
+          "relative_l2": 0.25636449456214905,
+          "cosine": 0.9695240259170532,
+          "mean_token_relative_l2": 0.3016800284385681
+        },
+        "deployable": true
+      },
+      {
+        "method": "nonlinear_scale_unfurled",
+        "ratio": 0.0001,
+        "validation": {
+          "relative_l2": 0.24480904638767242,
+          "cosine": 0.9695959687232971,
+          "mean_token_relative_l2": 0.27800700068473816
+        },
+        "alpha_storage_bytes": 55296,
+        "extra_compute": "one elementwise multiply per intermediate activation",
+        "deployable": false
+      },
+      {
+        "method": "nonlinear_scale_folded_up_requantized",
+        "ratio": 0.0001,
+        "validation": {
+          "relative_l2": 0.24484381079673767,
+          "cosine": 0.9695867300033569,
+          "mean_token_relative_l2": 0.2781011164188385
+        },
+        "alpha_storage_bytes": 0,
+        "extra_compute": "none beyond mixed projection",
+        "deployable": true
+      },
+      {
+        "method": "nonlinear_scale_folded_down_requantized",
+        "ratio": 0.0001,
+        "validation": {
+          "relative_l2": 0.25449883937835693,
+          "cosine": 0.9671443700790405,
+          "mean_token_relative_l2": 0.28603148460388184
+        },
+        "alpha_storage_bytes": 0,
+        "extra_compute": "none beyond mixed projection",
+        "deployable": true
+      },
+      {
+        "method": "nonlinear_scale_unfurled",
+        "ratio": 0.001,
+        "validation": {
+          "relative_l2": 0.2455195039510727,
+          "cosine": 0.9693989753723145,
+          "mean_token_relative_l2": 0.2788557708263397
+        },
+        "alpha_storage_bytes": 55296,
+        "extra_compute": "one elementwise multiply per intermediate activation",
+        "deployable": false
+      },
+      {
+        "method": "nonlinear_scale_folded_up_requantized",
+        "ratio": 0.001,
+        "validation": {
+          "relative_l2": 0.2455705851316452,
+          "cosine": 0.9693861603736877,
+          "mean_token_relative_l2": 0.279011070728302
+        },
+        "alpha_storage_bytes": 0,
+        "extra_compute": "none beyond mixed projection",
+        "deployable": true
+      },
+      {
+        "method": "nonlinear_scale_folded_down_requantized",
+        "ratio": 0.001,
+        "validation": {
+          "relative_l2": 0.25247669219970703,
+          "cosine": 0.9676299095153809,
+          "mean_token_relative_l2": 0.28435197472572327
+        },
+        "alpha_storage_bytes": 0,
+        "extra_compute": "none beyond mixed projection",
+        "deployable": true
+      },
+      {
+        "method": "nonlinear_scale_unfurled",
+        "ratio": 0.01,
+        "validation": {
+          "relative_l2": 0.2529740333557129,
+          "cosine": 0.967633068561554,
+          "mean_token_relative_l2": 0.28423237800598145
+        },
+        "alpha_storage_bytes": 55296,
+        "extra_compute": "one elementwise multiply per intermediate activation",
+        "deployable": false
+      },
+      {
+        "method": "nonlinear_scale_folded_up_requantized",
+        "ratio": 0.01,
+        "validation": {
+          "relative_l2": 0.25320810079574585,
+          "cosine": 0.9675679206848145,
+          "mean_token_relative_l2": 0.2846505045890808
+        },
+        "alpha_storage_bytes": 0,
+        "extra_compute": "none beyond mixed projection",
+        "deployable": true
+      },
+      {
+        "method": "nonlinear_scale_folded_down_requantized",
+        "ratio": 0.01,
+        "validation": {
+          "relative_l2": 0.24886895716190338,
+          "cosine": 0.9687331914901733,
+          "mean_token_relative_l2": 0.2784683406352997
+        },
+        "alpha_storage_bytes": 0,
+        "extra_compute": "none beyond mixed projection",
+        "deployable": true
+      },
+      {
+        "method": "nonlinear_scale_unfurled",
+        "ratio": 0.1,
+        "validation": {
+          "relative_l2": 0.3481307029724121,
+          "cosine": 0.9434530138969421,
+          "mean_token_relative_l2": 0.3445894718170166
+        },
+        "alpha_storage_bytes": 55296,
+        "extra_compute": "one elementwise multiply per intermediate activation",
+        "deployable": false
+      },
+      {
+        "method": "nonlinear_scale_folded_up_requantized",
+        "ratio": 0.1,
+        "validation": {
+          "relative_l2": 0.34835854172706604,
+          "cosine": 0.9432741403579712,
+          "mean_token_relative_l2": 0.3448667526245117
+        },
+        "alpha_storage_bytes": 0,
+        "extra_compute": "none beyond mixed projection",
+        "deployable": true
+      },
+      {
+        "method": "nonlinear_scale_folded_down_requantized",
+        "ratio": 0.1,
+        "validation": {
+          "relative_l2": 0.34066998958587646,
+          "cosine": 0.9471033811569214,
+          "mean_token_relative_l2": 0.32806795835494995
+        },
+        "alpha_storage_bytes": 0,
+        "extra_compute": "none beyond mixed projection",
+        "deployable": true
+      },
+      {
+        "method": "nonlinear_scale_unfurled",
+        "ratio": 1.0,
+        "validation": {
+          "relative_l2": 0.5458758473396301,
+          "cosine": 0.8617398738861084,
+          "mean_token_relative_l2": 0.5077217817306519
+        },
+        "alpha_storage_bytes": 55296,
+        "extra_compute": "one elementwise multiply per intermediate activation",
+        "deployable": false
+      },
+      {
+        "method": "nonlinear_scale_folded_up_requantized",
+        "ratio": 1.0,
+        "validation": {
+          "relative_l2": 0.5460665822029114,
+          "cosine": 0.8615012764930725,
+          "mean_token_relative_l2": 0.5080763697624207
+        },
+        "alpha_storage_bytes": 0,
+        "extra_compute": "none beyond mixed projection",
+        "deployable": true
+      },
+      {
+        "method": "nonlinear_scale_folded_down_requantized",
+        "ratio": 1.0,
+        "validation": {
+          "relative_l2": 0.5419267416000366,
+          "cosine": 0.8663203120231628,
+          "mean_token_relative_l2": 0.4961453676223755
+        },
+        "alpha_storage_bytes": 0,
+        "extra_compute": "none beyond mixed projection",
+        "deployable": true
+      },
+      {
+        "method": "nonlinear_scale_unfurled",
+        "ratio": 10.0,
+        "validation": {
+          "relative_l2": 0.6353983283042908,
+          "cosine": 0.8344317674636841,
+          "mean_token_relative_l2": 0.6634899973869324
+        },
+        "alpha_storage_bytes": 55296,
+        "extra_compute": "one elementwise multiply per intermediate activation",
+        "deployable": false
+      },
+      {
+        "method": "nonlinear_scale_folded_up_requantized",
+        "ratio": 10.0,
+        "validation": {
+          "relative_l2": 0.6353729963302612,
+          "cosine": 0.8342633843421936,
+          "mean_token_relative_l2": 0.6633455753326416
+        },
+        "alpha_storage_bytes": 0,
+        "extra_compute": "none beyond mixed projection",
+        "deployable": true
+      },
+      {
+        "method": "nonlinear_scale_folded_down_requantized",
+        "ratio": 10.0,
+        "validation": {
+          "relative_l2": 0.6322527527809143,
+          "cosine": 0.84001624584198,
+          "mean_token_relative_l2": 0.6597594022750854
+        },
+        "alpha_storage_bytes": 0,
+        "extra_compute": "none beyond mixed projection",
+        "deployable": true
+      }
+    ],
+    "selected_deployable": {
+      "method": "nonlinear_scale_folded_up_requantized",
+      "ratio": 0.0001,
+      "validation": {
+        "relative_l2": 0.24484381079673767,
+        "cosine": 0.9695867300033569,
+        "mean_token_relative_l2": 0.2781011164188385
+      },
+      "alpha_storage_bytes": 0,
+      "extra_compute": "none beyond mixed projection",
+      "deployable": true
+    },
+    "selected_evaluation": {
+      "relative_l2": 0.26962316036224365,
+      "cosine": 0.9629715085029602,
+      "mean_token_relative_l2": 0.2936054468154907
+    },
+    "storage": [
+      {
+        "shape": [
+          13824,
+          5120
+        ],
+        "groups": 40,
+        "int4_groups": 221184,
+        "total_groups": 552960,
+        "payload_bytes": 30081024,
+        "scale_bytes": 1105920,
+        "mask_bytes": 69120,
+        "index_bytes": 884736,
+        "header_bytes": 64,
+        "total_bytes": 32140864
+      },
+      {
+        "shape": [
+          13824,
+          5120
+        ],
+        "groups": 40,
+        "int4_groups": 221184,
+        "total_groups": 552960,
+        "payload_bytes": 30081024,
+        "scale_bytes": 1105920,
+        "mask_bytes": 69120,
+        "index_bytes": 884736,
+        "header_bytes": 64,
+        "total_bytes": 32140864
+      },
+      {
+        "shape": [
+          5120,
+          13824
+        ],
+        "groups": 108,
+        "int4_groups": 221184,
+        "total_groups": 552960,
+        "payload_bytes": 30081024,
+        "scale_bytes": 1105920,
+        "mask_bytes": 69120,
+        "index_bytes": 884736,
+        "header_bytes": 64,
+        "total_bytes": 32140864
+      }
+    ]
+  },
+  "fp32_unconstrained_diagnostic": {
+    "trials": [
+      {
+        "ratio": 0.0001,
+        "evaluation": {
+          "relative_l2": 0.26796191930770874,
+          "cosine": 0.9654170870780945,
+          "mean_token_relative_l2": 0.2931023836135864
+        }
+      },
+      {
+        "ratio": 0.001,
+        "evaluation": {
+          "relative_l2": 0.26136669516563416,
+          "cosine": 0.9670549631118774,
+          "mean_token_relative_l2": 0.28540468215942383
+        }
+      },
+      {
+        "ratio": 0.01,
+        "evaluation": {
+          "relative_l2": 0.253598153591156,
+          "cosine": 0.9689769744873047,
+          "mean_token_relative_l2": 0.27672386169433594
+        }
+      },
+      {
+        "ratio": 0.1,
+        "evaluation": {
+          "relative_l2": 0.25060003995895386,
+          "cosine": 0.9697937369346619,
+          "mean_token_relative_l2": 0.2745791971683502
+        }
+      },
+      {
+        "ratio": 1.0,
+        "evaluation": {
+          "relative_l2": 0.2536870539188385,
+          "cosine": 0.969206690788269,
+          "mean_token_relative_l2": 0.28354132175445557
+        }
+      },
+      {
+        "ratio": 10.0,
+        "evaluation": {
+          "relative_l2": 0.2599969804286957,
+          "cosine": 0.9677696824073792,
+          "mean_token_relative_l2": 0.29782044887542725
+        }
+      }
+    ],
+    "note": "Not deployable; compensated down matrices are not requantized."
+  },
+  "runtime_seconds": 1.9642147610429674,
+  "peak_rss_mib": 992.015625
+}

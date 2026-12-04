@@ -1,0 +1,38 @@
+[
+  {
+    "layer": 4,
+    "tokens": 4096,
+    "reference": "FP32 arithmetic on original BF16 weights",
+    "dense_int4": {
+      "relative_l2": 0.04532868042588234,
+      "cosine": 0.9991167783737183,
+      "mean_token_relative_l2": 0.18556049466133118
+    },
+    "littlebit_v1": {
+      "relative_l2": 0.05251835286617279,
+      "cosine": 0.9987055063247681,
+      "mean_token_relative_l2": 0.27959775924682617
+    },
+    "ranks": {
+      "1024": {
+        "relative_l2": 0.5678881406784058,
+        "cosine": 0.8804584741592407,
+        "mean_token_relative_l2": 12.711627960205078,
+        "mlp_payload_bytes": 30007296
+      },
+      "1536": {
+        "relative_l2": 0.6646981239318848,
+        "cosine": 0.8597347736358643,
+        "mean_token_relative_l2": 15.718318939208984,
+        "mlp_payload_bytes": 45010944
+      },
+      "2048": {
+        "relative_l2": 0.6882582902908325,
+        "cosine": 0.8582199215888977,
+        "mean_token_relative_l2": 16.400787353515625,
+        "mlp_payload_bytes": 60014592
+      }
+    },
+    "seconds": 3.313282572897151
+  }
+]

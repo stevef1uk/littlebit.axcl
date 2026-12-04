@@ -1,0 +1,269 @@
+[
+  {
+    "layers": [
+      4,
+      5
+    ],
+    "dense_int4": [
+      {
+        "relative_l2": 0.04544113576412201,
+        "cosine": 0.999107301235199,
+        "mean_token_relative_l2": 0.18331566452980042
+      },
+      {
+        "relative_l2": 0.07429880648851395,
+        "cosine": 0.9990384578704834,
+        "mean_token_relative_l2": 0.19173665344715118
+      }
+    ],
+    "configs": {
+      "shared": {
+        "ranks": [
+          2048,
+          2048,
+          2048
+        ],
+        "payload_bytes": 94617600,
+        "layers": [
+          {
+            "fp32": {
+              "relative_l2": 0.28956618905067444,
+              "cosine": 0.9631956219673157,
+              "mean_token_relative_l2": 0.7041515111923218
+            },
+            "int4": {
+              "relative_l2": 0.3163444995880127,
+              "cosine": 0.9586731195449829,
+              "mean_token_relative_l2": 0.7648806571960449
+            }
+          },
+          {
+            "fp32": {
+              "relative_l2": 0.5908302664756775,
+              "cosine": 0.9158648252487183,
+              "mean_token_relative_l2": 0.7596068382263184
+            },
+            "int4": {
+              "relative_l2": 0.6054127216339111,
+              "cosine": 0.9069311022758484,
+              "mean_token_relative_l2": 0.7919650077819824
+            }
+          }
+        ]
+      },
+      "independent": {
+        "ranks": [
+          1664,
+          1664,
+          1280
+        ],
+        "payload_bytes": 90021888,
+        "layers": [
+          {
+            "fp32": {
+              "relative_l2": 0.22443202137947083,
+              "cosine": 0.9759290218353271,
+              "mean_token_relative_l2": 0.6805962324142456
+            },
+            "int4": {
+              "relative_l2": 1.0557599067687988,
+              "cosine": 0.759456992149353,
+              "mean_token_relative_l2": 29.409130096435547
+            }
+          },
+          {
+            "fp32": {
+              "relative_l2": 0.5917959809303284,
+              "cosine": 0.911357581615448,
+              "mean_token_relative_l2": 0.775193452835083
+            },
+            "int4": {
+              "relative_l2": 0.654777467250824,
+              "cosine": 0.9025395512580872,
+              "mean_token_relative_l2": 0.7988940477371216
+            }
+          }
+        ]
+      }
+    },
+    "seconds": 2.883120101876557
+  },
+  {
+    "layers": [
+      26,
+      27
+    ],
+    "dense_int4": [
+      {
+        "relative_l2": 0.17382648587226868,
+        "cosine": 0.9852246642112732,
+        "mean_token_relative_l2": 0.17606458067893982
+      },
+      {
+        "relative_l2": 0.1173822283744812,
+        "cosine": 0.993340015411377,
+        "mean_token_relative_l2": 0.18073110282421112
+      }
+    ],
+    "configs": {
+      "shared": {
+        "ranks": [
+          2048,
+          2048,
+          2048
+        ],
+        "payload_bytes": 94617600,
+        "layers": [
+          {
+            "fp32": {
+              "relative_l2": 0.828413724899292,
+              "cosine": 0.5609947443008423,
+              "mean_token_relative_l2": 0.8274818062782288
+            },
+            "int4": {
+              "relative_l2": 0.8396832942962646,
+              "cosine": 0.5430766940116882,
+              "mean_token_relative_l2": 0.8386721611022949
+            }
+          },
+          {
+            "fp32": {
+              "relative_l2": 0.6176885962486267,
+              "cosine": 0.7871373295783997,
+              "mean_token_relative_l2": 0.8373277187347412
+            },
+            "int4": {
+              "relative_l2": 0.6596392393112183,
+              "cosine": 0.7675002217292786,
+              "mean_token_relative_l2": 0.84761643409729
+            }
+          }
+        ]
+      },
+      "independent": {
+        "ranks": [
+          1664,
+          1664,
+          1280
+        ],
+        "payload_bytes": 90021888,
+        "layers": [
+          {
+            "fp32": {
+              "relative_l2": 0.8417609333992004,
+              "cosine": 0.5398612022399902,
+              "mean_token_relative_l2": 0.841400146484375
+            },
+            "int4": {
+              "relative_l2": 0.8513150215148926,
+              "cosine": 0.5252473950386047,
+              "mean_token_relative_l2": 0.8512243628501892
+            }
+          },
+          {
+            "fp32": {
+              "relative_l2": 0.6137639880180359,
+              "cosine": 0.7900819778442383,
+              "mean_token_relative_l2": 0.8469120264053345
+            },
+            "int4": {
+              "relative_l2": 0.6456263661384583,
+              "cosine": 0.7732864022254944,
+              "mean_token_relative_l2": 0.8570237755775452
+            }
+          }
+        ]
+      }
+    },
+    "seconds": 2.556110637029633
+  },
+  {
+    "layers": [
+      41,
+      42
+    ],
+    "dense_int4": [
+      {
+        "relative_l2": 0.1883295327425003,
+        "cosine": 0.9826874732971191,
+        "mean_token_relative_l2": 0.18826797604560852
+      },
+      {
+        "relative_l2": 0.19022215902805328,
+        "cosine": 0.9823636412620544,
+        "mean_token_relative_l2": 0.18754303455352783
+      }
+    ],
+    "configs": {
+      "shared": {
+        "ranks": [
+          2048,
+          2048,
+          2048
+        ],
+        "payload_bytes": 94617600,
+        "layers": [
+          {
+            "fp32": {
+              "relative_l2": 0.8850481510162354,
+              "cosine": 0.46664661169052124,
+              "mean_token_relative_l2": 0.8895882368087769
+            },
+            "int4": {
+              "relative_l2": 0.8932033181190491,
+              "cosine": 0.44966036081314087,
+              "mean_token_relative_l2": 0.8974167704582214
+            }
+          },
+          {
+            "fp32": {
+              "relative_l2": 0.897832453250885,
+              "cosine": 0.4415835738182068,
+              "mean_token_relative_l2": 0.9017206430435181
+            },
+            "int4": {
+              "relative_l2": 0.9044169783592224,
+              "cosine": 0.42670342326164246,
+              "mean_token_relative_l2": 0.9082506895065308
+            }
+          }
+        ]
+      },
+      "independent": {
+        "ranks": [
+          1664,
+          1664,
+          1280
+        ],
+        "payload_bytes": 90021888,
+        "layers": [
+          {
+            "fp32": {
+              "relative_l2": 0.8947998881340027,
+              "cosine": 0.44802582263946533,
+              "mean_token_relative_l2": 0.897711455821991
+            },
+            "int4": {
+              "relative_l2": 0.9015357494354248,
+              "cosine": 0.43278926610946655,
+              "mean_token_relative_l2": 0.9041000604629517
+            }
+          },
+          {
+            "fp32": {
+              "relative_l2": 0.9046846032142639,
+              "cosine": 0.4272876977920532,
+              "mean_token_relative_l2": 0.9079927802085876
+            },
+            "int4": {
+              "relative_l2": 0.9115341901779175,
+              "cosine": 0.4112255573272705,
+              "mean_token_relative_l2": 0.9142966270446777
+            }
+          }
+        ]
+      }
+    },
+    "seconds": 2.5279477771837264
+  }
+]

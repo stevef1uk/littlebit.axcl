@@ -1,0 +1,26 @@
+{
+  "benchmark": "M41C original M32 draft with logical rollback only",
+  "shared_buffers": false,
+  "hidden_state_chaining": false,
+  "new_draft_buffer_rebinding": false,
+  "target_scheduling": {
+    "early_head_stop": true,
+    "contiguous_kv_commit": true
+  },
+  "phases": {
+    "baseline": "/home/stevef/dev/littlebit.axcl/benchmarks/m34/m41c_fixed_baseline_results.json",
+    "control": "/home/stevef/dev/littlebit.axcl/benchmarks/m34/m41c_fixed_control_results.json",
+    "b": "/home/stevef/dev/littlebit.axcl/benchmarks/m34/m41c_fixed_b_results.json"
+  },
+  "cleanup": {
+    "cmm_mib": 18,
+    "ram_used_mib": 1280.859375,
+    "ram_available_mib": 6782.15625,
+    "swap_used_mib": 3.0,
+    "cpu_temperatures_c": {
+      "thermal_zone0": 49.05
+    },
+    "npu_temperature_c": 55.0,
+    "throttling": "throttled=0x50000"
+  }
+}

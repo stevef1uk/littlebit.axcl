@@ -1,0 +1,1391 @@
+{
+  "experiment": "cumulative_three_layers_v1",
+  "paths": {
+    "000": [
+      false,
+      false,
+      false
+    ],
+    "001": [
+      false,
+      false,
+      true
+    ],
+    "010": [
+      false,
+      true,
+      false
+    ],
+    "011": [
+      false,
+      true,
+      true
+    ],
+    "100": [
+      true,
+      false,
+      false
+    ],
+    "101": [
+      true,
+      false,
+      true
+    ],
+    "110": [
+      true,
+      true,
+      false
+    ],
+    "111": [
+      true,
+      true,
+      true
+    ]
+  },
+  "transformer_dtype": "torch.bfloat16",
+  "layer0_arithmetic": "legacy_hybrid",
+  "layer1_arithmetic": "compact_v1",
+  "layer2_arithmetic": "compact_v1",
+  "down_activation_quantization": false,
+  "training_performed": false,
+  "splits": {
+    "validation": {
+      "001": {
+        "layer0_mlp_input": {
+          "relative_error": 0.0,
+          "mean_cosine": 1.0,
+          "mean_token_error": 0.0,
+          "median_token_error": 0.0,
+          "p95_token_error": 0.0,
+          "p99_token_error": 0.0,
+          "worst_token_error": 0.0,
+          "tokens": 4096
+        },
+        "layer0_mlp_output": {
+          "relative_error": 0.0,
+          "mean_cosine": 1.0,
+          "mean_token_error": 0.0,
+          "median_token_error": 0.0,
+          "p95_token_error": 0.0,
+          "p99_token_error": 0.0,
+          "worst_token_error": 0.0,
+          "tokens": 4096
+        },
+        "layer0_block_output": {
+          "relative_error": 0.0,
+          "mean_cosine": 1.0,
+          "mean_token_error": 0.0,
+          "median_token_error": 0.0,
+          "p95_token_error": 0.0,
+          "p99_token_error": 0.0,
+          "worst_token_error": 0.0,
+          "tokens": 4096
+        },
+        "layer1_mlp_input": {
+          "relative_error": 0.0,
+          "mean_cosine": 1.0,
+          "mean_token_error": 0.0,
+          "median_token_error": 0.0,
+          "p95_token_error": 0.0,
+          "p99_token_error": 0.0,
+          "worst_token_error": 0.0,
+          "tokens": 4096
+        },
+        "layer1_mlp_output": {
+          "relative_error": 0.0,
+          "mean_cosine": 1.0,
+          "mean_token_error": 0.0,
+          "median_token_error": 0.0,
+          "p95_token_error": 0.0,
+          "p99_token_error": 0.0,
+          "worst_token_error": 0.0,
+          "tokens": 4096
+        },
+        "layer1_block_output": {
+          "relative_error": 0.0,
+          "mean_cosine": 1.0,
+          "mean_token_error": 0.0,
+          "median_token_error": 0.0,
+          "p95_token_error": 0.0,
+          "p99_token_error": 0.0,
+          "worst_token_error": 0.0,
+          "tokens": 4096
+        },
+        "layer2_mlp_input": {
+          "relative_error": 0.0,
+          "mean_cosine": 1.0,
+          "mean_token_error": 0.0,
+          "median_token_error": 0.0,
+          "p95_token_error": 0.0,
+          "p99_token_error": 0.0,
+          "worst_token_error": 0.0,
+          "tokens": 4096
+        },
+        "layer2_mlp_output": {
+          "relative_error": 0.23230014144804423,
+          "mean_cosine": 0.9810223877429962,
+          "mean_token_error": 0.18468181788921356,
+          "median_token_error": 0.17094166576862335,
+          "p95_token_error": 0.3364700675010681,
+          "p99_token_error": 0.4505116045475006,
+          "worst_token_error": 0.6564016342163086,
+          "tokens": 4096
+        },
+        "layer2_block_output": {
+          "relative_error": 0.046238584459492284,
+          "mean_cosine": 0.999202698469162,
+          "mean_token_error": 0.03241913393139839,
+          "median_token_error": 0.027000481262803078,
+          "p95_token_error": 0.06932429224252701,
+          "p99_token_error": 0.14429530501365662,
+          "worst_token_error": 0.3053690195083618,
+          "tokens": 4096
+        }
+      },
+      "010": {
+        "layer0_mlp_input": {
+          "relative_error": 0.0,
+          "mean_cosine": 1.0,
+          "mean_token_error": 0.0,
+          "median_token_error": 0.0,
+          "p95_token_error": 0.0,
+          "p99_token_error": 0.0,
+          "worst_token_error": 0.0,
+          "tokens": 4096
+        },
+        "layer0_mlp_output": {
+          "relative_error": 0.0,
+          "mean_cosine": 1.0,
+          "mean_token_error": 0.0,
+          "median_token_error": 0.0,
+          "p95_token_error": 0.0,
+          "p99_token_error": 0.0,
+          "worst_token_error": 0.0,
+          "tokens": 4096
+        },
+        "layer0_block_output": {
+          "relative_error": 0.0,
+          "mean_cosine": 1.0,
+          "mean_token_error": 0.0,
+          "median_token_error": 0.0,
+          "p95_token_error": 0.0,
+          "p99_token_error": 0.0,
+          "worst_token_error": 0.0,
+          "tokens": 4096
+        },
+        "layer1_mlp_input": {
+          "relative_error": 0.0,
+          "mean_cosine": 1.0,
+          "mean_token_error": 0.0,
+          "median_token_error": 0.0,
+          "p95_token_error": 0.0,
+          "p99_token_error": 0.0,
+          "worst_token_error": 0.0,
+          "tokens": 4096
+        },
+        "layer1_mlp_output": {
+          "relative_error": 0.13221845065195217,
+          "mean_cosine": 0.9916926845908165,
+          "mean_token_error": 0.12062597274780273,
+          "median_token_error": 0.110857293009758,
+          "p95_token_error": 0.20763707160949707,
+          "p99_token_error": 0.28433141112327576,
+          "worst_token_error": 0.6000853776931763,
+          "tokens": 4096
+        },
+        "layer1_block_output": {
+          "relative_error": 0.022582727400164496,
+          "mean_cosine": 0.999798096716404,
+          "mean_token_error": 0.018048277124762535,
+          "median_token_error": 0.016315864399075508,
+          "p95_token_error": 0.029665740206837654,
+          "p99_token_error": 0.05071565508842468,
+          "worst_token_error": 0.180355042219162,
+          "tokens": 4096
+        },
+        "layer2_mlp_input": {
+          "relative_error": 0.01526636121669259,
+          "mean_cosine": 0.9998804591596127,
+          "mean_token_error": 0.014426430687308311,
+          "median_token_error": 0.013136478140950203,
+          "p95_token_error": 0.024142365902662277,
+          "p99_token_error": 0.03643997013568878,
+          "worst_token_error": 0.11133705824613571,
+          "tokens": 4096
+        },
+        "layer2_mlp_output": {
+          "relative_error": 0.061325133290066836,
+          "mean_cosine": 0.9982494488358498,
+          "mean_token_error": 0.05473381280899048,
+          "median_token_error": 0.04828028753399849,
+          "p95_token_error": 0.1101403683423996,
+          "p99_token_error": 0.15498971939086914,
+          "worst_token_error": 0.29523009061813354,
+          "tokens": 4096
+        },
+        "layer2_block_output": {
+          "relative_error": 0.023997850015282013,
+          "mean_cosine": 0.9997771270573139,
+          "mean_token_error": 0.019312813878059387,
+          "median_token_error": 0.01742655225098133,
+          "p95_token_error": 0.03211598843336105,
+          "p99_token_error": 0.05371161550283432,
+          "worst_token_error": 0.1764867901802063,
+          "tokens": 4096
+        }
+      },
+      "011": {
+        "layer0_mlp_input": {
+          "relative_error": 0.0,
+          "mean_cosine": 1.0,
+          "mean_token_error": 0.0,
+          "median_token_error": 0.0,
+          "p95_token_error": 0.0,
+          "p99_token_error": 0.0,
+          "worst_token_error": 0.0,
+          "tokens": 4096
+        },
+        "layer0_mlp_output": {
+          "relative_error": 0.0,
+          "mean_cosine": 1.0,
+          "mean_token_error": 0.0,
+          "median_token_error": 0.0,
+          "p95_token_error": 0.0,
+          "p99_token_error": 0.0,
+          "worst_token_error": 0.0,
+          "tokens": 4096
+        },
+        "layer0_block_output": {
+          "relative_error": 0.0,
+          "mean_cosine": 1.0,
+          "mean_token_error": 0.0,
+          "median_token_error": 0.0,
+          "p95_token_error": 0.0,
+          "p99_token_error": 0.0,
+          "worst_token_error": 0.0,
+          "tokens": 4096
+        },
+        "layer1_mlp_input": {
+          "relative_error": 0.0,
+          "mean_cosine": 1.0,
+          "mean_token_error": 0.0,
+          "median_token_error": 0.0,
+          "p95_token_error": 0.0,
+          "p99_token_error": 0.0,
+          "worst_token_error": 0.0,
+          "tokens": 4096
+        },
+        "layer1_mlp_output": {
+          "relative_error": 0.13221845065195217,
+          "mean_cosine": 0.9916926845908165,
+          "mean_token_error": 0.12062597274780273,
+          "median_token_error": 0.110857293009758,
+          "p95_token_error": 0.20763707160949707,
+          "p99_token_error": 0.28433141112327576,
+          "worst_token_error": 0.6000853776931763,
+          "tokens": 4096
+        },
+        "layer1_block_output": {
+          "relative_error": 0.022582727400164496,
+          "mean_cosine": 0.999798096716404,
+          "mean_token_error": 0.018048277124762535,
+          "median_token_error": 0.016315864399075508,
+          "p95_token_error": 0.029665740206837654,
+          "p99_token_error": 0.05071565508842468,
+          "worst_token_error": 0.180355042219162,
+          "tokens": 4096
+        },
+        "layer2_mlp_input": {
+          "relative_error": 0.01526636121669259,
+          "mean_cosine": 0.9998804591596127,
+          "mean_token_error": 0.014426430687308311,
+          "median_token_error": 0.013136478140950203,
+          "p95_token_error": 0.024142365902662277,
+          "p99_token_error": 0.03643997013568878,
+          "worst_token_error": 0.11133705824613571,
+          "tokens": 4096
+        },
+        "layer2_mlp_output": {
+          "relative_error": 0.24259414065345597,
+          "mean_cosine": 0.9797680601477623,
+          "mean_token_error": 0.1914651095867157,
+          "median_token_error": 0.1781005859375,
+          "p95_token_error": 0.3438877761363983,
+          "p99_token_error": 0.4589953124523163,
+          "worst_token_error": 0.6512820720672607,
+          "tokens": 4096
+        },
+        "layer2_block_output": {
+          "relative_error": 0.05332785313209864,
+          "mean_cosine": 0.9989773146808147,
+          "mean_token_error": 0.03841277211904526,
+          "median_token_error": 0.03251943364739418,
+          "p95_token_error": 0.0773758515715599,
+          "p99_token_error": 0.16337242722511292,
+          "worst_token_error": 0.33512231707572937,
+          "tokens": 4096
+        }
+      },
+      "100": {
+        "layer0_mlp_input": {
+          "relative_error": 0.0,
+          "mean_cosine": 1.0,
+          "mean_token_error": 0.0,
+          "median_token_error": 0.0,
+          "p95_token_error": 0.0,
+          "p99_token_error": 0.0,
+          "worst_token_error": 0.0,
+          "tokens": 4096
+        },
+        "layer0_mlp_output": {
+          "relative_error": 0.12387660604328861,
+          "mean_cosine": 0.9948631003499031,
+          "mean_token_error": 0.10000334680080414,
+          "median_token_error": 0.08316777646541595,
+          "p95_token_error": 0.19999152421951294,
+          "p99_token_error": 0.24451808631420135,
+          "worst_token_error": 0.37205082178115845,
+          "tokens": 4096
+        },
+        "layer0_block_output": {
+          "relative_error": 0.08485541873097241,
+          "mean_cosine": 0.9974037632346153,
+          "mean_token_error": 0.06730127334594727,
+          "median_token_error": 0.054999593645334244,
+          "p95_token_error": 0.14634357392787933,
+          "p99_token_error": 0.1823984980583191,
+          "worst_token_error": 0.3210849165916443,
+          "tokens": 4096
+        },
+        "layer1_mlp_input": {
+          "relative_error": 0.03499398741291896,
+          "mean_cosine": 0.9995142668485641,
+          "mean_token_error": 0.03134848177433014,
+          "median_token_error": 0.023744551464915276,
+          "p95_token_error": 0.07337558269500732,
+          "p99_token_error": 0.10666617006063461,
+          "worst_token_error": 0.21123242378234863,
+          "tokens": 4096
+        },
+        "layer1_mlp_output": {
+          "relative_error": 0.12449377018211591,
+          "mean_cosine": 0.9924839586019516,
+          "mean_token_error": 0.10883396118879318,
+          "median_token_error": 0.08269810676574707,
+          "p95_token_error": 0.27223724126815796,
+          "p99_token_error": 0.3759045898914337,
+          "worst_token_error": 0.6260384321212769,
+          "tokens": 4096
+        },
+        "layer1_block_output": {
+          "relative_error": 0.07528285964512034,
+          "mean_cosine": 0.9978754594922066,
+          "mean_token_error": 0.06044439226388931,
+          "median_token_error": 0.04782738909125328,
+          "p95_token_error": 0.1362011879682541,
+          "p99_token_error": 0.17183047533035278,
+          "worst_token_error": 0.30749109387397766,
+          "tokens": 4096
+        },
+        "layer2_mlp_input": {
+          "relative_error": 0.036625017089148074,
+          "mean_cosine": 0.9993216544389725,
+          "mean_token_error": 0.0317160002887249,
+          "median_token_error": 0.024288496002554893,
+          "p95_token_error": 0.07366109639406204,
+          "p99_token_error": 0.10199777036905289,
+          "worst_token_error": 0.1837856024503708,
+          "tokens": 4096
+        },
+        "layer2_mlp_output": {
+          "relative_error": 0.09398219316069108,
+          "mean_cosine": 0.9954782202839851,
+          "mean_token_error": 0.08224056661128998,
+          "median_token_error": 0.06607641279697418,
+          "p95_token_error": 0.19736728072166443,
+          "p99_token_error": 0.29762840270996094,
+          "worst_token_error": 0.45426392555236816,
+          "tokens": 4096
+        },
+        "layer2_block_output": {
+          "relative_error": 0.06835778760320746,
+          "mean_cosine": 0.9981620907783508,
+          "mean_token_error": 0.0555887445807457,
+          "median_token_error": 0.04410520941019058,
+          "p95_token_error": 0.12249854952096939,
+          "p99_token_error": 0.15465936064720154,
+          "worst_token_error": 0.297741174697876,
+          "tokens": 4096
+        }
+      },
+      "101": {
+        "layer0_mlp_input": {
+          "relative_error": 0.0,
+          "mean_cosine": 1.0,
+          "mean_token_error": 0.0,
+          "median_token_error": 0.0,
+          "p95_token_error": 0.0,
+          "p99_token_error": 0.0,
+          "worst_token_error": 0.0,
+          "tokens": 4096
+        },
+        "layer0_mlp_output": {
+          "relative_error": 0.12387660604328861,
+          "mean_cosine": 0.9948631003499031,
+          "mean_token_error": 0.10000334680080414,
+          "median_token_error": 0.08316777646541595,
+          "p95_token_error": 0.19999152421951294,
+          "p99_token_error": 0.24451808631420135,
+          "worst_token_error": 0.37205082178115845,
+          "tokens": 4096
+        },
+        "layer0_block_output": {
+          "relative_error": 0.08485541873097241,
+          "mean_cosine": 0.9974037632346153,
+          "mean_token_error": 0.06730127334594727,
+          "median_token_error": 0.054999593645334244,
+          "p95_token_error": 0.14634357392787933,
+          "p99_token_error": 0.1823984980583191,
+          "worst_token_error": 0.3210849165916443,
+          "tokens": 4096
+        },
+        "layer1_mlp_input": {
+          "relative_error": 0.03499398741291896,
+          "mean_cosine": 0.9995142668485641,
+          "mean_token_error": 0.03134848177433014,
+          "median_token_error": 0.023744551464915276,
+          "p95_token_error": 0.07337558269500732,
+          "p99_token_error": 0.10666617006063461,
+          "worst_token_error": 0.21123242378234863,
+          "tokens": 4096
+        },
+        "layer1_mlp_output": {
+          "relative_error": 0.12449377018211591,
+          "mean_cosine": 0.9924839586019516,
+          "mean_token_error": 0.10883396118879318,
+          "median_token_error": 0.08269810676574707,
+          "p95_token_error": 0.27223724126815796,
+          "p99_token_error": 0.3759045898914337,
+          "worst_token_error": 0.6260384321212769,
+          "tokens": 4096
+        },
+        "layer1_block_output": {
+          "relative_error": 0.07528285964512034,
+          "mean_cosine": 0.9978754594922066,
+          "mean_token_error": 0.06044439226388931,
+          "median_token_error": 0.04782738909125328,
+          "p95_token_error": 0.1362011879682541,
+          "p99_token_error": 0.17183047533035278,
+          "worst_token_error": 0.30749109387397766,
+          "tokens": 4096
+        },
+        "layer2_mlp_input": {
+          "relative_error": 0.036625017089148074,
+          "mean_cosine": 0.9993216544389725,
+          "mean_token_error": 0.0317160002887249,
+          "median_token_error": 0.024288496002554893,
+          "p95_token_error": 0.07366109639406204,
+          "p99_token_error": 0.10199777036905289,
+          "worst_token_error": 0.1837856024503708,
+          "tokens": 4096
+        },
+        "layer2_mlp_output": {
+          "relative_error": 0.25141682321033965,
+          "mean_cosine": 0.9774071089923382,
+          "mean_token_error": 0.199269101023674,
+          "median_token_error": 0.1817709505558014,
+          "p95_token_error": 0.3684350252151489,
+          "p99_token_error": 0.4997190535068512,
+          "worst_token_error": 0.6753633618354797,
+          "tokens": 4096
+        },
+        "layer2_block_output": {
+          "relative_error": 0.08456321201968305,
+          "mean_cosine": 0.9973241426050663,
+          "mean_token_error": 0.06619170308113098,
+          "median_token_error": 0.05343081057071686,
+          "p95_token_error": 0.14412494003772736,
+          "p99_token_error": 0.2206237018108368,
+          "worst_token_error": 0.36112213134765625,
+          "tokens": 4096
+        }
+      },
+      "110": {
+        "layer0_mlp_input": {
+          "relative_error": 0.0,
+          "mean_cosine": 1.0,
+          "mean_token_error": 0.0,
+          "median_token_error": 0.0,
+          "p95_token_error": 0.0,
+          "p99_token_error": 0.0,
+          "worst_token_error": 0.0,
+          "tokens": 4096
+        },
+        "layer0_mlp_output": {
+          "relative_error": 0.12387660604328861,
+          "mean_cosine": 0.9948631003499031,
+          "mean_token_error": 0.10000334680080414,
+          "median_token_error": 0.08316777646541595,
+          "p95_token_error": 0.19999152421951294,
+          "p99_token_error": 0.24451808631420135,
+          "worst_token_error": 0.37205082178115845,
+          "tokens": 4096
+        },
+        "layer0_block_output": {
+          "relative_error": 0.08485541873097241,
+          "mean_cosine": 0.9974037632346153,
+          "mean_token_error": 0.06730127334594727,
+          "median_token_error": 0.054999593645334244,
+          "p95_token_error": 0.14634357392787933,
+          "p99_token_error": 0.1823984980583191,
+          "worst_token_error": 0.3210849165916443,
+          "tokens": 4096
+        },
+        "layer1_mlp_input": {
+          "relative_error": 0.03499398741291896,
+          "mean_cosine": 0.9995142668485641,
+          "mean_token_error": 0.03134848177433014,
+          "median_token_error": 0.023744551464915276,
+          "p95_token_error": 0.07337558269500732,
+          "p99_token_error": 0.10666617006063461,
+          "worst_token_error": 0.21123242378234863,
+          "tokens": 4096
+        },
+        "layer1_mlp_output": {
+          "relative_error": 0.18547240537829612,
+          "mean_cosine": 0.9847399853169918,
+          "mean_token_error": 0.1630793809890747,
+          "median_token_error": 0.1376262754201889,
+          "p95_token_error": 0.33546286821365356,
+          "p99_token_error": 0.4198265075683594,
+          "worst_token_error": 0.8972236514091492,
+          "tokens": 4096
+        },
+        "layer1_block_output": {
+          "relative_error": 0.07922476118571858,
+          "mean_cosine": 0.997666209936142,
+          "mean_token_error": 0.06369388103485107,
+          "median_token_error": 0.05060234293341637,
+          "p95_token_error": 0.14138665795326233,
+          "p99_token_error": 0.17582929134368896,
+          "worst_token_error": 0.30810457468032837,
+          "tokens": 4096
+        },
+        "layer2_mlp_input": {
+          "relative_error": 0.03971909627342161,
+          "mean_cosine": 0.9992039948701859,
+          "mean_token_error": 0.0350264348089695,
+          "median_token_error": 0.027473604306578636,
+          "p95_token_error": 0.0787394791841507,
+          "p99_token_error": 0.10650228708982468,
+          "worst_token_error": 0.18264034390449524,
+          "tokens": 4096
+        },
+        "layer2_mlp_output": {
+          "relative_error": 0.11742910782328543,
+          "mean_cosine": 0.993670679628849,
+          "mean_token_error": 0.09994151443243027,
+          "median_token_error": 0.0830230563879013,
+          "p95_token_error": 0.22367364168167114,
+          "p99_token_error": 0.33212971687316895,
+          "worst_token_error": 0.4881606698036194,
+          "tokens": 4096
+        },
+        "layer2_block_output": {
+          "relative_error": 0.07368211821964633,
+          "mean_cosine": 0.997935313731432,
+          "mean_token_error": 0.05931444093585014,
+          "median_token_error": 0.04736762121319771,
+          "p95_token_error": 0.12856552004814148,
+          "p99_token_error": 0.1650494635105133,
+          "worst_token_error": 0.2985210418701172,
+          "tokens": 4096
+        }
+      },
+      "111": {
+        "layer0_mlp_input": {
+          "relative_error": 0.0,
+          "mean_cosine": 1.0,
+          "mean_token_error": 0.0,
+          "median_token_error": 0.0,
+          "p95_token_error": 0.0,
+          "p99_token_error": 0.0,
+          "worst_token_error": 0.0,
+          "tokens": 4096
+        },
+        "layer0_mlp_output": {
+          "relative_error": 0.12387660604328861,
+          "mean_cosine": 0.9948631003499031,
+          "mean_token_error": 0.10000334680080414,
+          "median_token_error": 0.08316777646541595,
+          "p95_token_error": 0.19999152421951294,
+          "p99_token_error": 0.24451808631420135,
+          "worst_token_error": 0.37205082178115845,
+          "tokens": 4096
+        },
+        "layer0_block_output": {
+          "relative_error": 0.08485541873097241,
+          "mean_cosine": 0.9974037632346153,
+          "mean_token_error": 0.06730127334594727,
+          "median_token_error": 0.054999593645334244,
+          "p95_token_error": 0.14634357392787933,
+          "p99_token_error": 0.1823984980583191,
+          "worst_token_error": 0.3210849165916443,
+          "tokens": 4096
+        },
+        "layer1_mlp_input": {
+          "relative_error": 0.03499398741291896,
+          "mean_cosine": 0.9995142668485641,
+          "mean_token_error": 0.03134848177433014,
+          "median_token_error": 0.023744551464915276,
+          "p95_token_error": 0.07337558269500732,
+          "p99_token_error": 0.10666617006063461,
+          "worst_token_error": 0.21123242378234863,
+          "tokens": 4096
+        },
+        "layer1_mlp_output": {
+          "relative_error": 0.18547240537829612,
+          "mean_cosine": 0.9847399853169918,
+          "mean_token_error": 0.1630793809890747,
+          "median_token_error": 0.1376262754201889,
+          "p95_token_error": 0.33546286821365356,
+          "p99_token_error": 0.4198265075683594,
+          "worst_token_error": 0.8972236514091492,
+          "tokens": 4096
+        },
+        "layer1_block_output": {
+          "relative_error": 0.07922476118571858,
+          "mean_cosine": 0.997666209936142,
+          "mean_token_error": 0.06369388103485107,
+          "median_token_error": 0.05060234293341637,
+          "p95_token_error": 0.14138665795326233,
+          "p99_token_error": 0.17582929134368896,
+          "worst_token_error": 0.30810457468032837,
+          "tokens": 4096
+        },
+        "layer2_mlp_input": {
+          "relative_error": 0.03971909627342161,
+          "mean_cosine": 0.9992039948701859,
+          "mean_token_error": 0.0350264348089695,
+          "median_token_error": 0.027473604306578636,
+          "p95_token_error": 0.0787394791841507,
+          "p99_token_error": 0.10650228708982468,
+          "worst_token_error": 0.18264034390449524,
+          "tokens": 4096
+        },
+        "layer2_mlp_output": {
+          "relative_error": 0.26404532041069256,
+          "mean_cosine": 0.9759757742285728,
+          "mean_token_error": 0.2058245688676834,
+          "median_token_error": 0.1879149079322815,
+          "p95_token_error": 0.3819716274738312,
+          "p99_token_error": 0.5195749998092651,
+          "worst_token_error": 0.6866176724433899,
+          "tokens": 4096
+        },
+        "layer2_block_output": {
+          "relative_error": 0.08984360775063184,
+          "mean_cosine": 0.997085127979517,
+          "mean_token_error": 0.0693981871008873,
+          "median_token_error": 0.05627179518342018,
+          "p95_token_error": 0.14847299456596375,
+          "p99_token_error": 0.23912854492664337,
+          "worst_token_error": 0.38203370571136475,
+          "tokens": 4096
+        }
+      },
+      "local": {
+        "layer2_clean": {
+          "relative_error": 0.23230014144804423,
+          "mean_cosine": 0.9810223877429962,
+          "mean_token_error": 0.18468181788921356,
+          "median_token_error": 0.17094166576862335,
+          "p95_token_error": 0.3364700675010681,
+          "p99_token_error": 0.4505116045475006,
+          "worst_token_error": 0.6564016342163086,
+          "tokens": 4096
+        },
+        "layer2_perturbed": {
+          "relative_error": 0.23249944711312626,
+          "mean_cosine": 0.9811160415410995,
+          "mean_token_error": 0.18491721153259277,
+          "median_token_error": 0.17196209728717804,
+          "p95_token_error": 0.33920592069625854,
+          "p99_token_error": 0.4389297068119049,
+          "worst_token_error": 0.6337596774101257,
+          "tokens": 4096
+        }
+      }
+    },
+    "test": {
+      "001": {
+        "layer0_mlp_input": {
+          "relative_error": 0.0,
+          "mean_cosine": 1.0,
+          "mean_token_error": 0.0,
+          "median_token_error": 0.0,
+          "p95_token_error": 0.0,
+          "p99_token_error": 0.0,
+          "worst_token_error": 0.0,
+          "tokens": 4096
+        },
+        "layer0_mlp_output": {
+          "relative_error": 0.0,
+          "mean_cosine": 1.0,
+          "mean_token_error": 0.0,
+          "median_token_error": 0.0,
+          "p95_token_error": 0.0,
+          "p99_token_error": 0.0,
+          "worst_token_error": 0.0,
+          "tokens": 4096
+        },
+        "layer0_block_output": {
+          "relative_error": 0.0,
+          "mean_cosine": 1.0,
+          "mean_token_error": 0.0,
+          "median_token_error": 0.0,
+          "p95_token_error": 0.0,
+          "p99_token_error": 0.0,
+          "worst_token_error": 0.0,
+          "tokens": 4096
+        },
+        "layer1_mlp_input": {
+          "relative_error": 0.0,
+          "mean_cosine": 1.0,
+          "mean_token_error": 0.0,
+          "median_token_error": 0.0,
+          "p95_token_error": 0.0,
+          "p99_token_error": 0.0,
+          "worst_token_error": 0.0,
+          "tokens": 4096
+        },
+        "layer1_mlp_output": {
+          "relative_error": 0.0,
+          "mean_cosine": 1.0,
+          "mean_token_error": 0.0,
+          "median_token_error": 0.0,
+          "p95_token_error": 0.0,
+          "p99_token_error": 0.0,
+          "worst_token_error": 0.0,
+          "tokens": 4096
+        },
+        "layer1_block_output": {
+          "relative_error": 0.0,
+          "mean_cosine": 1.0,
+          "mean_token_error": 0.0,
+          "median_token_error": 0.0,
+          "p95_token_error": 0.0,
+          "p99_token_error": 0.0,
+          "worst_token_error": 0.0,
+          "tokens": 4096
+        },
+        "layer2_mlp_input": {
+          "relative_error": 0.0,
+          "mean_cosine": 1.0,
+          "mean_token_error": 0.0,
+          "median_token_error": 0.0,
+          "p95_token_error": 0.0,
+          "p99_token_error": 0.0,
+          "worst_token_error": 0.0,
+          "tokens": 4096
+        },
+        "layer2_mlp_output": {
+          "relative_error": 0.2477112292609432,
+          "mean_cosine": 0.9789436459541321,
+          "mean_token_error": 0.19368688762187958,
+          "median_token_error": 0.18834973871707916,
+          "p95_token_error": 0.34141677618026733,
+          "p99_token_error": 0.4633346199989319,
+          "worst_token_error": 0.6578130722045898,
+          "tokens": 4096
+        },
+        "layer2_block_output": {
+          "relative_error": 0.047437417204142754,
+          "mean_cosine": 0.999209851026535,
+          "mean_token_error": 0.03261307626962662,
+          "median_token_error": 0.028380025178194046,
+          "p95_token_error": 0.06753084808588028,
+          "p99_token_error": 0.11970993876457214,
+          "worst_token_error": 0.4284024238586426,
+          "tokens": 4096
+        }
+      },
+      "010": {
+        "layer0_mlp_input": {
+          "relative_error": 0.0,
+          "mean_cosine": 1.0,
+          "mean_token_error": 0.0,
+          "median_token_error": 0.0,
+          "p95_token_error": 0.0,
+          "p99_token_error": 0.0,
+          "worst_token_error": 0.0,
+          "tokens": 4096
+        },
+        "layer0_mlp_output": {
+          "relative_error": 0.0,
+          "mean_cosine": 1.0,
+          "mean_token_error": 0.0,
+          "median_token_error": 0.0,
+          "p95_token_error": 0.0,
+          "p99_token_error": 0.0,
+          "worst_token_error": 0.0,
+          "tokens": 4096
+        },
+        "layer0_block_output": {
+          "relative_error": 0.0,
+          "mean_cosine": 1.0,
+          "mean_token_error": 0.0,
+          "median_token_error": 0.0,
+          "p95_token_error": 0.0,
+          "p99_token_error": 0.0,
+          "worst_token_error": 0.0,
+          "tokens": 4096
+        },
+        "layer1_mlp_input": {
+          "relative_error": 0.0,
+          "mean_cosine": 1.0,
+          "mean_token_error": 0.0,
+          "median_token_error": 0.0,
+          "p95_token_error": 0.0,
+          "p99_token_error": 0.0,
+          "worst_token_error": 0.0,
+          "tokens": 4096
+        },
+        "layer1_mlp_output": {
+          "relative_error": 0.15874893909991003,
+          "mean_cosine": 0.992060512304306,
+          "mean_token_error": 0.1196688637137413,
+          "median_token_error": 0.11628744006156921,
+          "p95_token_error": 0.1992434859275818,
+          "p99_token_error": 0.2431623637676239,
+          "worst_token_error": 0.6833572387695312,
+          "tokens": 4096
+        },
+        "layer1_block_output": {
+          "relative_error": 0.026504178297147754,
+          "mean_cosine": 0.9998017810285091,
+          "mean_token_error": 0.017935918644070625,
+          "median_token_error": 0.017223915085196495,
+          "p95_token_error": 0.02813100442290306,
+          "p99_token_error": 0.039897192269563675,
+          "worst_token_error": 0.36968210339546204,
+          "tokens": 4096
+        },
+        "layer2_mlp_input": {
+          "relative_error": 0.015344521852871818,
+          "mean_cosine": 0.9998745992779732,
+          "mean_token_error": 0.014480954967439175,
+          "median_token_error": 0.013831091113388538,
+          "p95_token_error": 0.022916967049241066,
+          "p99_token_error": 0.03183729201555252,
+          "worst_token_error": 0.26714059710502625,
+          "tokens": 4096
+        },
+        "layer2_mlp_output": {
+          "relative_error": 0.07018504531298807,
+          "mean_cosine": 0.9981831833720207,
+          "mean_token_error": 0.055893395096063614,
+          "median_token_error": 0.05215008184313774,
+          "p95_token_error": 0.1069587841629982,
+          "p99_token_error": 0.14017266035079956,
+          "worst_token_error": 0.5727505087852478,
+          "tokens": 4096
+        },
+        "layer2_block_output": {
+          "relative_error": 0.02889116950353909,
+          "mean_cosine": 0.9997792541980743,
+          "mean_token_error": 0.019183361902832985,
+          "median_token_error": 0.01832595281302929,
+          "p95_token_error": 0.030171312391757965,
+          "p99_token_error": 0.04236527159810066,
+          "worst_token_error": 0.4195927083492279,
+          "tokens": 4096
+        }
+      },
+      "011": {
+        "layer0_mlp_input": {
+          "relative_error": 0.0,
+          "mean_cosine": 1.0,
+          "mean_token_error": 0.0,
+          "median_token_error": 0.0,
+          "p95_token_error": 0.0,
+          "p99_token_error": 0.0,
+          "worst_token_error": 0.0,
+          "tokens": 4096
+        },
+        "layer0_mlp_output": {
+          "relative_error": 0.0,
+          "mean_cosine": 1.0,
+          "mean_token_error": 0.0,
+          "median_token_error": 0.0,
+          "p95_token_error": 0.0,
+          "p99_token_error": 0.0,
+          "worst_token_error": 0.0,
+          "tokens": 4096
+        },
+        "layer0_block_output": {
+          "relative_error": 0.0,
+          "mean_cosine": 1.0,
+          "mean_token_error": 0.0,
+          "median_token_error": 0.0,
+          "p95_token_error": 0.0,
+          "p99_token_error": 0.0,
+          "worst_token_error": 0.0,
+          "tokens": 4096
+        },
+        "layer1_mlp_input": {
+          "relative_error": 0.0,
+          "mean_cosine": 1.0,
+          "mean_token_error": 0.0,
+          "median_token_error": 0.0,
+          "p95_token_error": 0.0,
+          "p99_token_error": 0.0,
+          "worst_token_error": 0.0,
+          "tokens": 4096
+        },
+        "layer1_mlp_output": {
+          "relative_error": 0.15874893909991003,
+          "mean_cosine": 0.992060512304306,
+          "mean_token_error": 0.1196688637137413,
+          "median_token_error": 0.11628744006156921,
+          "p95_token_error": 0.1992434859275818,
+          "p99_token_error": 0.2431623637676239,
+          "worst_token_error": 0.6833572387695312,
+          "tokens": 4096
+        },
+        "layer1_block_output": {
+          "relative_error": 0.026504178297147754,
+          "mean_cosine": 0.9998017810285091,
+          "mean_token_error": 0.017935918644070625,
+          "median_token_error": 0.017223915085196495,
+          "p95_token_error": 0.02813100442290306,
+          "p99_token_error": 0.039897192269563675,
+          "worst_token_error": 0.36968210339546204,
+          "tokens": 4096
+        },
+        "layer2_mlp_input": {
+          "relative_error": 0.015344521852871818,
+          "mean_cosine": 0.9998745992779732,
+          "mean_token_error": 0.014480954967439175,
+          "median_token_error": 0.013831091113388538,
+          "p95_token_error": 0.022916967049241066,
+          "p99_token_error": 0.03183729201555252,
+          "worst_token_error": 0.26714059710502625,
+          "tokens": 4096
+        },
+        "layer2_mlp_output": {
+          "relative_error": 0.25731208391990595,
+          "mean_cosine": 0.9779325500130653,
+          "mean_token_error": 0.19915254414081573,
+          "median_token_error": 0.19441264867782593,
+          "p95_token_error": 0.3457804322242737,
+          "p99_token_error": 0.46514496207237244,
+          "worst_token_error": 0.7163423299789429,
+          "tokens": 4096
+        },
+        "layer2_block_output": {
+          "relative_error": 0.05642501949774505,
+          "mean_cosine": 0.9989985525608063,
+          "mean_token_error": 0.03838365897536278,
+          "median_token_error": 0.03424471616744995,
+          "p95_token_error": 0.07431724667549133,
+          "p99_token_error": 0.13164976239204407,
+          "worst_token_error": 0.431157648563385,
+          "tokens": 4096
+        }
+      },
+      "100": {
+        "layer0_mlp_input": {
+          "relative_error": 0.0,
+          "mean_cosine": 1.0,
+          "mean_token_error": 0.0,
+          "median_token_error": 0.0,
+          "p95_token_error": 0.0,
+          "p99_token_error": 0.0,
+          "worst_token_error": 0.0,
+          "tokens": 4096
+        },
+        "layer0_mlp_output": {
+          "relative_error": 0.13017488726581164,
+          "mean_cosine": 0.9944252446293831,
+          "mean_token_error": 0.10549774765968323,
+          "median_token_error": 0.09898735582828522,
+          "p95_token_error": 0.20299182832241058,
+          "p99_token_error": 0.23933462798595428,
+          "worst_token_error": 0.39445510506629944,
+          "tokens": 4096
+        },
+        "layer0_block_output": {
+          "relative_error": 0.08998889514574743,
+          "mean_cosine": 0.9971665851771832,
+          "mean_token_error": 0.07175363600254059,
+          "median_token_error": 0.06424169987440109,
+          "p95_token_error": 0.14663419127464294,
+          "p99_token_error": 0.18626651167869568,
+          "worst_token_error": 0.3348936140537262,
+          "tokens": 4096
+        },
+        "layer1_mlp_input": {
+          "relative_error": 0.03687344845111606,
+          "mean_cosine": 0.999468769878149,
+          "mean_token_error": 0.03338994085788727,
+          "median_token_error": 0.027270883321762085,
+          "p95_token_error": 0.07591027021408081,
+          "p99_token_error": 0.10744403302669525,
+          "worst_token_error": 0.22559796273708344,
+          "tokens": 4096
+        },
+        "layer1_mlp_output": {
+          "relative_error": 0.16162463471701743,
+          "mean_cosine": 0.9914908073842525,
+          "mean_token_error": 0.11807485669851303,
+          "median_token_error": 0.09935421496629715,
+          "p95_token_error": 0.28848621249198914,
+          "p99_token_error": 0.3656591773033142,
+          "worst_token_error": 0.596476674079895,
+          "tokens": 4096
+        },
+        "layer1_block_output": {
+          "relative_error": 0.0810369923334398,
+          "mean_cosine": 0.9976710602641106,
+          "mean_token_error": 0.06451838463544846,
+          "median_token_error": 0.05638683959841728,
+          "p95_token_error": 0.13540154695510864,
+          "p99_token_error": 0.1743728369474411,
+          "worst_token_error": 0.32870545983314514,
+          "tokens": 4096
+        },
+        "layer2_mlp_input": {
+          "relative_error": 0.038292203628121184,
+          "mean_cosine": 0.9992579445242882,
+          "mean_token_error": 0.0337509959936142,
+          "median_token_error": 0.02844838798046112,
+          "p95_token_error": 0.07458262890577316,
+          "p99_token_error": 0.10218203067779541,
+          "worst_token_error": 0.23049421608448029,
+          "tokens": 4096
+        },
+        "layer2_mlp_output": {
+          "relative_error": 0.10694969004361707,
+          "mean_cosine": 0.9950691685080528,
+          "mean_token_error": 0.08660916984081268,
+          "median_token_error": 0.07201896607875824,
+          "p95_token_error": 0.19994662702083588,
+          "p99_token_error": 0.2875213325023651,
+          "worst_token_error": 0.4682924747467041,
+          "tokens": 4096
+        },
+        "layer2_block_output": {
+          "relative_error": 0.07492283231641769,
+          "mean_cosine": 0.9979884997010231,
+          "mean_token_error": 0.059392593801021576,
+          "median_token_error": 0.05198410153388977,
+          "p95_token_error": 0.12280362844467163,
+          "p99_token_error": 0.16083063185214996,
+          "worst_token_error": 0.3422010540962219,
+          "tokens": 4096
+        }
+      },
+      "101": {
+        "layer0_mlp_input": {
+          "relative_error": 0.0,
+          "mean_cosine": 1.0,
+          "mean_token_error": 0.0,
+          "median_token_error": 0.0,
+          "p95_token_error": 0.0,
+          "p99_token_error": 0.0,
+          "worst_token_error": 0.0,
+          "tokens": 4096
+        },
+        "layer0_mlp_output": {
+          "relative_error": 0.13017488726581164,
+          "mean_cosine": 0.9944252446293831,
+          "mean_token_error": 0.10549774765968323,
+          "median_token_error": 0.09898735582828522,
+          "p95_token_error": 0.20299182832241058,
+          "p99_token_error": 0.23933462798595428,
+          "worst_token_error": 0.39445510506629944,
+          "tokens": 4096
+        },
+        "layer0_block_output": {
+          "relative_error": 0.08998889514574743,
+          "mean_cosine": 0.9971665851771832,
+          "mean_token_error": 0.07175363600254059,
+          "median_token_error": 0.06424169987440109,
+          "p95_token_error": 0.14663419127464294,
+          "p99_token_error": 0.18626651167869568,
+          "worst_token_error": 0.3348936140537262,
+          "tokens": 4096
+        },
+        "layer1_mlp_input": {
+          "relative_error": 0.03687344845111606,
+          "mean_cosine": 0.999468769878149,
+          "mean_token_error": 0.03338994085788727,
+          "median_token_error": 0.027270883321762085,
+          "p95_token_error": 0.07591027021408081,
+          "p99_token_error": 0.10744403302669525,
+          "worst_token_error": 0.22559796273708344,
+          "tokens": 4096
+        },
+        "layer1_mlp_output": {
+          "relative_error": 0.16162463471701743,
+          "mean_cosine": 0.9914908073842525,
+          "mean_token_error": 0.11807485669851303,
+          "median_token_error": 0.09935421496629715,
+          "p95_token_error": 0.28848621249198914,
+          "p99_token_error": 0.3656591773033142,
+          "worst_token_error": 0.596476674079895,
+          "tokens": 4096
+        },
+        "layer1_block_output": {
+          "relative_error": 0.0810369923334398,
+          "mean_cosine": 0.9976710602641106,
+          "mean_token_error": 0.06451838463544846,
+          "median_token_error": 0.05638683959841728,
+          "p95_token_error": 0.13540154695510864,
+          "p99_token_error": 0.1743728369474411,
+          "worst_token_error": 0.32870545983314514,
+          "tokens": 4096
+        },
+        "layer2_mlp_input": {
+          "relative_error": 0.038292203628121184,
+          "mean_cosine": 0.9992579445242882,
+          "mean_token_error": 0.0337509959936142,
+          "median_token_error": 0.02844838798046112,
+          "p95_token_error": 0.07458262890577316,
+          "p99_token_error": 0.10218203067779541,
+          "worst_token_error": 0.23049421608448029,
+          "tokens": 4096
+        },
+        "layer2_mlp_output": {
+          "relative_error": 0.2768411336552483,
+          "mean_cosine": 0.9749362654983997,
+          "mean_token_error": 0.20966538786888123,
+          "median_token_error": 0.20230495929718018,
+          "p95_token_error": 0.3718273341655731,
+          "p99_token_error": 0.5201107859611511,
+          "worst_token_error": 0.763303816318512,
+          "tokens": 4096
+        },
+        "layer2_block_output": {
+          "relative_error": 0.09177347519812021,
+          "mean_cosine": 0.9971268996596336,
+          "mean_token_error": 0.06989604234695435,
+          "median_token_error": 0.06091775372624397,
+          "p95_token_error": 0.14598719775676727,
+          "p99_token_error": 0.2130683958530426,
+          "worst_token_error": 0.4620099663734436,
+          "tokens": 4096
+        }
+      },
+      "110": {
+        "layer0_mlp_input": {
+          "relative_error": 0.0,
+          "mean_cosine": 1.0,
+          "mean_token_error": 0.0,
+          "median_token_error": 0.0,
+          "p95_token_error": 0.0,
+          "p99_token_error": 0.0,
+          "worst_token_error": 0.0,
+          "tokens": 4096
+        },
+        "layer0_mlp_output": {
+          "relative_error": 0.13017488726581164,
+          "mean_cosine": 0.9944252446293831,
+          "mean_token_error": 0.10549774765968323,
+          "median_token_error": 0.09898735582828522,
+          "p95_token_error": 0.20299182832241058,
+          "p99_token_error": 0.23933462798595428,
+          "worst_token_error": 0.39445510506629944,
+          "tokens": 4096
+        },
+        "layer0_block_output": {
+          "relative_error": 0.08998889514574743,
+          "mean_cosine": 0.9971665851771832,
+          "mean_token_error": 0.07175363600254059,
+          "median_token_error": 0.06424169987440109,
+          "p95_token_error": 0.14663419127464294,
+          "p99_token_error": 0.18626651167869568,
+          "worst_token_error": 0.3348936140537262,
+          "tokens": 4096
+        },
+        "layer1_mlp_input": {
+          "relative_error": 0.03687344845111606,
+          "mean_cosine": 0.999468769878149,
+          "mean_token_error": 0.03338994085788727,
+          "median_token_error": 0.027270883321762085,
+          "p95_token_error": 0.07591027021408081,
+          "p99_token_error": 0.10744403302669525,
+          "worst_token_error": 0.22559796273708344,
+          "tokens": 4096
+        },
+        "layer1_mlp_output": {
+          "relative_error": 0.23845628564289928,
+          "mean_cosine": 0.9843820258975029,
+          "mean_token_error": 0.1683165431022644,
+          "median_token_error": 0.15435685217380524,
+          "p95_token_error": 0.32889029383659363,
+          "p99_token_error": 0.39498886466026306,
+          "worst_token_error": 0.94207763671875,
+          "tokens": 4096
+        },
+        "layer1_block_output": {
+          "relative_error": 0.08632510511002281,
+          "mean_cosine": 0.997461311519146,
+          "mean_token_error": 0.06736547499895096,
+          "median_token_error": 0.0589769147336483,
+          "p95_token_error": 0.13798406720161438,
+          "p99_token_error": 0.17808249592781067,
+          "worst_token_error": 0.5221192836761475,
+          "tokens": 4096
+        },
+        "layer2_mlp_input": {
+          "relative_error": 0.04124245071893148,
+          "mean_cosine": 0.9991351366043091,
+          "mean_token_error": 0.036844488233327866,
+          "median_token_error": 0.03167462348937988,
+          "p95_token_error": 0.07777264714241028,
+          "p99_token_error": 0.10587316006422043,
+          "worst_token_error": 0.38804543018341064,
+          "tokens": 4096
+        },
+        "layer2_mlp_output": {
+          "relative_error": 0.13943492934326665,
+          "mean_cosine": 0.9933090843260288,
+          "mean_token_error": 0.10374452918767929,
+          "median_token_error": 0.09128053486347198,
+          "p95_token_error": 0.21455757319927216,
+          "p99_token_error": 0.3146161437034607,
+          "worst_token_error": 1.3553123474121094,
+          "tokens": 4096
+        },
+        "layer2_block_output": {
+          "relative_error": 0.08299683025274192,
+          "mean_cosine": 0.9977528490126133,
+          "mean_token_error": 0.06274984776973724,
+          "median_token_error": 0.05529734492301941,
+          "p95_token_error": 0.1264931857585907,
+          "p99_token_error": 0.1646016389131546,
+          "worst_token_error": 0.6453227996826172,
+          "tokens": 4096
+        }
+      },
+      "111": {
+        "layer0_mlp_input": {
+          "relative_error": 0.0,
+          "mean_cosine": 1.0,
+          "mean_token_error": 0.0,
+          "median_token_error": 0.0,
+          "p95_token_error": 0.0,
+          "p99_token_error": 0.0,
+          "worst_token_error": 0.0,
+          "tokens": 4096
+        },
+        "layer0_mlp_output": {
+          "relative_error": 0.13017488726581164,
+          "mean_cosine": 0.9944252446293831,
+          "mean_token_error": 0.10549774765968323,
+          "median_token_error": 0.09898735582828522,
+          "p95_token_error": 0.20299182832241058,
+          "p99_token_error": 0.23933462798595428,
+          "worst_token_error": 0.39445510506629944,
+          "tokens": 4096
+        },
+        "layer0_block_output": {
+          "relative_error": 0.08998889514574743,
+          "mean_cosine": 0.9971665851771832,
+          "mean_token_error": 0.07175363600254059,
+          "median_token_error": 0.06424169987440109,
+          "p95_token_error": 0.14663419127464294,
+          "p99_token_error": 0.18626651167869568,
+          "worst_token_error": 0.3348936140537262,
+          "tokens": 4096
+        },
+        "layer1_mlp_input": {
+          "relative_error": 0.03687344845111606,
+          "mean_cosine": 0.999468769878149,
+          "mean_token_error": 0.03338994085788727,
+          "median_token_error": 0.027270883321762085,
+          "p95_token_error": 0.07591027021408081,
+          "p99_token_error": 0.10744403302669525,
+          "worst_token_error": 0.22559796273708344,
+          "tokens": 4096
+        },
+        "layer1_mlp_output": {
+          "relative_error": 0.23845628564289928,
+          "mean_cosine": 0.9843820258975029,
+          "mean_token_error": 0.1683165431022644,
+          "median_token_error": 0.15435685217380524,
+          "p95_token_error": 0.32889029383659363,
+          "p99_token_error": 0.39498886466026306,
+          "worst_token_error": 0.94207763671875,
+          "tokens": 4096
+        },
+        "layer1_block_output": {
+          "relative_error": 0.08632510511002281,
+          "mean_cosine": 0.997461311519146,
+          "mean_token_error": 0.06736547499895096,
+          "median_token_error": 0.0589769147336483,
+          "p95_token_error": 0.13798406720161438,
+          "p99_token_error": 0.17808249592781067,
+          "worst_token_error": 0.5221192836761475,
+          "tokens": 4096
+        },
+        "layer2_mlp_input": {
+          "relative_error": 0.04124245071893148,
+          "mean_cosine": 0.9991351366043091,
+          "mean_token_error": 0.036844488233327866,
+          "median_token_error": 0.03167462348937988,
+          "p95_token_error": 0.07777264714241028,
+          "p99_token_error": 0.10587316006422043,
+          "worst_token_error": 0.38804543018341064,
+          "tokens": 4096
+        },
+        "layer2_mlp_output": {
+          "relative_error": 0.2905350398443875,
+          "mean_cosine": 0.9738422930240631,
+          "mean_token_error": 0.2146749347448349,
+          "median_token_error": 0.20789465308189392,
+          "p95_token_error": 0.37827664613723755,
+          "p99_token_error": 0.5206897854804993,
+          "worst_token_error": 1.384558916091919,
+          "tokens": 4096
+        },
+        "layer2_block_output": {
+          "relative_error": 0.0988996147177485,
+          "mean_cosine": 0.9968919940292835,
+          "mean_token_error": 0.07278700172901154,
+          "median_token_error": 0.06331430375576019,
+          "p95_token_error": 0.14889615774154663,
+          "p99_token_error": 0.21546043455600739,
+          "worst_token_error": 0.645794689655304,
+          "tokens": 4096
+        }
+      },
+      "local": {
+        "layer2_clean": {
+          "relative_error": 0.2477112292609432,
+          "mean_cosine": 0.9789436459541321,
+          "mean_token_error": 0.19368688762187958,
+          "median_token_error": 0.18834973871707916,
+          "p95_token_error": 0.34141677618026733,
+          "p99_token_error": 0.4633346199989319,
+          "worst_token_error": 0.6578130722045898,
+          "tokens": 4096
+        },
+        "layer2_perturbed": {
+          "relative_error": 0.24450057570555966,
+          "mean_cosine": 0.9789911285042763,
+          "mean_token_error": 0.19393347203731537,
+          "median_token_error": 0.1884700357913971,
+          "p95_token_error": 0.34081313014030457,
+          "p99_token_error": 0.46469956636428833,
+          "worst_token_error": 0.63729327917099,
+          "tokens": 4096
+        }
+      }
+    }
+  },
+  "elapsed_seconds": 10.088108922936954,
+  "peak_vram_mib": 6074.44775390625
+}

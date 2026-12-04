@@ -1,0 +1,464 @@
+{
+  "schema": "m23_humaneval_paired_score_v1",
+  "dataset": "evaluation/datasets/HumanEval.jsonl.gz",
+  "timeout_seconds": 5.0,
+  "summary": {
+    "bf16": {
+      "malformed": 21,
+      "pass": 5
+    },
+    "littlebit_v1": {
+      "malformed": 19,
+      "pass": 6,
+      "fail": 1
+    },
+    "matched": 26,
+    "regressions": 5,
+    "improvements": 6,
+    "unchanged": 15
+  },
+  "records": [
+    {
+      "task_id": "HumanEval/104",
+      "bf16": {
+        "status": "malformed",
+        "elapsed_seconds": 0.01621298398822546,
+        "returncode": 1,
+        "stderr_tail": "  File \"/tmp/m23_humaneval_xjh1bpv2/candidate.py\", line 25\n    ```\n    ^\nSyntaxError: invalid syntax\n"
+      },
+      "littlebit_v1": {
+        "status": "malformed",
+        "elapsed_seconds": 0.015780317946337163,
+        "returncode": 1,
+        "stderr_tail": "  File \"/tmp/m23_humaneval__rg_kz8w/candidate.py\", line 16\n    digits.add digit\n               ^^^^^\nSyntaxError: invalid syntax\n"
+      },
+      "regression": false,
+      "improvement": false
+    },
+    {
+      "task_id": "HumanEval/105",
+      "bf16": {
+        "status": "malformed",
+        "elapsed_seconds": 0.01700839609839022,
+        "returncode": 1,
+        "stderr_tail": "  File \"/tmp/m23_humaneval_cy9yul8u/candidate.py\", line 54\n    print(by_length([\n                    ^\nSyntaxError: '[' was never closed\n"
+      },
+      "littlebit_v1": {
+        "status": "malformed",
+        "elapsed_seconds": 0.01756259403191507,
+        "returncode": 1,
+        "stderr_tail": "  File \"/tmp/m23_humaneval_p1p1rsqa/candidate.py\", line 37\n    \"\"\"\n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 60)\n"
+      },
+      "regression": false,
+      "improvement": false
+    },
+    {
+      "task_id": "HumanEval/120",
+      "bf16": {
+        "status": "malformed",
+        "elapsed_seconds": 0.015535513986833394,
+        "returncode": 1,
+        "stderr_tail": "  File \"/tmp/m23_humaneval_be6wfsls/candidate.py\", line 37\n    ```\n    ^\nSyntaxError: invalid syntax\n"
+      },
+      "littlebit_v1": {
+        "status": "malformed",
+        "elapsed_seconds": 0.015654596034437418,
+        "returncode": 1,
+        "stderr_tail": "  File \"/tmp/m23_humaneval_o9v0walp/candidate.py\", line 34\n    ````\n    ^\nSyntaxError: invalid syntax\n"
+      },
+      "regression": false,
+      "improvement": false
+    },
+    {
+      "task_id": "HumanEval/13",
+      "bf16": {
+        "status": "pass",
+        "elapsed_seconds": 0.042814288986846805,
+        "returncode": 0,
+        "stderr_tail": ""
+      },
+      "littlebit_v1": {
+        "status": "malformed",
+        "elapsed_seconds": 0.01597556099295616,
+        "returncode": 1,
+        "stderr_tail": "  File \"/tmp/m23_humaneval_6rbgapbo/candidate.py\", line 44\n    \"\"\" Return greatest common divisor of two integers a and b\n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 61)\n"
+      },
+      "regression": true,
+      "improvement": false
+    },
+    {
+      "task_id": "HumanEval/138",
+      "bf16": {
+        "status": "malformed",
+        "elapsed_seconds": 0.015553285018540919,
+        "returncode": 1,
+        "stderr_tail": "  File \"/tmp/m23_humaneval_2kh8y9yo/candidate.py\", line 23\n    ```\n    ^\nSyntaxError: invalid syntax\n"
+      },
+      "littlebit_v1": {
+        "status": "pass",
+        "elapsed_seconds": 0.014842442935332656,
+        "returncode": 0,
+        "stderr_tail": ""
+      },
+      "regression": false,
+      "improvement": true
+    },
+    {
+      "task_id": "HumanEval/139",
+      "bf16": {
+        "status": "malformed",
+        "elapsed_seconds": 0.015650017070584,
+        "returncode": 1,
+        "stderr_tail": "  File \"/tmp/m23_humaneval_x4dj4g7c/candidate.py\", line 29\n    ```\n    ^\nSyntaxError: invalid syntax\n"
+      },
+      "littlebit_v1": {
+        "status": "malformed",
+        "elapsed_seconds": 0.01602194202132523,
+        "returncode": 1,
+        "stderr_tail": "  File \"/tmp/m23_humaneval_imu39dl5/candidate.py\", line 28\n    factorials.append(factorial(n-6)\n                      ^^^^^^^^^^^^^^\nSyntaxError: invalid syntax. Perhaps you forgot a comma?\n"
+      },
+      "regression": false,
+      "improvement": false
+    },
+    {
+      "task_id": "HumanEval/140",
+      "bf16": {
+        "status": "malformed",
+        "elapsed_seconds": 0.016058063018135726,
+        "returncode": 1,
+        "stderr_tail": "  File \"/tmp/m23_humaneval_2pg3w8_6/candidate.py\", line 45\n    assert fix_spaces(\"     Multiple     Spaces    \") ==\n                                                        ^\nSyntaxError: invalid syntax\n"
+      },
+      "littlebit_v1": {
+        "status": "malformed",
+        "elapsed_seconds": 0.015350941917859018,
+        "returncode": 1,
+        "stderr_tail": "  File \"/tmp/m23_humaneval_7cigon1l/candidate.py\", line 22\n    ````\n    ^\nSyntaxError: invalid syntax\n"
+      },
+      "regression": false,
+      "improvement": false
+    },
+    {
+      "task_id": "HumanEval/142",
+      "bf16": {
+        "status": "malformed",
+        "elapsed_seconds": 0.015270311036147177,
+        "returncode": 1,
+        "stderr_tail": "  File \"/tmp/m23_humaneval_pfccbix2/candidate.py\", line 34\n    This code defines a function `sum_squares` that processes a list of integers according to the specified rules and returns the sum of the processed list. The test cases demonstrate the function's behavior with different inputs.\n                                                                                                                                                                                                    ^\nSyntaxError: unterminated string literal (detected at line 34)\n"
+      },
+      "littlebit_v1": {
+        "status": "malformed",
+        "elapsed_seconds": 0.015016137971542776,
+        "returncode": 1,
+        "stderr_tail": "  File \"/tmp/m23_humaneval_k_uft3py/candidate.py\", line 38\n    cubes.append(lst[i)\n                      ^\nSyntaxError: closing parenthesis ')' does not match opening parenthesis '['\n"
+      },
+      "regression": false,
+      "improvement": false
+    },
+    {
+      "task_id": "HumanEval/15",
+      "bf16": {
+        "status": "malformed",
+        "elapsed_seconds": 0.015896378085017204,
+        "returncode": 1,
+        "stderr_tail": "  File \"/tmp/m23_humaneval_xipx78of/candidate.py\", line 17\n    In this solution, the function `string_sequence` generates a string of space-separated numbers starting from 0 up to the given integer `n` inclusive. The function uses a generator expression within the `join` method to create the sequence of numbers as strings, which are then concatenated with spaces in between. The provided test cases demonstrate the function's behavior for both the smallest and a larger input value.\n                                                                                                                                                                                                                                                                                                                                                                              ^\nSyntaxError: unterminated string literal (detected at line 17)\n"
+      },
+      "littlebit_v1": {
+        "status": "malformed",
+        "elapsed_seconds": 0.015403591911308467,
+        "returncode": 1,
+        "stderr_tail": "  File \"/tmp/m23_humaneval_wsog1oqj/candidate.py\", line 10\n    return ' '. + ''.join(str(i) for i in range(n))\n                ^\nSyntaxError: invalid syntax\n"
+      },
+      "regression": false,
+      "improvement": false
+    },
+    {
+      "task_id": "HumanEval/153",
+      "bf16": {
+        "status": "malformed",
+        "elapsed_seconds": 0.014934545964933932,
+        "returncode": 1,
+        "stderr_tail": "  File \"/tmp/m23_humaneval_h6k80hra/candidate.py\", line 36\n    ```\n    ^\nSyntaxError: invalid syntax\n"
+      },
+      "littlebit_v1": {
+        "status": "malformed",
+        "elapsed_seconds": 0.01506860798690468,
+        "returncode": 1,
+        "stderr_tail": "  File \"/tmp/m23_humaneval_g5lgojwv/candidate.py\", line 43\n    ````\n    ^\nSyntaxError: invalid syntax\n"
+      },
+      "regression": false,
+      "improvement": false
+    },
+    {
+      "task_id": "HumanEval/157",
+      "bf16": {
+        "status": "malformed",
+        "elapsed_seconds": 0.015286331064999104,
+        "returncode": 1,
+        "stderr_tail": " side, which is the condition for a right-angled triangle according to the Pythagorean theorem. The function returns `True` if the condition is met, indicating that the sides form a right-angled triangle, and `False` otherwise. The provided test cases demonstrate the function's correctness for both a valid right-angled triangle and an invalid one.\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         ^\nSyntaxError: unterminated string literal (detected at line 23)\n"
+      },
+      "littlebit_v1": {
+        "status": "malformed",
+        "elapsed_seconds": 0.0148130840389058,
+        "returncode": 1,
+        "stderr_tail": "  File \"/tmp/m23_humaneval_0a0u6dh6/candidate.py\", line 40\n    angle = angle_calc(angle, angle_calc(a, b\n                                        ^\nSyntaxError: '(' was never closed\n"
+      },
+      "regression": false,
+      "improvement": false
+    },
+    {
+      "task_id": "HumanEval/17",
+      "bf16": {
+        "status": "pass",
+        "elapsed_seconds": 0.03243177791591734,
+        "returncode": 0,
+        "stderr_tail": ""
+      },
+      "littlebit_v1": {
+        "status": "fail",
+        "elapsed_seconds": 0.015030106995254755,
+        "returncode": 1,
+        "stderr_tail": "  File \"/tmp/m23_humaneval_6pjdbjid/candidate.py\", line 48\n    METADATA = {\nIndentationError: expected an indented block after 'elif' statement on line 44\n"
+      },
+      "regression": true,
+      "improvement": false
+    },
+    {
+      "task_id": "HumanEval/24",
+      "bf16": {
+        "status": "malformed",
+        "elapsed_seconds": 0.014941775938495994,
+        "returncode": 1,
+        "stderr_tail": "  File \"/tmp/m23_humaneval_74nvq12p/candidate.py\", line 21\n    ```\n    ^\nSyntaxError: invalid syntax\n"
+      },
+      "littlebit_v1": {
+        "status": "malformed",
+        "elapsed_seconds": 0.01485577505081892,
+        "returncode": 1,
+        "stderr_tail": "  File \"/tmp/m23_humaneval_250wyall/candidate.py\", line 38\n    divisors = [n // divisor for divisor in range(1, n\n                                                 ^\nSyntaxError: '(' was never closed\n"
+      },
+      "regression": false,
+      "improvement": false
+    },
+    {
+      "task_id": "HumanEval/42",
+      "bf16": {
+        "status": "pass",
+        "elapsed_seconds": 0.031567325931973755,
+        "returncode": 0,
+        "stderr_tail": ""
+      },
+      "littlebit_v1": {
+        "status": "malformed",
+        "elapsed_seconds": 0.015473232953809202,
+        "returncode": 1,
+        "stderr_tail": "  File \"/tmp/m23_humaneval_ajpsspaj/candidate.py\", line 30\n    def incr_list(l: list\n                 ^\nSyntaxError: '(' was never closed\n"
+      },
+      "regression": true,
+      "improvement": false
+    },
+    {
+      "task_id": "HumanEval/43",
+      "bf16": {
+        "status": "malformed",
+        "elapsed_seconds": 0.015366562060080469,
+        "returncode": 1,
+        "stderr_tail": "  File \"/tmp/m23_humaneval_d69oaj6t/candidate.py\", line 39\n    ```\n    ^\nSyntaxError: invalid syntax\n"
+      },
+      "littlebit_v1": {
+        "status": "pass",
+        "elapsed_seconds": 0.01551257399842143,
+        "returncode": 0,
+        "stderr_tail": ""
+      },
+      "regression": false,
+      "improvement": true
+    },
+    {
+      "task_id": "HumanEval/45",
+      "bf16": {
+        "status": "malformed",
+        "elapsed_seconds": 0.015686147031374276,
+        "returncode": 1,
+        "stderr_tail": "  File \"/tmp/m23_humaneval_wetbkjbq/candidate.py\", line 40\n    \"\"\"Given lengths of diagonals return area for a rhombus.\n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 52)\n"
+      },
+      "littlebit_v1": {
+        "status": "pass",
+        "elapsed_seconds": 0.015816259081475437,
+        "returncode": 0,
+        "stderr_tail": ""
+      },
+      "regression": false,
+      "improvement": true
+    },
+    {
+      "task_id": "HumanEval/59",
+      "bf16": {
+        "status": "malformed",
+        "elapsed_seconds": 0.016564540099352598,
+        "returncode": 1,
+        "stderr_tail": "  File \"/tmp/m23_humaneval_fbl6n4_2/candidate.py\", line 35\n    ```\n    ^\nSyntaxError: invalid syntax\n"
+      },
+      "littlebit_v1": {
+        "status": "malformed",
+        "elapsed_seconds": 0.015225950046442449,
+        "returncode": 1,
+        "stderr_tail": "  File \"/tmp/m23_humaneval_f4apgutx/candidate.py\", line 41\n    \"\"\"Return prime factor of n. Assume n > 1 and is not a prime.\n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 58)\n"
+      },
+      "regression": false,
+      "improvement": false
+    },
+    {
+      "task_id": "HumanEval/62",
+      "bf16": {
+        "status": "pass",
+        "elapsed_seconds": 0.03097782703116536,
+        "returncode": 0,
+        "stderr_tail": ""
+      },
+      "littlebit_v1": {
+        "status": "malformed",
+        "elapsed_seconds": 0.014560390030965209,
+        "returncode": 1,
+        "stderr_tail": "  File \"/tmp/m23_humaneval_tfs5p7yk/candidate.py\", line 30\n    \"\"\" xs represent coefficients of a polynomial.\n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 48)\n"
+      },
+      "regression": true,
+      "improvement": false
+    },
+    {
+      "task_id": "HumanEval/65",
+      "bf16": {
+        "status": "malformed",
+        "elapsed_seconds": 0.015569334966130555,
+        "returncode": 1,
+        "stderr_tail": "  File \"/tmp/m23_humaneval_ek1wb69r/candidate.py\", line 23\n    ```\n    ^\nSyntaxError: invalid syntax\n"
+      },
+      "littlebit_v1": {
+        "status": "pass",
+        "elapsed_seconds": 0.016170974005945027,
+        "returncode": 0,
+        "stderr_tail": ""
+      },
+      "regression": false,
+      "improvement": true
+    },
+    {
+      "task_id": "HumanEval/66",
+      "bf16": {
+        "status": "malformed",
+        "elapsed_seconds": 0.015976720955222845,
+        "returncode": 1,
+        "stderr_tail": "  This solution defines a function `digitSum` that iterates over each character in the input string `s`. It checks if the character is an uppercase letter using the `isupper()` method. If it is, the function adds the ASCII value of the character (obtained using the `ord()` function) to a running total. Finally, it returns the total sum of the ASCII values of all uppercase characters in the string. The provided test cases demonstrate the function's correctness for various inputs.\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                   ^\nSyntaxError: unterminated string literal (detected at line 26)\n"
+      },
+      "littlebit_v1": {
+        "status": "malformed",
+        "elapsed_seconds": 0.015963069978170097,
+        "returncode": 1,
+        "stderr_tail": "  File \"/tmp/m23_humaneval_y9prxndc/candidate.py\", line 65\n    sumUpper(s\n            ^\nSyntaxError: '(' was never closed\n"
+      },
+      "regression": false,
+      "improvement": false
+    },
+    {
+      "task_id": "HumanEval/7",
+      "bf16": {
+        "status": "pass",
+        "elapsed_seconds": 0.017341651022434235,
+        "returncode": 0,
+        "stderr_tail": ""
+      },
+      "littlebit_v1": {
+        "status": "malformed",
+        "elapsed_seconds": 0.01554581499658525,
+        "returncode": 1,
+        "stderr_tail": "  File \"/tmp/m23_humaneval_8mxs_4zj/candidate.py\", line 46\n    def filter_by_substring(strings: List\n                           ^\nSyntaxError: '(' was never closed\n"
+      },
+      "regression": true,
+      "improvement": false
+    },
+    {
+      "task_id": "HumanEval/71",
+      "bf16": {
+        "status": "malformed",
+        "elapsed_seconds": 0.016081852954812348,
+        "returncode": 1,
+        "stderr_tail": "  File \"/tmp/m23_humaneval_l7xcx5u4/candidate.py\", line 21\n    In this problem, you need to implement a function `triangle_area` that calculates the area of a triangle given the lengths of its three sides. The function should first check if the given sides can form a valid triangle using the triangle inequality theorem. If they do, it should calculate the area using Heron's formula and return the result rounded to two decimal places. If not, it should return -1.\n                                                                                                                                                                                                                                                                                                                           ^\nSyntaxError: unterminated string literal (detected at line 21)\n"
+      },
+      "littlebit_v1": {
+        "status": "malformed",
+        "elapsed_seconds": 0.014872694970108569,
+        "returncode": 1,
+        "stderr_tail": "  File \"/tmp/m23_humaneval_uea6on_t/candidate.py\", line 19\n    ````\n    ^\nSyntaxError: invalid syntax\n"
+      },
+      "regression": false,
+      "improvement": false
+    },
+    {
+      "task_id": "HumanEval/73",
+      "bf16": {
+        "status": "malformed",
+        "elapsed_seconds": 0.015185480006039143,
+        "returncode": 1,
+        "stderr_tail": "  File \"/tmp/m23_humaneval_6rhhibm6/candidate.py\", line 30\n    ```\n    ^\nSyntaxError: invalid syntax\n"
+      },
+      "littlebit_v1": {
+        "status": "pass",
+        "elapsed_seconds": 0.014970395946875215,
+        "returncode": 0,
+        "stderr_tail": ""
+      },
+      "regression": false,
+      "improvement": true
+    },
+    {
+      "task_id": "HumanEval/74",
+      "bf16": {
+        "status": "malformed",
+        "elapsed_seconds": 0.014658421045169234,
+        "returncode": 1,
+        "stderr_tail": "  File \"/tmp/m23_humaneval_0bth4zv5/candidate.py\", line 32\n    ```\n    ^\nSyntaxError: invalid syntax\n"
+      },
+      "littlebit_v1": {
+        "status": "malformed",
+        "elapsed_seconds": 0.015116218011826277,
+        "returncode": 1,
+        "stderr_tail": "  File \"/tmp/m23_humaneval_sfpns_1d/candidate.py\", line 44\n    total_match(lst\n               ^\nSyntaxError: '(' was never closed\n"
+      },
+      "regression": false,
+      "improvement": false
+    },
+    {
+      "task_id": "HumanEval/86",
+      "bf16": {
+        "status": "malformed",
+        "elapsed_seconds": 0.01687511394266039,
+        "returncode": 1,
+        "stderr_tail": "  File \"/tmp/m23_humaneval_jywquij0/candidate.py\", line 30\n    This function `anti_shuffle` takes a string `s`, splits it into words, sorts the characters in each word, and then joins the sorted words back together with spaces. The test cases demonstrate the function's behavior with different inputs.\n                                                                                                                                                                                                                ^\nSyntaxError: unterminated string literal (detected at line 30)\n"
+      },
+      "littlebit_v1": {
+        "status": "malformed",
+        "elapsed_seconds": 0.016963734989985824,
+        "returncode": 1,
+        "stderr_tail": "  File \"/tmp/m23_humaneval_ozacm3ly/candidate.py\", line 30\n    ordered_words = [word.replace(' ', ' ') for word in ordered\n                    ^\nSyntaxError: '[' was never closed\n"
+      },
+      "regression": false,
+      "improvement": false
+    },
+    {
+      "task_id": "HumanEval/93",
+      "bf16": {
+        "status": "malformed",
+        "elapsed_seconds": 0.015533105004578829,
+        "returncode": 1,
+        "stderr_tail": "  File \"/tmp/m23_humaneval_x9r5by7z/candidate.py\", line 41\n    ```\n    ^\nSyntaxError: invalid syntax\n"
+      },
+      "littlebit_v1": {
+        "status": "pass",
+        "elapsed_seconds": 0.01548490405548364,
+        "returncode": 0,
+        "stderr_tail": ""
+      },
+      "regression": false,
+      "improvement": true
+    }
+  ]
+}

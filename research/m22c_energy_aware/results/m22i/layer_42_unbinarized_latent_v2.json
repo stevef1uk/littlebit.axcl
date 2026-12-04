@@ -1,0 +1,36 @@
+{
+  "schema": "m22i_unbinarized_latent_control_v1",
+  "layer": 42,
+  "gate": "research/m22c_energy_aware/results/m22h/projections/layer_42_v1_gate/best_training.pt",
+  "up": "research/m22c_energy_aware/results/m22h/projections/layer_42_v1_up/best_training.pt",
+  "rows": {
+    "validation": {
+      "hidden": {
+        "relative_l2": 0.6757581233978271,
+        "mean_token_error": 0.6776815056800842,
+        "p95_token_error": 0.7795934081077576,
+        "cosine": 0.7344620823860168
+      },
+      "final_mlp": {
+        "relative_l2": 0.6686123013496399,
+        "mean_token_error": 0.6660774350166321,
+        "p95_token_error": 0.7685810923576355,
+        "cosine": 0.7459335327148438
+      }
+    },
+    "test": {
+      "hidden": {
+        "relative_l2": 0.7504432201385498,
+        "mean_token_error": 0.7320278286933899,
+        "p95_token_error": 0.8341147899627686,
+        "cosine": 0.6786518096923828
+      },
+      "final_mlp": {
+        "relative_l2": 0.7419238090515137,
+        "mean_token_error": 0.7202866673469543,
+        "p95_token_error": 0.8278214335441589,
+        "cosine": 0.6914724111557007
+      }
+    }
+  }
+}

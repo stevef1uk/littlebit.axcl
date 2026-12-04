@@ -1,0 +1,155 @@
+{
+  "benchmark": "M41D M32 versus supplied D2D draft runtime",
+  "supplied_runtime": "runtime/qwen05b_m41d_d2d.py",
+  "shared_buffers": false,
+  "hidden_state_chaining": false,
+  "buffer_rebinding": false,
+  "target_scheduling": {
+    "early_head_stop": true,
+    "contiguous_kv_commit": true
+  },
+  "phase": "matched_warm_decode_latency",
+  "original": {
+    "stats": {
+      "mean_ms": 53.679077400738606,
+      "median_ms": 53.752748000988504,
+      "p95_ms": 53.94769370141148,
+      "samples": [
+        53.320171995437704,
+        53.32857900066301,
+        53.58680799690774,
+        53.924410000036005,
+        53.735220004455186,
+        53.96674400253687,
+        53.580715000862256,
+        53.77027599752182,
+        53.80488800437888,
+        53.77296200458659
+      ]
+    },
+    "samples": [
+      {
+        "latency_ms": 53.320171995437704,
+        "finite": true,
+        "position": 40
+      },
+      {
+        "latency_ms": 53.32857900066301,
+        "finite": true,
+        "position": 41
+      },
+      {
+        "latency_ms": 53.58680799690774,
+        "finite": true,
+        "position": 42
+      },
+      {
+        "latency_ms": 53.924410000036005,
+        "finite": true,
+        "position": 43
+      },
+      {
+        "latency_ms": 53.735220004455186,
+        "finite": true,
+        "position": 44
+      },
+      {
+        "latency_ms": 53.96674400253687,
+        "finite": true,
+        "position": 45
+      },
+      {
+        "latency_ms": 53.580715000862256,
+        "finite": true,
+        "position": 46
+      },
+      {
+        "latency_ms": 53.77027599752182,
+        "finite": true,
+        "position": 47
+      },
+      {
+        "latency_ms": 53.80488800437888,
+        "finite": true,
+        "position": 48
+      },
+      {
+        "latency_ms": 53.77296200458659,
+        "finite": true,
+        "position": 49
+      }
+    ]
+  },
+  "d2d": {
+    "stats": {
+      "mean_ms": 48.985975299729034,
+      "median_ms": 49.047531003452605,
+      "p95_ms": 49.410611198982224,
+      "samples": [
+        48.114108001755085,
+        48.581379996903706,
+        48.99650199513417,
+        49.087338004028425,
+        48.99588999978732,
+        49.524921996635385,
+        49.007724002876785,
+        49.16056100046262,
+        49.12042999785626,
+        49.27089800185058
+      ]
+    },
+    "samples": [
+      {
+        "latency_ms": 48.114108001755085,
+        "finite": true,
+        "position": 40
+      },
+      {
+        "latency_ms": 48.581379996903706,
+        "finite": true,
+        "position": 41
+      },
+      {
+        "latency_ms": 48.99650199513417,
+        "finite": true,
+        "position": 42
+      },
+      {
+        "latency_ms": 49.087338004028425,
+        "finite": true,
+        "position": 43
+      },
+      {
+        "latency_ms": 48.99588999978732,
+        "finite": true,
+        "position": 44
+      },
+      {
+        "latency_ms": 49.524921996635385,
+        "finite": true,
+        "position": 45
+      },
+      {
+        "latency_ms": 49.007724002876785,
+        "finite": true,
+        "position": 46
+      },
+      {
+        "latency_ms": 49.16056100046262,
+        "finite": true,
+        "position": 47
+      },
+      {
+        "latency_ms": 49.12042999785626,
+        "finite": true,
+        "position": 48
+      },
+      {
+        "latency_ms": 49.27089800185058,
+        "finite": true,
+        "position": 49
+      }
+    ]
+  },
+  "pass": true
+}

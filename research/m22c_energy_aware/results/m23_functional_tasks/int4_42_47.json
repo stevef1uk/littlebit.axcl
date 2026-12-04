@@ -1,0 +1,56 @@
+{
+  "schema": "m23_functional_coding_tasks_v1",
+  "configuration": "int4_42_47",
+  "elapsed_seconds": 959.7219232510542,
+  "peak_rss_mib": 7669.83984375,
+  "peak_vram_allocated_mib": 9498.03564453125,
+  "results": [
+    {
+      "task": "addition",
+      "raw_generation": "```python\ndef add_numbers(a, b):\n    return a + b\n```",
+      "extracted_code": "def add_numbers(a, b):\n    return a + b",
+      "score": {
+        "status": "pass"
+      },
+      "elapsed_seconds": 42.724505500053056
+    },
+    {
+      "task": "binary_search",
+      "raw_generation": "```python\ndef binary_search(arr, target):\n    \"\"\"\n    Perform a binary search on a sorted list to find the index of the target element.\n    If the target is not found, return -1.\n\n    :param arr: A sorted list of elements.\n    :param target: The target element to search for.\n    :return: The index of the target element, or -1 if not found.\n    \"\"\"\n    low, high = 0, len(arr) - 1\n    while low <= high:\n        mid = (low + high) // 2\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return -1\n```",
+      "extracted_code": "def binary_search(arr, target):\n    \"\"\"\n    Perform a binary search on a sorted list to find the index of the target element.\n    If the target is not found, return -1.\n\n    :param arr: A sorted list of elements.\n    :param target: The target element to search for.\n    :return: The index of the target element, or -1 if not found.\n    \"\"\"\n    low, high = 0, len(arr) - 1\n    while low <= high:\n        mid = (low + high) // 2\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return -1",
+      "score": {
+        "status": "pass"
+      },
+      "elapsed_seconds": 317.53230901807547
+    },
+    {
+      "task": "palindrome",
+      "raw_generation": "```python\ndef is_palindrome(s):\n    # Normalize the string by removing non-alphanumeric characters and converting to lowercase\n    normalized_str = ''.join(filter(lambda c: c.isalnum(), s.lower()))\n    \n    # Check if the string is a palindrome\n    return normalized_str == normalized_str[::-1]\n```\n```",
+      "extracted_code": "def is_palindrome(s):\n    # Normalize the string by removing non-alphanumeric characters and converting to lowercase\n    normalized_str = ''.join(filter(lambda c: c.isalnum(), s.lower()))\n    \n    # Check if the string is a palindrome\n    return normalized_str == normalized_str[::-1]",
+      "score": {
+        "status": "pass"
+      },
+      "elapsed_seconds": 134.8983640440274
+    },
+    {
+      "task": "factorial",
+      "raw_generation": "```python\ndef factorial(n):\n    if n < 0:\n        raise ValueError(\"Factorial for non-negative integers is not supported\")\n    result = 1\n    for i in range(1, n):\n        result *= i\n    return result\n```",
+      "extracted_code": "def factorial(n):\n    if n < 0:\n        raise ValueError(\"Factorial for non-negative integers is not supported\")\n    result = 1\n    for i in range(1, n):\n        result *= i\n    return result",
+      "score": {
+        "status": "fail",
+        "error": "AssertionError: "
+      },
+      "elapsed_seconds": 109.99622859293595
+    },
+    {
+      "task": "lru_cache",
+      "raw_generation": "```python\nclass LRUCache:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.cache = {}\n        self.keys = []\n\n    def get(self, key):\n        if key in self.cache:\n            return self.cache[key]\n        else:\n            return -1\n\n    def put(self, key, value):\n        if key in self.cache:\n            self.cache[key] = value\n        else:\n            if len(self.keys) < self.capacity:\n                self.keys.append(key)\n                self.cache[key] = value\n            else:\n                self.keys.pop(0)\n                self.cache[self.keys[0]] = value\n                self.keys[0] = key\n\n    def evict(self, key):\n        if key in self.keys:\n            self.keys.remove(key)\n            del self.cache[key]\n\n    def clear(self):\n        self.cache.clear()\n        self.keys.clear()\n```",
+      "extracted_code": "class LRUCache:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.cache = {}\n        self.keys = []\n\n    def get(self, key):\n        if key in self.cache:\n            return self.cache[key]\n        else:\n            return -1\n\n    def put(self, key, value):\n        if key in self.cache:\n            self.cache[key] = value\n        else:\n            if len(self.keys) < self.capacity:\n                self.keys.append(key)\n                self.cache[key] = value\n            else:\n                self.keys.pop(0)\n                self.cache[self.keys[0]] = value\n                self.keys[0] = key\n\n    def evict(self, key):\n        if key in self.keys:\n            self.keys.remove(key)\n            del self.cache[key]\n\n    def clear(self):\n        self.cache.clear()\n        self.keys.clear()",
+      "score": {
+        "status": "fail",
+        "error": "AssertionError: "
+      },
+      "elapsed_seconds": 350.483373443014
+    }
+  ]
+}

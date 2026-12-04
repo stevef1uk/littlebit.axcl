@@ -1,0 +1,268 @@
+{
+  "layer": 1,
+  "tokens": 1024,
+  "projection_errors": {
+    "gate_packed": 0.008323383517563343,
+    "up_packed": 0.04246202111244202,
+    "gate_simulated": 0.048176515847444534,
+    "up_simulated": 0.1267750859260559
+  },
+  "energy_concentration": {
+    "mlp_input": {
+      "rms": 0.8499513268470764,
+      "max_abs": 47.25,
+      "top_channels": [
+        4675,
+        1290,
+        4020,
+        3850,
+        1372,
+        4437,
+        2862,
+        1093,
+        1466,
+        3807
+      ],
+      "top_1_energy_fraction": 0.2542838156223297,
+      "top_4_energy_fraction": 0.6056550741195679,
+      "top_16_energy_fraction": 0.7993790507316589,
+      "top_64_energy_fraction": 0.9017508029937744,
+      "top_128_energy_fraction": 0.9302569031715393,
+      "top_512_energy_fraction": 0.9782519340515137
+    },
+    "teacher_gate": {
+      "rms": 9.094225883483887,
+      "max_abs": 13.005247116088867,
+      "top_channels": [
+        4764,
+        12337,
+        7899,
+        8922,
+        2493,
+        2735,
+        10065,
+        2836,
+        6191,
+        13506
+      ],
+      "top_1_energy_fraction": 9.851567301666364e-05,
+      "top_4_energy_fraction": 0.00038078136276453733,
+      "top_16_energy_fraction": 0.0014539745170623064,
+      "top_64_energy_fraction": 0.005691508296877146,
+      "top_128_energy_fraction": 0.011292358860373497,
+      "top_512_energy_fraction": 0.04429563879966736
+    },
+    "teacher_up": {
+      "rms": 0.7676107287406921,
+      "max_abs": 27.88808250427246,
+      "top_channels": [
+        4764,
+        2391,
+        4965,
+        8794,
+        8097,
+        12337,
+        565,
+        2836,
+        6881,
+        719
+      ],
+      "top_1_energy_fraction": 0.061075519770383835,
+      "top_4_energy_fraction": 0.1281091272830963,
+      "top_16_energy_fraction": 0.17606481909751892,
+      "top_64_energy_fraction": 0.21902546286582947,
+      "top_128_energy_fraction": 0.25366413593292236,
+      "top_512_energy_fraction": 0.359907865524292
+    },
+    "teacher_swiglu": {
+      "rms": 0.02842021733522415,
+      "max_abs": 39.36216354370117,
+      "top_channels": [
+        6050,
+        5109,
+        8498,
+        10585,
+        8701,
+        1443,
+        9018,
+        7249,
+        4220,
+        13373
+      ],
+      "top_1_energy_fraction": 0.13579584658145905,
+      "top_4_energy_fraction": 0.20404070615768433,
+      "top_16_energy_fraction": 0.3727444112300873,
+      "top_64_energy_fraction": 0.6734200119972229,
+      "top_128_energy_fraction": 0.8042474389076233,
+      "top_512_energy_fraction": 0.9825348854064941
+    },
+    "packed_gate_error": {
+      "rms": 0.0756947323679924,
+      "max_abs": 2.907909393310547,
+      "top_channels": [
+        1443,
+        506,
+        11202,
+        10875,
+        4947,
+        12397,
+        10161,
+        4109,
+        3480,
+        3004
+      ],
+      "top_1_energy_fraction": 0.003217787016183138,
+      "top_4_energy_fraction": 0.010508645325899124,
+      "top_16_energy_fraction": 0.0309763066470623,
+      "top_64_energy_fraction": 0.09568429738283157,
+      "top_128_energy_fraction": 0.1689254492521286,
+      "top_512_energy_fraction": 0.530174732208252
+    },
+    "packed_up_error": {
+      "rms": 0.03259430080652237,
+      "max_abs": 1.4663028717041016,
+      "top_channels": [
+        2214,
+        8452,
+        1715,
+        6085,
+        13707,
+        2078,
+        12734,
+        1800,
+        10522,
+        13613
+      ],
+      "top_1_energy_fraction": 0.00481119379401207,
+      "top_4_energy_fraction": 0.01807176135480404,
+      "top_16_energy_fraction": 0.05350343883037567,
+      "top_64_energy_fraction": 0.14916618168354034,
+      "top_128_energy_fraction": 0.2406890094280243,
+      "top_512_energy_fraction": 0.5760512948036194
+    },
+    "packed_swiglu_error": {
+      "rms": 0.012994745746254921,
+      "max_abs": 16.525850296020508,
+      "top_channels": [
+        6050,
+        8701,
+        5109,
+        1443,
+        2889,
+        8498,
+        12126,
+        9628,
+        3843,
+        4130
+      ],
+      "top_1_energy_fraction": 0.11427494883537292,
+      "top_4_energy_fraction": 0.23266570270061493,
+      "top_16_energy_fraction": 0.45998701453208923,
+      "top_64_energy_fraction": 0.7754767537117004,
+      "top_128_energy_fraction": 0.9174096584320068,
+      "top_512_energy_fraction": 0.9928915500640869
+    }
+  },
+  "channel_relative_errors": {
+    "gate": {
+      "median": 0.0021690367721021175,
+      "p90": 0.0043776012025773525,
+      "p99": 0.05882886052131653,
+      "max": 0.5992570519447327
+    },
+    "up": {
+      "median": 0.015952499583363533,
+      "p90": 0.07925529032945633,
+      "p99": 0.17064350843429565,
+      "max": 0.44518089294433594
+    },
+    "swiglu": {
+      "median": 0.030209872871637344,
+      "p90": 0.10535183548927307,
+      "p99": 0.522570013999939,
+      "max": 2.508373737335205
+    }
+  },
+  "quantised_inputs": {
+    "gate_V": {
+      "scale": 0.05856231298972302,
+      "relative_error": 0.14443336427211761,
+      "zero_fraction": 0.856876790523529,
+      "channel_energy": {
+        "rms": 0.17042267322540283,
+        "max_abs": 12.909686088562012,
+        "top_channels": [
+          1290,
+          4675,
+          4020,
+          3850,
+          4437,
+          1372,
+          2862,
+          1093,
+          3807,
+          3593
+        ],
+        "top_1_energy_fraction": 0.4647929072380066,
+        "top_4_energy_fraction": 0.802682638168335,
+        "top_16_energy_fraction": 0.9045087695121765,
+        "top_64_energy_fraction": 0.9502328038215637,
+        "top_128_energy_fraction": 0.9651091694831848,
+        "top_512_energy_fraction": 0.9911907315254211
+      }
+    },
+    "up_V": {
+      "scale": 0.02061626864230539,
+      "relative_error": 0.1782047003507614,
+      "zero_fraction": 0.7402305603027344,
+      "channel_energy": {
+        "rms": 0.07928799092769623,
+        "max_abs": 4.934118270874023,
+        "top_channels": [
+          4675,
+          1290,
+          4020,
+          4437,
+          3850,
+          3593,
+          1093,
+          1372,
+          1068,
+          3891
+        ],
+        "top_1_energy_fraction": 0.3290070593357086,
+        "top_4_energy_fraction": 0.5535348057746887,
+        "top_16_energy_fraction": 0.6789571046829224,
+        "top_64_energy_fraction": 0.8087204098701477,
+        "top_128_energy_fraction": 0.8647727966308594,
+        "top_512_energy_fraction": 0.9653034210205078
+      }
+    }
+  },
+  "ablation": {
+    "packed_gate_only": {
+      "swiglu_error": 0.4156993329524994,
+      "mlp_error": 0.3345736861228943
+    },
+    "packed_up_only": {
+      "swiglu_error": 0.17840752005577087,
+      "mlp_error": 0.12115750461816788
+    },
+    "packed_both": {
+      "swiglu_error": 0.45723602175712585,
+      "mlp_error": 0.36525118350982666
+    },
+    "simulated_gate_only": {
+      "swiglu_error": 0.4991734027862549,
+      "mlp_error": 0.42362189292907715
+    },
+    "simulated_up_only": {
+      "swiglu_error": 0.20234006643295288,
+      "mlp_error": 0.14975664019584656
+    },
+    "simulated_both": {
+      "swiglu_error": 0.5375331044197083,
+      "mlp_error": 0.4442874491214752
+    }
+  }
+}

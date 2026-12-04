@@ -1,0 +1,15 @@
+{
+  "layer": 4,
+  "steps": 2000,
+  "batch_size": 64,
+  "lr": 1e-05,
+  "validate_every": 100,
+  "run": "m22f_C",
+  "gate_checkpoint": "research/m22c_energy_aware/results/m22f/projections/A_gate/best_training.pt",
+  "up_checkpoint": "research/m22c_energy_aware/results/m22f/projections/C_up/best_training.pt",
+  "output_root": "research/m22c_energy_aware/results/m22f/joint/C",
+  "seed": 42,
+  "gate_auxiliary_weight": 0.01,
+  "up_auxiliary_weight": 0.01,
+  "activation_quantisation": false
+}

@@ -1,0 +1,51 @@
+{
+  "threads": 2,
+  "rows": 256,
+  "latency_ms": {
+    "mean": 27.04266199219596,
+    "p95": 27.66657850008869
+  },
+  "component_latency_ms": {
+    "V_two_pass_per_branch": {
+      "mean": 4.758591541023982,
+      "p95": 4.811945150026986
+    },
+    "U_per_branch": {
+      "mean": 6.345617796879921,
+      "p95": 6.38618914995277
+    },
+    "gate_up": {
+      "mean": 22.78976823828316,
+      "p95": 22.934034500053713
+    },
+    "down": {
+      "mean": 4.097761050790183,
+      "p95": 4.666477750106424
+    }
+  },
+  "metrics": {
+    "gate": {
+      "relative_l2": 7.562418180270262e-06,
+      "mean_cosine": 1.0
+    },
+    "up": {
+      "relative_l2": 2.9797571371195582e-05,
+      "mean_cosine": 1.0
+    },
+    "swiglu_hidden": {
+      "relative_l2": 0.0002620563664478704,
+      "mean_cosine": 1.0
+    },
+    "compact_mlp_output": {
+      "relative_l2": 0.013032239462373744,
+      "mean_cosine": 0.9999094009399414
+    }
+  },
+  "weight_bytes": 17580032,
+  "working_bytes": 47710208,
+  "elapsed_seconds": 6.9235755249997055,
+  "host_max_rss_bytes": 318504960,
+  "temperature": "temp=64.2'C",
+  "comparison_baseline_ms": 88.06,
+  "interpretation": "Experimental ARM packed-binary factors with per-call INT8 activation quantization; no dense FP32 factor expansion."
+}

@@ -1,0 +1,206 @@
+{
+  "experiment": "layer01_factor_reuse_probe",
+  "interpretation": "Exploratory only: one deterministic synthetic input, existing layer-zero compiled activation quantization, no layer-one held-out vectors, and no down projection. Not acceptance evidence.",
+  "seed": 20261201,
+  "input_shape": [
+    1,
+    5120
+  ],
+  "input_distribution": "standard normal synthetic vector",
+  "artifact_dir": "/home/stevef/littlebit_compact_staging_2b4f0be9/models/littlebit_compact_v1/layer_01",
+  "weights_sha256": "f1851baca3195f891c37b649ff8c6942ff4afe4ea02d6bc9f986915d9c7d849e",
+  "compiled_models": {
+    "gate_v": "/home/stevef/dev/littlebit.axcl/models/swiglu_fp32_v1/gate/gate14b_factor_V_fp32.axmodel",
+    "gate_u": "/home/stevef/dev/littlebit.axcl/models/swiglu_fp32_v1/gate/gate14b_factor_U_fp32.axmodel",
+    "up_v": "/home/stevef/dev/littlebit.axcl/models/swiglu_fp32_v1/up/gate14b_factor_V_fp32.axmodel",
+    "up_u": "/home/stevef/dev/littlebit.axcl/models/swiglu_fp32_v1/up/gate14b_factor_U_fp32.axmodel"
+  },
+  "gate": {
+    "v": {
+      "output_metrics": {
+        "relative_l2": 0.31268588013239446,
+        "cosine": 0.9649208325834896,
+        "mean_absolute_error": 1.684838549476275,
+        "max_absolute_error": 7.5106964111328125
+      },
+      "latency_h2d_engine_d2h_ms": [
+        0.36187400019116467,
+        9.17861699963396,
+        0.2513489998818841
+      ],
+      "loaded_snapshot": {
+        "throttled": "throttled=0x50000",
+        "cpu_temperature": "temp=52.1'C",
+        "npu_temperature_c": 46,
+        "cmm": {
+          "used_mib": 21,
+          "total_mib": 7040
+        },
+        "memory_bytes": {
+          "MemAvailable": 6998163456,
+          "SwapTotal": 10737385472,
+          "SwapFree": 10737385472
+        },
+        "axcl_smi": "+------------------------------------------------------------------------------------------------+\n| AXCL-SMI  V3.6.4_20250822020158                                  Driver  V3.6.4_20250822020158 |\n+-----------------------------------------+--------------+---------------------------------------+\n| Card  Name                     Firmware | Bus-Id       |                          Memory-Usage |\n| Fan   Temp                Pwr:Usage/Cap | CPU      NPU |                             CMM-Usage |\n|=========================================+==============+=======================================|\n|    0  AX650N                     V3.6.4 | 0001:03:00.0 |                162 MiB /      945 MiB |\n|   --   46C                      -- / -- | 0%        0% |                 21 MiB /     7040 MiB |\n+-----------------------------------------+--------------+---------------------------------------+\n\n+------------------------------------------------------------------------------------------------+\n| Processes:                                                                                     |\n| Card      PID  Process Name                                                   NPU Memory Usage |\n|================================================================================================|\n|    0     3068  /usr/bin/python3.13                                                     660 KiB |\n+------------------------------------------------------------------------------------------------+\n",
+        "axcl_smi_stderr": "file sink initialization failed: Failed opening file /tmp/axcl/axcl_logs.txt for writing: Permission denied\n"
+      }
+    },
+    "u": {
+      "engine_error_same_input": {
+        "relative_l2": 0.06193613473992876,
+        "cosine": 0.9984363551567662,
+        "mean_absolute_error": 0.006973225444946202,
+        "max_absolute_error": 0.22752737998962402
+      },
+      "branch_output_vs_compact_reference": {
+        "relative_l2": 0.3723900107496503,
+        "cosine": 0.9619084368911657,
+        "mean_absolute_error": 0.1111316015203695,
+        "max_absolute_error": 1.6408689618110657
+      },
+      "latency_h2d_engine_d2h_ms": [
+        0.3497239995340351,
+        24.525243999960367,
+        0.3437980003582197
+      ],
+      "loaded_snapshot": {
+        "throttled": "throttled=0x50000",
+        "cpu_temperature": "temp=52.1'C",
+        "npu_temperature_c": 46,
+        "cmm": {
+          "used_mib": 26,
+          "total_mib": 7040
+        },
+        "memory_bytes": {
+          "MemAvailable": 6998261760,
+          "SwapTotal": 10737385472,
+          "SwapFree": 10737385472
+        },
+        "axcl_smi": "+------------------------------------------------------------------------------------------------+\n| AXCL-SMI  V3.6.4_20250822020158                                  Driver  V3.6.4_20250822020158 |\n+-----------------------------------------+--------------+---------------------------------------+\n| Card  Name                     Firmware | Bus-Id       |                          Memory-Usage |\n| Fan   Temp                Pwr:Usage/Cap | CPU      NPU |                             CMM-Usage |\n|=========================================+==============+=======================================|\n|    0  AX650N                     V3.6.4 | 0001:03:00.0 |                162 MiB /      945 MiB |\n|   --   46C                      -- / -- | 1%        0% |                 26 MiB /     7040 MiB |\n+-----------------------------------------+--------------+---------------------------------------+\n\n+------------------------------------------------------------------------------------------------+\n| Processes:                                                                                     |\n| Card      PID  Process Name                                                   NPU Memory Usage |\n|================================================================================================|\n|    0     3068  /usr/bin/python3.13                                                    2044 KiB |\n+------------------------------------------------------------------------------------------------+\n",
+        "axcl_smi_stderr": "file sink initialization failed: Failed opening file /tmp/axcl/axcl_logs.txt for writing: Permission denied\n"
+      }
+    },
+    "combined_projection_metrics": {
+      "relative_l2": 0.3723900107496503,
+      "cosine": 0.9619084368911657,
+      "mean_absolute_error": 0.1111316015203695,
+      "max_absolute_error": 1.6408689618110657
+    }
+  },
+  "up": {
+    "v": {
+      "output_metrics": {
+        "relative_l2": 0.29297315620012687,
+        "cosine": 0.9685638325711756,
+        "mean_absolute_error": 1.4451092074446807,
+        "max_absolute_error": 7.363145351409912
+      },
+      "latency_h2d_engine_d2h_ms": [
+        0.3647420007837354,
+        9.211312999468646,
+        0.2178820004701265
+      ],
+      "loaded_snapshot": {
+        "throttled": "throttled=0x50000",
+        "cpu_temperature": "temp=52.1'C",
+        "npu_temperature_c": 46,
+        "cmm": {
+          "used_mib": 21,
+          "total_mib": 7040
+        },
+        "memory_bytes": {
+          "MemAvailable": 6984400896,
+          "SwapTotal": 10737385472,
+          "SwapFree": 10737385472
+        },
+        "axcl_smi": "+------------------------------------------------------------------------------------------------+\n| AXCL-SMI  V3.6.4_20250822020158                                  Driver  V3.6.4_20250822020158 |\n+-----------------------------------------+--------------+---------------------------------------+\n| Card  Name                     Firmware | Bus-Id       |                          Memory-Usage |\n| Fan   Temp                Pwr:Usage/Cap | CPU      NPU |                             CMM-Usage |\n|=========================================+==============+=======================================|\n|    0  AX650N                     V3.6.4 | 0001:03:00.0 |                163 MiB /      945 MiB |\n|   --   46C                      -- / -- | 1%        2% |                 21 MiB /     7040 MiB |\n+-----------------------------------------+--------------+---------------------------------------+\n\n+------------------------------------------------------------------------------------------------+\n| Processes:                                                                                     |\n| Card      PID  Process Name                                                   NPU Memory Usage |\n|================================================================================================|\n|    0     3068  /usr/bin/python3.13                                                     660 KiB |\n+------------------------------------------------------------------------------------------------+\n",
+        "axcl_smi_stderr": "file sink initialization failed: Failed opening file /tmp/axcl/axcl_logs.txt for writing: Permission denied\n"
+      }
+    },
+    "u": {
+      "engine_error_same_input": {
+        "relative_l2": 0.027770720778749546,
+        "cosine": 0.9996760577485834,
+        "mean_absolute_error": 0.002514347994956057,
+        "max_absolute_error": 0.08476686477661133
+      },
+      "branch_output_vs_compact_reference": {
+        "relative_l2": 0.31575379005711807,
+        "cosine": 0.9692493181124423,
+        "mean_absolute_error": 0.046161193230063166,
+        "max_absolute_error": 1.2506921291351318
+      },
+      "latency_h2d_engine_d2h_ms": [
+        0.34414699985063635,
+        21.407146000456123,
+        0.32234999980573775
+      ],
+      "loaded_snapshot": {
+        "throttled": "throttled=0x50000",
+        "cpu_temperature": "temp=52.7'C",
+        "npu_temperature_c": 46,
+        "cmm": {
+          "used_mib": 26,
+          "total_mib": 7040
+        },
+        "memory_bytes": {
+          "MemAvailable": 7008698368,
+          "SwapTotal": 10737385472,
+          "SwapFree": 10737385472
+        },
+        "axcl_smi": "+------------------------------------------------------------------------------------------------+\n| AXCL-SMI  V3.6.4_20250822020158                                  Driver  V3.6.4_20250822020158 |\n+-----------------------------------------+--------------+---------------------------------------+\n| Card  Name                     Firmware | Bus-Id       |                          Memory-Usage |\n| Fan   Temp                Pwr:Usage/Cap | CPU      NPU |                             CMM-Usage |\n|=========================================+==============+=======================================|\n|    0  AX650N                     V3.6.4 | 0001:03:00.0 |                163 MiB /      945 MiB |\n|   --   46C                      -- / -- | 0%        0% |                 26 MiB /     7040 MiB |\n+-----------------------------------------+--------------+---------------------------------------+\n\n+------------------------------------------------------------------------------------------------+\n| Processes:                                                                                     |\n| Card      PID  Process Name                                                   NPU Memory Usage |\n|================================================================================================|\n|    0     3068  /usr/bin/python3.13                                                    2044 KiB |\n+------------------------------------------------------------------------------------------------+\n",
+        "axcl_smi_stderr": "file sink initialization failed: Failed opening file /tmp/axcl/axcl_logs.txt for writing: Permission denied\n"
+      }
+    },
+    "combined_projection_metrics": {
+      "relative_l2": 0.31575379005711807,
+      "cosine": 0.9692493181124423,
+      "mean_absolute_error": 0.046161193230063166,
+      "max_absolute_error": 1.2506921291351318
+    }
+  },
+  "swiglu_hidden_metrics": {
+    "relative_l2": 0.5187763219619406,
+    "cosine": 0.9457510853472064,
+    "mean_absolute_error": 0.027240129931136208,
+    "max_absolute_error": 8.166228294372559
+  },
+  "snapshots": {
+    "before": {
+      "throttled": "throttled=0x50000",
+      "cpu_temperature": "temp=52.1'C",
+      "npu_temperature_c": 46,
+      "cmm": {
+        "used_mib": 18,
+        "total_mib": 7040
+      },
+      "memory_bytes": {
+        "MemAvailable": 7613202432,
+        "SwapTotal": 10737385472,
+        "SwapFree": 10737385472
+      },
+      "axcl_smi": "+------------------------------------------------------------------------------------------------+\n| AXCL-SMI  V3.6.4_20250822020158                                  Driver  V3.6.4_20250822020158 |\n+-----------------------------------------+--------------+---------------------------------------+\n| Card  Name                     Firmware | Bus-Id       |                          Memory-Usage |\n| Fan   Temp                Pwr:Usage/Cap | CPU      NPU |                             CMM-Usage |\n|=========================================+==============+=======================================|\n|    0  AX650N                     V3.6.4 | 0001:03:00.0 |                148 MiB /      945 MiB |\n|   --   46C                      -- / -- | 0%        0% |                 18 MiB /     7040 MiB |\n+-----------------------------------------+--------------+---------------------------------------+\n\n+------------------------------------------------------------------------------------------------+\n| Processes:                                                                                     |\n| Card      PID  Process Name                                                   NPU Memory Usage |\n|================================================================================================|\n",
+      "axcl_smi_stderr": "file sink initialization failed: Failed opening file /tmp/axcl/axcl_logs.txt for writing: Permission denied\n"
+    },
+    "after": {
+      "throttled": "throttled=0x50000",
+      "cpu_temperature": "temp=51.6'C",
+      "npu_temperature_c": 46,
+      "cmm": {
+        "used_mib": 18,
+        "total_mib": 7040
+      },
+      "memory_bytes": {
+        "MemAvailable": 7363526656,
+        "SwapTotal": 10737385472,
+        "SwapFree": 10737385472
+      },
+      "axcl_smi": "+------------------------------------------------------------------------------------------------+\n| AXCL-SMI  V3.6.4_20250822020158                                  Driver  V3.6.4_20250822020158 |\n+-----------------------------------------+--------------+---------------------------------------+\n| Card  Name                     Firmware | Bus-Id       |                          Memory-Usage |\n| Fan   Temp                Pwr:Usage/Cap | CPU      NPU |                             CMM-Usage |\n|=========================================+==============+=======================================|\n|    0  AX650N                     V3.6.4 | 0001:03:00.0 |                163 MiB /      945 MiB |\n|   --   46C                      -- / -- | 0%        0% |                 18 MiB /     7040 MiB |\n+-----------------------------------------+--------------+---------------------------------------+\n\n+------------------------------------------------------------------------------------------------+\n| Processes:                                                                                     |\n| Card      PID  Process Name                                                   NPU Memory Usage |\n|================================================================================================|\n|    0     3068  /usr/bin/python3.13                                                       0 KiB |\n+------------------------------------------------------------------------------------------------+\n",
+      "axcl_smi_stderr": "file sink initialization failed: Failed opening file /tmp/axcl/axcl_logs.txt for writing: Permission denied\n"
+    }
+  },
+  "npu_sessions_loaded_and_unloaded": 4,
+  "down_projection_tested": false,
+  "result_path": "/home/stevef/dev/littlebit.axcl/benchmarks/compact_mlp_layer01_factor_reuse_probe_20261201_164141.json",
+  "elapsed_seconds": 5.028841045000263
+}

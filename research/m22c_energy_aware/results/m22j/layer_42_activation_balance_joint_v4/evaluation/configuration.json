@@ -1,0 +1,17 @@
+{
+  "layer": 42,
+  "steps": 2000,
+  "batch_size": 64,
+  "lr": 1e-05,
+  "validate_every": 100,
+  "run": "m22j_activation_balance_v4",
+  "gate_checkpoint": "research/m22c_energy_aware/results/m22j/layer_42_activation_balance_gate/best_training.pt",
+  "up_checkpoint": "research/m22c_energy_aware/results/m22j/layer_42_activation_balance_up/best_training.pt",
+  "output_root": "research/m22c_energy_aware/results/m22j/layer_42_activation_balance_joint_v4",
+  "data_root": "research/m22c_energy_aware/results/m22h/regenerated/layers/layer_42/real_coding_v1",
+  "compact_checkpoint": true,
+  "seed": 42,
+  "gate_auxiliary_weight": 0.01,
+  "up_auxiliary_weight": 0.01,
+  "activation_quantisation": false
+}

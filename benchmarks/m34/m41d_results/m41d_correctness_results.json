@@ -1,0 +1,345 @@
+{
+  "benchmark": "M41D M32 versus supplied D2D draft runtime",
+  "supplied_runtime": "runtime/qwen05b_m41d_d2d.py",
+  "shared_buffers": false,
+  "hidden_state_chaining": false,
+  "buffer_rebinding": false,
+  "target_scheduling": {
+    "early_head_stop": true,
+    "contiguous_kv_commit": true
+  },
+  "phase": "correctness",
+  "sequential": {
+    "checks": [
+      {
+        "operation": "prefill",
+        "finite": true,
+        "exact": true,
+        "original_position": 39,
+        "optimized_position": 39
+      },
+      {
+        "operation": "decode_after_prefill",
+        "token": 0,
+        "finite": true,
+        "exact": true,
+        "original_position": 40,
+        "optimized_position": 40
+      },
+      {
+        "operation": "decode_after_prefill",
+        "token": 1,
+        "finite": true,
+        "exact": true,
+        "original_position": 41,
+        "optimized_position": 41
+      },
+      {
+        "operation": "decode_after_prefill",
+        "token": 2,
+        "finite": true,
+        "exact": true,
+        "original_position": 42,
+        "optimized_position": 42
+      },
+      {
+        "operation": "decode_after_prefill",
+        "token": 3,
+        "finite": true,
+        "exact": true,
+        "original_position": 43,
+        "optimized_position": 43
+      },
+      {
+        "operation": "decode_after_prefill",
+        "token": 4,
+        "finite": true,
+        "exact": true,
+        "original_position": 44,
+        "optimized_position": 44
+      },
+      {
+        "operation": "decode_after_prefill",
+        "token": 5,
+        "finite": true,
+        "exact": true,
+        "original_position": 45,
+        "optimized_position": 45
+      },
+      {
+        "operation": "decode_after_prefill",
+        "token": 6,
+        "finite": true,
+        "exact": true,
+        "original_position": 46,
+        "optimized_position": 46
+      },
+      {
+        "operation": "decode_after_prefill",
+        "token": 7,
+        "finite": true,
+        "exact": true,
+        "original_position": 47,
+        "optimized_position": 47
+      }
+    ],
+    "pass": true
+  },
+  "rollback_original": {
+    "positions_0_1_2": [
+      {
+        "cycles": [
+          {
+            "accepted": 0,
+            "nonzero_suffix_observed": true,
+            "position": 141,
+            "exact_finite_position_checks": [
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "pass": true
+          }
+        ],
+        "continuation_checks": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "pass": true
+      },
+      {
+        "cycles": [
+          {
+            "accepted": 1,
+            "nonzero_suffix_observed": true,
+            "position": 142,
+            "exact_finite_position_checks": [
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "pass": true
+          }
+        ],
+        "continuation_checks": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "pass": true
+      },
+      {
+        "cycles": [
+          {
+            "accepted": 2,
+            "nonzero_suffix_observed": true,
+            "position": 143,
+            "exact_finite_position_checks": [
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "pass": true
+          }
+        ],
+        "continuation_checks": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "pass": true
+      }
+    ],
+    "repeated_rejections_without_reset": {
+      "cycles": [
+        {
+          "accepted": 0,
+          "nonzero_suffix_observed": true,
+          "position": 141,
+          "exact_finite_position_checks": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "pass": true
+        },
+        {
+          "accepted": 2,
+          "nonzero_suffix_observed": true,
+          "position": 144,
+          "exact_finite_position_checks": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "pass": true
+        },
+        {
+          "accepted": 1,
+          "nonzero_suffix_observed": true,
+          "position": 146,
+          "exact_finite_position_checks": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "pass": true
+        }
+      ],
+      "continuation_checks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "pass": true
+    },
+    "prefix_tokens": 139,
+    "pass": true
+  },
+  "rollback_d2d": {
+    "positions_0_1_2": [
+      {
+        "cycles": [
+          {
+            "accepted": 0,
+            "nonzero_suffix_observed": true,
+            "position": 141,
+            "exact_finite_position_checks": [
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "pass": true
+          }
+        ],
+        "continuation_checks": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "pass": true
+      },
+      {
+        "cycles": [
+          {
+            "accepted": 1,
+            "nonzero_suffix_observed": true,
+            "position": 142,
+            "exact_finite_position_checks": [
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "pass": true
+          }
+        ],
+        "continuation_checks": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "pass": true
+      },
+      {
+        "cycles": [
+          {
+            "accepted": 2,
+            "nonzero_suffix_observed": true,
+            "position": 143,
+            "exact_finite_position_checks": [
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "pass": true
+          }
+        ],
+        "continuation_checks": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "pass": true
+      }
+    ],
+    "repeated_rejections_without_reset": {
+      "cycles": [
+        {
+          "accepted": 0,
+          "nonzero_suffix_observed": true,
+          "position": 141,
+          "exact_finite_position_checks": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "pass": true
+        },
+        {
+          "accepted": 2,
+          "nonzero_suffix_observed": true,
+          "position": 144,
+          "exact_finite_position_checks": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "pass": true
+        },
+        {
+          "accepted": 1,
+          "nonzero_suffix_observed": true,
+          "position": 146,
+          "exact_finite_position_checks": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "pass": true
+        }
+      ],
+      "continuation_checks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "pass": true
+    },
+    "prefix_tokens": 139,
+    "pass": true
+  },
+  "pass": true
+}

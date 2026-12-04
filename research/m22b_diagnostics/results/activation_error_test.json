@@ -1,0 +1,215 @@
+{
+  "schema": "m22b_activation_error_v1",
+  "rows": [
+    {
+      "layer": 4,
+      "split": "test",
+      "tokens": 4096,
+      "activation_norm_percentiles": {
+        "1": 42.12932205200195,
+        "5": 45.03020477294922,
+        "25": 48.877010345458984,
+        "50": 50.72726821899414,
+        "75": 52.505149841308594,
+        "95": 54.42013931274414,
+        "99": 55.95046615600586
+      },
+      "token_relative_l2": {
+        "mean": 0.3793923854827881,
+        "median": 0.37722891569137573,
+        "p95": 0.5558921098709106,
+        "p99": 0.6358393430709839,
+        "max": 0.8202281594276428
+      },
+      "token_cosine": {
+        "mean": 0.9256604909896851,
+        "median": 0.9331501126289368,
+        "p05": 0.8428723216056824
+      },
+      "error_excluding_high_energy": {
+        "top_1_excluded": 0.38062572479248047,
+        "top_5_excluded": 0.3841991126537323
+      },
+      "channel_rms_mean": 0.2639457819141037,
+      "channel_rms_p99": 1.057647931284961,
+      "channel_kurtosis_mean": 3.411316,
+      "teacher_energy_top_1pct_fraction": 0.9946701526641846,
+      "source": "training/activations/layer_04/real_coding_v1/test.pt"
+    },
+    {
+      "layer": 5,
+      "split": "test",
+      "tokens": 4096,
+      "activation_norm_percentiles": {
+        "1": 42.21455383300781,
+        "5": 44.68354797363281,
+        "25": 47.53715515136719,
+        "50": 49.349761962890625,
+        "75": 50.69590377807617,
+        "95": 52.43130111694336,
+        "99": 54.13026809692383
+      },
+      "token_relative_l2": {
+        "mean": 0.42738208174705505,
+        "median": 0.43078458309173584,
+        "p95": 0.6233687400817871,
+        "p99": 0.6898683905601501,
+        "max": 0.8831606507301331
+      },
+      "token_cosine": {
+        "mean": 0.9063706398010254,
+        "median": 0.9165444374084473,
+        "p05": 0.7983458638191223
+      },
+      "error_excluding_high_energy": {
+        "top_1_excluded": 0.42767253518104553,
+        "top_5_excluded": 0.42668208479881287
+      },
+      "channel_rms_mean": 0.2927334545181376,
+      "channel_rms_p99": 0.9778853788679583,
+      "channel_kurtosis_mean": 3.451431,
+      "teacher_energy_top_1pct_fraction": 0.987041711807251,
+      "source": "training/activations/layer_05/real_coding_v1/test.pt"
+    },
+    {
+      "layer": 6,
+      "split": "test",
+      "tokens": 4096,
+      "activation_norm_percentiles": {
+        "1": 49.27462387084961,
+        "5": 51.167991638183594,
+        "25": 54.8890380859375,
+        "50": 57.02497100830078,
+        "75": 58.83222961425781,
+        "95": 61.574440002441406,
+        "99": 63.7159309387207
+      },
+      "token_relative_l2": {
+        "mean": 0.4854865074157715,
+        "median": 0.4881364703178406,
+        "p95": 0.6990745067596436,
+        "p99": 0.8053075075149536,
+        "max": 0.9399633407592773
+      },
+      "token_cosine": {
+        "mean": 0.8768970370292664,
+        "median": 0.8871991634368896,
+        "p05": 0.7361180782318115
+      },
+      "error_excluding_high_energy": {
+        "top_1_excluded": 0.4855772852897644,
+        "top_5_excluded": 0.48489606380462646
+      },
+      "channel_rms_mean": 0.35034472328650257,
+      "channel_rms_p99": 1.014770448529947,
+      "channel_kurtosis_mean": 3.440744,
+      "teacher_energy_top_1pct_fraction": 0.1950993835926056,
+      "source": "training/activations/layer_06/real_coding_v1/test.pt"
+    },
+    {
+      "layer": 27,
+      "split": "test",
+      "tokens": 4096,
+      "activation_norm_percentiles": {
+        "1": 19.684974670410156,
+        "5": 20.83985137939453,
+        "25": 22.520061492919922,
+        "50": 23.66681671142578,
+        "75": 24.70482635498047,
+        "95": 26.066801071166992,
+        "99": 26.957971572875977
+      },
+      "token_relative_l2": {
+        "mean": 0.6231191158294678,
+        "median": 0.6253463625907898,
+        "p95": 0.6907800436019897,
+        "p99": 0.7156722545623779,
+        "max": 0.7417779564857483
+      },
+      "token_cosine": {
+        "mean": 0.7807933688163757,
+        "median": 0.7812790870666504,
+        "p05": 0.7235907316207886
+      },
+      "error_excluding_high_energy": {
+        "top_1_excluded": 0.6245949268341064,
+        "top_5_excluded": 0.6245160698890686
+      },
+      "channel_rms_mean": 0.31226200176299695,
+      "channel_rms_p99": 0.6550104982563691,
+      "channel_kurtosis_mean": 3.185454,
+      "teacher_energy_top_1pct_fraction": 0.46022993326187134,
+      "source": "training/activations/layer_27/real_coding_v1/test.pt"
+    },
+    {
+      "layer": 42,
+      "split": "test",
+      "tokens": 4096,
+      "activation_norm_percentiles": {
+        "1": 35.87322998046875,
+        "5": 39.01926040649414,
+        "25": 44.22916030883789,
+        "50": 49.067832946777344,
+        "75": 54.96477508544922,
+        "95": 60.183494567871094,
+        "99": 61.69554901123047
+      },
+      "token_relative_l2": {
+        "mean": 0.6718988418579102,
+        "median": 0.6914838552474976,
+        "p95": 0.8040850162506104,
+        "p99": 0.8341935873031616,
+        "max": 0.8679232597351074
+      },
+      "token_cosine": {
+        "mean": 0.7324589490890503,
+        "median": 0.7259578704833984,
+        "p05": 0.5968007445335388
+      },
+      "error_excluding_high_energy": {
+        "top_1_excluded": 0.6715219616889954,
+        "top_5_excluded": 0.6696373224258423
+      },
+      "channel_rms_mean": 0.673069869964053,
+      "channel_rms_p99": 1.395263323771341,
+      "channel_kurtosis_mean": 3.299286,
+      "teacher_energy_top_1pct_fraction": 0.030982596799731255,
+      "source": "training/activations/layer_42/real_coding_v1/test.pt"
+    },
+    {
+      "layer": 47,
+      "split": "test",
+      "tokens": 4096,
+      "activation_norm_percentiles": {
+        "1": 55.72846984863281,
+        "5": 58.9912223815918,
+        "25": 65.50285339355469,
+        "50": 70.88648986816406,
+        "75": 77.00151824951172,
+        "95": 90.272705078125,
+        "99": 100.25352478027344
+      },
+      "token_relative_l2": {
+        "mean": 0.42576342821121216,
+        "median": 0.40927794575691223,
+        "p95": 0.635723888874054,
+        "p99": 0.7095677852630615,
+        "max": 0.7742037177085876
+      },
+      "token_cosine": {
+        "mean": 0.8973115086555481,
+        "median": 0.913256049156189,
+        "p05": 0.7729560136795044
+      },
+      "error_excluding_high_energy": {
+        "top_1_excluded": 0.4266616404056549,
+        "top_5_excluded": 0.4297563135623932
+      },
+      "channel_rms_mean": 0.7921878374094269,
+      "channel_rms_p99": 2.3341390829692736,
+      "channel_kurtosis_mean": 3.456993,
+      "teacher_energy_top_1pct_fraction": 0.08369076251983643,
+      "source": "training/activations/layer_47/real_coding_v1/test.pt"
+    }
+  ]
+}

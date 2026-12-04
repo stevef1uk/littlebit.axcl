@@ -1,0 +1,61 @@
+{
+  "A_runtime_packed_binary": {
+    "model": "gate14b_tile_5120x128.axmodel",
+    "model_bytes": 9592,
+    "input_names": [
+      "input",
+      "packed"
+    ],
+    "engine_only_timing_available": false,
+    "total_run_min_ms": 1.2992869997106027,
+    "total_run_median_ms": 1.3221750014054123,
+    "total_run_mean_ms": 1.3288270100019872,
+    "total_run_p95_ms": 1.369413300017186,
+    "total_run_max_ms": 1.4218770011211745,
+    "h2d_bytes_per_run": 102400,
+    "d2h_bytes_per_run": 512,
+    "max_abs_error": null,
+    "relative_l2": null,
+    "cosine": null
+  },
+  "B_constant_packed_binary": {
+    "model": "objective_l_constant_packed_v128.axmodel",
+    "model_bytes": 91096,
+    "input_names": [
+      "input"
+    ],
+    "engine_only_timing_available": false,
+    "total_run_min_ms": 0.8957030004239641,
+    "total_run_median_ms": 0.9151659978670068,
+    "total_run_mean_ms": 0.919508550032333,
+    "total_run_p95_ms": 0.9515231507975841,
+    "total_run_max_ms": 0.9883310012810398,
+    "h2d_bytes_per_run": 20480,
+    "d2h_bytes_per_run": 512,
+    "max_abs_error": 0.0,
+    "relative_l2": 0.0,
+    "cosine": 1.0000001192092896
+  },
+  "C_constant_s8": {
+    "model": "objective_l_constant_s8_v128.axmodel",
+    "model_bytes": 661432,
+    "input_names": [
+      "input"
+    ],
+    "engine_only_timing_available": false,
+    "total_run_min_ms": 0.6821149981988128,
+    "total_run_median_ms": 0.6943275002413429,
+    "total_run_mean_ms": 0.6994443402072648,
+    "total_run_p95_ms": 0.7306284487640369,
+    "total_run_max_ms": 0.7613910020154435,
+    "h2d_bytes_per_run": 20480,
+    "d2h_bytes_per_run": 512,
+    "max_abs_error": 0.0,
+    "relative_l2": 0.0,
+    "cosine": 1.0000000010718828
+  },
+  "comparison": {
+    "B_vs_A_mean_speedup": 1.4451491614246124,
+    "C_vs_A_mean_speedup": 1.899832386388628
+  }
+}

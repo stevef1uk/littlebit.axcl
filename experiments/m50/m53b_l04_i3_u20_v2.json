@@ -1,0 +1,33 @@
+{
+  "layer": 4,
+  "candidate": {
+    "bits": 3,
+    "mode": "unstructured",
+    "int4_fraction": 0.2
+  },
+  "split": {
+    "fit": "validation_prefix_fallback",
+    "selection": "validation_suffix_fallback",
+    "fallback_source": "training/activations/layer_04/real_coding_v1/validation.pt",
+    "evaluation": "test"
+  },
+  "baseline_test": {
+    "relative_l2": 0.044463787227869034,
+    "cosine": 0.9990458488464355,
+    "mean_token_relative_l2": 0.32098543643951416
+  },
+  "selected": {
+    "method": "nonlinear_swiglu_reconstruction",
+    "ratio": 0.0001,
+    "validation": {
+      "relative_l2": 0.043818891048431396,
+      "cosine": 0.9990479350090027,
+      "mean_token_relative_l2": 0.28913506865501404
+    }
+  },
+  "test": {
+    "relative_l2": 0.04323804751038551,
+    "cosine": 0.9990746974945068,
+    "mean_token_relative_l2": 0.2972838580608368
+  }
+}

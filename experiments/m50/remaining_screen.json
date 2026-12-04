@@ -1,0 +1,110 @@
+[
+  {
+    "layer": 6,
+    "tokens": 4096,
+    "reference": "FP32 arithmetic on original BF16 weights",
+    "dense_int4": {
+      "relative_l2": 0.16825023293495178,
+      "cosine": 0.9860676527023315,
+      "mean_token_relative_l2": 0.21027331054210663
+    },
+    "littlebit_v1": {
+      "relative_l2": 0.4680817723274231,
+      "cosine": 0.898200511932373,
+      "mean_token_relative_l2": 0.4126949906349182
+    },
+    "ranks": {
+      "1024": {
+        "relative_l2": 0.8976772427558899,
+        "cosine": 0.4407951831817627,
+        "mean_token_relative_l2": 0.9120476841926575,
+        "mlp_payload_bytes": 30007296
+      },
+      "1536": {
+        "relative_l2": 0.8126659393310547,
+        "cosine": 0.5842798352241516,
+        "mean_token_relative_l2": 0.8477430939674377,
+        "mlp_payload_bytes": 45010944
+      },
+      "2048": {
+        "relative_l2": 0.7294002175331116,
+        "cosine": 0.6867309212684631,
+        "mean_token_relative_l2": 0.7839748859405518,
+        "mlp_payload_bytes": 60014592
+      }
+    },
+    "seconds": 3.3245348290074617
+  },
+  {
+    "layer": 27,
+    "tokens": 4096,
+    "reference": "FP32 arithmetic on original BF16 weights",
+    "dense_int4": {
+      "relative_l2": 0.1207285076379776,
+      "cosine": 0.9929484128952026,
+      "mean_token_relative_l2": 0.18048301339149475
+    },
+    "littlebit_v1": {
+      "relative_l2": 0.3854753077030182,
+      "cosine": 0.9229103922843933,
+      "mean_token_relative_l2": 0.5930159091949463
+    },
+    "ranks": {
+      "1024": {
+        "relative_l2": 0.6741685271263123,
+        "cosine": 0.7441786527633667,
+        "mean_token_relative_l2": 0.8923564553260803,
+        "mlp_payload_bytes": 30007296
+      },
+      "1536": {
+        "relative_l2": 0.6200002431869507,
+        "cosine": 0.7894382476806641,
+        "mean_token_relative_l2": 0.8140962719917297,
+        "mlp_payload_bytes": 45010944
+      },
+      "2048": {
+        "relative_l2": 0.5653070211410522,
+        "cosine": 0.8292193412780762,
+        "mean_token_relative_l2": 0.7362003326416016,
+        "mlp_payload_bytes": 60014592
+      }
+    },
+    "seconds": 3.1113538949284703
+  },
+  {
+    "layer": 42,
+    "tokens": 4096,
+    "reference": "FP32 arithmetic on original BF16 weights",
+    "dense_int4": {
+      "relative_l2": 0.18854159116744995,
+      "cosine": 0.9826789498329163,
+      "mean_token_relative_l2": 0.18527168035507202
+    },
+    "littlebit_v1": {
+      "relative_l2": 0.6945160031318665,
+      "cosine": 0.7196687459945679,
+      "mean_token_relative_l2": 0.6616199016571045
+    },
+    "ranks": {
+      "1024": {
+        "relative_l2": 0.9361370205879211,
+        "cosine": 0.3517119288444519,
+        "mean_token_relative_l2": 0.9363208413124084,
+        "mlp_payload_bytes": 30007296
+      },
+      "1536": {
+        "relative_l2": 0.8793568015098572,
+        "cosine": 0.4761708974838257,
+        "mean_token_relative_l2": 0.8834064602851868,
+        "mlp_payload_bytes": 45010944
+      },
+      "2048": {
+        "relative_l2": 0.8149559497833252,
+        "cosine": 0.5795249938964844,
+        "mean_token_relative_l2": 0.8217066526412964,
+        "mlp_payload_bytes": 60014592
+      }
+    },
+    "seconds": 3.1280718371272087
+  }
+]

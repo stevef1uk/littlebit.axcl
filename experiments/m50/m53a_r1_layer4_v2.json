@@ -1,0 +1,213 @@
+{
+  "version": "M53-R1",
+  "layer": 4,
+  "dataset": {
+    "source": "training/activations/layer_04/real_coding_v1/test.pt",
+    "fit_range": [
+      0,
+      1024
+    ],
+    "validation_range": [
+      1024,
+      2048
+    ],
+    "evaluation_range": [
+      2048,
+      4096
+    ],
+    "fit_tokens": 1024,
+    "validation_tokens": 1024,
+    "evaluation_tokens": 2048,
+    "historical_reuse": true,
+    "note": "All ranges reuse the historical test.pt tensor; evaluation is not an independent final test."
+  },
+  "quantization": {
+    "group": 128,
+    "scale_dtype": "float16 rounded before dequantization"
+  },
+  "baselines": {
+    "dense_fp32": {
+      "metrics": {
+        "relative_l2": 0.0,
+        "cosine": 0.9999999403953552,
+        "mean_token_relative_l2": 0.0
+      }
+    },
+    "dense_int4_g128": {
+      "metrics": {
+        "relative_l2": 0.04544113576412201,
+        "cosine": 0.999107301235199,
+        "mean_token_relative_l2": 0.18331566452980042
+      },
+      "scale_dtype": "float16",
+      "storage": [
+        {
+          "shape": [
+            13824,
+            5120
+          ],
+          "payload_bytes": 35389440,
+          "scale_bytes": 1105920,
+          "header_bytes": 64,
+          "total_bytes": 36495424
+        },
+        {
+          "shape": [
+            13824,
+            5120
+          ],
+          "payload_bytes": 35389440,
+          "scale_bytes": 1105920,
+          "header_bytes": 64,
+          "total_bytes": 36495424
+        },
+        {
+          "shape": [
+            5120,
+            13824
+          ],
+          "payload_bytes": 35389440,
+          "scale_bytes": 1105920,
+          "header_bytes": 64,
+          "total_bytes": 36495424
+        }
+      ]
+    },
+    "uniform_int3": {
+      "metrics": {
+        "relative_l2": 0.06142164766788483,
+        "cosine": 0.9984394311904907,
+        "mean_token_relative_l2": 0.4077022969722748
+      },
+      "scale_dtype": "float16",
+      "storage": [
+        {
+          "shape": [
+            13824,
+            5120
+          ],
+          "payload_bytes": 26542080,
+          "scale_bytes": 1105920,
+          "header_bytes": 64,
+          "total_bytes": 27648064
+        },
+        {
+          "shape": [
+            13824,
+            5120
+          ],
+          "payload_bytes": 26542080,
+          "scale_bytes": 1105920,
+          "header_bytes": 64,
+          "total_bytes": 27648064
+        },
+        {
+          "shape": [
+            5120,
+            13824
+          ],
+          "payload_bytes": 26542080,
+          "scale_bytes": 1105920,
+          "header_bytes": 64,
+          "total_bytes": 27648064
+        }
+      ]
+    },
+    "dense_int4_per_output_channel": {
+      "metrics": {
+        "relative_l2": 0.07836306840181351,
+        "cosine": 0.9975327253341675,
+        "mean_token_relative_l2": 0.301919162273407
+      },
+      "scale_dtype": "float16",
+      "storage": [
+        {
+          "shape": [
+            13824,
+            5120
+          ],
+          "payload_bytes": 35389440,
+          "scale_bytes": 27648,
+          "header_bytes": 64,
+          "total_bytes": 35417152
+        },
+        {
+          "shape": [
+            13824,
+            5120
+          ],
+          "payload_bytes": 35389440,
+          "scale_bytes": 27648,
+          "header_bytes": 64,
+          "total_bytes": 35417152
+        },
+        {
+          "shape": [
+            5120,
+            13824
+          ],
+          "payload_bytes": 35389440,
+          "scale_bytes": 10240,
+          "header_bytes": 64,
+          "total_bytes": 35399744
+        }
+      ]
+    }
+  },
+  "mixed_int3_int4_40pct": {
+    "metrics": {
+      "relative_l2": 0.0462539941072464,
+      "cosine": 0.9990627765655518,
+      "mean_token_relative_l2": 0.26520970463752747
+    },
+    "storage": [
+      {
+        "shape": [
+          13824,
+          5120
+        ],
+        "groups": 40,
+        "int4_groups": 221184,
+        "total_groups": 552960,
+        "payload_bytes": 30081024,
+        "scale_bytes": 1105920,
+        "mask_bytes": 69120,
+        "index_bytes": 884736,
+        "header_bytes": 64,
+        "total_bytes": 32140864
+      },
+      {
+        "shape": [
+          13824,
+          5120
+        ],
+        "groups": 40,
+        "int4_groups": 221184,
+        "total_groups": 552960,
+        "payload_bytes": 30081024,
+        "scale_bytes": 1105920,
+        "mask_bytes": 69120,
+        "index_bytes": 884736,
+        "header_bytes": 64,
+        "total_bytes": 32140864
+      },
+      {
+        "shape": [
+          5120,
+          13824
+        ],
+        "groups": 108,
+        "int4_groups": 221184,
+        "total_groups": 552960,
+        "payload_bytes": 30081024,
+        "scale_bytes": 1105920,
+        "mask_bytes": 69120,
+        "index_bytes": 884736,
+        "header_bytes": 64,
+        "total_bytes": 32140864
+      }
+    ],
+    "total_storage_bytes": 96422592,
+    "mask_policy": "activation-weighted train-range scores; fixed for compensation"
+  }
+}

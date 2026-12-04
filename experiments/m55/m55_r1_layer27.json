@@ -1,0 +1,1584 @@
+{
+  "experiment": "M55-R1",
+  "layer": 27,
+  "dataset": {
+    "source": "training/activations/layer_27/real_coding_v1/test.pt",
+    "fit_range": [
+      0,
+      1024
+    ],
+    "validation_range": [
+      1024,
+      2048
+    ],
+    "evaluation_range": [
+      2048,
+      4096
+    ],
+    "fit_tokens": 1024,
+    "validation_tokens": 1024,
+    "evaluation_tokens": 2048,
+    "historical_reuse": true,
+    "note": "Disjoint ranges from historical test.pt; evaluation is not an independent final test."
+  },
+  "baselines": {
+    "dense_fp32": {
+      "relative_l2": 0.0,
+      "mean_token_relative_l2": 0.0,
+      "token_p50_relative_l2": 0.0,
+      "token_p95_relative_l2": 0.0,
+      "token_max_relative_l2": 0.0,
+      "mean_token_cosine": 1.0
+    },
+    "dense_int4_g128": {
+      "relative_l2": 0.1173822283744812,
+      "mean_token_relative_l2": 0.18073110282421112,
+      "token_p50_relative_l2": 0.18190300464630127,
+      "token_p95_relative_l2": 0.1933652013540268,
+      "token_max_relative_l2": 0.20330557227134705,
+      "mean_token_cosine": 0.9840095043182373
+    },
+    "dense_int4_per_output_channel": {
+      "relative_l2": 0.2162545919418335,
+      "mean_token_relative_l2": 0.3027704358100891,
+      "token_p50_relative_l2": 0.30360275506973267,
+      "token_p95_relative_l2": 0.3254152834415436,
+      "token_max_relative_l2": 0.34863319993019104,
+      "mean_token_cosine": 0.9561675786972046
+    }
+  },
+  "gate3_thresholds": {
+    "relative_l2": 0.1467277854681015,
+    "mean_token_relative_l2": 0.2259138785302639
+  },
+  "init_screen": [
+    {
+      "budget_mib": 35.0,
+      "family": "A_low_rank",
+      "name": "A_lr_b35_r1152",
+      "k_blocks": 0,
+      "structured_share": 0.0,
+      "rank": 1152,
+      "permuted": false,
+      "reverse_order": false,
+      "storage_bytes": 33758592,
+      "storage_mib": 32.1947021484375,
+      "payload_reduction": 0.691663700084701,
+      "macs_per_token": 65470464,
+      "mac_ratio_vs_dense": 0.30833333333333335,
+      "eligible": true,
+      "init_fp32": {
+        "relative_l2": 0.5232957005500793,
+        "mean_token_relative_l2": 0.8396912813186646,
+        "token_p50_relative_l2": 0.8491169214248657,
+        "token_p95_relative_l2": 0.8982638120651245,
+        "token_max_relative_l2": 0.9433683753013611,
+        "mean_token_cosine": 0.5392076373100281
+      },
+      "init_int4": {
+        "relative_l2": 0.5374143123626709,
+        "mean_token_relative_l2": 0.8524394035339355,
+        "token_p50_relative_l2": 0.8606611490249634,
+        "token_p95_relative_l2": 0.91087406873703,
+        "token_max_relative_l2": 0.949917733669281,
+        "mean_token_cosine": 0.5217097401618958
+      },
+      "init_val_score": 0.7053509950637817,
+      "passes_gate3": false
+    },
+    {
+      "budget_mib": 35.0,
+      "family": "B_struct_plus_lr",
+      "name": "B_struct_plus_lr_b35_k16_r896",
+      "k_blocks": 16,
+      "block_shape_gu": [
+        864,
+        320
+      ],
+      "structured_bytes": 7842816,
+      "perm_bytes": 0,
+      "structured_share": 0.21369977678571428,
+      "rank": 896,
+      "permuted": false,
+      "reverse_order": false,
+      "storage_bytes": 34099584,
+      "storage_mib": 32.5198974609375,
+      "payload_reduction": 0.6885492274319104,
+      "macs_per_token": 64192512,
+      "mac_ratio_vs_dense": 0.3023148148148148,
+      "eligible": true,
+      "init_fp32": {
+        "relative_l2": 0.540926992893219,
+        "mean_token_relative_l2": 0.8680182695388794,
+        "token_p50_relative_l2": 0.8773084878921509,
+        "token_p95_relative_l2": 0.9240050315856934,
+        "token_max_relative_l2": 0.9630802273750305,
+        "mean_token_cosine": 0.4926922917366028
+      },
+      "init_int4": {
+        "relative_l2": 0.5468681454658508,
+        "mean_token_relative_l2": 0.8765293955802917,
+        "token_p50_relative_l2": 0.8853354454040527,
+        "token_p95_relative_l2": 0.9306202530860901,
+        "token_max_relative_l2": 0.9632965326309204,
+        "mean_token_cosine": 0.4794090986251831
+      },
+      "init_val_score": 0.7245815992355347,
+      "passes_gate3": false
+    },
+    {
+      "budget_mib": 35.0,
+      "family": "C_perm_struct_plus_lr",
+      "name": "C_perm_struct_plus_lr_b35_k16_r896",
+      "k_blocks": 16,
+      "block_shape_gu": [
+        864,
+        320
+      ],
+      "structured_bytes": 7842816,
+      "perm_bytes": 113664,
+      "structured_share": 0.21369977678571428,
+      "rank": 896,
+      "permuted": true,
+      "reverse_order": false,
+      "storage_bytes": 34213248,
+      "storage_mib": 32.6282958984375,
+      "payload_reduction": 0.6875110698809801,
+      "macs_per_token": 64192512,
+      "mac_ratio_vs_dense": 0.3023148148148148,
+      "eligible": true,
+      "init_fp32": {
+        "relative_l2": 0.542198896408081,
+        "mean_token_relative_l2": 0.8701173067092896,
+        "token_p50_relative_l2": 0.8801271319389343,
+        "token_p95_relative_l2": 0.9259110689163208,
+        "token_max_relative_l2": 0.9593073725700378,
+        "mean_token_cosine": 0.48864293098449707
+      },
+      "init_int4": {
+        "relative_l2": 0.5483567714691162,
+        "mean_token_relative_l2": 0.879352867603302,
+        "token_p50_relative_l2": 0.8888205885887146,
+        "token_p95_relative_l2": 0.9329504370689392,
+        "token_max_relative_l2": 0.9632509350776672,
+        "mean_token_cosine": 0.4748377799987793
+      },
+      "init_val_score": 0.7273394465446472,
+      "passes_gate3": false
+    },
+    {
+      "budget_mib": 35.0,
+      "family": "D_lr_plus_struct",
+      "name": "D_lr_plus_struct_b35_k16_r896",
+      "k_blocks": 16,
+      "block_shape_gu": [
+        864,
+        320
+      ],
+      "structured_bytes": 7842816,
+      "perm_bytes": 0,
+      "structured_share": 0.21369977678571428,
+      "rank": 896,
+      "permuted": false,
+      "reverse_order": true,
+      "storage_bytes": 34099584,
+      "storage_mib": 32.5198974609375,
+      "payload_reduction": 0.6885492274319104,
+      "macs_per_token": 64192512,
+      "mac_ratio_vs_dense": 0.3023148148148148,
+      "eligible": true,
+      "init_fp32": {
+        "relative_l2": 0.5388649106025696,
+        "mean_token_relative_l2": 0.8646445274353027,
+        "token_p50_relative_l2": 0.8737528920173645,
+        "token_p95_relative_l2": 0.9208565354347229,
+        "token_max_relative_l2": 0.9644229412078857,
+        "mean_token_cosine": 0.4982711374759674
+      },
+      "init_int4": {
+        "relative_l2": 0.5515398383140564,
+        "mean_token_relative_l2": 0.8750177621841431,
+        "token_p50_relative_l2": 0.8836796283721924,
+        "token_p95_relative_l2": 0.930639922618866,
+        "token_max_relative_l2": 0.9773156642913818,
+        "mean_token_cosine": 0.48268604278564453
+      },
+      "init_val_score": 0.7252732515335083,
+      "passes_gate3": false
+    },
+    {
+      "budget_mib": 35.0,
+      "family": "B_struct_plus_lr",
+      "name": "B_struct_plus_lr_b35_k8_r768",
+      "k_blocks": 8,
+      "block_shape_gu": [
+        1728,
+        640
+      ],
+      "structured_bytes": 13856256,
+      "perm_bytes": 0,
+      "structured_share": 0.37755301339285713,
+      "rank": 768,
+      "permuted": false,
+      "reverse_order": false,
+      "storage_bytes": 36362112,
+      "storage_mib": 34.6776123046875,
+      "payload_reduction": 0.6678842805059615,
+      "macs_per_token": 70189056,
+      "mac_ratio_vs_dense": 0.33055555555555555,
+      "eligible": true,
+      "init_fp32": {
+        "relative_l2": 0.5424474477767944,
+        "mean_token_relative_l2": 0.8701549768447876,
+        "token_p50_relative_l2": 0.879353404045105,
+        "token_p95_relative_l2": 0.9247947931289673,
+        "token_max_relative_l2": 0.9572582244873047,
+        "mean_token_cosine": 0.48812296986579895
+      },
+      "init_int4": {
+        "relative_l2": 0.5570061802864075,
+        "mean_token_relative_l2": 0.880865216255188,
+        "token_p50_relative_l2": 0.889743983745575,
+        "token_p95_relative_l2": 0.934794545173645,
+        "token_max_relative_l2": 0.967911422252655,
+        "mean_token_cosine": 0.4718521535396576
+      },
+      "init_val_score": 0.7315216362476349,
+      "passes_gate3": false
+    },
+    {
+      "budget_mib": 35.0,
+      "family": "C_perm_struct_plus_lr",
+      "name": "C_perm_struct_plus_lr_b35_k8_r768",
+      "k_blocks": 8,
+      "block_shape_gu": [
+        1728,
+        640
+      ],
+      "structured_bytes": 13856256,
+      "perm_bytes": 113664,
+      "structured_share": 0.37755301339285713,
+      "rank": 768,
+      "permuted": true,
+      "reverse_order": false,
+      "storage_bytes": 36475776,
+      "storage_mib": 34.7860107421875,
+      "payload_reduction": 0.6668461229550313,
+      "macs_per_token": 70189056,
+      "mac_ratio_vs_dense": 0.33055555555555555,
+      "eligible": true,
+      "init_fp32": {
+        "relative_l2": 0.5463125705718994,
+        "mean_token_relative_l2": 0.8765577673912048,
+        "token_p50_relative_l2": 0.8873233795166016,
+        "token_p95_relative_l2": 0.9286013245582581,
+        "token_max_relative_l2": 0.9575443863868713,
+        "mean_token_cosine": 0.47705280780792236
+      },
+      "init_int4": {
+        "relative_l2": 0.5659822225570679,
+        "mean_token_relative_l2": 0.8859283328056335,
+        "token_p50_relative_l2": 0.8966346979141235,
+        "token_p95_relative_l2": 0.9368811249732971,
+        "token_max_relative_l2": 0.9632139801979065,
+        "mean_token_cosine": 0.4632200598716736
+      },
+      "init_val_score": 0.7384892702102661,
+      "passes_gate3": false
+    },
+    {
+      "budget_mib": 35.0,
+      "family": "D_lr_plus_struct",
+      "name": "D_lr_plus_struct_b35_k8_r768",
+      "k_blocks": 8,
+      "block_shape_gu": [
+        1728,
+        640
+      ],
+      "structured_bytes": 13856256,
+      "perm_bytes": 0,
+      "structured_share": 0.37755301339285713,
+      "rank": 768,
+      "permuted": false,
+      "reverse_order": true,
+      "storage_bytes": 36362112,
+      "storage_mib": 34.6776123046875,
+      "payload_reduction": 0.6678842805059615,
+      "macs_per_token": 70189056,
+      "mac_ratio_vs_dense": 0.33055555555555555,
+      "eligible": true,
+      "init_fp32": {
+        "relative_l2": 0.53937828540802,
+        "mean_token_relative_l2": 0.8652434349060059,
+        "token_p50_relative_l2": 0.8748171329498291,
+        "token_p95_relative_l2": 0.9215760827064514,
+        "token_max_relative_l2": 0.9608281254768372,
+        "mean_token_cosine": 0.49685361981391907
+      },
+      "init_int4": {
+        "relative_l2": 0.5518376231193542,
+        "mean_token_relative_l2": 0.8754000067710876,
+        "token_p50_relative_l2": 0.8840516209602356,
+        "token_p95_relative_l2": 0.9301069974899292,
+        "token_max_relative_l2": 0.9793145656585693,
+        "mean_token_cosine": 0.48124808073043823
+      },
+      "init_val_score": 0.7257095873355865,
+      "passes_gate3": false
+    },
+    {
+      "budget_mib": 35.0,
+      "family": "B_struct_plus_lr",
+      "name": "B_struct_plus_lr_b35_k5_r448",
+      "k_blocks": 5,
+      "block_shape_gu": [
+        2816,
+        1024
+      ],
+      "structured_bytes": 22303680,
+      "perm_bytes": 0,
+      "structured_share": 0.60772705078125,
+      "rank": 448,
+      "permuted": false,
+      "reverse_order": false,
+      "storage_bytes": 36513600,
+      "storage_mib": 34.82208251953125,
+      "payload_reduction": 0.6665006549862251,
+      "macs_per_token": 68714496,
+      "mac_ratio_vs_dense": 0.3236111111111111,
+      "eligible": true,
+      "init_fp32": {
+        "relative_l2": 0.5628147125244141,
+        "mean_token_relative_l2": 0.9024741649627686,
+        "token_p50_relative_l2": 0.91221022605896,
+        "token_p95_relative_l2": 0.9507471919059753,
+        "token_max_relative_l2": 0.9841610789299011,
+        "mean_token_cosine": 0.42613306641578674
+      },
+      "init_int4": {
+        "relative_l2": 0.5796346664428711,
+        "mean_token_relative_l2": 0.9139315485954285,
+        "token_p50_relative_l2": 0.9232128858566284,
+        "token_p95_relative_l2": 0.9623978734016418,
+        "token_max_relative_l2": 1.0219265222549438,
+        "mean_token_cosine": 0.4089966416358948
+      },
+      "init_val_score": 0.7608561813831329,
+      "passes_gate3": false
+    },
+    {
+      "budget_mib": 35.0,
+      "family": "C_perm_struct_plus_lr",
+      "name": "C_perm_struct_plus_lr_b35_k5_r448",
+      "k_blocks": 5,
+      "block_shape_gu": [
+        2816,
+        1024
+      ],
+      "structured_bytes": 22303680,
+      "perm_bytes": 113664,
+      "structured_share": 0.60772705078125,
+      "rank": 448,
+      "permuted": true,
+      "reverse_order": false,
+      "storage_bytes": 36627264,
+      "storage_mib": 34.93048095703125,
+      "payload_reduction": 0.665462497435295,
+      "macs_per_token": 68714496,
+      "mac_ratio_vs_dense": 0.3236111111111111,
+      "eligible": true,
+      "init_fp32": {
+        "relative_l2": 0.5668181777000427,
+        "mean_token_relative_l2": 0.9090849757194519,
+        "token_p50_relative_l2": 0.9194016456604004,
+        "token_p95_relative_l2": 0.9589188098907471,
+        "token_max_relative_l2": 0.9906704425811768,
+        "mean_token_cosine": 0.41172778606414795
+      },
+      "init_int4": {
+        "relative_l2": 0.578241229057312,
+        "mean_token_relative_l2": 0.9144237041473389,
+        "token_p50_relative_l2": 0.9238286018371582,
+        "token_p95_relative_l2": 0.9631403684616089,
+        "token_max_relative_l2": 0.9921309351921082,
+        "mean_token_cosine": 0.4022039771080017
+      },
+      "init_val_score": 0.7612124979496002,
+      "passes_gate3": false
+    },
+    {
+      "budget_mib": 35.0,
+      "family": "D_lr_plus_struct",
+      "name": "D_lr_plus_struct_b35_k5_r448",
+      "k_blocks": 5,
+      "block_shape_gu": [
+        2816,
+        1024
+      ],
+      "structured_bytes": 22303680,
+      "perm_bytes": 0,
+      "structured_share": 0.60772705078125,
+      "rank": 448,
+      "permuted": false,
+      "reverse_order": true,
+      "storage_bytes": 36513600,
+      "storage_mib": 34.82208251953125,
+      "payload_reduction": 0.6665006549862251,
+      "macs_per_token": 68714496,
+      "mac_ratio_vs_dense": 0.3236111111111111,
+      "eligible": true,
+      "init_fp32": {
+        "relative_l2": 0.5583932995796204,
+        "mean_token_relative_l2": 0.8952646255493164,
+        "token_p50_relative_l2": 0.904492974281311,
+        "token_p95_relative_l2": 0.9475606083869934,
+        "token_max_relative_l2": 0.985124409198761,
+        "mean_token_cosine": 0.4409356713294983
+      },
+      "init_int4": {
+        "relative_l2": 0.5716664791107178,
+        "mean_token_relative_l2": 0.9034141302108765,
+        "token_p50_relative_l2": 0.9128246903419495,
+        "token_p95_relative_l2": 0.9536676406860352,
+        "token_max_relative_l2": 1.014207124710083,
+        "mean_token_cosine": 0.4265458583831787
+      },
+      "init_val_score": 0.7523075938224792,
+      "passes_gate3": false
+    },
+    {
+      "budget_mib": 42.0,
+      "family": "A_low_rank",
+      "name": "A_lr_b42_r1408",
+      "k_blocks": 0,
+      "structured_share": 0.0,
+      "rank": 1408,
+      "permuted": false,
+      "reverse_order": false,
+      "storage_bytes": 41260416,
+      "storage_mib": 39.3489990234375,
+      "payload_reduction": 0.6231453017233064,
+      "macs_per_token": 80019456,
+      "mac_ratio_vs_dense": 0.3768518518518518,
+      "eligible": true,
+      "init_fp32": {
+        "relative_l2": 0.4936530590057373,
+        "mean_token_relative_l2": 0.7921457290649414,
+        "token_p50_relative_l2": 0.7999576926231384,
+        "token_p95_relative_l2": 0.8540530800819397,
+        "token_max_relative_l2": 0.9192394018173218,
+        "mean_token_cosine": 0.6068739295005798
+      },
+      "init_int4": {
+        "relative_l2": 0.5103012919425964,
+        "mean_token_relative_l2": 0.8086274862289429,
+        "token_p50_relative_l2": 0.8157282471656799,
+        "token_p95_relative_l2": 0.8687058687210083,
+        "token_max_relative_l2": 0.9276449084281921,
+        "mean_token_cosine": 0.586942732334137
+      },
+      "init_val_score": 0.6678760051727295,
+      "passes_gate3": false
+    },
+    {
+      "budget_mib": 42.0,
+      "family": "B_struct_plus_lr",
+      "name": "B_struct_plus_lr_b42_k16_r1152",
+      "k_blocks": 16,
+      "block_shape_gu": [
+        864,
+        320
+      ],
+      "structured_bytes": 7842816,
+      "perm_bytes": 0,
+      "structured_share": 0.17808314732142858,
+      "rank": 1152,
+      "permuted": false,
+      "reverse_order": false,
+      "storage_bytes": 41601408,
+      "storage_mib": 39.6741943359375,
+      "payload_reduction": 0.6200308290705159,
+      "macs_per_token": 78741504,
+      "mac_ratio_vs_dense": 0.37083333333333335,
+      "eligible": true,
+      "init_fp32": {
+        "relative_l2": 0.5128653645515442,
+        "mean_token_relative_l2": 0.8228338360786438,
+        "token_p50_relative_l2": 0.8309096097946167,
+        "token_p95_relative_l2": 0.8818307518959045,
+        "token_max_relative_l2": 0.9351050853729248,
+        "mean_token_cosine": 0.5645030736923218
+      },
+      "init_int4": {
+        "relative_l2": 0.5211023092269897,
+        "mean_token_relative_l2": 0.835036039352417,
+        "token_p50_relative_l2": 0.8429406881332397,
+        "token_p95_relative_l2": 0.892939567565918,
+        "token_max_relative_l2": 0.9391368627548218,
+        "mean_token_cosine": 0.5480921268463135
+      },
+      "init_val_score": 0.6885102689266205,
+      "passes_gate3": false
+    },
+    {
+      "budget_mib": 42.0,
+      "family": "C_perm_struct_plus_lr",
+      "name": "C_perm_struct_plus_lr_b42_k16_r1152",
+      "k_blocks": 16,
+      "block_shape_gu": [
+        864,
+        320
+      ],
+      "structured_bytes": 7842816,
+      "perm_bytes": 113664,
+      "structured_share": 0.17808314732142858,
+      "rank": 1152,
+      "permuted": true,
+      "reverse_order": false,
+      "storage_bytes": 41715072,
+      "storage_mib": 39.7825927734375,
+      "payload_reduction": 0.6189926715195856,
+      "macs_per_token": 78741504,
+      "mac_ratio_vs_dense": 0.37083333333333335,
+      "eligible": true,
+      "init_fp32": {
+        "relative_l2": 0.5136101245880127,
+        "mean_token_relative_l2": 0.8240646719932556,
+        "token_p50_relative_l2": 0.8329476118087769,
+        "token_p95_relative_l2": 0.8814141154289246,
+        "token_max_relative_l2": 0.9320661425590515,
+        "mean_token_cosine": 0.5625470876693726
+      },
+      "init_int4": {
+        "relative_l2": 0.5217188596725464,
+        "mean_token_relative_l2": 0.8364959359169006,
+        "token_p50_relative_l2": 0.8449227809906006,
+        "token_p95_relative_l2": 0.8925100564956665,
+        "token_max_relative_l2": 0.9368332028388977,
+        "mean_token_cosine": 0.5460834503173828
+      },
+      "init_val_score": 0.6904057562351227,
+      "passes_gate3": false
+    },
+    {
+      "budget_mib": 42.0,
+      "family": "D_lr_plus_struct",
+      "name": "D_lr_plus_struct_b42_k16_r1152",
+      "k_blocks": 16,
+      "block_shape_gu": [
+        864,
+        320
+      ],
+      "structured_bytes": 7842816,
+      "perm_bytes": 0,
+      "structured_share": 0.17808314732142858,
+      "rank": 1152,
+      "permuted": false,
+      "reverse_order": true,
+      "storage_bytes": 41601408,
+      "storage_mib": 39.6741943359375,
+      "payload_reduction": 0.6200308290705159,
+      "macs_per_token": 78741504,
+      "mac_ratio_vs_dense": 0.37083333333333335,
+      "eligible": true,
+      "init_fp32": {
+        "relative_l2": 0.5103461742401123,
+        "mean_token_relative_l2": 0.8186928033828735,
+        "token_p50_relative_l2": 0.8271353840827942,
+        "token_p95_relative_l2": 0.8778213262557983,
+        "token_max_relative_l2": 0.9314300417900085,
+        "mean_token_cosine": 0.5702800154685974
+      },
+      "init_int4": {
+        "relative_l2": 0.5255805253982544,
+        "mean_token_relative_l2": 0.8329290151596069,
+        "token_p50_relative_l2": 0.8407495617866516,
+        "token_p95_relative_l2": 0.8920313119888306,
+        "token_max_relative_l2": 0.9403600692749023,
+        "mean_token_cosine": 0.5515946745872498
+      },
+      "init_val_score": 0.6891009509563446,
+      "passes_gate3": false
+    },
+    {
+      "budget_mib": 42.0,
+      "family": "B_struct_plus_lr",
+      "name": "B_struct_plus_lr_b42_k8_r1024",
+      "k_blocks": 8,
+      "block_shape_gu": [
+        1728,
+        640
+      ],
+      "structured_bytes": 13856256,
+      "perm_bytes": 0,
+      "structured_share": 0.3146275111607143,
+      "rank": 1024,
+      "permuted": false,
+      "reverse_order": false,
+      "storage_bytes": 43863936,
+      "storage_mib": 41.8319091796875,
+      "payload_reduction": 0.5993658821445669,
+      "macs_per_token": 84738048,
+      "mac_ratio_vs_dense": 0.3990740740740741,
+      "eligible": true,
+      "init_fp32": {
+        "relative_l2": 0.5150419473648071,
+        "mean_token_relative_l2": 0.8261414766311646,
+        "token_p50_relative_l2": 0.8347649574279785,
+        "token_p95_relative_l2": 0.8832381367683411,
+        "token_max_relative_l2": 0.9310455322265625,
+        "mean_token_cosine": 0.5594317317008972
+      },
+      "init_int4": {
+        "relative_l2": 0.531814694404602,
+        "mean_token_relative_l2": 0.8401781320571899,
+        "token_p50_relative_l2": 0.8485122919082642,
+        "token_p95_relative_l2": 0.8964381814002991,
+        "token_max_relative_l2": 0.9374682307243347,
+        "mean_token_cosine": 0.5406981706619263
+      },
+      "init_val_score": 0.6957009434700012,
+      "passes_gate3": false
+    },
+    {
+      "budget_mib": 42.0,
+      "family": "C_perm_struct_plus_lr",
+      "name": "C_perm_struct_plus_lr_b42_k8_r1024",
+      "k_blocks": 8,
+      "block_shape_gu": [
+        1728,
+        640
+      ],
+      "structured_bytes": 13856256,
+      "perm_bytes": 113664,
+      "structured_share": 0.3146275111607143,
+      "rank": 1024,
+      "permuted": true,
+      "reverse_order": false,
+      "storage_bytes": 43977600,
+      "storage_mib": 41.9403076171875,
+      "payload_reduction": 0.5983277245936367,
+      "macs_per_token": 84738048,
+      "mac_ratio_vs_dense": 0.3990740740740741,
+      "eligible": true,
+      "init_fp32": {
+        "relative_l2": 0.5172600150108337,
+        "mean_token_relative_l2": 0.8299871683120728,
+        "token_p50_relative_l2": 0.8393748998641968,
+        "token_p95_relative_l2": 0.8843371868133545,
+        "token_max_relative_l2": 0.9305816292762756,
+        "mean_token_cosine": 0.5538508892059326
+      },
+      "init_int4": {
+        "relative_l2": 0.5394276976585388,
+        "mean_token_relative_l2": 0.8420412540435791,
+        "token_p50_relative_l2": 0.8511906862258911,
+        "token_p95_relative_l2": 0.8951601982116699,
+        "token_max_relative_l2": 0.933635950088501,
+        "mean_token_cosine": 0.5378087162971497
+      },
+      "init_val_score": 0.7018224000930786,
+      "passes_gate3": false
+    },
+    {
+      "budget_mib": 42.0,
+      "family": "D_lr_plus_struct",
+      "name": "D_lr_plus_struct_b42_k8_r1024",
+      "k_blocks": 8,
+      "block_shape_gu": [
+        1728,
+        640
+      ],
+      "structured_bytes": 13856256,
+      "perm_bytes": 0,
+      "structured_share": 0.3146275111607143,
+      "rank": 1024,
+      "permuted": false,
+      "reverse_order": true,
+      "storage_bytes": 43863936,
+      "storage_mib": 41.8319091796875,
+      "payload_reduction": 0.5993658821445669,
+      "macs_per_token": 84738048,
+      "mac_ratio_vs_dense": 0.3990740740740741,
+      "eligible": true,
+      "init_fp32": {
+        "relative_l2": 0.5113115906715393,
+        "mean_token_relative_l2": 0.8202226161956787,
+        "token_p50_relative_l2": 0.8285320401191711,
+        "token_p95_relative_l2": 0.8792230486869812,
+        "token_max_relative_l2": 0.9330780506134033,
+        "mean_token_cosine": 0.568122148513794
+      },
+      "init_int4": {
+        "relative_l2": 0.5262166857719421,
+        "mean_token_relative_l2": 0.833954930305481,
+        "token_p50_relative_l2": 0.8418543934822083,
+        "token_p95_relative_l2": 0.8923359513282776,
+        "token_max_relative_l2": 0.9400975108146667,
+        "mean_token_cosine": 0.5498874187469482
+      },
+      "init_val_score": 0.6900995373725891,
+      "passes_gate3": false
+    },
+    {
+      "budget_mib": 42.0,
+      "family": "B_struct_plus_lr",
+      "name": "B_struct_plus_lr_b42_k5_r704",
+      "k_blocks": 5,
+      "block_shape_gu": [
+        2816,
+        1024
+      ],
+      "structured_bytes": 22303680,
+      "perm_bytes": 0,
+      "structured_share": 0.506439208984375,
+      "rank": 704,
+      "permuted": false,
+      "reverse_order": false,
+      "storage_bytes": 44015424,
+      "storage_mib": 41.97637939453125,
+      "payload_reduction": 0.5979822566248305,
+      "macs_per_token": 83263488,
+      "mac_ratio_vs_dense": 0.3921296296296296,
+      "eligible": true,
+      "init_fp32": {
+        "relative_l2": 0.535411536693573,
+        "mean_token_relative_l2": 0.858778715133667,
+        "token_p50_relative_l2": 0.8676561117172241,
+        "token_p95_relative_l2": 0.9126273393630981,
+        "token_max_relative_l2": 0.9451642632484436,
+        "mean_token_cosine": 0.508005678653717
+      },
+      "init_int4": {
+        "relative_l2": 0.555320143699646,
+        "mean_token_relative_l2": 0.8743816614151001,
+        "token_p50_relative_l2": 0.8833705186843872,
+        "token_p95_relative_l2": 0.9272351264953613,
+        "token_max_relative_l2": 1.0098832845687866,
+        "mean_token_cosine": 0.4870032072067261
+      },
+      "init_val_score": 0.7267768383026123,
+      "passes_gate3": false
+    },
+    {
+      "budget_mib": 42.0,
+      "family": "C_perm_struct_plus_lr",
+      "name": "C_perm_struct_plus_lr_b42_k5_r640",
+      "k_blocks": 5,
+      "block_shape_gu": [
+        2816,
+        1024
+      ],
+      "structured_bytes": 22303680,
+      "perm_bytes": 113664,
+      "structured_share": 0.506439208984375,
+      "rank": 640,
+      "permuted": true,
+      "reverse_order": false,
+      "storage_bytes": 41172288,
+      "storage_mib": 39.26495361328125,
+      "payload_reduction": 0.6239502245541797,
+      "macs_per_token": 79626240,
+      "mac_ratio_vs_dense": 0.375,
+      "eligible": true,
+      "init_fp32": {
+        "relative_l2": 0.5458474159240723,
+        "mean_token_relative_l2": 0.8755166530609131,
+        "token_p50_relative_l2": 0.8858683109283447,
+        "token_p95_relative_l2": 0.9262628555297852,
+        "token_max_relative_l2": 0.9635542035102844,
+        "mean_token_cosine": 0.4784914255142212
+      },
+      "init_int4": {
+        "relative_l2": 0.5582901239395142,
+        "mean_token_relative_l2": 0.8814496994018555,
+        "token_p50_relative_l2": 0.8912507891654968,
+        "token_p95_relative_l2": 0.9309560656547546,
+        "token_max_relative_l2": 0.962270975112915,
+        "mean_token_cosine": 0.46910354495048523
+      },
+      "init_val_score": 0.7331699132919312,
+      "passes_gate3": false
+    },
+    {
+      "budget_mib": 42.0,
+      "family": "D_lr_plus_struct",
+      "name": "D_lr_plus_struct_b42_k5_r704",
+      "k_blocks": 5,
+      "block_shape_gu": [
+        2816,
+        1024
+      ],
+      "structured_bytes": 22303680,
+      "perm_bytes": 0,
+      "structured_share": 0.506439208984375,
+      "rank": 704,
+      "permuted": false,
+      "reverse_order": true,
+      "storage_bytes": 44015424,
+      "storage_mib": 41.97637939453125,
+      "payload_reduction": 0.5979822566248305,
+      "macs_per_token": 83263488,
+      "mac_ratio_vs_dense": 0.3921296296296296,
+      "eligible": true,
+      "init_fp32": {
+        "relative_l2": 0.5292537808418274,
+        "mean_token_relative_l2": 0.8487265110015869,
+        "token_p50_relative_l2": 0.8576695919036865,
+        "token_p95_relative_l2": 0.9041948318481445,
+        "token_max_relative_l2": 0.9443845152854919,
+        "mean_token_cosine": 0.5244227051734924
+      },
+      "init_int4": {
+        "relative_l2": 0.5468845367431641,
+        "mean_token_relative_l2": 0.8632299304008484,
+        "token_p50_relative_l2": 0.8715206980705261,
+        "token_p95_relative_l2": 0.9180589318275452,
+        "token_max_relative_l2": 0.9852100014686584,
+        "mean_token_cosine": 0.5031799077987671
+      },
+      "init_val_score": 0.717158317565918,
+      "passes_gate3": false
+    },
+    {
+      "budget_mib": 42.0,
+      "family": "B_struct_plus_lr",
+      "name": "B_struct_plus_lr_b42_k4_r512",
+      "k_blocks": 4,
+      "block_shape_gu": [
+        3456,
+        1280
+      ],
+      "structured_bytes": 27372288,
+      "perm_bytes": 0,
+      "structured_share": 0.6215297154017857,
+      "rank": 512,
+      "permuted": false,
+      "reverse_order": false,
+      "storage_bytes": 42376320,
+      "storage_mib": 40.4132080078125,
+      "payload_reduction": 0.6129531198212685,
+      "macs_per_token": 82182144,
+      "mac_ratio_vs_dense": 0.387037037037037,
+      "eligible": true,
+      "init_fp32": {
+        "relative_l2": 0.5451334714889526,
+        "mean_token_relative_l2": 0.8741378784179688,
+        "token_p50_relative_l2": 0.8827089071273804,
+        "token_p95_relative_l2": 0.9256834387779236,
+        "token_max_relative_l2": 0.9667972326278687,
+        "mean_token_cosine": 0.48094868659973145
+      },
+      "init_int4": {
+        "relative_l2": 0.5641818642616272,
+        "mean_token_relative_l2": 0.8808743357658386,
+        "token_p50_relative_l2": 0.8899236917495728,
+        "token_p95_relative_l2": 0.9300051331520081,
+        "token_max_relative_l2": 0.9659326672554016,
+        "mean_token_cosine": 0.4700130224227905
+      },
+      "init_val_score": 0.7368490993976593,
+      "passes_gate3": false
+    },
+    {
+      "budget_mib": 42.0,
+      "family": "C_perm_struct_plus_lr",
+      "name": "C_perm_struct_plus_lr_b42_k4_r512",
+      "k_blocks": 4,
+      "block_shape_gu": [
+        3456,
+        1280
+      ],
+      "structured_bytes": 27372288,
+      "perm_bytes": 113664,
+      "structured_share": 0.6215297154017857,
+      "rank": 512,
+      "permuted": true,
+      "reverse_order": false,
+      "storage_bytes": 42489984,
+      "storage_mib": 40.5216064453125,
+      "payload_reduction": 0.6119149622703384,
+      "macs_per_token": 82182144,
+      "mac_ratio_vs_dense": 0.387037037037037,
+      "eligible": true,
+      "init_fp32": {
+        "relative_l2": 0.5497763156890869,
+        "mean_token_relative_l2": 0.881812572479248,
+        "token_p50_relative_l2": 0.8921196460723877,
+        "token_p95_relative_l2": 0.9308494329452515,
+        "token_max_relative_l2": 0.9744840860366821,
+        "mean_token_cosine": 0.4666934013366699
+      },
+      "init_int4": {
+        "relative_l2": 0.5662165284156799,
+        "mean_token_relative_l2": 0.8874824047088623,
+        "token_p50_relative_l2": 0.8977386951446533,
+        "token_p95_relative_l2": 0.9354849457740784,
+        "token_max_relative_l2": 0.973577618598938,
+        "mean_token_cosine": 0.4573841989040375
+      },
+      "init_val_score": 0.741440623998642,
+      "passes_gate3": false
+    },
+    {
+      "budget_mib": 42.0,
+      "family": "D_lr_plus_struct",
+      "name": "D_lr_plus_struct_b42_k4_r512",
+      "k_blocks": 4,
+      "block_shape_gu": [
+        3456,
+        1280
+      ],
+      "structured_bytes": 27372288,
+      "perm_bytes": 0,
+      "structured_share": 0.6215297154017857,
+      "rank": 512,
+      "permuted": false,
+      "reverse_order": true,
+      "storage_bytes": 42376320,
+      "storage_mib": 40.4132080078125,
+      "payload_reduction": 0.6129531198212685,
+      "macs_per_token": 82182144,
+      "mac_ratio_vs_dense": 0.387037037037037,
+      "eligible": true,
+      "init_fp32": {
+        "relative_l2": 0.5389646887779236,
+        "mean_token_relative_l2": 0.8641164302825928,
+        "token_p50_relative_l2": 0.8732801675796509,
+        "token_p95_relative_l2": 0.9182445406913757,
+        "token_max_relative_l2": 0.9585635662078857,
+        "mean_token_cosine": 0.49859070777893066
+      },
+      "init_int4": {
+        "relative_l2": 0.550375759601593,
+        "mean_token_relative_l2": 0.8726608157157898,
+        "token_p50_relative_l2": 0.8819956183433533,
+        "token_p95_relative_l2": 0.9252786040306091,
+        "token_max_relative_l2": 0.978991687297821,
+        "mean_token_cosine": 0.4849552512168884
+      },
+      "init_val_score": 0.7250967025756836,
+      "passes_gate3": false
+    },
+    {
+      "budget_mib": 46.9,
+      "family": "A_low_rank",
+      "name": "A_lr_b46.9_r1664",
+      "k_blocks": 0,
+      "structured_share": 0.0,
+      "rank": 1664,
+      "permuted": false,
+      "reverse_order": false,
+      "storage_bytes": 48762240,
+      "storage_mib": 46.5032958984375,
+      "payload_reduction": 0.5546269033619119,
+      "macs_per_token": 94568448,
+      "mac_ratio_vs_dense": 0.44537037037037036,
+      "eligible": true,
+      "init_fp32": {
+        "relative_l2": 0.463466078042984,
+        "mean_token_relative_l2": 0.7434769868850708,
+        "token_p50_relative_l2": 0.7499709129333496,
+        "token_p95_relative_l2": 0.8064011931419373,
+        "token_max_relative_l2": 0.8929167985916138,
+        "mean_token_cosine": 0.6658279895782471
+      },
+      "init_int4": {
+        "relative_l2": 0.4832307994365692,
+        "mean_token_relative_l2": 0.7644733190536499,
+        "token_p50_relative_l2": 0.770967960357666,
+        "token_p95_relative_l2": 0.8247644901275635,
+        "token_max_relative_l2": 0.9034324884414673,
+        "mean_token_cosine": 0.6433740854263306
+      },
+      "init_val_score": 0.6297539472579956,
+      "passes_gate3": false
+    },
+    {
+      "budget_mib": 46.9,
+      "family": "B_struct_plus_lr",
+      "name": "B_struct_plus_lr_b46.9_k16_r1408",
+      "k_blocks": 16,
+      "block_shape_gu": [
+        864,
+        320
+      ],
+      "structured_bytes": 7842816,
+      "perm_bytes": 0,
+      "structured_share": 0.15947744665961233,
+      "rank": 1408,
+      "permuted": false,
+      "reverse_order": false,
+      "storage_bytes": 49103232,
+      "storage_mib": 46.8284912109375,
+      "payload_reduction": 0.5515124307091213,
+      "macs_per_token": 93290496,
+      "mac_ratio_vs_dense": 0.4393518518518518,
+      "eligible": true,
+      "init_fp32": {
+        "relative_l2": 0.48325610160827637,
+        "mean_token_relative_l2": 0.7752779722213745,
+        "token_p50_relative_l2": 0.7831522226333618,
+        "token_p95_relative_l2": 0.8351671695709229,
+        "token_max_relative_l2": 0.901664674282074,
+        "mean_token_cosine": 0.6284056305885315
+      },
+      "init_int4": {
+        "relative_l2": 0.49398839473724365,
+        "mean_token_relative_l2": 0.7915458679199219,
+        "token_p50_relative_l2": 0.798952579498291,
+        "token_p95_relative_l2": 0.8493273258209229,
+        "token_max_relative_l2": 0.9106876254081726,
+        "mean_token_cosine": 0.6092432737350464
+      },
+      "init_val_score": 0.6511578261852264,
+      "passes_gate3": false
+    },
+    {
+      "budget_mib": 46.9,
+      "family": "C_perm_struct_plus_lr",
+      "name": "C_perm_struct_plus_lr_b46.9_k16_r1344",
+      "k_blocks": 16,
+      "block_shape_gu": [
+        864,
+        320
+      ],
+      "structured_bytes": 7842816,
+      "perm_bytes": 113664,
+      "structured_share": 0.15947744665961233,
+      "rank": 1344,
+      "permuted": true,
+      "reverse_order": false,
+      "storage_bytes": 48422784,
+      "storage_mib": 46.1795654296875,
+      "payload_reduction": 0.5577273468586089,
+      "macs_per_token": 89653248,
+      "mac_ratio_vs_dense": 0.4222222222222222,
+      "eligible": true,
+      "init_fp32": {
+        "relative_l2": 0.4915662407875061,
+        "mean_token_relative_l2": 0.7886860370635986,
+        "token_p50_relative_l2": 0.7968189716339111,
+        "token_p95_relative_l2": 0.8476282954216003,
+        "token_max_relative_l2": 0.9114851355552673,
+        "mean_token_cosine": 0.6114899516105652
+      },
+      "init_int4": {
+        "relative_l2": 0.5053719282150269,
+        "mean_token_relative_l2": 0.8105220794677734,
+        "token_p50_relative_l2": 0.818333625793457,
+        "token_p95_relative_l2": 0.8674014210700989,
+        "token_max_relative_l2": 0.9186394214630127,
+        "mean_token_cosine": 0.5852764844894409
+      },
+      "init_val_score": 0.6677678525447845,
+      "passes_gate3": false
+    },
+    {
+      "budget_mib": 46.9,
+      "family": "D_lr_plus_struct",
+      "name": "D_lr_plus_struct_b46.9_k16_r1408",
+      "k_blocks": 16,
+      "block_shape_gu": [
+        864,
+        320
+      ],
+      "structured_bytes": 7842816,
+      "perm_bytes": 0,
+      "structured_share": 0.15947744665961233,
+      "rank": 1408,
+      "permuted": false,
+      "reverse_order": true,
+      "storage_bytes": 49103232,
+      "storage_mib": 46.8284912109375,
+      "payload_reduction": 0.5515124307091213,
+      "macs_per_token": 93290496,
+      "mac_ratio_vs_dense": 0.4393518518518518,
+      "eligible": true,
+      "init_fp32": {
+        "relative_l2": 0.4808945655822754,
+        "mean_token_relative_l2": 0.7715545296669006,
+        "token_p50_relative_l2": 0.7789298892021179,
+        "token_p95_relative_l2": 0.8327476382255554,
+        "token_max_relative_l2": 0.9036237001419067,
+        "mean_token_cosine": 0.6328926086425781
+      },
+      "init_int4": {
+        "relative_l2": 0.4987810552120209,
+        "mean_token_relative_l2": 0.7897052764892578,
+        "token_p50_relative_l2": 0.796611487865448,
+        "token_p95_relative_l2": 0.8496623039245605,
+        "token_max_relative_l2": 0.9138129949569702,
+        "mean_token_cosine": 0.6119352579116821
+      },
+      "init_val_score": 0.6520679891109467,
+      "passes_gate3": false
+    },
+    {
+      "budget_mib": 46.9,
+      "family": "B_struct_plus_lr",
+      "name": "B_struct_plus_lr_b46.9_k8_r1152",
+      "k_blocks": 8,
+      "block_shape_gu": [
+        1728,
+        640
+      ],
+      "structured_bytes": 13856256,
+      "perm_bytes": 0,
+      "structured_share": 0.28175598243563704,
+      "rank": 1152,
+      "permuted": false,
+      "reverse_order": false,
+      "storage_bytes": 47614848,
+      "storage_mib": 45.4090576171875,
+      "payload_reduction": 0.5651066829638697,
+      "macs_per_token": 92012544,
+      "mac_ratio_vs_dense": 0.43333333333333335,
+      "eligible": true,
+      "init_fp32": {
+        "relative_l2": 0.5008968710899353,
+        "mean_token_relative_l2": 0.8034672737121582,
+        "token_p50_relative_l2": 0.8113067746162415,
+        "token_p95_relative_l2": 0.8614554405212402,
+        "token_max_relative_l2": 0.9167499542236328,
+        "mean_token_cosine": 0.5916448831558228
+      },
+      "init_int4": {
+        "relative_l2": 0.5190145969390869,
+        "mean_token_relative_l2": 0.8193273544311523,
+        "token_p50_relative_l2": 0.8270682096481323,
+        "token_p95_relative_l2": 0.8759974241256714,
+        "token_max_relative_l2": 0.9248390793800354,
+        "mean_token_cosine": 0.5718024969100952
+      },
+      "init_val_score": 0.6777740120887756,
+      "passes_gate3": false
+    },
+    {
+      "budget_mib": 46.9,
+      "family": "C_perm_struct_plus_lr",
+      "name": "C_perm_struct_plus_lr_b46.9_k8_r1152",
+      "k_blocks": 8,
+      "block_shape_gu": [
+        1728,
+        640
+      ],
+      "structured_bytes": 13856256,
+      "perm_bytes": 113664,
+      "structured_share": 0.28175598243563704,
+      "rank": 1152,
+      "permuted": true,
+      "reverse_order": false,
+      "storage_bytes": 47728512,
+      "storage_mib": 45.5174560546875,
+      "payload_reduction": 0.5640685254129394,
+      "macs_per_token": 92012544,
+      "mac_ratio_vs_dense": 0.43333333333333335,
+      "eligible": true,
+      "init_fp32": {
+        "relative_l2": 0.5024870038032532,
+        "mean_token_relative_l2": 0.8062628507614136,
+        "token_p50_relative_l2": 0.8145428895950317,
+        "token_p95_relative_l2": 0.8629999756813049,
+        "token_max_relative_l2": 0.9156948924064636,
+        "mean_token_cosine": 0.5879681706428528
+      },
+      "init_int4": {
+        "relative_l2": 0.5258913636207581,
+        "mean_token_relative_l2": 0.8198587894439697,
+        "token_p50_relative_l2": 0.8283780813217163,
+        "token_p95_relative_l2": 0.8737744688987732,
+        "token_max_relative_l2": 0.919161319732666,
+        "mean_token_cosine": 0.5709187388420105
+      },
+      "init_val_score": 0.6831267774105072,
+      "passes_gate3": false
+    },
+    {
+      "budget_mib": 46.9,
+      "family": "D_lr_plus_struct",
+      "name": "D_lr_plus_struct_b46.9_k8_r1152",
+      "k_blocks": 8,
+      "block_shape_gu": [
+        1728,
+        640
+      ],
+      "structured_bytes": 13856256,
+      "perm_bytes": 0,
+      "structured_share": 0.28175598243563704,
+      "rank": 1152,
+      "permuted": false,
+      "reverse_order": true,
+      "storage_bytes": 47614848,
+      "storage_mib": 45.4090576171875,
+      "payload_reduction": 0.5651066829638697,
+      "macs_per_token": 92012544,
+      "mac_ratio_vs_dense": 0.43333333333333335,
+      "eligible": true,
+      "init_fp32": {
+        "relative_l2": 0.496665894985199,
+        "mean_token_relative_l2": 0.7966247797012329,
+        "token_p50_relative_l2": 0.8044369220733643,
+        "token_p95_relative_l2": 0.8557977080345154,
+        "token_max_relative_l2": 0.9170992374420166,
+        "mean_token_cosine": 0.6007843017578125
+      },
+      "init_int4": {
+        "relative_l2": 0.5131263136863708,
+        "mean_token_relative_l2": 0.8125983476638794,
+        "token_p50_relative_l2": 0.8201711177825928,
+        "token_p95_relative_l2": 0.8710967302322388,
+        "token_max_relative_l2": 0.9255694150924683,
+        "mean_token_cosine": 0.5808669328689575
+      },
+      "init_val_score": 0.6718595027923584,
+      "passes_gate3": false
+    },
+    {
+      "budget_mib": 46.9,
+      "family": "B_struct_plus_lr",
+      "name": "B_struct_plus_lr_b46.9_k5_r896",
+      "k_blocks": 5,
+      "block_shape_gu": [
+        2816,
+        1024
+      ],
+      "structured_bytes": 22303680,
+      "perm_bytes": 0,
+      "structured_share": 0.4535276535256038,
+      "rank": 896,
+      "permuted": false,
+      "reverse_order": false,
+      "storage_bytes": 48560448,
+      "storage_mib": 46.31085205078125,
+      "payload_reduction": 0.5564699837437154,
+      "macs_per_token": 94175232,
+      "mac_ratio_vs_dense": 0.44351851851851853,
+      "eligible": true,
+      "init_fp32": {
+        "relative_l2": 0.5143631100654602,
+        "mean_token_relative_l2": 0.8249711990356445,
+        "token_p50_relative_l2": 0.8335087895393372,
+        "token_p95_relative_l2": 0.8800016045570374,
+        "token_max_relative_l2": 0.9245027899742126,
+        "mean_token_cosine": 0.5612851977348328
+      },
+      "init_int4": {
+        "relative_l2": 0.5314241647720337,
+        "mean_token_relative_l2": 0.8389356136322021,
+        "token_p50_relative_l2": 0.847220778465271,
+        "token_p95_relative_l2": 0.8929107785224915,
+        "token_max_relative_l2": 0.9603284597396851,
+        "mean_token_cosine": 0.5435370802879333
+      },
+      "init_val_score": 0.6955714821815491,
+      "passes_gate3": false
+    },
+    {
+      "budget_mib": 46.9,
+      "family": "C_perm_struct_plus_lr",
+      "name": "C_perm_struct_plus_lr_b46.9_k5_r896",
+      "k_blocks": 5,
+      "block_shape_gu": [
+        2816,
+        1024
+      ],
+      "structured_bytes": 22303680,
+      "perm_bytes": 113664,
+      "structured_share": 0.4535276535256038,
+      "rank": 896,
+      "permuted": true,
+      "reverse_order": false,
+      "storage_bytes": 48674112,
+      "storage_mib": 46.41925048828125,
+      "payload_reduction": 0.5554318261927851,
+      "macs_per_token": 94175232,
+      "mac_ratio_vs_dense": 0.44351851851851853,
+      "eligible": true,
+      "init_fp32": {
+        "relative_l2": 0.5166746973991394,
+        "mean_token_relative_l2": 0.8288463950157166,
+        "token_p50_relative_l2": 0.8380552530288696,
+        "token_p95_relative_l2": 0.8817529678344727,
+        "token_max_relative_l2": 0.9220286011695862,
+        "mean_token_cosine": 0.555483877658844
+      },
+      "init_int4": {
+        "relative_l2": 0.5312680602073669,
+        "mean_token_relative_l2": 0.8378030061721802,
+        "token_p50_relative_l2": 0.8470646142959595,
+        "token_p95_relative_l2": 0.8899958729743958,
+        "token_max_relative_l2": 0.9196211099624634,
+        "mean_token_cosine": 0.5430355668067932
+      },
+      "init_val_score": 0.6968255639076233,
+      "passes_gate3": false
+    },
+    {
+      "budget_mib": 46.9,
+      "family": "D_lr_plus_struct",
+      "name": "D_lr_plus_struct_b46.9_k5_r896",
+      "k_blocks": 5,
+      "block_shape_gu": [
+        2816,
+        1024
+      ],
+      "structured_bytes": 22303680,
+      "perm_bytes": 0,
+      "structured_share": 0.4535276535256038,
+      "rank": 896,
+      "permuted": false,
+      "reverse_order": true,
+      "storage_bytes": 48560448,
+      "storage_mib": 46.31085205078125,
+      "payload_reduction": 0.5564699837437154,
+      "macs_per_token": 94175232,
+      "mac_ratio_vs_dense": 0.44351851851851853,
+      "eligible": true,
+      "init_fp32": {
+        "relative_l2": 0.5078265070915222,
+        "mean_token_relative_l2": 0.8143566250801086,
+        "token_p50_relative_l2": 0.822638988494873,
+        "token_p95_relative_l2": 0.8728640079498291,
+        "token_max_relative_l2": 0.9328196048736572,
+        "mean_token_cosine": 0.5764256715774536
+      },
+      "init_int4": {
+        "relative_l2": 0.5227521657943726,
+        "mean_token_relative_l2": 0.8280868530273438,
+        "token_p50_relative_l2": 0.8358062505722046,
+        "token_p95_relative_l2": 0.8846401572227478,
+        "token_max_relative_l2": 0.93935227394104,
+        "mean_token_cosine": 0.5581133365631104
+      },
+      "init_val_score": 0.6857028305530548,
+      "passes_gate3": false
+    },
+    {
+      "budget_mib": 46.9,
+      "family": "B_struct_plus_lr",
+      "name": "B_struct_plus_lr_b46.9_k4_r704",
+      "k_blocks": 4,
+      "block_shape_gu": [
+        3456,
+        1280
+      ],
+      "structured_bytes": 27372288,
+      "perm_bytes": 0,
+      "structured_share": 0.556593779513831,
+      "rank": 704,
+      "permuted": false,
+      "reverse_order": false,
+      "storage_bytes": 49084032,
+      "storage_mib": 46.8101806640625,
+      "payload_reduction": 0.5516877951602919,
+      "macs_per_token": 93093888,
+      "mac_ratio_vs_dense": 0.43842592592592594,
+      "eligible": true,
+      "init_fp32": {
+        "relative_l2": 0.5240603685379028,
+        "mean_token_relative_l2": 0.8404181599617004,
+        "token_p50_relative_l2": 0.8491482138633728,
+        "token_p95_relative_l2": 0.8948339223861694,
+        "token_max_relative_l2": 0.9387984871864319,
+        "mean_token_cosine": 0.5376572012901306
+      },
+      "init_int4": {
+        "relative_l2": 0.5501909255981445,
+        "mean_token_relative_l2": 0.853034496307373,
+        "token_p50_relative_l2": 0.8606990575790405,
+        "token_p95_relative_l2": 0.9042792916297913,
+        "token_max_relative_l2": 0.946990430355072,
+        "mean_token_cosine": 0.5196447372436523
+      },
+      "init_val_score": 0.7141572535037994,
+      "passes_gate3": false
+    },
+    {
+      "budget_mib": 46.9,
+      "family": "C_perm_struct_plus_lr",
+      "name": "C_perm_struct_plus_lr_b46.9_k4_r640",
+      "k_blocks": 4,
+      "block_shape_gu": [
+        3456,
+        1280
+      ],
+      "structured_bytes": 27372288,
+      "perm_bytes": 113664,
+      "structured_share": 0.556593779513831,
+      "rank": 640,
+      "permuted": true,
+      "reverse_order": false,
+      "storage_bytes": 46240896,
+      "storage_mib": 44.0987548828125,
+      "payload_reduction": 0.5776557630896411,
+      "macs_per_token": 89456640,
+      "mac_ratio_vs_dense": 0.4212962962962963,
+      "eligible": true,
+      "init_fp32": {
+        "relative_l2": 0.535425066947937,
+        "mean_token_relative_l2": 0.8587552905082703,
+        "token_p50_relative_l2": 0.8686550855636597,
+        "token_p95_relative_l2": 0.9112105369567871,
+        "token_max_relative_l2": 0.9381982684135437,
+        "mean_token_cosine": 0.5078706741333008
+      },
+      "init_int4": {
+        "relative_l2": 0.5529890656471252,
+        "mean_token_relative_l2": 0.865752100944519,
+        "token_p50_relative_l2": 0.8753517866134644,
+        "token_p95_relative_l2": 0.9157093167304993,
+        "token_max_relative_l2": 0.9451085925102234,
+        "mean_token_cosine": 0.4971795082092285
+      },
+      "init_val_score": 0.7231446206569672,
+      "passes_gate3": false
+    },
+    {
+      "budget_mib": 46.9,
+      "family": "D_lr_plus_struct",
+      "name": "D_lr_plus_struct_b46.9_k4_r704",
+      "k_blocks": 4,
+      "block_shape_gu": [
+        3456,
+        1280
+      ],
+      "structured_bytes": 27372288,
+      "perm_bytes": 0,
+      "structured_share": 0.556593779513831,
+      "rank": 704,
+      "permuted": false,
+      "reverse_order": true,
+      "storage_bytes": 49084032,
+      "storage_mib": 46.8101806640625,
+      "payload_reduction": 0.5516877951602919,
+      "macs_per_token": 93093888,
+      "mac_ratio_vs_dense": 0.43842592592592594,
+      "eligible": true,
+      "init_fp32": {
+        "relative_l2": 0.5169384479522705,
+        "mean_token_relative_l2": 0.8288711905479431,
+        "token_p50_relative_l2": 0.8372745513916016,
+        "token_p95_relative_l2": 0.8856233954429626,
+        "token_max_relative_l2": 0.9363628625869751,
+        "mean_token_cosine": 0.555229127407074
+      },
+      "init_int4": {
+        "relative_l2": 0.5355372428894043,
+        "mean_token_relative_l2": 0.844826340675354,
+        "token_p50_relative_l2": 0.8525115847587585,
+        "token_p95_relative_l2": 0.9008738398551941,
+        "token_max_relative_l2": 0.9696163535118103,
+        "mean_token_cosine": 0.5330678820610046
+      },
+      "init_val_score": 0.7024350464344025,
+      "passes_gate3": false
+    }
+  ],
+  "optimized": [
+    {
+      "name": "A_lr_b46.9_r1664",
+      "budget_mib": 46.9,
+      "storage_mib": 46.5032958984375,
+      "init_int4": {
+        "relative_l2": 0.4832307994365692,
+        "mean_token_relative_l2": 0.7644733190536499,
+        "token_p50_relative_l2": 0.770967960357666,
+        "token_p95_relative_l2": 0.8247644901275635,
+        "token_max_relative_l2": 0.9034324884414673,
+        "mean_token_cosine": 0.6433740854263306
+      },
+      "best_quant_val_score": 0.6297539472579956,
+      "opt_fp32": {
+        "relative_l2": 0.463466078042984,
+        "mean_token_relative_l2": 0.7434769868850708,
+        "token_p50_relative_l2": 0.7499709129333496,
+        "token_p95_relative_l2": 0.8064011931419373,
+        "token_max_relative_l2": 0.8929167985916138,
+        "mean_token_cosine": 0.6658279895782471
+      },
+      "opt_int4": {
+        "relative_l2": 0.4832307994365692,
+        "mean_token_relative_l2": 0.7644733190536499,
+        "token_p50_relative_l2": 0.770967960357666,
+        "token_p95_relative_l2": 0.8247644901275635,
+        "token_max_relative_l2": 0.9034324884414673,
+        "mean_token_cosine": 0.6433740854263306
+      },
+      "passes_gate3": false
+    },
+    {
+      "name": "B_struct_plus_lr_b46.9_k16_r1408",
+      "budget_mib": 46.9,
+      "storage_mib": 46.8284912109375,
+      "init_int4": {
+        "relative_l2": 0.49398839473724365,
+        "mean_token_relative_l2": 0.7915458679199219,
+        "token_p50_relative_l2": 0.798952579498291,
+        "token_p95_relative_l2": 0.8493273258209229,
+        "token_max_relative_l2": 0.9106876254081726,
+        "mean_token_cosine": 0.6092432737350464
+      },
+      "best_quant_val_score": 0.6511578261852264,
+      "opt_fp32": {
+        "relative_l2": 0.48325610160827637,
+        "mean_token_relative_l2": 0.7752779722213745,
+        "token_p50_relative_l2": 0.7831522226333618,
+        "token_p95_relative_l2": 0.8351671695709229,
+        "token_max_relative_l2": 0.901664674282074,
+        "mean_token_cosine": 0.6284056305885315
+      },
+      "opt_int4": {
+        "relative_l2": 0.49398839473724365,
+        "mean_token_relative_l2": 0.7915458679199219,
+        "token_p50_relative_l2": 0.798952579498291,
+        "token_p95_relative_l2": 0.8493273258209229,
+        "token_max_relative_l2": 0.9106876254081726,
+        "mean_token_cosine": 0.6092432737350464
+      },
+      "passes_gate3": false
+    },
+    {
+      "name": "D_lr_plus_struct_b46.9_k16_r1408",
+      "budget_mib": 46.9,
+      "storage_mib": 46.8284912109375,
+      "init_int4": {
+        "relative_l2": 0.4987810552120209,
+        "mean_token_relative_l2": 0.7897052764892578,
+        "token_p50_relative_l2": 0.796611487865448,
+        "token_p95_relative_l2": 0.8496623039245605,
+        "token_max_relative_l2": 0.9138129949569702,
+        "mean_token_cosine": 0.6119352579116821
+      },
+      "best_quant_val_score": 0.6520679891109467,
+      "opt_fp32": {
+        "relative_l2": 0.4808945655822754,
+        "mean_token_relative_l2": 0.7715545296669006,
+        "token_p50_relative_l2": 0.7789298892021179,
+        "token_p95_relative_l2": 0.8327476382255554,
+        "token_max_relative_l2": 0.9036237001419067,
+        "mean_token_cosine": 0.6328926086425781
+      },
+      "opt_int4": {
+        "relative_l2": 0.4987810552120209,
+        "mean_token_relative_l2": 0.7897052764892578,
+        "token_p50_relative_l2": 0.796611487865448,
+        "token_p95_relative_l2": 0.8496623039245605,
+        "token_max_relative_l2": 0.9138129949569702,
+        "mean_token_cosine": 0.6119352579116821
+      },
+      "passes_gate3": false
+    }
+  ],
+  "runtime_seconds": 945.7764194479678,
+  "resources_init": {
+    "mem_available_mib": 27443.58984375,
+    "gpu_free_mib": 11619.625,
+    "gpu_total_mib": 11867.125
+  },
+  "telemetry": {
+    "peak_rss_mib": 1341.7265625,
+    "peak_cuda_allocated_mib": 3714.22802734375,
+    "peak_cuda_reserved_mib": 4590.0
+  }
+}

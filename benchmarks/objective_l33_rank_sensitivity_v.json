@@ -1,0 +1,105 @@
+{
+  "experiment": "L33",
+  "graph": "constant-packed binary V rank controls",
+  "dimensions": {
+    "input": 5120,
+    "output_ranks": [
+      1024,
+      2048,
+      3072,
+      3584
+    ]
+  },
+  "compiler": {
+    "pulsar2": "4.2",
+    "commit": "751f68f9",
+    "target": "AX650/NPU1",
+    "estimated_cycles": {
+      "1024": 1249692,
+      "2048": 2501159,
+      "3072": 3752630,
+      "3584": 4378363
+    },
+    "compiled_parameter_bytes": {
+      "1024": 663908,
+      "2048": 1327540,
+      "3072": 1991172,
+      "3584": 2322988
+    },
+    "axmodel_bytes": {
+      "1024": 683513,
+      "2048": 1363401,
+      "3072": 2043641,
+      "3584": 2383718
+    },
+    "macs": {
+      "1024": 5242880,
+      "2048": 10485760,
+      "3072": 15728640,
+      "3584": 18350080
+    },
+    "ddr_read_bytes": {
+      "1024": 738432,
+      "2048": 1476512,
+      "3072": 2214560,
+      "3584": 2583616
+    },
+    "ddr_write_bytes": {
+      "1024": 4096,
+      "2048": 8192,
+      "3072": 12288,
+      "3584": 14336
+    }
+  },
+  "physical": {
+    "rows": 512,
+    "cmm_before_mib": 18,
+    "results": [
+      {
+        "rank": 1024,
+        "mean_ms": 2.9348032813985014,
+        "p95_ms": 2.9793414987580036,
+        "cmm_after_load_mib": 19,
+        "mean_relative_l2": 6.274173801842302e-08,
+        "max_relative_l2": 7.797994966084932e-08,
+        "mean_cosine": 1.0000000093132257,
+        "max_abs_error": 7.62939453125e-06
+      },
+      {
+        "rank": 2048,
+        "mean_ms": 5.1677694238208005,
+        "p95_ms": 5.33820390010078,
+        "cmm_after_load_mib": 19,
+        "mean_relative_l2": 6.278156139463726e-08,
+        "max_relative_l2": 7.572582045887918e-08,
+        "mean_cosine": 1.0000000107102096,
+        "max_abs_error": 7.62939453125e-06
+      },
+      {
+        "rank": 3072,
+        "mean_ms": 7.442811164025898,
+        "p95_ms": 7.687492250988726,
+        "cmm_after_load_mib": 20,
+        "mean_relative_l2": 6.28404578435148e-08,
+        "max_relative_l2": 7.562678127946503e-08,
+        "mean_cosine": 1.0000000079162419,
+        "max_abs_error": 7.62939453125e-06
+      },
+      {
+        "rank": 3584,
+        "mean_ms": 8.584540544987362,
+        "p95_ms": 8.849161349644419,
+        "cmm_after_load_mib": 20,
+        "mean_relative_l2": 6.278175611902883e-08,
+        "max_relative_l2": 7.457693809794846e-08,
+        "mean_cosine": 1.0000000119907781,
+        "max_abs_error": 7.62939453125e-06
+      }
+    ]
+  },
+  "notes": [
+    "Each rank was measured in a separate process against 256 frozen inputs and two residual passes per input.",
+    "The expected output used the corresponding prefix of the validated layer-one V factors; it did not claim a model-quality result for a retrained rank.",
+    "CMM is reported at whole-MiB axcl-smi resolution and is not a precise per-graph allocation."
+  ]
+}

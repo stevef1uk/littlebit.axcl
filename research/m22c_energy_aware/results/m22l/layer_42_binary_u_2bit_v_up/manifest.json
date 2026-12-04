@@ -1,0 +1,77 @@
+{
+  "schema": "m22l_binary_u_2bit_v_v2",
+  "rank": 2912,
+  "codebook": [
+    -3.0,
+    -1.0,
+    1.0,
+    3.0
+  ],
+  "surrogate": "identity_gradient_for_-3<x<3_else_zero",
+  "packing": "four_lsb_first_2bit_symbols_per_byte",
+  "padding_code": 3,
+  "scale_dtype": "float32",
+  "payload_bytes": 8858368,
+  "npz_bytes": 8859840,
+  "arrays": {
+    "U_packed": {
+      "shape": [
+        13824,
+        91
+      ],
+      "bytes": 5031936
+    },
+    "V_2bit_packed": {
+      "shape": [
+        2912,
+        1280
+      ],
+      "bytes": 3727360
+    },
+    "u1": {
+      "shape": [
+        1,
+        13824
+      ],
+      "bytes": 55296
+    },
+    "u2": {
+      "shape": [
+        1,
+        2912
+      ],
+      "bytes": 11648
+    },
+    "v1": {
+      "shape": [
+        1,
+        2912
+      ],
+      "bytes": 11648
+    },
+    "v2": {
+      "shape": [
+        1,
+        5120
+      ],
+      "bytes": 20480
+    }
+  },
+  "exhaustive_pack_check": {
+    "codewords": 256,
+    "status": "exact"
+  },
+  "decoded_forward_metric": {
+    "relative_l2": 4.5774498858008883e-07,
+    "mean_token_error": 4.7180421347547963e-07,
+    "p50_token_error": 4.679757239500759e-07,
+    "p95_token_error": 5.45339446489379e-07,
+    "p99_token_error": 5.747479576712067e-07,
+    "cosine": 1.0,
+    "energy_quantiles": {
+      "p50": 116.69508361816406,
+      "p95": 130.40281677246094,
+      "p99": 131.84552001953125
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "layer": 18,
+  "steps": 1000,
+  "batch_size": 64,
+  "learning_rate": 0.0001,
+  "seed": 42,
+  "activation_dataset": "training/activations/layer_18/swiglu_residual_fp32_v1",
+  "preparation_sha256": "c09726e7c9d4781927e89fcfb44f67cbac588e5603b3b922604420ce82d470b1",
+  "preparation": {
+    "layer": 18,
+    "joint_run": "v1",
+    "joint_step": 1000,
+    "checkpoint": "training/checkpoints/layer_18/swiglu_joint_v1/best.pt",
+    "calibration_source": "training/evaluation/layer_18/swiglu_joint_v1/residual_fp32_v1.json",
+    "calibration_sha256": "a7c6612e969f6b082ead9c4528b2fab4b79b3940bc8eac0cd7b88fcc52e4bca8",
+    "arithmetic": "S8_residual_V_FP32_output",
+    "weight_gain": 0.9960784902796149,
+    "passes": [
+      2,
+      1
+    ],
+    "gate_scales": [
+      0.009234434976352481,
+      0.0026484349909729845
+    ],
+    "up_scales": [
+      0.0065904949593731735,
+      0.00253588860663842
+    ],
+    "source_activation_dataset": "training/activations/layer_18/real_coding_v1",
+    "training_teacher_hidden_saved": false,
+    "splits": {
+      "validation": {
+        "samples": 4096,
+        "swiglu_student_vs_teacher_error": 0.5791570615889439,
+        "swiglu_simulated_vs_reference_error": 0.018195907030802105,
+        "mlp_error_with_original_down": 0.551448344940523,
+        "mlp_cosine_with_original_down": 0.8401386784389615,
+        "file_mib": 512.0017070770264,
+        "seconds": 1.0430767679354176,
+        "peak_vram_mib": 1395.5107421875
+      },
+      "train": {
+        "samples": 32768,
+        "swiglu_student_vs_teacher_error": 0.4566930683810619,
+        "swiglu_simulated_vs_reference_error": 0.01798872384561691,
+        "mlp_error_with_original_down": 0.4317523792727978,
+        "mlp_cosine_with_original_down": 0.9030082138488069,
+        "file_mib": 2368.0014324188232,
+        "seconds": 7.413582380977459,
+        "peak_vram_mib": 1396.3857421875
+      }
+    }
+  }
+}

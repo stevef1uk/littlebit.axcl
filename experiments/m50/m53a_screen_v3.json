@@ -1,0 +1,3642 @@
+[
+  {
+    "layer": 4,
+    "split": {
+      "scoring": "validation_fallback",
+      "evaluation": "test"
+    },
+    "tokens": {
+      "validation_fallback": 4096,
+      "test": 4096
+    },
+    "baselines": {
+      "dense_fp32": {
+        "storage_bytes": 849346560
+      },
+      "dense_int4_g128": {
+        "metrics": {
+          "relative_l2": 0.0452893003821373,
+          "cosine": 0.9991178512573242,
+          "mean_token_relative_l2": 0.1851966381072998
+        },
+        "storage_bytes": 4354752
+      },
+      "dense_int4_per_output_channel": {
+        "metrics": {
+          "relative_l2": 0.07632097601890564,
+          "cosine": 0.997606098651886,
+          "mean_token_relative_l2": 0.3047884702682495
+        },
+        "storage_bytes": 106234048
+      },
+      "dense_int2_g128": {
+        "metrics": {
+          "relative_l2": 0.25462284684181213,
+          "cosine": 0.9913650751113892,
+          "mean_token_relative_l2": 1.807088017463684
+        },
+        "storage_bytes": 3940032
+      },
+      "dense_int3_g128": {
+        "metrics": {
+          "relative_l2": 0.06454959511756897,
+          "cosine": 0.9983377456665039,
+          "mean_token_relative_l2": 0.4148624539375305
+        },
+        "storage_bytes": 4147392
+      }
+    },
+    "configs": [
+      {
+        "bits": 2,
+        "mode": "unstructured",
+        "int4_fraction": 0.05,
+        "metrics": {
+          "relative_l2": 0.2191462218761444,
+          "cosine": 0.9960474371910095,
+          "mean_token_relative_l2": 1.5526847839355469
+        },
+        "storage": [
+          {
+            "payload_bytes": 145152,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 110592,
+            "header_bytes": 64,
+            "total_bytes": 1430848,
+            "units": 552960,
+            "selected_units": 27648
+          },
+          {
+            "payload_bytes": 145152,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 110592,
+            "header_bytes": 64,
+            "total_bytes": 1430848,
+            "units": 552960,
+            "selected_units": 27648
+          },
+          {
+            "payload_bytes": 145152,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 110592,
+            "header_bytes": 64,
+            "total_bytes": 1430848,
+            "units": 552960,
+            "selected_units": 27648
+          }
+        ],
+        "total_storage_bytes": 4292544
+      },
+      {
+        "bits": 2,
+        "mode": "unstructured",
+        "int4_fraction": 0.1,
+        "metrics": {
+          "relative_l2": 0.1570335328578949,
+          "cosine": 0.9973455667495728,
+          "mean_token_relative_l2": 1.2213809490203857
+        },
+        "storage": [
+          {
+            "payload_bytes": 152064,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 221184,
+            "header_bytes": 64,
+            "total_bytes": 1548352,
+            "units": 552960,
+            "selected_units": 55296
+          },
+          {
+            "payload_bytes": 152064,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 221184,
+            "header_bytes": 64,
+            "total_bytes": 1548352,
+            "units": 552960,
+            "selected_units": 55296
+          },
+          {
+            "payload_bytes": 152064,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 221184,
+            "header_bytes": 64,
+            "total_bytes": 1548352,
+            "units": 552960,
+            "selected_units": 55296
+          }
+        ],
+        "total_storage_bytes": 4645056
+      },
+      {
+        "bits": 2,
+        "mode": "unstructured",
+        "int4_fraction": 0.2,
+        "metrics": {
+          "relative_l2": 0.08064956218004227,
+          "cosine": 0.9985237717628479,
+          "mean_token_relative_l2": 0.793544352054596
+        },
+        "storage": [
+          {
+            "payload_bytes": 165888,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 442368,
+            "header_bytes": 64,
+            "total_bytes": 1783360,
+            "units": 552960,
+            "selected_units": 110592
+          },
+          {
+            "payload_bytes": 165888,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 442368,
+            "header_bytes": 64,
+            "total_bytes": 1783360,
+            "units": 552960,
+            "selected_units": 110592
+          },
+          {
+            "payload_bytes": 165888,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 442368,
+            "header_bytes": 64,
+            "total_bytes": 1783360,
+            "units": 552960,
+            "selected_units": 110592
+          }
+        ],
+        "total_storage_bytes": 5350080
+      },
+      {
+        "bits": 2,
+        "mode": "unstructured",
+        "int4_fraction": 0.3,
+        "metrics": {
+          "relative_l2": 0.05849650129675865,
+          "cosine": 0.9987958669662476,
+          "mean_token_relative_l2": 0.625917375087738
+        },
+        "storage": [
+          {
+            "payload_bytes": 179712,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 663552,
+            "header_bytes": 64,
+            "total_bytes": 2018368,
+            "units": 552960,
+            "selected_units": 165888
+          },
+          {
+            "payload_bytes": 179712,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 663552,
+            "header_bytes": 64,
+            "total_bytes": 2018368,
+            "units": 552960,
+            "selected_units": 165888
+          },
+          {
+            "payload_bytes": 179712,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 663552,
+            "header_bytes": 64,
+            "total_bytes": 2018368,
+            "units": 552960,
+            "selected_units": 165888
+          }
+        ],
+        "total_storage_bytes": 6055104
+      },
+      {
+        "bits": 2,
+        "mode": "unstructured",
+        "int4_fraction": 0.4,
+        "metrics": {
+          "relative_l2": 0.054803263396024704,
+          "cosine": 0.9988886117935181,
+          "mean_token_relative_l2": 0.5384105443954468
+        },
+        "storage": [
+          {
+            "payload_bytes": 193536,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 884736,
+            "header_bytes": 64,
+            "total_bytes": 2253376,
+            "units": 552960,
+            "selected_units": 221184
+          },
+          {
+            "payload_bytes": 193536,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 884736,
+            "header_bytes": 64,
+            "total_bytes": 2253376,
+            "units": 552960,
+            "selected_units": 221184
+          },
+          {
+            "payload_bytes": 193536,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 884736,
+            "header_bytes": 64,
+            "total_bytes": 2253376,
+            "units": 552960,
+            "selected_units": 221184
+          }
+        ],
+        "total_storage_bytes": 6760128
+      },
+      {
+        "bits": 3,
+        "mode": "unstructured",
+        "int4_fraction": 0.05,
+        "metrics": {
+          "relative_l2": 0.05476759746670723,
+          "cosine": 0.9988316297531128,
+          "mean_token_relative_l2": 0.3730679750442505
+        },
+        "storage": [
+          {
+            "payload_bytes": 210816,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 110592,
+            "header_bytes": 64,
+            "total_bytes": 1496512,
+            "units": 552960,
+            "selected_units": 27648
+          },
+          {
+            "payload_bytes": 210816,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 110592,
+            "header_bytes": 64,
+            "total_bytes": 1496512,
+            "units": 552960,
+            "selected_units": 27648
+          },
+          {
+            "payload_bytes": 210816,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 110592,
+            "header_bytes": 64,
+            "total_bytes": 1496512,
+            "units": 552960,
+            "selected_units": 27648
+          }
+        ],
+        "total_storage_bytes": 4489536
+      },
+      {
+        "bits": 3,
+        "mode": "unstructured",
+        "int4_fraction": 0.1,
+        "metrics": {
+          "relative_l2": 0.05486315116286278,
+          "cosine": 0.9988762140274048,
+          "mean_token_relative_l2": 0.3552585542201996
+        },
+        "storage": [
+          {
+            "payload_bytes": 214272,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 221184,
+            "header_bytes": 64,
+            "total_bytes": 1610560,
+            "units": 552960,
+            "selected_units": 55296
+          },
+          {
+            "payload_bytes": 214272,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 221184,
+            "header_bytes": 64,
+            "total_bytes": 1610560,
+            "units": 552960,
+            "selected_units": 55296
+          },
+          {
+            "payload_bytes": 214272,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 221184,
+            "header_bytes": 64,
+            "total_bytes": 1610560,
+            "units": 552960,
+            "selected_units": 55296
+          }
+        ],
+        "total_storage_bytes": 4831680
+      },
+      {
+        "bits": 3,
+        "mode": "unstructured",
+        "int4_fraction": 0.2,
+        "metrics": {
+          "relative_l2": 0.0444280281662941,
+          "cosine": 0.9990476369857788,
+          "mean_token_relative_l2": 0.321449339389801
+        },
+        "storage": [
+          {
+            "payload_bytes": 221184,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 442368,
+            "header_bytes": 64,
+            "total_bytes": 1838656,
+            "units": 552960,
+            "selected_units": 110592
+          },
+          {
+            "payload_bytes": 221184,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 442368,
+            "header_bytes": 64,
+            "total_bytes": 1838656,
+            "units": 552960,
+            "selected_units": 110592
+          },
+          {
+            "payload_bytes": 221184,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 442368,
+            "header_bytes": 64,
+            "total_bytes": 1838656,
+            "units": 552960,
+            "selected_units": 110592
+          }
+        ],
+        "total_storage_bytes": 5515968
+      },
+      {
+        "bits": 3,
+        "mode": "unstructured",
+        "int4_fraction": 0.3,
+        "metrics": {
+          "relative_l2": 0.04571445658802986,
+          "cosine": 0.9990526437759399,
+          "mean_token_relative_l2": 0.29186874628067017
+        },
+        "storage": [
+          {
+            "payload_bytes": 228096,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 663552,
+            "header_bytes": 64,
+            "total_bytes": 2066752,
+            "units": 552960,
+            "selected_units": 165888
+          },
+          {
+            "payload_bytes": 228096,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 663552,
+            "header_bytes": 64,
+            "total_bytes": 2066752,
+            "units": 552960,
+            "selected_units": 165888
+          },
+          {
+            "payload_bytes": 228096,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 663552,
+            "header_bytes": 64,
+            "total_bytes": 2066752,
+            "units": 552960,
+            "selected_units": 165888
+          }
+        ],
+        "total_storage_bytes": 6200256
+      },
+      {
+        "bits": 3,
+        "mode": "unstructured",
+        "int4_fraction": 0.4,
+        "metrics": {
+          "relative_l2": 0.04600732401013374,
+          "cosine": 0.9990749955177307,
+          "mean_token_relative_l2": 0.2651987075805664
+        },
+        "storage": [
+          {
+            "payload_bytes": 235008,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 884736,
+            "header_bytes": 64,
+            "total_bytes": 2294848,
+            "units": 552960,
+            "selected_units": 221184
+          },
+          {
+            "payload_bytes": 235008,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 884736,
+            "header_bytes": 64,
+            "total_bytes": 2294848,
+            "units": 552960,
+            "selected_units": 221184
+          },
+          {
+            "payload_bytes": 235008,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 884736,
+            "header_bytes": 64,
+            "total_bytes": 2294848,
+            "units": 552960,
+            "selected_units": 221184
+          }
+        ],
+        "total_storage_bytes": 6884544
+      },
+      {
+        "bits": 2,
+        "mode": "structured",
+        "int4_fraction": 0.05,
+        "metrics": {
+          "relative_l2": 0.12606294453144073,
+          "cosine": 0.9962542057037354,
+          "mean_token_relative_l2": 1.8081721067428589
+        },
+        "storage": [
+          {
+            "payload_bytes": 145152,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 2816,
+            "header_bytes": 64,
+            "total_bytes": 1255680,
+            "units": 13824,
+            "selected_units": 691
+          },
+          {
+            "payload_bytes": 145152,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 2816,
+            "header_bytes": 64,
+            "total_bytes": 1255680,
+            "units": 13824,
+            "selected_units": 691
+          },
+          {
+            "payload_bytes": 145152,
+            "scale_bytes": 1105920,
+            "mask_bytes": 640,
+            "index_bytes": 1024,
+            "header_bytes": 64,
+            "total_bytes": 1252800,
+            "units": 5120,
+            "selected_units": 256
+          }
+        ],
+        "total_storage_bytes": 3764160
+      },
+      {
+        "bits": 2,
+        "mode": "structured",
+        "int4_fraction": 0.1,
+        "metrics": {
+          "relative_l2": 0.12622886896133423,
+          "cosine": 0.9960519075393677,
+          "mean_token_relative_l2": 1.9021059274673462
+        },
+        "storage": [
+          {
+            "payload_bytes": 152064,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 5568,
+            "header_bytes": 64,
+            "total_bytes": 1265344,
+            "units": 13824,
+            "selected_units": 1382
+          },
+          {
+            "payload_bytes": 152064,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 5568,
+            "header_bytes": 64,
+            "total_bytes": 1265344,
+            "units": 13824,
+            "selected_units": 1382
+          },
+          {
+            "payload_bytes": 152064,
+            "scale_bytes": 1105920,
+            "mask_bytes": 640,
+            "index_bytes": 2048,
+            "header_bytes": 64,
+            "total_bytes": 1260736,
+            "units": 5120,
+            "selected_units": 512
+          }
+        ],
+        "total_storage_bytes": 3791424
+      },
+      {
+        "bits": 2,
+        "mode": "structured",
+        "int4_fraction": 0.2,
+        "metrics": {
+          "relative_l2": 0.12670700252056122,
+          "cosine": 0.9959839582443237,
+          "mean_token_relative_l2": 1.9218599796295166
+        },
+        "storage": [
+          {
+            "payload_bytes": 165952,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 11072,
+            "header_bytes": 64,
+            "total_bytes": 1284736,
+            "units": 13824,
+            "selected_units": 2765
+          },
+          {
+            "payload_bytes": 165952,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 11072,
+            "header_bytes": 64,
+            "total_bytes": 1284736,
+            "units": 13824,
+            "selected_units": 2765
+          },
+          {
+            "payload_bytes": 165888,
+            "scale_bytes": 1105920,
+            "mask_bytes": 640,
+            "index_bytes": 4096,
+            "header_bytes": 64,
+            "total_bytes": 1276608,
+            "units": 5120,
+            "selected_units": 1024
+          }
+        ],
+        "total_storage_bytes": 3846080
+      },
+      {
+        "bits": 2,
+        "mode": "structured",
+        "int4_fraction": 0.3,
+        "metrics": {
+          "relative_l2": 0.12685224413871765,
+          "cosine": 0.99594646692276,
+          "mean_token_relative_l2": 1.9265801906585693
+        },
+        "storage": [
+          {
+            "payload_bytes": 179712,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 16640,
+            "header_bytes": 64,
+            "total_bytes": 1304064,
+            "units": 13824,
+            "selected_units": 4147
+          },
+          {
+            "payload_bytes": 179712,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 16640,
+            "header_bytes": 64,
+            "total_bytes": 1304064,
+            "units": 13824,
+            "selected_units": 4147
+          },
+          {
+            "payload_bytes": 179712,
+            "scale_bytes": 1105920,
+            "mask_bytes": 640,
+            "index_bytes": 6144,
+            "header_bytes": 64,
+            "total_bytes": 1292480,
+            "units": 5120,
+            "selected_units": 1536
+          }
+        ],
+        "total_storage_bytes": 3900608
+      },
+      {
+        "bits": 2,
+        "mode": "structured",
+        "int4_fraction": 0.4,
+        "metrics": {
+          "relative_l2": 0.0846899151802063,
+          "cosine": 0.9966186285018921,
+          "mean_token_relative_l2": 1.9383296966552734
+        },
+        "storage": [
+          {
+            "payload_bytes": 193600,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 22144,
+            "header_bytes": 64,
+            "total_bytes": 1323456,
+            "units": 13824,
+            "selected_units": 5530
+          },
+          {
+            "payload_bytes": 193600,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 22144,
+            "header_bytes": 64,
+            "total_bytes": 1323456,
+            "units": 13824,
+            "selected_units": 5530
+          },
+          {
+            "payload_bytes": 193536,
+            "scale_bytes": 1105920,
+            "mask_bytes": 640,
+            "index_bytes": 8192,
+            "header_bytes": 64,
+            "total_bytes": 1308352,
+            "units": 5120,
+            "selected_units": 2048
+          }
+        ],
+        "total_storage_bytes": 3955264
+      },
+      {
+        "bits": 3,
+        "mode": "structured",
+        "int4_fraction": 0.05,
+        "metrics": {
+          "relative_l2": 0.05734163895249367,
+          "cosine": 0.9989027976989746,
+          "mean_token_relative_l2": 0.3968631625175476
+        },
+        "storage": [
+          {
+            "payload_bytes": 210816,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 2816,
+            "header_bytes": 64,
+            "total_bytes": 1321344,
+            "units": 13824,
+            "selected_units": 691
+          },
+          {
+            "payload_bytes": 210816,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 2816,
+            "header_bytes": 64,
+            "total_bytes": 1321344,
+            "units": 13824,
+            "selected_units": 691
+          },
+          {
+            "payload_bytes": 210816,
+            "scale_bytes": 1105920,
+            "mask_bytes": 640,
+            "index_bytes": 1024,
+            "header_bytes": 64,
+            "total_bytes": 1318464,
+            "units": 5120,
+            "selected_units": 256
+          }
+        ],
+        "total_storage_bytes": 3961152
+      },
+      {
+        "bits": 3,
+        "mode": "structured",
+        "int4_fraction": 0.1,
+        "metrics": {
+          "relative_l2": 0.057051822543144226,
+          "cosine": 0.9989336133003235,
+          "mean_token_relative_l2": 0.38548552989959717
+        },
+        "storage": [
+          {
+            "payload_bytes": 214272,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 5568,
+            "header_bytes": 64,
+            "total_bytes": 1327552,
+            "units": 13824,
+            "selected_units": 1382
+          },
+          {
+            "payload_bytes": 214272,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 5568,
+            "header_bytes": 64,
+            "total_bytes": 1327552,
+            "units": 13824,
+            "selected_units": 1382
+          },
+          {
+            "payload_bytes": 214272,
+            "scale_bytes": 1105920,
+            "mask_bytes": 640,
+            "index_bytes": 2048,
+            "header_bytes": 64,
+            "total_bytes": 1322944,
+            "units": 5120,
+            "selected_units": 512
+          }
+        ],
+        "total_storage_bytes": 3978048
+      },
+      {
+        "bits": 3,
+        "mode": "structured",
+        "int4_fraction": 0.2,
+        "metrics": {
+          "relative_l2": 0.05660989508032799,
+          "cosine": 0.9989601373672485,
+          "mean_token_relative_l2": 0.37303271889686584
+        },
+        "storage": [
+          {
+            "payload_bytes": 221248,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 11072,
+            "header_bytes": 64,
+            "total_bytes": 1340032,
+            "units": 13824,
+            "selected_units": 2765
+          },
+          {
+            "payload_bytes": 221248,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 11072,
+            "header_bytes": 64,
+            "total_bytes": 1340032,
+            "units": 13824,
+            "selected_units": 2765
+          },
+          {
+            "payload_bytes": 221184,
+            "scale_bytes": 1105920,
+            "mask_bytes": 640,
+            "index_bytes": 4096,
+            "header_bytes": 64,
+            "total_bytes": 1331904,
+            "units": 5120,
+            "selected_units": 1024
+          }
+        ],
+        "total_storage_bytes": 4011968
+      },
+      {
+        "bits": 3,
+        "mode": "structured",
+        "int4_fraction": 0.3,
+        "metrics": {
+          "relative_l2": 0.05635993182659149,
+          "cosine": 0.9989750385284424,
+          "mean_token_relative_l2": 0.36131083965301514
+        },
+        "storage": [
+          {
+            "payload_bytes": 228096,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 16640,
+            "header_bytes": 64,
+            "total_bytes": 1352448,
+            "units": 13824,
+            "selected_units": 4147
+          },
+          {
+            "payload_bytes": 228096,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 16640,
+            "header_bytes": 64,
+            "total_bytes": 1352448,
+            "units": 13824,
+            "selected_units": 4147
+          },
+          {
+            "payload_bytes": 228096,
+            "scale_bytes": 1105920,
+            "mask_bytes": 640,
+            "index_bytes": 6144,
+            "header_bytes": 64,
+            "total_bytes": 1340864,
+            "units": 5120,
+            "selected_units": 1536
+          }
+        ],
+        "total_storage_bytes": 4045760
+      },
+      {
+        "bits": 3,
+        "mode": "structured",
+        "int4_fraction": 0.4,
+        "metrics": {
+          "relative_l2": 0.047094933688640594,
+          "cosine": 0.9990200400352478,
+          "mean_token_relative_l2": 0.34869831800460815
+        },
+        "storage": [
+          {
+            "payload_bytes": 235072,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 22144,
+            "header_bytes": 64,
+            "total_bytes": 1364928,
+            "units": 13824,
+            "selected_units": 5530
+          },
+          {
+            "payload_bytes": 235072,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 22144,
+            "header_bytes": 64,
+            "total_bytes": 1364928,
+            "units": 13824,
+            "selected_units": 5530
+          },
+          {
+            "payload_bytes": 235008,
+            "scale_bytes": 1105920,
+            "mask_bytes": 640,
+            "index_bytes": 8192,
+            "header_bytes": 64,
+            "total_bytes": 1349824,
+            "units": 5120,
+            "selected_units": 2048
+          }
+        ],
+        "total_storage_bytes": 4079680
+      }
+    ]
+  },
+  {
+    "layer": 6,
+    "split": {
+      "scoring": "test_prefix_fallback",
+      "evaluation": "test"
+    },
+    "tokens": {
+      "test_prefix_fallback": 2048,
+      "test": 2048
+    },
+    "baselines": {
+      "dense_fp32": {
+        "storage_bytes": 849346560
+      },
+      "dense_int4_g128": {
+        "metrics": {
+          "relative_l2": 0.16691374778747559,
+          "cosine": 0.9861921072006226,
+          "mean_token_relative_l2": 0.20407846570014954
+        },
+        "storage_bytes": 4354752
+      },
+      "dense_int4_per_output_channel": {
+        "metrics": {
+          "relative_l2": 0.2620542645454407,
+          "cosine": 0.9666225910186768,
+          "mean_token_relative_l2": 0.32755014300346375
+        },
+        "storage_bytes": 106234048
+      },
+      "dense_int2_g128": {
+        "metrics": {
+          "relative_l2": 1.181199550628662,
+          "cosine": 0.4609336853027344,
+          "mean_token_relative_l2": 1.520756721496582
+        },
+        "storage_bytes": 3940032
+      },
+      "dense_int3_g128": {
+        "metrics": {
+          "relative_l2": 0.37993869185447693,
+          "cosine": 0.9294286966323853,
+          "mean_token_relative_l2": 0.4530622959136963
+        },
+        "storage_bytes": 4147392
+      }
+    },
+    "configs": [
+      {
+        "bits": 2,
+        "mode": "unstructured",
+        "int4_fraction": 0.05,
+        "metrics": {
+          "relative_l2": 0.9803629517555237,
+          "cosine": 0.559015154838562,
+          "mean_token_relative_l2": 1.2703065872192383
+        },
+        "storage": [
+          {
+            "payload_bytes": 145152,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 110592,
+            "header_bytes": 64,
+            "total_bytes": 1430848,
+            "units": 552960,
+            "selected_units": 27648
+          },
+          {
+            "payload_bytes": 145152,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 110592,
+            "header_bytes": 64,
+            "total_bytes": 1430848,
+            "units": 552960,
+            "selected_units": 27648
+          },
+          {
+            "payload_bytes": 145152,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 110592,
+            "header_bytes": 64,
+            "total_bytes": 1430848,
+            "units": 552960,
+            "selected_units": 27648
+          }
+        ],
+        "total_storage_bytes": 4292544
+      },
+      {
+        "bits": 2,
+        "mode": "unstructured",
+        "int4_fraction": 0.1,
+        "metrics": {
+          "relative_l2": 0.8457736968994141,
+          "cosine": 0.6366461515426636,
+          "mean_token_relative_l2": 1.0546433925628662
+        },
+        "storage": [
+          {
+            "payload_bytes": 152064,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 221184,
+            "header_bytes": 64,
+            "total_bytes": 1548352,
+            "units": 552960,
+            "selected_units": 55296
+          },
+          {
+            "payload_bytes": 152064,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 221184,
+            "header_bytes": 64,
+            "total_bytes": 1548352,
+            "units": 552960,
+            "selected_units": 55296
+          },
+          {
+            "payload_bytes": 152064,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 221184,
+            "header_bytes": 64,
+            "total_bytes": 1548352,
+            "units": 552960,
+            "selected_units": 55296
+          }
+        ],
+        "total_storage_bytes": 4645056
+      },
+      {
+        "bits": 2,
+        "mode": "unstructured",
+        "int4_fraction": 0.2,
+        "metrics": {
+          "relative_l2": 0.7069208025932312,
+          "cosine": 0.7234184741973877,
+          "mean_token_relative_l2": 0.822913646697998
+        },
+        "storage": [
+          {
+            "payload_bytes": 165888,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 442368,
+            "header_bytes": 64,
+            "total_bytes": 1783360,
+            "units": 552960,
+            "selected_units": 110592
+          },
+          {
+            "payload_bytes": 165888,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 442368,
+            "header_bytes": 64,
+            "total_bytes": 1783360,
+            "units": 552960,
+            "selected_units": 110592
+          },
+          {
+            "payload_bytes": 165888,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 442368,
+            "header_bytes": 64,
+            "total_bytes": 1783360,
+            "units": 552960,
+            "selected_units": 110592
+          }
+        ],
+        "total_storage_bytes": 5350080
+      },
+      {
+        "bits": 2,
+        "mode": "unstructured",
+        "int4_fraction": 0.3,
+        "metrics": {
+          "relative_l2": 0.6191971898078918,
+          "cosine": 0.7859294414520264,
+          "mean_token_relative_l2": 0.690601110458374
+        },
+        "storage": [
+          {
+            "payload_bytes": 179712,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 663552,
+            "header_bytes": 64,
+            "total_bytes": 2018368,
+            "units": 552960,
+            "selected_units": 165888
+          },
+          {
+            "payload_bytes": 179712,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 663552,
+            "header_bytes": 64,
+            "total_bytes": 2018368,
+            "units": 552960,
+            "selected_units": 165888
+          },
+          {
+            "payload_bytes": 179712,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 663552,
+            "header_bytes": 64,
+            "total_bytes": 2018368,
+            "units": 552960,
+            "selected_units": 165888
+          }
+        ],
+        "total_storage_bytes": 6055104
+      },
+      {
+        "bits": 2,
+        "mode": "unstructured",
+        "int4_fraction": 0.4,
+        "metrics": {
+          "relative_l2": 0.5631032586097717,
+          "cosine": 0.8263865113258362,
+          "mean_token_relative_l2": 0.6261589527130127
+        },
+        "storage": [
+          {
+            "payload_bytes": 193536,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 884736,
+            "header_bytes": 64,
+            "total_bytes": 2253376,
+            "units": 552960,
+            "selected_units": 221184
+          },
+          {
+            "payload_bytes": 193536,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 884736,
+            "header_bytes": 64,
+            "total_bytes": 2253376,
+            "units": 552960,
+            "selected_units": 221184
+          },
+          {
+            "payload_bytes": 193536,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 884736,
+            "header_bytes": 64,
+            "total_bytes": 2253376,
+            "units": 552960,
+            "selected_units": 221184
+          }
+        ],
+        "total_storage_bytes": 6760128
+      },
+      {
+        "bits": 3,
+        "mode": "unstructured",
+        "int4_fraction": 0.05,
+        "metrics": {
+          "relative_l2": 0.34080415964126587,
+          "cosine": 0.9429333209991455,
+          "mean_token_relative_l2": 0.39831095933914185
+        },
+        "storage": [
+          {
+            "payload_bytes": 210816,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 110592,
+            "header_bytes": 64,
+            "total_bytes": 1496512,
+            "units": 552960,
+            "selected_units": 27648
+          },
+          {
+            "payload_bytes": 210816,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 110592,
+            "header_bytes": 64,
+            "total_bytes": 1496512,
+            "units": 552960,
+            "selected_units": 27648
+          },
+          {
+            "payload_bytes": 210816,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 110592,
+            "header_bytes": 64,
+            "total_bytes": 1496512,
+            "units": 552960,
+            "selected_units": 27648
+          }
+        ],
+        "total_storage_bytes": 4489536
+      },
+      {
+        "bits": 3,
+        "mode": "unstructured",
+        "int4_fraction": 0.1,
+        "metrics": {
+          "relative_l2": 0.32499393820762634,
+          "cosine": 0.9484574794769287,
+          "mean_token_relative_l2": 0.380388081073761
+        },
+        "storage": [
+          {
+            "payload_bytes": 214272,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 221184,
+            "header_bytes": 64,
+            "total_bytes": 1610560,
+            "units": 552960,
+            "selected_units": 55296
+          },
+          {
+            "payload_bytes": 214272,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 221184,
+            "header_bytes": 64,
+            "total_bytes": 1610560,
+            "units": 552960,
+            "selected_units": 55296
+          },
+          {
+            "payload_bytes": 214272,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 221184,
+            "header_bytes": 64,
+            "total_bytes": 1610560,
+            "units": 552960,
+            "selected_units": 55296
+          }
+        ],
+        "total_storage_bytes": 4831680
+      },
+      {
+        "bits": 3,
+        "mode": "unstructured",
+        "int4_fraction": 0.2,
+        "metrics": {
+          "relative_l2": 0.30181774497032166,
+          "cosine": 0.9563122391700745,
+          "mean_token_relative_l2": 0.3544222116470337
+        },
+        "storage": [
+          {
+            "payload_bytes": 221184,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 442368,
+            "header_bytes": 64,
+            "total_bytes": 1838656,
+            "units": 552960,
+            "selected_units": 110592
+          },
+          {
+            "payload_bytes": 221184,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 442368,
+            "header_bytes": 64,
+            "total_bytes": 1838656,
+            "units": 552960,
+            "selected_units": 110592
+          },
+          {
+            "payload_bytes": 221184,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 442368,
+            "header_bytes": 64,
+            "total_bytes": 1838656,
+            "units": 552960,
+            "selected_units": 110592
+          }
+        ],
+        "total_storage_bytes": 5515968
+      },
+      {
+        "bits": 3,
+        "mode": "unstructured",
+        "int4_fraction": 0.3,
+        "metrics": {
+          "relative_l2": 0.2838503122329712,
+          "cosine": 0.9615843296051025,
+          "mean_token_relative_l2": 0.332500159740448
+        },
+        "storage": [
+          {
+            "payload_bytes": 228096,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 663552,
+            "header_bytes": 64,
+            "total_bytes": 2066752,
+            "units": 552960,
+            "selected_units": 165888
+          },
+          {
+            "payload_bytes": 228096,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 663552,
+            "header_bytes": 64,
+            "total_bytes": 2066752,
+            "units": 552960,
+            "selected_units": 165888
+          },
+          {
+            "payload_bytes": 228096,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 663552,
+            "header_bytes": 64,
+            "total_bytes": 2066752,
+            "units": 552960,
+            "selected_units": 165888
+          }
+        ],
+        "total_storage_bytes": 6200256
+      },
+      {
+        "bits": 3,
+        "mode": "unstructured",
+        "int4_fraction": 0.4,
+        "metrics": {
+          "relative_l2": 0.26095467805862427,
+          "cosine": 0.9674735069274902,
+          "mean_token_relative_l2": 0.3076176047325134
+        },
+        "storage": [
+          {
+            "payload_bytes": 235008,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 884736,
+            "header_bytes": 64,
+            "total_bytes": 2294848,
+            "units": 552960,
+            "selected_units": 221184
+          },
+          {
+            "payload_bytes": 235008,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 884736,
+            "header_bytes": 64,
+            "total_bytes": 2294848,
+            "units": 552960,
+            "selected_units": 221184
+          },
+          {
+            "payload_bytes": 235008,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 884736,
+            "header_bytes": 64,
+            "total_bytes": 2294848,
+            "units": 552960,
+            "selected_units": 221184
+          }
+        ],
+        "total_storage_bytes": 6884544
+      },
+      {
+        "bits": 2,
+        "mode": "structured",
+        "int4_fraction": 0.05,
+        "metrics": {
+          "relative_l2": 1.1818605661392212,
+          "cosine": 0.46710604429244995,
+          "mean_token_relative_l2": 1.5071265697479248
+        },
+        "storage": [
+          {
+            "payload_bytes": 145152,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 2816,
+            "header_bytes": 64,
+            "total_bytes": 1255680,
+            "units": 13824,
+            "selected_units": 691
+          },
+          {
+            "payload_bytes": 145152,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 2816,
+            "header_bytes": 64,
+            "total_bytes": 1255680,
+            "units": 13824,
+            "selected_units": 691
+          },
+          {
+            "payload_bytes": 145152,
+            "scale_bytes": 1105920,
+            "mask_bytes": 640,
+            "index_bytes": 1024,
+            "header_bytes": 64,
+            "total_bytes": 1252800,
+            "units": 5120,
+            "selected_units": 256
+          }
+        ],
+        "total_storage_bytes": 3764160
+      },
+      {
+        "bits": 2,
+        "mode": "structured",
+        "int4_fraction": 0.1,
+        "metrics": {
+          "relative_l2": 1.1913068294525146,
+          "cosine": 0.46917399764060974,
+          "mean_token_relative_l2": 1.5091443061828613
+        },
+        "storage": [
+          {
+            "payload_bytes": 152064,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 5568,
+            "header_bytes": 64,
+            "total_bytes": 1265344,
+            "units": 13824,
+            "selected_units": 1382
+          },
+          {
+            "payload_bytes": 152064,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 5568,
+            "header_bytes": 64,
+            "total_bytes": 1265344,
+            "units": 13824,
+            "selected_units": 1382
+          },
+          {
+            "payload_bytes": 152064,
+            "scale_bytes": 1105920,
+            "mask_bytes": 640,
+            "index_bytes": 2048,
+            "header_bytes": 64,
+            "total_bytes": 1260736,
+            "units": 5120,
+            "selected_units": 512
+          }
+        ],
+        "total_storage_bytes": 3791424
+      },
+      {
+        "bits": 2,
+        "mode": "structured",
+        "int4_fraction": 0.2,
+        "metrics": {
+          "relative_l2": 1.1702592372894287,
+          "cosine": 0.4974282383918762,
+          "mean_token_relative_l2": 1.5094486474990845
+        },
+        "storage": [
+          {
+            "payload_bytes": 165952,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 11072,
+            "header_bytes": 64,
+            "total_bytes": 1284736,
+            "units": 13824,
+            "selected_units": 2765
+          },
+          {
+            "payload_bytes": 165952,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 11072,
+            "header_bytes": 64,
+            "total_bytes": 1284736,
+            "units": 13824,
+            "selected_units": 2765
+          },
+          {
+            "payload_bytes": 165888,
+            "scale_bytes": 1105920,
+            "mask_bytes": 640,
+            "index_bytes": 4096,
+            "header_bytes": 64,
+            "total_bytes": 1276608,
+            "units": 5120,
+            "selected_units": 1024
+          }
+        ],
+        "total_storage_bytes": 3846080
+      },
+      {
+        "bits": 2,
+        "mode": "structured",
+        "int4_fraction": 0.3,
+        "metrics": {
+          "relative_l2": 1.1319509744644165,
+          "cosine": 0.5250827670097351,
+          "mean_token_relative_l2": 1.4867256879806519
+        },
+        "storage": [
+          {
+            "payload_bytes": 179712,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 16640,
+            "header_bytes": 64,
+            "total_bytes": 1304064,
+            "units": 13824,
+            "selected_units": 4147
+          },
+          {
+            "payload_bytes": 179712,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 16640,
+            "header_bytes": 64,
+            "total_bytes": 1304064,
+            "units": 13824,
+            "selected_units": 4147
+          },
+          {
+            "payload_bytes": 179712,
+            "scale_bytes": 1105920,
+            "mask_bytes": 640,
+            "index_bytes": 6144,
+            "header_bytes": 64,
+            "total_bytes": 1292480,
+            "units": 5120,
+            "selected_units": 1536
+          }
+        ],
+        "total_storage_bytes": 3900608
+      },
+      {
+        "bits": 2,
+        "mode": "structured",
+        "int4_fraction": 0.4,
+        "metrics": {
+          "relative_l2": 1.0965839624404907,
+          "cosine": 0.557049036026001,
+          "mean_token_relative_l2": 1.4643057584762573
+        },
+        "storage": [
+          {
+            "payload_bytes": 193600,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 22144,
+            "header_bytes": 64,
+            "total_bytes": 1323456,
+            "units": 13824,
+            "selected_units": 5530
+          },
+          {
+            "payload_bytes": 193600,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 22144,
+            "header_bytes": 64,
+            "total_bytes": 1323456,
+            "units": 13824,
+            "selected_units": 5530
+          },
+          {
+            "payload_bytes": 193536,
+            "scale_bytes": 1105920,
+            "mask_bytes": 640,
+            "index_bytes": 8192,
+            "header_bytes": 64,
+            "total_bytes": 1308352,
+            "units": 5120,
+            "selected_units": 2048
+          }
+        ],
+        "total_storage_bytes": 3955264
+      },
+      {
+        "bits": 3,
+        "mode": "structured",
+        "int4_fraction": 0.05,
+        "metrics": {
+          "relative_l2": 0.36905530095100403,
+          "cosine": 0.9333720207214355,
+          "mean_token_relative_l2": 0.44137322902679443
+        },
+        "storage": [
+          {
+            "payload_bytes": 210816,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 2816,
+            "header_bytes": 64,
+            "total_bytes": 1321344,
+            "units": 13824,
+            "selected_units": 691
+          },
+          {
+            "payload_bytes": 210816,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 2816,
+            "header_bytes": 64,
+            "total_bytes": 1321344,
+            "units": 13824,
+            "selected_units": 691
+          },
+          {
+            "payload_bytes": 210816,
+            "scale_bytes": 1105920,
+            "mask_bytes": 640,
+            "index_bytes": 1024,
+            "header_bytes": 64,
+            "total_bytes": 1318464,
+            "units": 5120,
+            "selected_units": 256
+          }
+        ],
+        "total_storage_bytes": 3961152
+      },
+      {
+        "bits": 3,
+        "mode": "structured",
+        "int4_fraction": 0.1,
+        "metrics": {
+          "relative_l2": 0.3593005836009979,
+          "cosine": 0.9366525411605835,
+          "mean_token_relative_l2": 0.42774680256843567
+        },
+        "storage": [
+          {
+            "payload_bytes": 214272,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 5568,
+            "header_bytes": 64,
+            "total_bytes": 1327552,
+            "units": 13824,
+            "selected_units": 1382
+          },
+          {
+            "payload_bytes": 214272,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 5568,
+            "header_bytes": 64,
+            "total_bytes": 1327552,
+            "units": 13824,
+            "selected_units": 1382
+          },
+          {
+            "payload_bytes": 214272,
+            "scale_bytes": 1105920,
+            "mask_bytes": 640,
+            "index_bytes": 2048,
+            "header_bytes": 64,
+            "total_bytes": 1322944,
+            "units": 5120,
+            "selected_units": 512
+          }
+        ],
+        "total_storage_bytes": 3978048
+      },
+      {
+        "bits": 3,
+        "mode": "structured",
+        "int4_fraction": 0.2,
+        "metrics": {
+          "relative_l2": 0.3460846245288849,
+          "cosine": 0.9411873817443848,
+          "mean_token_relative_l2": 0.41013866662979126
+        },
+        "storage": [
+          {
+            "payload_bytes": 221248,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 11072,
+            "header_bytes": 64,
+            "total_bytes": 1340032,
+            "units": 13824,
+            "selected_units": 2765
+          },
+          {
+            "payload_bytes": 221248,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 11072,
+            "header_bytes": 64,
+            "total_bytes": 1340032,
+            "units": 13824,
+            "selected_units": 2765
+          },
+          {
+            "payload_bytes": 221184,
+            "scale_bytes": 1105920,
+            "mask_bytes": 640,
+            "index_bytes": 4096,
+            "header_bytes": 64,
+            "total_bytes": 1331904,
+            "units": 5120,
+            "selected_units": 1024
+          }
+        ],
+        "total_storage_bytes": 4011968
+      },
+      {
+        "bits": 3,
+        "mode": "structured",
+        "int4_fraction": 0.3,
+        "metrics": {
+          "relative_l2": 0.33351942896842957,
+          "cosine": 0.9452345371246338,
+          "mean_token_relative_l2": 0.3982267379760742
+        },
+        "storage": [
+          {
+            "payload_bytes": 228096,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 16640,
+            "header_bytes": 64,
+            "total_bytes": 1352448,
+            "units": 13824,
+            "selected_units": 4147
+          },
+          {
+            "payload_bytes": 228096,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 16640,
+            "header_bytes": 64,
+            "total_bytes": 1352448,
+            "units": 13824,
+            "selected_units": 4147
+          },
+          {
+            "payload_bytes": 228096,
+            "scale_bytes": 1105920,
+            "mask_bytes": 640,
+            "index_bytes": 6144,
+            "header_bytes": 64,
+            "total_bytes": 1340864,
+            "units": 5120,
+            "selected_units": 1536
+          }
+        ],
+        "total_storage_bytes": 4045760
+      },
+      {
+        "bits": 3,
+        "mode": "structured",
+        "int4_fraction": 0.4,
+        "metrics": {
+          "relative_l2": 0.32482656836509705,
+          "cosine": 0.9480047225952148,
+          "mean_token_relative_l2": 0.38871413469314575
+        },
+        "storage": [
+          {
+            "payload_bytes": 235072,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 22144,
+            "header_bytes": 64,
+            "total_bytes": 1364928,
+            "units": 13824,
+            "selected_units": 5530
+          },
+          {
+            "payload_bytes": 235072,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 22144,
+            "header_bytes": 64,
+            "total_bytes": 1364928,
+            "units": 13824,
+            "selected_units": 5530
+          },
+          {
+            "payload_bytes": 235008,
+            "scale_bytes": 1105920,
+            "mask_bytes": 640,
+            "index_bytes": 8192,
+            "header_bytes": 64,
+            "total_bytes": 1349824,
+            "units": 5120,
+            "selected_units": 2048
+          }
+        ],
+        "total_storage_bytes": 4079680
+      }
+    ]
+  },
+  {
+    "layer": 27,
+    "split": {
+      "scoring": "test_prefix_fallback",
+      "evaluation": "test"
+    },
+    "tokens": {
+      "test_prefix_fallback": 2048,
+      "test": 2048
+    },
+    "baselines": {
+      "dense_fp32": {
+        "storage_bytes": 849346560
+      },
+      "dense_int4_g128": {
+        "metrics": {
+          "relative_l2": 0.11732149124145508,
+          "cosine": 0.9933377504348755,
+          "mean_token_relative_l2": 0.18065059185028076
+        },
+        "storage_bytes": 4354752
+      },
+      "dense_int4_per_output_channel": {
+        "metrics": {
+          "relative_l2": 0.21674129366874695,
+          "cosine": 0.9768764972686768,
+          "mean_token_relative_l2": 0.30254197120666504
+        },
+        "storage_bytes": 106234048
+      },
+      "dense_int2_g128": {
+        "metrics": {
+          "relative_l2": 0.862948477268219,
+          "cosine": 0.5183714628219604,
+          "mean_token_relative_l2": 1.0086779594421387
+        },
+        "storage_bytes": 3940032
+      },
+      "dense_int3_g128": {
+        "metrics": {
+          "relative_l2": 0.2864733934402466,
+          "cosine": 0.9682987928390503,
+          "mean_token_relative_l2": 0.42551738023757935
+        },
+        "storage_bytes": 4147392
+      }
+    },
+    "configs": [
+      {
+        "bits": 2,
+        "mode": "unstructured",
+        "int4_fraction": 0.05,
+        "metrics": {
+          "relative_l2": 0.5962802767753601,
+          "cosine": 0.8177933692932129,
+          "mean_token_relative_l2": 0.9573311805725098
+        },
+        "storage": [
+          {
+            "payload_bytes": 145152,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 110592,
+            "header_bytes": 64,
+            "total_bytes": 1430848,
+            "units": 552960,
+            "selected_units": 27648
+          },
+          {
+            "payload_bytes": 145152,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 110592,
+            "header_bytes": 64,
+            "total_bytes": 1430848,
+            "units": 552960,
+            "selected_units": 27648
+          },
+          {
+            "payload_bytes": 145152,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 110592,
+            "header_bytes": 64,
+            "total_bytes": 1430848,
+            "units": 552960,
+            "selected_units": 27648
+          }
+        ],
+        "total_storage_bytes": 4292544
+      },
+      {
+        "bits": 2,
+        "mode": "unstructured",
+        "int4_fraction": 0.1,
+        "metrics": {
+          "relative_l2": 0.5749697089195251,
+          "cosine": 0.8306536674499512,
+          "mean_token_relative_l2": 0.9225761890411377
+        },
+        "storage": [
+          {
+            "payload_bytes": 152064,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 221184,
+            "header_bytes": 64,
+            "total_bytes": 1548352,
+            "units": 552960,
+            "selected_units": 55296
+          },
+          {
+            "payload_bytes": 152064,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 221184,
+            "header_bytes": 64,
+            "total_bytes": 1548352,
+            "units": 552960,
+            "selected_units": 55296
+          },
+          {
+            "payload_bytes": 152064,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 221184,
+            "header_bytes": 64,
+            "total_bytes": 1548352,
+            "units": 552960,
+            "selected_units": 55296
+          }
+        ],
+        "total_storage_bytes": 4645056
+      },
+      {
+        "bits": 2,
+        "mode": "unstructured",
+        "int4_fraction": 0.2,
+        "metrics": {
+          "relative_l2": 0.538467526435852,
+          "cosine": 0.8514612913131714,
+          "mean_token_relative_l2": 0.8633756637573242
+        },
+        "storage": [
+          {
+            "payload_bytes": 165888,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 442368,
+            "header_bytes": 64,
+            "total_bytes": 1783360,
+            "units": 552960,
+            "selected_units": 110592
+          },
+          {
+            "payload_bytes": 165888,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 442368,
+            "header_bytes": 64,
+            "total_bytes": 1783360,
+            "units": 552960,
+            "selected_units": 110592
+          },
+          {
+            "payload_bytes": 165888,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 442368,
+            "header_bytes": 64,
+            "total_bytes": 1783360,
+            "units": 552960,
+            "selected_units": 110592
+          }
+        ],
+        "total_storage_bytes": 5350080
+      },
+      {
+        "bits": 2,
+        "mode": "unstructured",
+        "int4_fraction": 0.3,
+        "metrics": {
+          "relative_l2": 0.5026630759239197,
+          "cosine": 0.8711515665054321,
+          "mean_token_relative_l2": 0.8058556318283081
+        },
+        "storage": [
+          {
+            "payload_bytes": 179712,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 663552,
+            "header_bytes": 64,
+            "total_bytes": 2018368,
+            "units": 552960,
+            "selected_units": 165888
+          },
+          {
+            "payload_bytes": 179712,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 663552,
+            "header_bytes": 64,
+            "total_bytes": 2018368,
+            "units": 552960,
+            "selected_units": 165888
+          },
+          {
+            "payload_bytes": 179712,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 663552,
+            "header_bytes": 64,
+            "total_bytes": 2018368,
+            "units": 552960,
+            "selected_units": 165888
+          }
+        ],
+        "total_storage_bytes": 6055104
+      },
+      {
+        "bits": 2,
+        "mode": "unstructured",
+        "int4_fraction": 0.4,
+        "metrics": {
+          "relative_l2": 0.465763121843338,
+          "cosine": 0.8897045850753784,
+          "mean_token_relative_l2": 0.7464671730995178
+        },
+        "storage": [
+          {
+            "payload_bytes": 193536,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 884736,
+            "header_bytes": 64,
+            "total_bytes": 2253376,
+            "units": 552960,
+            "selected_units": 221184
+          },
+          {
+            "payload_bytes": 193536,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 884736,
+            "header_bytes": 64,
+            "total_bytes": 2253376,
+            "units": 552960,
+            "selected_units": 221184
+          },
+          {
+            "payload_bytes": 193536,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 884736,
+            "header_bytes": 64,
+            "total_bytes": 2253376,
+            "units": 552960,
+            "selected_units": 221184
+          }
+        ],
+        "total_storage_bytes": 6760128
+      },
+      {
+        "bits": 3,
+        "mode": "unstructured",
+        "int4_fraction": 0.05,
+        "metrics": {
+          "relative_l2": 0.25547176599502563,
+          "cosine": 0.9691632986068726,
+          "mean_token_relative_l2": 0.40765899419784546
+        },
+        "storage": [
+          {
+            "payload_bytes": 210816,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 110592,
+            "header_bytes": 64,
+            "total_bytes": 1496512,
+            "units": 552960,
+            "selected_units": 27648
+          },
+          {
+            "payload_bytes": 210816,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 110592,
+            "header_bytes": 64,
+            "total_bytes": 1496512,
+            "units": 552960,
+            "selected_units": 27648
+          },
+          {
+            "payload_bytes": 210816,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 110592,
+            "header_bytes": 64,
+            "total_bytes": 1496512,
+            "units": 552960,
+            "selected_units": 27648
+          }
+        ],
+        "total_storage_bytes": 4489536
+      },
+      {
+        "bits": 3,
+        "mode": "unstructured",
+        "int4_fraction": 0.1,
+        "metrics": {
+          "relative_l2": 0.24759796261787415,
+          "cosine": 0.971010148525238,
+          "mean_token_relative_l2": 0.39470264315605164
+        },
+        "storage": [
+          {
+            "payload_bytes": 214272,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 221184,
+            "header_bytes": 64,
+            "total_bytes": 1610560,
+            "units": 552960,
+            "selected_units": 55296
+          },
+          {
+            "payload_bytes": 214272,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 221184,
+            "header_bytes": 64,
+            "total_bytes": 1610560,
+            "units": 552960,
+            "selected_units": 55296
+          },
+          {
+            "payload_bytes": 214272,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 221184,
+            "header_bytes": 64,
+            "total_bytes": 1610560,
+            "units": 552960,
+            "selected_units": 55296
+          }
+        ],
+        "total_storage_bytes": 4831680
+      },
+      {
+        "bits": 3,
+        "mode": "unstructured",
+        "int4_fraction": 0.2,
+        "metrics": {
+          "relative_l2": 0.23355944454669952,
+          "cosine": 0.9741369485855103,
+          "mean_token_relative_l2": 0.3717558681964874
+        },
+        "storage": [
+          {
+            "payload_bytes": 221184,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 442368,
+            "header_bytes": 64,
+            "total_bytes": 1838656,
+            "units": 552960,
+            "selected_units": 110592
+          },
+          {
+            "payload_bytes": 221184,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 442368,
+            "header_bytes": 64,
+            "total_bytes": 1838656,
+            "units": 552960,
+            "selected_units": 110592
+          },
+          {
+            "payload_bytes": 221184,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 442368,
+            "header_bytes": 64,
+            "total_bytes": 1838656,
+            "units": 552960,
+            "selected_units": 110592
+          }
+        ],
+        "total_storage_bytes": 5515968
+      },
+      {
+        "bits": 3,
+        "mode": "unstructured",
+        "int4_fraction": 0.3,
+        "metrics": {
+          "relative_l2": 0.22007058560848236,
+          "cosine": 0.9769388437271118,
+          "mean_token_relative_l2": 0.3498205542564392
+        },
+        "storage": [
+          {
+            "payload_bytes": 228096,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 663552,
+            "header_bytes": 64,
+            "total_bytes": 2066752,
+            "units": 552960,
+            "selected_units": 165888
+          },
+          {
+            "payload_bytes": 228096,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 663552,
+            "header_bytes": 64,
+            "total_bytes": 2066752,
+            "units": 552960,
+            "selected_units": 165888
+          },
+          {
+            "payload_bytes": 228096,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 663552,
+            "header_bytes": 64,
+            "total_bytes": 2066752,
+            "units": 552960,
+            "selected_units": 165888
+          }
+        ],
+        "total_storage_bytes": 6200256
+      },
+      {
+        "bits": 3,
+        "mode": "unstructured",
+        "int4_fraction": 0.4,
+        "metrics": {
+          "relative_l2": 0.20680148899555206,
+          "cosine": 0.9795690178871155,
+          "mean_token_relative_l2": 0.3281916379928589
+        },
+        "storage": [
+          {
+            "payload_bytes": 235008,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 884736,
+            "header_bytes": 64,
+            "total_bytes": 2294848,
+            "units": 552960,
+            "selected_units": 221184
+          },
+          {
+            "payload_bytes": 235008,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 884736,
+            "header_bytes": 64,
+            "total_bytes": 2294848,
+            "units": 552960,
+            "selected_units": 221184
+          },
+          {
+            "payload_bytes": 235008,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 884736,
+            "header_bytes": 64,
+            "total_bytes": 2294848,
+            "units": 552960,
+            "selected_units": 221184
+          }
+        ],
+        "total_storage_bytes": 6884544
+      },
+      {
+        "bits": 2,
+        "mode": "structured",
+        "int4_fraction": 0.05,
+        "metrics": {
+          "relative_l2": 0.6077311038970947,
+          "cosine": 0.8124380707740784,
+          "mean_token_relative_l2": 0.9769032001495361
+        },
+        "storage": [
+          {
+            "payload_bytes": 145152,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 2816,
+            "header_bytes": 64,
+            "total_bytes": 1255680,
+            "units": 13824,
+            "selected_units": 691
+          },
+          {
+            "payload_bytes": 145152,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 2816,
+            "header_bytes": 64,
+            "total_bytes": 1255680,
+            "units": 13824,
+            "selected_units": 691
+          },
+          {
+            "payload_bytes": 145152,
+            "scale_bytes": 1105920,
+            "mask_bytes": 640,
+            "index_bytes": 1024,
+            "header_bytes": 64,
+            "total_bytes": 1252800,
+            "units": 5120,
+            "selected_units": 256
+          }
+        ],
+        "total_storage_bytes": 3764160
+      },
+      {
+        "bits": 2,
+        "mode": "structured",
+        "int4_fraction": 0.1,
+        "metrics": {
+          "relative_l2": 0.592003583908081,
+          "cosine": 0.8224794864654541,
+          "mean_token_relative_l2": 0.9512996077537537
+        },
+        "storage": [
+          {
+            "payload_bytes": 152064,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 5568,
+            "header_bytes": 64,
+            "total_bytes": 1265344,
+            "units": 13824,
+            "selected_units": 1382
+          },
+          {
+            "payload_bytes": 152064,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 5568,
+            "header_bytes": 64,
+            "total_bytes": 1265344,
+            "units": 13824,
+            "selected_units": 1382
+          },
+          {
+            "payload_bytes": 152064,
+            "scale_bytes": 1105920,
+            "mask_bytes": 640,
+            "index_bytes": 2048,
+            "header_bytes": 64,
+            "total_bytes": 1260736,
+            "units": 5120,
+            "selected_units": 512
+          }
+        ],
+        "total_storage_bytes": 3791424
+      },
+      {
+        "bits": 2,
+        "mode": "structured",
+        "int4_fraction": 0.2,
+        "metrics": {
+          "relative_l2": 0.5626067519187927,
+          "cosine": 0.8405236601829529,
+          "mean_token_relative_l2": 0.9035097360610962
+        },
+        "storage": [
+          {
+            "payload_bytes": 165952,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 11072,
+            "header_bytes": 64,
+            "total_bytes": 1284736,
+            "units": 13824,
+            "selected_units": 2765
+          },
+          {
+            "payload_bytes": 165952,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 11072,
+            "header_bytes": 64,
+            "total_bytes": 1284736,
+            "units": 13824,
+            "selected_units": 2765
+          },
+          {
+            "payload_bytes": 165888,
+            "scale_bytes": 1105920,
+            "mask_bytes": 640,
+            "index_bytes": 4096,
+            "header_bytes": 64,
+            "total_bytes": 1276608,
+            "units": 5120,
+            "selected_units": 1024
+          }
+        ],
+        "total_storage_bytes": 3846080
+      },
+      {
+        "bits": 2,
+        "mode": "structured",
+        "int4_fraction": 0.3,
+        "metrics": {
+          "relative_l2": 0.5308166742324829,
+          "cosine": 0.8589184284210205,
+          "mean_token_relative_l2": 0.8524024486541748
+        },
+        "storage": [
+          {
+            "payload_bytes": 179712,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 16640,
+            "header_bytes": 64,
+            "total_bytes": 1304064,
+            "units": 13824,
+            "selected_units": 4147
+          },
+          {
+            "payload_bytes": 179712,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 16640,
+            "header_bytes": 64,
+            "total_bytes": 1304064,
+            "units": 13824,
+            "selected_units": 4147
+          },
+          {
+            "payload_bytes": 179712,
+            "scale_bytes": 1105920,
+            "mask_bytes": 640,
+            "index_bytes": 6144,
+            "header_bytes": 64,
+            "total_bytes": 1292480,
+            "units": 5120,
+            "selected_units": 1536
+          }
+        ],
+        "total_storage_bytes": 3900608
+      },
+      {
+        "bits": 2,
+        "mode": "structured",
+        "int4_fraction": 0.4,
+        "metrics": {
+          "relative_l2": 0.49626120924949646,
+          "cosine": 0.8770757913589478,
+          "mean_token_relative_l2": 0.7964858412742615
+        },
+        "storage": [
+          {
+            "payload_bytes": 193600,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 22144,
+            "header_bytes": 64,
+            "total_bytes": 1323456,
+            "units": 13824,
+            "selected_units": 5530
+          },
+          {
+            "payload_bytes": 193600,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 22144,
+            "header_bytes": 64,
+            "total_bytes": 1323456,
+            "units": 13824,
+            "selected_units": 5530
+          },
+          {
+            "payload_bytes": 193536,
+            "scale_bytes": 1105920,
+            "mask_bytes": 640,
+            "index_bytes": 8192,
+            "header_bytes": 64,
+            "total_bytes": 1308352,
+            "units": 5120,
+            "selected_units": 2048
+          }
+        ],
+        "total_storage_bytes": 3955264
+      },
+      {
+        "bits": 3,
+        "mode": "structured",
+        "int4_fraction": 0.05,
+        "metrics": {
+          "relative_l2": 0.2574765980243683,
+          "cosine": 0.9686803221702576,
+          "mean_token_relative_l2": 0.41089025139808655
+        },
+        "storage": [
+          {
+            "payload_bytes": 210816,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 2816,
+            "header_bytes": 64,
+            "total_bytes": 1321344,
+            "units": 13824,
+            "selected_units": 691
+          },
+          {
+            "payload_bytes": 210816,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 2816,
+            "header_bytes": 64,
+            "total_bytes": 1321344,
+            "units": 13824,
+            "selected_units": 691
+          },
+          {
+            "payload_bytes": 210816,
+            "scale_bytes": 1105920,
+            "mask_bytes": 640,
+            "index_bytes": 1024,
+            "header_bytes": 64,
+            "total_bytes": 1318464,
+            "units": 5120,
+            "selected_units": 256
+          }
+        ],
+        "total_storage_bytes": 3961152
+      },
+      {
+        "bits": 3,
+        "mode": "structured",
+        "int4_fraction": 0.1,
+        "metrics": {
+          "relative_l2": 0.2505347728729248,
+          "cosine": 0.9703857898712158,
+          "mean_token_relative_l2": 0.3993210792541504
+        },
+        "storage": [
+          {
+            "payload_bytes": 214272,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 5568,
+            "header_bytes": 64,
+            "total_bytes": 1327552,
+            "units": 13824,
+            "selected_units": 1382
+          },
+          {
+            "payload_bytes": 214272,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 5568,
+            "header_bytes": 64,
+            "total_bytes": 1327552,
+            "units": 13824,
+            "selected_units": 1382
+          },
+          {
+            "payload_bytes": 214272,
+            "scale_bytes": 1105920,
+            "mask_bytes": 640,
+            "index_bytes": 2048,
+            "header_bytes": 64,
+            "total_bytes": 1322944,
+            "units": 5120,
+            "selected_units": 512
+          }
+        ],
+        "total_storage_bytes": 3978048
+      },
+      {
+        "bits": 3,
+        "mode": "structured",
+        "int4_fraction": 0.2,
+        "metrics": {
+          "relative_l2": 0.23837409913539886,
+          "cosine": 0.9731085896492004,
+          "mean_token_relative_l2": 0.3795105814933777
+        },
+        "storage": [
+          {
+            "payload_bytes": 221248,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 11072,
+            "header_bytes": 64,
+            "total_bytes": 1340032,
+            "units": 13824,
+            "selected_units": 2765
+          },
+          {
+            "payload_bytes": 221248,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 11072,
+            "header_bytes": 64,
+            "total_bytes": 1340032,
+            "units": 13824,
+            "selected_units": 2765
+          },
+          {
+            "payload_bytes": 221184,
+            "scale_bytes": 1105920,
+            "mask_bytes": 640,
+            "index_bytes": 4096,
+            "header_bytes": 64,
+            "total_bytes": 1331904,
+            "units": 5120,
+            "selected_units": 1024
+          }
+        ],
+        "total_storage_bytes": 4011968
+      },
+      {
+        "bits": 3,
+        "mode": "structured",
+        "int4_fraction": 0.3,
+        "metrics": {
+          "relative_l2": 0.22600428760051727,
+          "cosine": 0.9757925271987915,
+          "mean_token_relative_l2": 0.3591644763946533
+        },
+        "storage": [
+          {
+            "payload_bytes": 228096,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 16640,
+            "header_bytes": 64,
+            "total_bytes": 1352448,
+            "units": 13824,
+            "selected_units": 4147
+          },
+          {
+            "payload_bytes": 228096,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 16640,
+            "header_bytes": 64,
+            "total_bytes": 1352448,
+            "units": 13824,
+            "selected_units": 4147
+          },
+          {
+            "payload_bytes": 228096,
+            "scale_bytes": 1105920,
+            "mask_bytes": 640,
+            "index_bytes": 6144,
+            "header_bytes": 64,
+            "total_bytes": 1340864,
+            "units": 5120,
+            "selected_units": 1536
+          }
+        ],
+        "total_storage_bytes": 4045760
+      },
+      {
+        "bits": 3,
+        "mode": "structured",
+        "int4_fraction": 0.4,
+        "metrics": {
+          "relative_l2": 0.213422492146492,
+          "cosine": 0.978330135345459,
+          "mean_token_relative_l2": 0.3386272192001343
+        },
+        "storage": [
+          {
+            "payload_bytes": 235072,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 22144,
+            "header_bytes": 64,
+            "total_bytes": 1364928,
+            "units": 13824,
+            "selected_units": 5530
+          },
+          {
+            "payload_bytes": 235072,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 22144,
+            "header_bytes": 64,
+            "total_bytes": 1364928,
+            "units": 13824,
+            "selected_units": 5530
+          },
+          {
+            "payload_bytes": 235008,
+            "scale_bytes": 1105920,
+            "mask_bytes": 640,
+            "index_bytes": 8192,
+            "header_bytes": 64,
+            "total_bytes": 1349824,
+            "units": 5120,
+            "selected_units": 2048
+          }
+        ],
+        "total_storage_bytes": 4079680
+      }
+    ]
+  },
+  {
+    "layer": 42,
+    "split": {
+      "scoring": "test_prefix_fallback",
+      "evaluation": "test"
+    },
+    "tokens": {
+      "test_prefix_fallback": 2048,
+      "test": 2048
+    },
+    "baselines": {
+      "dense_fp32": {
+        "storage_bytes": 849346560
+      },
+      "dense_int4_g128": {
+        "metrics": {
+          "relative_l2": 0.19003182649612427,
+          "cosine": 0.9823681116104126,
+          "mean_token_relative_l2": 0.18735328316688538
+        },
+        "storage_bytes": 4354752
+      },
+      "dense_int4_per_output_channel": {
+        "metrics": {
+          "relative_l2": 0.2922665476799011,
+          "cosine": 0.9592065215110779,
+          "mean_token_relative_l2": 0.2940308451652527
+        },
+        "storage_bytes": 106234048
+      },
+      "dense_int2_g128": {
+        "metrics": {
+          "relative_l2": 1.2193292379379272,
+          "cosine": 0.42760854959487915,
+          "mean_token_relative_l2": 1.2019765377044678
+        },
+        "storage_bytes": 3940032
+      },
+      "dense_int3_g128": {
+        "metrics": {
+          "relative_l2": 0.4566402733325958,
+          "cosine": 0.9096147418022156,
+          "mean_token_relative_l2": 0.4490939974784851
+        },
+        "storage_bytes": 4147392
+      }
+    },
+    "configs": [
+      {
+        "bits": 2,
+        "mode": "unstructured",
+        "int4_fraction": 0.05,
+        "metrics": {
+          "relative_l2": 1.1829948425292969,
+          "cosine": 0.45590144395828247,
+          "mean_token_relative_l2": 1.1621267795562744
+        },
+        "storage": [
+          {
+            "payload_bytes": 145152,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 110592,
+            "header_bytes": 64,
+            "total_bytes": 1430848,
+            "units": 552960,
+            "selected_units": 27648
+          },
+          {
+            "payload_bytes": 145152,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 110592,
+            "header_bytes": 64,
+            "total_bytes": 1430848,
+            "units": 552960,
+            "selected_units": 27648
+          },
+          {
+            "payload_bytes": 145152,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 110592,
+            "header_bytes": 64,
+            "total_bytes": 1430848,
+            "units": 552960,
+            "selected_units": 27648
+          }
+        ],
+        "total_storage_bytes": 4292544
+      },
+      {
+        "bits": 2,
+        "mode": "unstructured",
+        "int4_fraction": 0.1,
+        "metrics": {
+          "relative_l2": 1.1450111865997314,
+          "cosine": 0.48087459802627563,
+          "mean_token_relative_l2": 1.1222944259643555
+        },
+        "storage": [
+          {
+            "payload_bytes": 152064,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 221184,
+            "header_bytes": 64,
+            "total_bytes": 1548352,
+            "units": 552960,
+            "selected_units": 55296
+          },
+          {
+            "payload_bytes": 152064,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 221184,
+            "header_bytes": 64,
+            "total_bytes": 1548352,
+            "units": 552960,
+            "selected_units": 55296
+          },
+          {
+            "payload_bytes": 152064,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 221184,
+            "header_bytes": 64,
+            "total_bytes": 1548352,
+            "units": 552960,
+            "selected_units": 55296
+          }
+        ],
+        "total_storage_bytes": 4645056
+      },
+      {
+        "bits": 2,
+        "mode": "unstructured",
+        "int4_fraction": 0.2,
+        "metrics": {
+          "relative_l2": 1.0680034160614014,
+          "cosine": 0.5314245223999023,
+          "mean_token_relative_l2": 1.043180227279663
+        },
+        "storage": [
+          {
+            "payload_bytes": 165888,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 442368,
+            "header_bytes": 64,
+            "total_bytes": 1783360,
+            "units": 552960,
+            "selected_units": 110592
+          },
+          {
+            "payload_bytes": 165888,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 442368,
+            "header_bytes": 64,
+            "total_bytes": 1783360,
+            "units": 552960,
+            "selected_units": 110592
+          },
+          {
+            "payload_bytes": 165888,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 442368,
+            "header_bytes": 64,
+            "total_bytes": 1783360,
+            "units": 552960,
+            "selected_units": 110592
+          }
+        ],
+        "total_storage_bytes": 5350080
+      },
+      {
+        "bits": 2,
+        "mode": "unstructured",
+        "int4_fraction": 0.3,
+        "metrics": {
+          "relative_l2": 0.9901116490364075,
+          "cosine": 0.584830641746521,
+          "mean_token_relative_l2": 0.9652284383773804
+        },
+        "storage": [
+          {
+            "payload_bytes": 179712,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 663552,
+            "header_bytes": 64,
+            "total_bytes": 2018368,
+            "units": 552960,
+            "selected_units": 165888
+          },
+          {
+            "payload_bytes": 179712,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 663552,
+            "header_bytes": 64,
+            "total_bytes": 2018368,
+            "units": 552960,
+            "selected_units": 165888
+          },
+          {
+            "payload_bytes": 179712,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 663552,
+            "header_bytes": 64,
+            "total_bytes": 2018368,
+            "units": 552960,
+            "selected_units": 165888
+          }
+        ],
+        "total_storage_bytes": 6055104
+      },
+      {
+        "bits": 2,
+        "mode": "unstructured",
+        "int4_fraction": 0.4,
+        "metrics": {
+          "relative_l2": 0.9096759557723999,
+          "cosine": 0.6380571126937866,
+          "mean_token_relative_l2": 0.885817289352417
+        },
+        "storage": [
+          {
+            "payload_bytes": 193536,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 884736,
+            "header_bytes": 64,
+            "total_bytes": 2253376,
+            "units": 552960,
+            "selected_units": 221184
+          },
+          {
+            "payload_bytes": 193536,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 884736,
+            "header_bytes": 64,
+            "total_bytes": 2253376,
+            "units": 552960,
+            "selected_units": 221184
+          },
+          {
+            "payload_bytes": 193536,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 884736,
+            "header_bytes": 64,
+            "total_bytes": 2253376,
+            "units": 552960,
+            "selected_units": 221184
+          }
+        ],
+        "total_storage_bytes": 6760128
+      },
+      {
+        "bits": 3,
+        "mode": "unstructured",
+        "int4_fraction": 0.05,
+        "metrics": {
+          "relative_l2": 0.4440966248512268,
+          "cosine": 0.9141546487808228,
+          "mean_token_relative_l2": 0.43544259667396545
+        },
+        "storage": [
+          {
+            "payload_bytes": 210816,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 110592,
+            "header_bytes": 64,
+            "total_bytes": 1496512,
+            "units": 552960,
+            "selected_units": 27648
+          },
+          {
+            "payload_bytes": 210816,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 110592,
+            "header_bytes": 64,
+            "total_bytes": 1496512,
+            "units": 552960,
+            "selected_units": 27648
+          },
+          {
+            "payload_bytes": 210816,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 110592,
+            "header_bytes": 64,
+            "total_bytes": 1496512,
+            "units": 552960,
+            "selected_units": 27648
+          }
+        ],
+        "total_storage_bytes": 4489536
+      },
+      {
+        "bits": 3,
+        "mode": "unstructured",
+        "int4_fraction": 0.1,
+        "metrics": {
+          "relative_l2": 0.4325326979160309,
+          "cosine": 0.9181152582168579,
+          "mean_token_relative_l2": 0.42387449741363525
+        },
+        "storage": [
+          {
+            "payload_bytes": 214272,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 221184,
+            "header_bytes": 64,
+            "total_bytes": 1610560,
+            "units": 552960,
+            "selected_units": 55296
+          },
+          {
+            "payload_bytes": 214272,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 221184,
+            "header_bytes": 64,
+            "total_bytes": 1610560,
+            "units": 552960,
+            "selected_units": 55296
+          },
+          {
+            "payload_bytes": 214272,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 221184,
+            "header_bytes": 64,
+            "total_bytes": 1610560,
+            "units": 552960,
+            "selected_units": 55296
+          }
+        ],
+        "total_storage_bytes": 4831680
+      },
+      {
+        "bits": 3,
+        "mode": "unstructured",
+        "int4_fraction": 0.2,
+        "metrics": {
+          "relative_l2": 0.409456729888916,
+          "cosine": 0.9256113767623901,
+          "mean_token_relative_l2": 0.40072259306907654
+        },
+        "storage": [
+          {
+            "payload_bytes": 221184,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 442368,
+            "header_bytes": 64,
+            "total_bytes": 1838656,
+            "units": 552960,
+            "selected_units": 110592
+          },
+          {
+            "payload_bytes": 221184,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 442368,
+            "header_bytes": 64,
+            "total_bytes": 1838656,
+            "units": 552960,
+            "selected_units": 110592
+          },
+          {
+            "payload_bytes": 221184,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 442368,
+            "header_bytes": 64,
+            "total_bytes": 1838656,
+            "units": 552960,
+            "selected_units": 110592
+          }
+        ],
+        "total_storage_bytes": 5515968
+      },
+      {
+        "bits": 3,
+        "mode": "unstructured",
+        "int4_fraction": 0.3,
+        "metrics": {
+          "relative_l2": 0.38526085019111633,
+          "cosine": 0.9333324432373047,
+          "mean_token_relative_l2": 0.3772578835487366
+        },
+        "storage": [
+          {
+            "payload_bytes": 228096,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 663552,
+            "header_bytes": 64,
+            "total_bytes": 2066752,
+            "units": 552960,
+            "selected_units": 165888
+          },
+          {
+            "payload_bytes": 228096,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 663552,
+            "header_bytes": 64,
+            "total_bytes": 2066752,
+            "units": 552960,
+            "selected_units": 165888
+          },
+          {
+            "payload_bytes": 228096,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 663552,
+            "header_bytes": 64,
+            "total_bytes": 2066752,
+            "units": 552960,
+            "selected_units": 165888
+          }
+        ],
+        "total_storage_bytes": 6200256
+      },
+      {
+        "bits": 3,
+        "mode": "unstructured",
+        "int4_fraction": 0.4,
+        "metrics": {
+          "relative_l2": 0.3604440987110138,
+          "cosine": 0.9407956600189209,
+          "mean_token_relative_l2": 0.35324373841285706
+        },
+        "storage": [
+          {
+            "payload_bytes": 235008,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 884736,
+            "header_bytes": 64,
+            "total_bytes": 2294848,
+            "units": 552960,
+            "selected_units": 221184
+          },
+          {
+            "payload_bytes": 235008,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 884736,
+            "header_bytes": 64,
+            "total_bytes": 2294848,
+            "units": 552960,
+            "selected_units": 221184
+          },
+          {
+            "payload_bytes": 235008,
+            "scale_bytes": 1105920,
+            "mask_bytes": 69120,
+            "index_bytes": 884736,
+            "header_bytes": 64,
+            "total_bytes": 2294848,
+            "units": 552960,
+            "selected_units": 221184
+          }
+        ],
+        "total_storage_bytes": 6884544
+      },
+      {
+        "bits": 2,
+        "mode": "structured",
+        "int4_fraction": 0.05,
+        "metrics": {
+          "relative_l2": 1.191716194152832,
+          "cosine": 0.4539361596107483,
+          "mean_token_relative_l2": 1.170459508895874
+        },
+        "storage": [
+          {
+            "payload_bytes": 145152,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 2816,
+            "header_bytes": 64,
+            "total_bytes": 1255680,
+            "units": 13824,
+            "selected_units": 691
+          },
+          {
+            "payload_bytes": 145152,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 2816,
+            "header_bytes": 64,
+            "total_bytes": 1255680,
+            "units": 13824,
+            "selected_units": 691
+          },
+          {
+            "payload_bytes": 145152,
+            "scale_bytes": 1105920,
+            "mask_bytes": 640,
+            "index_bytes": 1024,
+            "header_bytes": 64,
+            "total_bytes": 1252800,
+            "units": 5120,
+            "selected_units": 256
+          }
+        ],
+        "total_storage_bytes": 3764160
+      },
+      {
+        "bits": 2,
+        "mode": "structured",
+        "int4_fraction": 0.1,
+        "metrics": {
+          "relative_l2": 1.1608694791793823,
+          "cosine": 0.4776037037372589,
+          "mean_token_relative_l2": 1.1388208866119385
+        },
+        "storage": [
+          {
+            "payload_bytes": 152064,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 5568,
+            "header_bytes": 64,
+            "total_bytes": 1265344,
+            "units": 13824,
+            "selected_units": 1382
+          },
+          {
+            "payload_bytes": 152064,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 5568,
+            "header_bytes": 64,
+            "total_bytes": 1265344,
+            "units": 13824,
+            "selected_units": 1382
+          },
+          {
+            "payload_bytes": 152064,
+            "scale_bytes": 1105920,
+            "mask_bytes": 640,
+            "index_bytes": 2048,
+            "header_bytes": 64,
+            "total_bytes": 1260736,
+            "units": 5120,
+            "selected_units": 512
+          }
+        ],
+        "total_storage_bytes": 3791424
+      },
+      {
+        "bits": 2,
+        "mode": "structured",
+        "int4_fraction": 0.2,
+        "metrics": {
+          "relative_l2": 1.0979763269424438,
+          "cosine": 0.5212770700454712,
+          "mean_token_relative_l2": 1.075973629951477
+        },
+        "storage": [
+          {
+            "payload_bytes": 165952,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 11072,
+            "header_bytes": 64,
+            "total_bytes": 1284736,
+            "units": 13824,
+            "selected_units": 2765
+          },
+          {
+            "payload_bytes": 165952,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 11072,
+            "header_bytes": 64,
+            "total_bytes": 1284736,
+            "units": 13824,
+            "selected_units": 2765
+          },
+          {
+            "payload_bytes": 165888,
+            "scale_bytes": 1105920,
+            "mask_bytes": 640,
+            "index_bytes": 4096,
+            "header_bytes": 64,
+            "total_bytes": 1276608,
+            "units": 5120,
+            "selected_units": 1024
+          }
+        ],
+        "total_storage_bytes": 3846080
+      },
+      {
+        "bits": 2,
+        "mode": "structured",
+        "int4_fraction": 0.3,
+        "metrics": {
+          "relative_l2": 1.031625509262085,
+          "cosine": 0.5668506622314453,
+          "mean_token_relative_l2": 1.0109059810638428
+        },
+        "storage": [
+          {
+            "payload_bytes": 179712,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 16640,
+            "header_bytes": 64,
+            "total_bytes": 1304064,
+            "units": 13824,
+            "selected_units": 4147
+          },
+          {
+            "payload_bytes": 179712,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 16640,
+            "header_bytes": 64,
+            "total_bytes": 1304064,
+            "units": 13824,
+            "selected_units": 4147
+          },
+          {
+            "payload_bytes": 179712,
+            "scale_bytes": 1105920,
+            "mask_bytes": 640,
+            "index_bytes": 6144,
+            "header_bytes": 64,
+            "total_bytes": 1292480,
+            "units": 5120,
+            "selected_units": 1536
+          }
+        ],
+        "total_storage_bytes": 3900608
+      },
+      {
+        "bits": 2,
+        "mode": "structured",
+        "int4_fraction": 0.4,
+        "metrics": {
+          "relative_l2": 0.9574599266052246,
+          "cosine": 0.6148635149002075,
+          "mean_token_relative_l2": 0.9388169050216675
+        },
+        "storage": [
+          {
+            "payload_bytes": 193600,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 22144,
+            "header_bytes": 64,
+            "total_bytes": 1323456,
+            "units": 13824,
+            "selected_units": 5530
+          },
+          {
+            "payload_bytes": 193600,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 22144,
+            "header_bytes": 64,
+            "total_bytes": 1323456,
+            "units": 13824,
+            "selected_units": 5530
+          },
+          {
+            "payload_bytes": 193536,
+            "scale_bytes": 1105920,
+            "mask_bytes": 640,
+            "index_bytes": 8192,
+            "header_bytes": 64,
+            "total_bytes": 1308352,
+            "units": 5120,
+            "selected_units": 2048
+          }
+        ],
+        "total_storage_bytes": 3955264
+      },
+      {
+        "bits": 3,
+        "mode": "structured",
+        "int4_fraction": 0.05,
+        "metrics": {
+          "relative_l2": 0.44634273648262024,
+          "cosine": 0.9133443832397461,
+          "mean_token_relative_l2": 0.43772071599960327
+        },
+        "storage": [
+          {
+            "payload_bytes": 210816,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 2816,
+            "header_bytes": 64,
+            "total_bytes": 1321344,
+            "units": 13824,
+            "selected_units": 691
+          },
+          {
+            "payload_bytes": 210816,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 2816,
+            "header_bytes": 64,
+            "total_bytes": 1321344,
+            "units": 13824,
+            "selected_units": 691
+          },
+          {
+            "payload_bytes": 210816,
+            "scale_bytes": 1105920,
+            "mask_bytes": 640,
+            "index_bytes": 1024,
+            "header_bytes": 64,
+            "total_bytes": 1318464,
+            "units": 5120,
+            "selected_units": 256
+          }
+        ],
+        "total_storage_bytes": 3961152
+      },
+      {
+        "bits": 3,
+        "mode": "structured",
+        "int4_fraction": 0.1,
+        "metrics": {
+          "relative_l2": 0.436676949262619,
+          "cosine": 0.9168252944946289,
+          "mean_token_relative_l2": 0.4275903105735779
+        },
+        "storage": [
+          {
+            "payload_bytes": 214272,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 5568,
+            "header_bytes": 64,
+            "total_bytes": 1327552,
+            "units": 13824,
+            "selected_units": 1382
+          },
+          {
+            "payload_bytes": 214272,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 5568,
+            "header_bytes": 64,
+            "total_bytes": 1327552,
+            "units": 13824,
+            "selected_units": 1382
+          },
+          {
+            "payload_bytes": 214272,
+            "scale_bytes": 1105920,
+            "mask_bytes": 640,
+            "index_bytes": 2048,
+            "header_bytes": 64,
+            "total_bytes": 1322944,
+            "units": 5120,
+            "selected_units": 512
+          }
+        ],
+        "total_storage_bytes": 3978048
+      },
+      {
+        "bits": 3,
+        "mode": "structured",
+        "int4_fraction": 0.2,
+        "metrics": {
+          "relative_l2": 0.4167381823062897,
+          "cosine": 0.9233043193817139,
+          "mean_token_relative_l2": 0.4076220989227295
+        },
+        "storage": [
+          {
+            "payload_bytes": 221248,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 11072,
+            "header_bytes": 64,
+            "total_bytes": 1340032,
+            "units": 13824,
+            "selected_units": 2765
+          },
+          {
+            "payload_bytes": 221248,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 11072,
+            "header_bytes": 64,
+            "total_bytes": 1340032,
+            "units": 13824,
+            "selected_units": 2765
+          },
+          {
+            "payload_bytes": 221184,
+            "scale_bytes": 1105920,
+            "mask_bytes": 640,
+            "index_bytes": 4096,
+            "header_bytes": 64,
+            "total_bytes": 1331904,
+            "units": 5120,
+            "selected_units": 1024
+          }
+        ],
+        "total_storage_bytes": 4011968
+      },
+      {
+        "bits": 3,
+        "mode": "structured",
+        "int4_fraction": 0.3,
+        "metrics": {
+          "relative_l2": 0.394909530878067,
+          "cosine": 0.9303606152534485,
+          "mean_token_relative_l2": 0.3862954080104828
+        },
+        "storage": [
+          {
+            "payload_bytes": 228096,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 16640,
+            "header_bytes": 64,
+            "total_bytes": 1352448,
+            "units": 13824,
+            "selected_units": 4147
+          },
+          {
+            "payload_bytes": 228096,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 16640,
+            "header_bytes": 64,
+            "total_bytes": 1352448,
+            "units": 13824,
+            "selected_units": 4147
+          },
+          {
+            "payload_bytes": 228096,
+            "scale_bytes": 1105920,
+            "mask_bytes": 640,
+            "index_bytes": 6144,
+            "header_bytes": 64,
+            "total_bytes": 1340864,
+            "units": 5120,
+            "selected_units": 1536
+          }
+        ],
+        "total_storage_bytes": 4045760
+      },
+      {
+        "bits": 3,
+        "mode": "structured",
+        "int4_fraction": 0.4,
+        "metrics": {
+          "relative_l2": 0.37114718556404114,
+          "cosine": 0.9376661777496338,
+          "mean_token_relative_l2": 0.36346715688705444
+        },
+        "storage": [
+          {
+            "payload_bytes": 235072,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 22144,
+            "header_bytes": 64,
+            "total_bytes": 1364928,
+            "units": 13824,
+            "selected_units": 5530
+          },
+          {
+            "payload_bytes": 235072,
+            "scale_bytes": 1105920,
+            "mask_bytes": 1728,
+            "index_bytes": 22144,
+            "header_bytes": 64,
+            "total_bytes": 1364928,
+            "units": 13824,
+            "selected_units": 5530
+          },
+          {
+            "payload_bytes": 235008,
+            "scale_bytes": 1105920,
+            "mask_bytes": 640,
+            "index_bytes": 8192,
+            "header_bytes": 64,
+            "total_bytes": 1349824,
+            "units": 5120,
+            "selected_units": 2048
+          }
+        ],
+        "total_storage_bytes": 4079680
+      }
+    ]
+  }
+]

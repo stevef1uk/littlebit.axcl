@@ -1,0 +1,15 @@
+{
+  "layer": 1,
+  "initial_checkpoint": "training/checkpoints/layer_01/down_proj_dense_v1/best.pt",
+  "initial_step": 900,
+  "joint_step": 2000,
+  "dataset": "training/activations/layer_01/progressive_v1",
+  "steps": 1000,
+  "batch_size": 64,
+  "learning_rate": 1e-05,
+  "seed": 42,
+  "block_energy": 0.22744588821660727,
+  "objective": "progressive_block_reconstruction",
+  "selection": "INT4_G32_block_relative_error",
+  "weight_quantization_during_training": false
+}
