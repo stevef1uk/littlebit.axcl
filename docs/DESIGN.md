@@ -2,12 +2,12 @@
 status: Experimental technical report; not peer reviewed
 subtitle: An experimental LittleBit-2 deployment study for resource-constrained coding language models
 title: Packed Binary Weight Inference on the Axera AX8850 NPU
-version: 0.23
+version: 0.24
 ---
 
 # Packed Binary Weight Inference on the Axera AX8850 NPU
 
-**Version 0.23 · 3 December 2026 · Experimental technical report**
+**Version 0.24 · 4 December 2026 · Experimental technical report**
 
 **Authorship:** To be supplied by the project owner before publication. Experimental development and drafting were assisted by ChatGPT.
 
@@ -64,6 +64,22 @@ interactive 256-token response reaches 8.024 tokens/s; a 512-token API
 request reaches 7.552 tokens/s. These are bounded demonstrations, not
 sustained 8 tokens/s across contexts. Independent coding quality, 8K
 equivalence, full 14B residency and energy remain unverified. M45 draft RTN compilation and reference validation are complete, but no material matched throughput improvement is established. M48 demonstrates structured OpenAI-compatible function calling and a complete client-executed live weather tool round trip, with 9.525 and 8.006 tokens/s generation in the respective stages. Prompt processing dominates these short agent requests. General agent reliability remains unverified.
+
+
+LittleBit V2 research now targets Qwen2.5-Coder-14B-Instruct exclusively on
+one AX8850, preserving the existing 7B API. M50D–M50K numerical screens reject
+uniform low-rank approximation and broad structured pruning as sufficient
+solutions under the tested methods. At a 10% relative increase cap on both
+aggregate and mean-token MLP reconstruction error, selective pruning saves
+262.002 MiB of theoretical INT4 G128 payload across 47 screened layers.
+With layer zero retained dense, the projected transformer payload is
+6234.873 MiB against a provisional 3921 MiB budget for 8K context and a
+resident draft. Down-projection compensation improves selected early layers
+but not the difficult late layers. M50L identifies S4 as the lowest exposed
+weight precision in Pulsar2 4.2's LLM interface; sub-INT4 execution and
+resident soft compression remain unverified. M50M is approved but deferred
+pending a credible compilation route. No new physical V2 memory, speed or
+coding-quality result is claimed.
 
 **Keywords:** edge AI, LittleBit-2, binary weights, AX8850, AXCL, Pulsar2, Joint-ITQ, quantization-aware training, coding LLMs, speculative decoding, multi-token verification.
 
@@ -174,7 +190,13 @@ fallback.
 - [9.76 M45 deployment results](#976-m45-deployment-results)
 - [9.77 M46–M47 context and larger-model feasibility](#977-m46m47-context-and-larger-model-feasibility)
 - [9.78 M48 tool calling](#978-m48-tool-calling)
-- [9.79 Current engineering priorities](#979-current-engineering-priorities)
+- [9.79 Historical engineering priorities](#979-engineering-priorities-historical-superseded-by-985)
+- [9.80 M50D–M50F numerical compression screens](#980-m50dm50f-numerical-compression-screens)
+- [9.81 M50I–M50J structured pruning](#981-m50im50j-structured-pruning)
+- [9.82 M50K compensated pruning](#982-m50k-compensated-pruning)
+- [9.83 Corrected memory budget](#983-corrected-memory-budget)
+- [9.84 M50G and M50L–M50M hardware feasibility](#984-m50g-and-m50lm50m-hardware-feasibility)
+- [9.85 Active V2 research priorities](#985-active-v2-research-priorities)
 - [10. Reproducibility](#10-reproducibility)
 - [11. Limitations and future work](#11-limitations-and-future-work)
 - [12. Conclusion](#12-conclusion)
@@ -183,7 +205,7 @@ fallback.
 
 Large language models are constrained by weight storage, activation and KV-cache memory, memory bandwidth and compute. A small accelerator with several GiB of device memory cannot simply host arbitrary BF16 checkpoints. Low-rank binary factorization offers a way to reduce storage, but conventional NPU compilers typically expand weights to supported integer formats. Our question is whether packed factors can instead remain compressed until execution inside a compiled graph.
 
-This report distinguishes four experimental results: (1) a working conventional S4 coding-model runtime with all 48 software MLPs integrated, (2) approximation and training of individual LittleBit-2 projections, (3) dynamic packed-weight NPU kernels, and (4) successful physical integration of exactly one LittleBit MLP at the layer-47 CPU tail boundary. The completed software integration is not a full physical LittleBit deployment: conventional compiled transformer layers, attention/KV handling and the output head remain in the validated runtime, and multi-layer physical selective deployment is unverified. Full physical LittleBit deployment is no longer an active priority. We do not claim priority over existing binary-network deployment methods; a systematic literature review is pending.
+This report distinguishes four experimental results: (1) a working conventional S4 coding-model runtime with all 48 software MLPs integrated, (2) approximation and training of individual LittleBit-2 projections, (3) dynamic packed-weight NPU kernels, and (4) successful physical integration of exactly one LittleBit MLP at the layer-47 CPU tail boundary. The completed software integration is not a full physical LittleBit deployment: conventional compiled transformer layers, attention/KV handling and the output head remain in the validated runtime, and multi-layer physical selective deployment is unverified. Full physical LittleBit V1 deployment is no longer an active priority; V2 research is separately defined in Sections 9.80–9.85. We do not claim priority over existing binary-network deployment methods; a systematic literature review is pending.
 
 ## 2. Experimental platform
 
@@ -2735,13 +2757,127 @@ M48C native prefill 22.0727 s (5.437 tokens/s), decode 2.5196 s, total 24.5928 s
 
 Reproduce using the existing Pi server with `--draft-model m45_qwen05b_s4_ctx1024`, a bearer key held outside Git, and POST `/v1/chat/completions` with `tools` containing a function definition (`get_weather`, required string `city`), `tool_choice: auto`, `stream: false`. Execute only allowlisted functions with validated arguments, append the returned assistant message and a tool message containing the matching `tool_call_id` and serialized result, then submit the conversation again. Do not commit credentials. HTTP LAN transport remains unencrypted. The operator transferred `native.cpp`, `run.py`, `server.py`, `tool_protocol.py` to OMEN; commit/push completion is not confirmed in supplied evidence.
 
-### 9.79 Current engineering priorities
+### 9.79 Engineering priorities (historical; superseded by 9.85)
 
 Preserve the working native 7B API. Prioritize prompt processing, longer-context correctness and practical end-to-end task latency; investigate prefix reuse and chunked prefill without assuming existing graphs support them. Continue M47 header-based feasibility before any costly larger-model build. Obtain owner approval for material configuration changes and compilation. Retain the minimum 7B capability, 8–10 tokens/s objective and practical 8K context. Broad executable coding evaluation, multi-tool tests, context-boundary behavior, matched timing, energy and sustained thermal measurements remain outstanding. LittleBit V1 research remains suspended.
+
+### 9.80 M50D–M50F numerical compression screens
+
+The V2 objective is full 48-layer residency of the original 14B model architecture (with compression where validated), at least 8192 context positions, preferably 16384, a co-resident 0.5B draft and at least 8 generated tokens/s (preferably 10). These are acceptance targets, not achieved results. The 7B service is preserved; Qwen3.5-9B research is suspended because the earlier linear-recurrence correctness test disabled recurrence with its mask. No deletion completion is asserted.
+
+M50D tests ordinary SVD at ranks 1024, 1536 and 2048 with INT4 G128 factors; the tested uniform approach is inadequate. M50E tests activation-RMS-weighted rank 1536. Aggregate MLP relative L2 (fraction, not percent):
+
+| Layer | FP32 factors | INT4 factors |
+|---:|---:|---:|
+| 4 | 0.036771 | 0.109488 |
+| 6 | 0.748394 | 0.763161 |
+| 27 | 0.488361 | 0.538562 |
+| 42 | 0.879839 | 0.889068 |
+
+M50F tests symmetric round-to-nearest with FP16 group scales: INT2 ternary, INT3 seven levels, INT4 fifteen levels. Aggregate relative L2:
+
+| Layer | INT4 G128 | INT4 G32 | INT3 G128 | INT3 G32 | INT2 G128 | INT2 G32 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 4 | .045329 | .037585 | .064516 | .056516 | .254623 | .147912 |
+| 6 | .168250 | .135763 | .380854 | .312210 | 1.188303 | 1.034981 |
+| 27 | .120729 | .097300 | .293876 | .220716 | .871115 | .737115 |
+| 42 | .188542 | .153819 | .451980 | .367992 | 1.209462 | 1.133583 |
+
+| Format | G128 payload bytes/MLP | G32 payload bytes/MLP |
+|---|---:|---:|
+| INT4 | 109486080 | 119439360 |
+| INT3 | 82944000 | 92897280 |
+| INT2 | 56401920 | 66355200 |
+
+These are software quantization and ideal packed payload calculations, not emitted AXModels. Uniform sub-INT4 RTN is not a quality-preserving solution on the tested layers. Even ideal INT3 G128 for every MLP saves only 1215 MiB relative to INT4 G128, before other changes. Native execution is unverified.
+
+### 9.81 M50I–M50J structured pruning
+
+M50I selects SwiGLU channels by summed activation energy or energy multiplied by the squared norm of the corresponding down-projection column. Gate/up rows and down columns are physically sliced in original order. The first 2048 rows of the existing 4096-row diagnostic activations select channels; the remaining 2048 evaluate outputs against the original BF16 weights in FP32 arithmetic. Dense INT4 is evaluated on the same rows. The reused corpus is not an independent final test. Best aggregate INT4 relative L2 (%), across the two selection methods:
+
+| Layer | Dense | 25% removed | 50% removed | 62.96% removed |
+|---:|---:|---:|---:|---:|
+| 4 | 4.5441 | 4.8877 | 5.0518 | 5.3027 |
+| 6 | 16.6677 | 18.1581 | 35.4523 | 53.0432 |
+| 27 | 11.7382 | 25.5026 | 37.0661 | 42.9011 |
+| 42 | 19.0222 | 48.6971 | 66.8462 | 74.4661 |
+
+At retained widths 10368, 6912 and 5120 the ideal MLP payload is 78.31, 52.21 and 38.67 MiB, versus 104.41 MiB dense. Layer 4's mean-token error nevertheless rises from 18.33% dense to 31.36% at the most aggressive width. Aggregate error alone is insufficient.
+
+M50J extends the screen to layers 1–47 (layer-zero activations absent), with retained widths 13824, 12032, 10368, 8576, 6912 and 5120, all G128-aligned. Two channel-selection methods at each of five reduced widths yield 470 configurations. The operator log contains all 47 rows, with summed reported layer processing time 63.61 s. The allocation chooses the smallest payload satisfying both aggregate and mean-token relative L2 caps relative to matched dense INT4. Layer zero is conservatively retained dense. An initial self-test exposed a payload arithmetic error (`17//32` instead of `33//64` in the weight-count multiplier); the corrected multiplier includes one FP16 scale per 128 weights. The initial all-layer preflight stopped before screening because layer zero was absent.
+
+| Allowed relative error increase | Pruned layers | Saved MiB | Full transformer MiB | Excess over budget MiB |
+|---:|---:|---:|---:|---:|
+| 5% | 6 | 198.193 | 6298.682 | 2377.682 |
+| 10% | 7 | 262.002 | 6234.873 | 2313.873 |
+| 20% | 8 | 302.607 | 6194.268 | 2273.268 |
+| 30% | 10 | 369.316 | 6127.559 | 2206.559 |
+| 50% | 10 | 420.557 | 6076.318 | 2155.318 |
+
+At 10% the selected layers are 1–6 and 8. At 50% they are 1–8, 46 and 47; none of layers 9–45 qualifies even at the smallest tested removal. Layer 2 supports 62.96% removal with aggregate/mean-token errors of approximately 19.69%/22.77%, versus 18.82%/21.96% dense. Even the permissive 50% cap recovers only 16.3% of the required payload savings. Retain selective early-layer pruning as a secondary optimization; reject broad pruning as the primary solution under these tested criteria. These caps are local reconstruction diagnostics, not bounds on model-level quality.
+
+### 9.82 M50K compensated pruning
+
+M50K refits the reduced down projection around its sliced original weights W0 by ridge regression, minimizing squared output reconstruction error plus lambda times squared distance from W0. The sample-space dual avoids solving a large underdetermined channel-space system. Channel selection and initial fitting use 1536 rows, regularization selection uses 512 separate rows, final fitting uses the first 2048 rows, and evaluation uses the remaining 2048. Six regularization strengths and the uncompensated control are compared. Quantization-aware fitting uses quantized gate/up activations before fitting down; the final down weights are quantized to INT4 G128. FP32-fit controls also undergo final quantization. No gradient training or compilation is required.
+
+Best aggregate INT4 relative L2 (%) across selection methods, uncompensated to quantization-aware compensated:
+
+| Layer | 25% removed | 50% removed | 62.96% removed |
+|---:|---:|---:|---:|
+| 4 | 4.893 → 4.484 | 5.085 → 4.671 | 5.694 → 5.359 |
+| 6 | 18.353 → 17.584 | 38.176 → 37.894 | 62.127 → 62.156 |
+| 27 | 25.894 → 25.643 | 37.724 → 37.375 | 43.189 → 42.826 |
+| 42 | 48.567 → 48.733 | 67.003 → 67.310 | 74.707 → 75.077 |
+
+Best entries may use different selection methods; they are not all paired method-specific improvements. Layer 4 at 25% removal reaches mean-token error 16.08%; at 50% it reaches 20.72%. Layer 42 compensation worsens both metrics for all tested configurations. Summed reported layer time is 14.90 s. Compensation is retained as a selective technique, not a general recovery mechanism. The evaluation rows have already informed earlier experiments; a fresh independent final evaluation is required. No full-model compensated allocation or physical savings are established.
+
+### 9.83 Corrected memory budget
+
+For hidden dimension 5120, intermediate width 13824, 40 query heads, eight KV heads and head dimension 128, the three MLP matrices contain 212336640 weights per layer. Q/O each contain 5120² weights and K/V each contain 5120 × 1024, totaling 62914560 attention weights. With four-bit weights and one FP16 scale per 128 weights, ideal payload is 33/64 bytes per weight.
+
+| Component | MiB |
+|---|---:|
+| MLP per layer | 104.4140625 |
+| Attention per layer | 30.9375 |
+| 48 MLPs | 5011.875 |
+| 48 attention sets | 1485 |
+| Dense transformer total | 6496.875 |
+| Device CMM capacity | 7040 |
+| Target 8192-position FP16/BF16 KV reserve | 1536 |
+| Output head reserve | 815 |
+| Draft reserve | 512 |
+| Other overhead reserve (including idle baseline) | 256 |
+| Available transformer budget | 3921 |
+| Required savings | 2575.875 |
+
+The KV estimate is 48 × 2 × 1024 × 8192 × 2 bytes. At 16384 positions it doubles to 3072 MiB, reducing the same provisional transformer budget to 2385 MiB. Head, draft and overhead are planning reserves, not measured allocations for this configuration. Compiler padding, scratch, cache duplication and metadata may increase residency. Host embeddings are assumed. The corrected attention payload supersedes the earlier V2 estimate of approximately 1160 MiB. With attention unchanged, the 8K deficit is 51.4% of dense MLP payload. After the 10% pruning allocation, a further 37.11% of the remaining transformer payload must be removed. Neither full residency nor speed follows from these calculations.
+
+### 9.84 M50G and M50L–M50M hardware feasibility
+
+M50G generic compiler inspection (7.x) identified prequantized input options but did not demonstrate INT2/INT3 execution or resident compression. M50L audits the existing Pulsar2 4.2 container without compiling or modifying it. `pulsar2 llm_build --help` exposes transformer weight choices fp16, bf16, fp32, s8, s4, fp8_e5m2 and fp8_e4m3; the post head exposes bf16, s8 and the two FP8 types. S4 is the lowest exposed LLM weight precision. `common.proto` does not enumerate even S4, so absence of lower types there is not proof of hardware impossibility. Generic `build` exposes `QuantONNX`, `QuantAxModel` and `compiler.enable_data_soft_compression`; `build_config.proto` additionally exposes quantized operator processors, constant processors, custom operators and subgraph compiler settings. None demonstrates a packed low-bit NPU execution path. The soft-compression flag is also present in the ISP schema; its tensor scope and resident behavior are unknown. Readable-source searches return no relevant implementation detail; a PyArmor runtime and compiled backend libraries are present. No protected implementation was bypassed.
+
+M50M proposes two matched builds of the real layer-27 gate projection (5120 × 13824, INT4 G128, one decode token, theoretical 34.8047 MiB weight payload), differing only in soft compression. Compare file size, resident and sampled peak CMM, numerical equivalence and latency in isolated runtime sessions. Owner approval was obtained, but neither build started. Historical Section 4 reports only about 0.23% AXModel file savings from soft compression of static INT8 factors; Section 9.9 records an unsuccessful standalone INT4 conversion. The dedicated LLM interface does not expose the generic soft-compression flag. No supported bridge to the native S4 projection path has been established. M50M is therefore deferred pending a credible route; prior INT8 evidence does not rule out S4 resident compression. Disk size, resident allocation and inference traffic must remain separate measurements.
+
+### 9.85 Active V2 research priorities
+
+Preserve M44C/M45/M48 7B service and its existing artifacts. Research targets only Qwen2.5-Coder-14B-Instruct on one AX8850; do not resume the suspended 9B recurrence path or V1 training. Seek a hardware-compatible compression representation with credible payload and latency budgets before additional large numerical screens or compilation. Retain selective pruning and compensation as secondary options. Require measured all-layer residency, resident draft, at least 8K context, strict sequential/speculative correctness, independent executable coding evaluation and matched complete-cycle throughput of at least 8 tokens/s (preferably 10). 16K context is desirable, not mandatory. M29 long-context equivalence remains unresolved. No superiority of 14B over the deployed 7B is established by these local diagnostics. No new downloads, installations, firmware changes, purchases, deletion or material configuration changes without owner approval; use parallel=4 for approved compilation. No production service changes are authorized by this research revision.
 
 ## 10. Reproducibility
 
 The following paths refer to the experimenter's existing `~/dev/littlebit.axcl` workspace, not files bundled with this report. Preserve the original scripts, checkpoints and logs before publication. The commands below reconstruct the build and benchmark workflow using those existing files.
+
+### V2 numerical screening reproduction (v0.24)
+
+Existing OMEN GPU container, `/workspace`, existing evaluation environment and checkpoint/activation files. Reported commands (scripts under `experiments/m50/`):
+
+```bash
+cd /workspace
+evaluation/.venv/bin/python -u experiments/m50/m50i_prune.py --layers 4 6 27 42 --output experiments/m50/m50i.json
+evaluation/.venv/bin/python -u experiments/m50/m50k_compensate.py --output experiments/m50/m50k.json
+evaluation/.venv/bin/python -u experiments/m50/m50j_prune.py --layers $(seq 1 47) --output experiments/m50/m50j.json
+```
+
+Use the corrected M50J script and a fresh output path if the original result already exists. The 47-layer run intentionally excludes missing layer zero; a full-48 completion flag is not expected. M50I/J/K reuse `m50d_screen.py`. Evidence consists of operator transcripts, selected scripts and reported result paths; raw JSON files were not independently audited for this revision. The M50J allocation was reconstructed from the supplied terminal log. Hardware audit reproduction: `pulsar2 --help`, `pulsar2 build --help`, `pulsar2 llm_build --help`, and read-only inspection of `/opt/pulsar2/yamain/config/{build_config,common}.proto`. No M50M build command is established.
 
 ### Build environment (x86-64 workstation)
 
@@ -2920,11 +3056,15 @@ experiments are excluded from this revision.
     M37–M40. M29 failed strict long-context hidden-state equality. M40 AB
     reaches 6.031 tokens/s historically. M44C reaches 7.774 tokens/s on three
     reference prompts and 8.024 on one interactive response; sustained 8
-    tokens/s is not established. M45 is in progress.
+    tokens/s is not established. M45 build and reference validation are complete; no material matched throughput gain is established.
     Broader output equivalence, matched throughput, context-boundary fallback
     and independent target coding quality remain unverified.
 
-### Suspended LittleBit research opportunities
+### Active V2 limitations
+
+The numerical screens use reused development activations and local MLP reconstruction metrics, not independent end-to-end coding scores. Ideal packed payload is not physical CMM. The 47-layer allocation assumes dense layer zero, and no compensated all-layer allocation has been measured. Sub-INT4 execution, resident soft compression, full 14B residency with draft, 8K/16K correctness, throughput and energy remain unverified. M50M is deferred, not a negative physical result.
+
+### Suspended LittleBit V1 research opportunities
 
 11. The standardized compact archives are software deployment artifacts, not
     proof of physical full-model NPU deployment. Layer zero remains legacy and
@@ -3007,6 +3147,8 @@ energy remain outstanding. Alternative hardware remains an option if a
 credible execution strategy cannot meet the requirement. Time to a correct
 coding solution, practical context, stable memory, thermal behavior and
 measured energy remain the governing objectives.
+
+The current V2 research direction is distinct from the suspended V1 programme and the preserved 7B deployment. M50D–M50K reject the tested uniform low-rank, low-bit RTN and broad structured-pruning strategies as sufficient solutions. Selective early-layer pruning and compensation remain useful candidates, but the 10% allocation still exceeds the provisional 8K transformer budget by 2313.873 MiB. M50L exposes no supported sub-INT4 LLM weight option in Pulsar2 4.2; M50M remains deferred. Hardware-compatible compression and complete-cycle latency feasibility are prerequisites for further major investment. No new V2 physical deployment or coding-quality claim is made.
 
 ## References and provenance
 
@@ -3586,3 +3728,8 @@ repository changes, compilation, commit or push were performed by the editor.
 ## v0.23 update — M45–M48 draft deployment, feasibility and tools
 
 **v0.23** — 3 December 2026. Records completed M45 build and reference validation, long-request measurements, native timing protocol, proposed M46 context work, M47 header-only inventory status and M48A–D tool calling. Evidence includes operator terminal transcripts and deployed Python source; no independent hardware rerun, external weather query, full inventory audit or repository push by the editor. Historical cutoffs retained. No credentials included.
+
+
+## v0.24 update — LittleBit V2 numerical and hardware feasibility
+
+**v0.24** — 4 December 2026. Adds M50D–M50M evidence, corrected theoretical memory accounting, selective pruning and compensation results, read-only compiler audit and the deferred physical experiment. M50 experiment numbering is retained; no missing intermediate experiment is invented. Evidence cutoff is the operator's DESIGN history extract and compiler inspection on 4 December. Historical cutoffs and licensing/authorship restrictions are retained. The editor did not independently rerun GPU or NPU experiments, inspect all raw JSON, compile models, change the repository, commit or push.
