@@ -2,12 +2,12 @@
 status: Experimental technical report; not peer reviewed
 subtitle: An experimental LittleBit-2 deployment study for resource-constrained coding language models
 title: Packed Binary Weight Inference on the Axera AX8850 NPU
-version: 0.24
+version: 0.25
 ---
 
 # Packed Binary Weight Inference on the Axera AX8850 NPU
 
-**Version 0.24 · 4 December 2026 · Experimental technical report**
+**Version 0.25 · 4 December 2026 · Experimental technical report**
 
 **Authorship:** To be supplied by the project owner before publication. Experimental development and drafting were assisted by ChatGPT.
 
@@ -78,8 +78,9 @@ resident draft. Down-projection compensation improves selected early layers
 but not the difficult late layers. M50L identifies S4 as the lowest exposed
 weight precision in Pulsar2 4.2's LLM interface; sub-INT4 execution and
 resident soft compression remain unverified. M50M is approved but deferred
-pending a credible compilation route. No new physical V2 memory, speed or
-coding-quality result is claimed.
+pending a credible compilation route. At the v0.24 cutoff no new physical V2 result was claimed.
+
+M51A–B subsequently measure four native S4 14B 8K probe layers at 196.25 MiB mean incremental CMM and an 815 MiB head. Full residency remains projected, not achieved; conservative total 11021 MiB exceeds capacity by 3981 MiB. M52 and corrected M53 screens do not close the quality/storage gap. M54A finds no exposed independent KV precision in the installed LLM build interface. M55 structured operator exploration is approved, with results pending. No new full-model coding-quality or throughput claim is made.
 
 **Keywords:** edge AI, LittleBit-2, binary weights, AX8850, AXCL, Pulsar2, Joint-ITQ, quantization-aware training, coding LLMs, speculative decoding, multi-token verification.
 
@@ -196,7 +197,14 @@ fallback.
 - [9.82 M50K compensated pruning](#982-m50k-compensated-pruning)
 - [9.83 Corrected memory budget](#983-corrected-memory-budget)
 - [9.84 M50G and M50L–M50M hardware feasibility](#984-m50g-and-m50lm50m-hardware-feasibility)
-- [9.85 Active V2 research priorities](#985-active-v2-research-priorities)
+- [9.85 Historical V2 research priorities](#985-historical-v2-research-priorities-superseded-by-992)
+- [9.86 M50N–M50O shared bases and joint budget](#986-m50nm50o-shared-bases-and-joint-budget)
+- [9.87 M51A native 14B compilation and safety](#987-m51a-native-14b-compilation-and-safety)
+- [9.88 M51B physical residency, timing and numerical diagnostics](#988-m51b-physical-residency-timing-and-numerical-diagnostics)
+- [9.89 M52 shared gate/up encoder and nonlinear fitting](#989-m52-shared-gate/up-encoder-and-nonlinear-fitting)
+- [9.90 M53 mixed precision and corrective audit](#990-m53-mixed-precision-and-corrective-audit)
+- [9.91 M54A KV feasibility and reconciled physical budget](#991-m54a-kv-feasibility-and-reconciled-physical-budget)
+- [9.92 Active M55 structured operator research (approved, results pending)](#992-active-m55-structured-operator-research-approved-results-pending)
 - [10. Reproducibility](#10-reproducibility)
 - [11. Limitations and future work](#11-limitations-and-future-work)
 - [12. Conclusion](#12-conclusion)
@@ -205,7 +213,7 @@ fallback.
 
 Large language models are constrained by weight storage, activation and KV-cache memory, memory bandwidth and compute. A small accelerator with several GiB of device memory cannot simply host arbitrary BF16 checkpoints. Low-rank binary factorization offers a way to reduce storage, but conventional NPU compilers typically expand weights to supported integer formats. Our question is whether packed factors can instead remain compressed until execution inside a compiled graph.
 
-This report distinguishes four experimental results: (1) a working conventional S4 coding-model runtime with all 48 software MLPs integrated, (2) approximation and training of individual LittleBit-2 projections, (3) dynamic packed-weight NPU kernels, and (4) successful physical integration of exactly one LittleBit MLP at the layer-47 CPU tail boundary. The completed software integration is not a full physical LittleBit deployment: conventional compiled transformer layers, attention/KV handling and the output head remain in the validated runtime, and multi-layer physical selective deployment is unverified. Full physical LittleBit V1 deployment is no longer an active priority; V2 research is separately defined in Sections 9.80–9.85. We do not claim priority over existing binary-network deployment methods; a systematic literature review is pending.
+This report distinguishes four experimental results: (1) a working conventional S4 coding-model runtime with all 48 software MLPs integrated, (2) approximation and training of individual LittleBit-2 projections, (3) dynamic packed-weight NPU kernels, and (4) successful physical integration of exactly one LittleBit MLP at the layer-47 CPU tail boundary. The completed software integration is not a full physical LittleBit deployment: conventional compiled transformer layers, attention/KV handling and the output head remain in the validated runtime, and multi-layer physical selective deployment is unverified. Full physical LittleBit V1 deployment is no longer an active priority; V2 research is separately defined in Sections 9.80–9.92. We do not claim priority over existing binary-network deployment methods; a systematic literature review is pending.
 
 ## 2. Experimental platform
 
@@ -2858,9 +2866,64 @@ M50G generic compiler inspection (7.x) identified prequantized input options but
 
 M50M proposes two matched builds of the real layer-27 gate projection (5120 × 13824, INT4 G128, one decode token, theoretical 34.8047 MiB weight payload), differing only in soft compression. Compare file size, resident and sampled peak CMM, numerical equivalence and latency in isolated runtime sessions. Owner approval was obtained, but neither build started. Historical Section 4 reports only about 0.23% AXModel file savings from soft compression of static INT8 factors; Section 9.9 records an unsuccessful standalone INT4 conversion. The dedicated LLM interface does not expose the generic soft-compression flag. No supported bridge to the native S4 projection path has been established. M50M is therefore deferred pending a credible route; prior INT8 evidence does not rule out S4 resident compression. Disk size, resident allocation and inference traffic must remain separate measurements.
 
-### 9.85 Active V2 research priorities
+### 9.85 Historical V2 research priorities (superseded by 9.92)
 
-Preserve M44C/M45/M48 7B service and its existing artifacts. Research targets only Qwen2.5-Coder-14B-Instruct on one AX8850; do not resume the suspended 9B recurrence path or V1 training. Seek a hardware-compatible compression representation with credible payload and latency budgets before additional large numerical screens or compilation. Retain selective pruning and compensation as secondary options. Require measured all-layer residency, resident draft, at least 8K context, strict sequential/speculative correctness, independent executable coding evaluation and matched complete-cycle throughput of at least 8 tokens/s (preferably 10). 16K context is desirable, not mandatory. M29 long-context equivalence remains unresolved. No superiority of 14B over the deployed 7B is established by these local diagnostics. No new downloads, installations, firmware changes, purchases, deletion or material configuration changes without owner approval; use parallel=4 for approved compilation. No production service changes are authorized by this research revision.
+Preserve M44C/M45/M48 7B service and its existing artifacts. Research targets only Qwen2.5-Coder-14B-Instruct on one AX8850; do not resume the suspended 9B recurrence path or V1 training. Seek a hardware-compatible compression representation with credible payload and latency budgets before additional large numerical screens or compilation. Retain selective pruning and compensation as secondary options. Require measured all-layer residency, resident draft, at least 8K context, strict sequential/speculative correctness, independent executable coding evaluation and matched complete-cycle throughput of at least 8 tokens/s (preferably 10). 16K context is desirable, not mandatory. M29 long-context equivalence remains unresolved. No superiority of 14B over the deployed 7B is established by these local diagnostics. No new downloads, installations, firmware changes, purchases, deletion or material configuration changes without owner approval; historically used parallel=4 for approved compilation (superseded by M51A safety finding in 9.87). No production service changes are authorized by this research revision.
+
+### 9.86 M50N–M50O shared bases and joint budget
+
+M50N tested adjacent pairs (4,5), (26,27), (41,42), shared rank 2048 across each of the three MLP projections. Shared INT4 payload was 90.234 MiB/pair versus 85.852 MiB for independent factors at ranks 1664/1664/1280 and 208.828 MiB dense. Shared INT4 aggregate relative L2 by layer was 0.3163/0.6054/0.8397/0.6596/0.8932/0.9044. Even FP32 shared factors gave 0.2896–0.8978 error. Reject this configuration; no physical sharing demonstrated. Independent L4 INT4 mean-token error was anomalously high (29.409 as a ratio); cause unverified. No matched dense control in this experiment.
+
+M50O enumerated 432 theoretical allocations, 130 fitting the assumed budget. Inputs: CMM 7040 MiB, draft 512, overhead 256, head 815 or hypothetical 415, context 8K/16K, KV 16/8 bits, attention and MLP 4/3/2 bits, pruning caps 0/5/10/20/30/50% relative error increase. No INT4 MLP scenario fits. At 8K, INT3 attention and MLP, INT8 KV, 415 MiB head and 10% pruning cap, projected total is 6674.389 MiB, slack 365.611 MiB. All sub-INT4, reduced-head and compressed-KV assumptions are hypothetical; no physical feasibility claim. The earlier raw INT4 budget is 6496.875 MiB transformer payload versus 3921 MiB available, requiring 2575.875 MiB saving (51.396% of MLP payload). Attention is 1485 MiB and MLP 5011.875 MiB at G128 with FP16 scales.
+
+### 9.87 M51A native 14B compilation and safety
+
+Four original layers 4/6/27/42 were extracted and renumbered 0–3 in `checkpoints/m51a_qwen14b_probe`, with original non-layer tensors and mapping. This is an isolated probe, not a meaningful four-layer language model. Pulsar2 7.0-patch1 (29f4c81a), BF16 hidden, native S4 weights, S8 head, AX650, KV length 8191, prefill 4, prior capacities 4/128/512. Parallel 4 caused global host OOM, killed Chrome processes and one compiler worker, and produced no compiled layers. Owner approved stopping and restarting at parallel 2. Successful output `compiled/m51a_qwen14b_m4_ctx8192_p2`, exit 0; build 42m41s layers plus 12m48s head, checks complete, about 66m after preparation. Four layer files ~163 MiB each, head ~815 MiB. Minimum available RAM 8662 MiB over 65 samples. **Use parallel 2 for approved 14B 8K compilation; do not silently restore parallel 4.** No additional compilation authorized.
+
+### 9.88 M51B physical residency, timing and numerical diagnostics
+
+RPi transferred models to `~/m51b_models/`. Single layer 27 file 162.776 MiB, session load ~3.06s, CMM 18 to 214 MiB, cleanup 18. Cumulative four-layer and head load: 18 → 214 → 410 → 607 → 803 → 1618 MiB; increments 196/196/197/196/815 MiB. Mean layer increment 196.25 MiB. Projected 48 layers 9420 MiB, plus measured head 815, conservative draft 512, overhead 256 and idle 18 = 11021 MiB, deficit 3981 MiB. Available layer budget 5439 MiB or 113.3125 MiB/layer; required reduction 42.26% of measured layer increment. This is extrapolation from four sessions, not full residency; do not double count presumed session KV. Exact extra runtime allocations remain unmeasured.
+
+Group 0 BF16 K/V each [1,8191,1024], hidden [1,1,5120], mask [1,1,8192], uint32 indices; outputs only new K/V rows and hidden. Group 1 initial width 4; groups 2/3/4 width 4 with prior capacities 4/128/512. Full 8K four-token verification was not compiled. Raw KV 4096 bytes/token/layer, 1535.8125 MiB for 48 layers at 8191 positions.
+
+M51B-D synthetic timing, 3 warmups/10 samples: mean of four layer median decode execution at 8191 ~12.741 ms; width-four execution at cap 4/128/512 ~8.666/8.698/8.833 ms. At cap512 wall ~16.57 ms including H2D ~7.08 and D2H ~0.65. Extrapolated 48-layer execution-only sequential ~1.64 t/s; four-position verification ~9.43 positions/s, or ~5.03 including full uploads. Neither is complete-cycle generation; head, draft, acceptance, cache commit and long verification excluded. At four emitted tokens/cycle, 8 t/s allows 500 ms, leaving ~76 ms after 424 ms transformer execution. Hidden mismatch 0.943–1.442% relative L2 in all 12 comparisons, K/V exact, finite outputs. Not proven harmless.
+
+E1–E9: repeat deterministic; empty prefix first row exact, self-only attention all rows exact; multi-position attention implicated, not a proven compiler defect. CPU reference on synthetic native-generated prefixes gave G128 hidden error ~44.9–46.2% versus native; per-row S4 all seven projections improved to ~9.7–11.5%. V coordinate probes favor per-row symmetric maxabs/7 (0.857% error versus ~20.4% G128). Native K/V substitution and fitted scaling reduce reference mismatch but do not establish bit-exact reference. Dense signed probe validation K/V fitted scale ~0.98; corrected K error ~1.0–1.1%, V ~0.9%; sparse small-amplitude K anomaly ~25%, unresolved. No universal correction or proof of exact quantizer for all matrices. Diagnostics closed; no further compiler reverse engineering planned. All reported cleanup returned to 18 MiB.
+
+### 9.89 M52 shared gate/up encoder and nonlinear fitting
+
+M52A shared rank2048 versus independent rank1664, layer27, dense down, reused coding activations. Dense G128 aggregate/mean-token L2 0.11752/0.18073; shared FP32 0.38447/0.61553, shared INT4 0.41369/0.65625, independent INT4 0.49531/0.68354. Shared payload 71,098,368 bytes (35.06% saving), independent 69,003,264 bytes. Shared representation improves on independent factors but fails quality and storage gates. Conditional residual dictionaries (AARD) remain conceptual, not tested; all resident residuals must count toward storage.
+
+M52B ARM nonlinear encoder fitting retained initial encoder after unstable validation updates; G128 aggregate 0.413703 → 0.408426 with down compensation, per-row 0.526964 → 0.501562 but mean-token error worsened. M52B-R1 on OMEN bounded relative updates 1e-5/1e-4/1e-3, 32 steps, validation 0.407177 → best 0.400887 at step4 of 1e-4. Matched initial/selected FP32 0.385179/0.380249, G128 0.414534/0.411480, per-row 0.528925/0.528309. Dense G128 0.117382. Reject tested static shared dictionary approach as primary route; not a universal impossibility result. No physical factor execution demonstrated.
+
+### 9.90 M53 mixed precision and corrective audit
+
+Copilot-assisted M53A tested layers4/6/27/42, INT2/3 bulk and INT4 group/row allocation. Best mixed INT3/4 aggregate errors ~0.0444/0.2610/0.2068/0.3604. Original M53B audit found wrong teacher target (quantized output fitted to itself), incorrectly labelled GPTQ block regression, missing final requantization and incomplete scale/metadata accounting. Original M53B is superseded, not evidence against correctly implemented compensation.
+
+M53-R1 corrects teacher residual, removes GPTQ label, fixes precision masks, rounds scales to FP16 and requantizes compensated weights; FP32 fits diagnostic only. Folded scaling modifies original unquantized weights then requantizes, not exactly equivalent to unfurled quantized scaling. Reported matched aggregate results:
+
+| Layer | Dense G128 | Uniform INT3 | Mixed 40% INT4 | Selected compensated | Mean token mixed → compensated |
+|---|---:|---:|---:|---:|---:|
+|4|0.04544|0.06142|0.04625|0.04267|0.26521 → 0.41327|
+|6|0.16668|0.37994|0.26629|0.26962|0.30906 → 0.29361|
+|27|0.11738|0.28648|0.20698|0.19710|0.32848 → 0.31340|
+|42|0.19022|0.45664|0.36065|0.34720|0.35316 → 0.33877|
+
+Layer4 aggregate improvement conceals large token-error degradation; layer6 aggregate regresses. Validation selection on aggregate alone is insufficient. Reported payload 96,422,592 bytes (91.956 MiB) per MLP including scales/mask/indices/header, ~11.93% saving vs dense G128; hypothetical all-layer saving ~598 MiB. No actual packed decoder or native mixed precision. Corrected experiment accepted as preliminary numerical evidence, M53 closed; M53C/D not justified. Historical test.pt reuse precludes independent final evaluation. Prior audit identified scale underflow edge case, incomplete self-tests and missing explicit resource preflight. GPU compensation ~7.86s total, peak allocated/reserved ~3762/3950 MiB. Source archives `m53_audit.tar.gz`, `m53_r1_audit.tar.gz` include scripts/results; no independent hardware reproduction.
+
+### 9.91 M54A KV feasibility and reconciled physical budget
+
+Read-only Copilot report `training/logs/M54A_REPORT.md` (4 Dec) identifies no independent KV dtype option in llm_build/llm_build2. Observed LLM KV BF16; generic QuantAxModel S8/U8 IO and S8/S16 AxQuantizedMatMul are reported, but native compressed GQA and S4 IO are unverified. Datatype enums do not establish hardware support. External compressed storage requires BF16 expansion for current graphs. Caller-owned C++ IO, D2D slot writes and exact-size shared buffers have prior evidence; prefix aliasing remains untested. Python wrapper ownership failures remain a warning.
+
+M54A uses historical measured draft 399 MiB (M32), rather than conservative 512 MiB, and excludes idle/overhead. Its 10634 MiB baseline and 3594 MiB deficit therefore differ from M51B's 11021/3981. Subtracting theoretical KV 1536 from projected layer residency gives 7884 MiB residual; this subtraction is an optimistic accounting assumption, not isolated physical allocation. With head and 399 MiB draft, no-KV total 9098 MiB (2058 excess), INT8 KV 9866, INT4 KV 9482. Even eliminating all KV cannot close the projected gap. Preserve conservative M51B budget for design gates. M54A's 96 MiB potential prefix alias saving assumes 48 dedicated cap512 K/V buffers; D2D latency benefit ~10–18 ms is projected, not measured for 14B. Its additional ~25 MiB other verification-buffer estimate is not independently reconciled; do not treat as measured. Custom S8 attention and aliasing experiments deferred; no new compilation approved. M54A report source references are operator/Copilot evidence, not a fresh SDK audit by editor.
+
+### 9.92 Active M55 structured operator research (approved, results pending)
+
+Owner requested more radical architecture exploration. Keep source Qwen2.5-Coder-14B-Instruct, 48 resident layers, one AX8850, 8K minimum/16K desirable, resident 0.5B draft, ≥8 t/s preferably 10, preserve coding capability. Architectural changes do not silently relax these constraints. M55A sum of Kronecker products, M55B block-diagonal stages with mixing/permutations, M55C butterfly/block-butterfly stages. These are established mathematical families, not novelty claims. M55D shared nonlinear primitives and M55E hardware-aware distillation are future hypotheses only, not authorized execution.
+
+For gate/up W[13824,5120], example A[108,40] and B[128,128] give 20,704 parameters/term vs 70,778,880 dense. Matrix-free identity Y=B X A^T (column-major vectorization), with equivalent row-major formulation as appropriate; verify against explicit small matrices. Full rank possible but does not imply good approximation. Per-term MACs depend on multiplication order: B X first costs 655,360 + 552,960 = 1,208,320; A-side first costs 552,960 + 1,769,472 = 2,322,432. Thus 64 terms already exceed dense MACs even with cheaper order; screen compute before fitting. Down dimensions reversed. Include padding, FP16 scales, metadata, intermediate memory, sequential depth and actual graph operations; no dense materialization in timed inference. Generic native S4 factor graph remains unverified.
+
+Copilot task: M55-0 analytical gate, then A terms1/2/4/8/16/32/64 and higher only justified, factors64/128/256 where divisible; B blocks128/256/512/1024, 2–3 stages; C scalar and block variants with rectangular padding accounted. Start L27, matched original BF16 weights in FP32, dense G128 and per-row INT4 controls, FP32 and final INT4 structured outputs. Disjoint fit/validation/eval, reused data disclosed; aggregate and mean token L2, percentiles and mean token cosine. Advance to L4/6/42 only if ≥55% theoretical payload reduction (or compelling complementary mechanism), credible compute/depth and both errors ≤1.25× matched dense baseline. No all-layer screen yet. These gates are engineering choices, not capability guarantees. 30-minute benchmark budget, sequential GPU trials, ≥8 GiB available RAM/VRAM, 75% allocator cap, monitor resources. Self-tests for factorized equivalence, rectangular shapes, counts, scales, finite values, actual splits, teacher targets and compressed structure. New files `experiments/m55/`, M55_REPORT.md and audit archive with all helpers/results. No installs/downloads/compilation/deletion/config changes/production edits/commit/push. Await report and independently audit before next stage.
 
 ## 10. Reproducibility
 
@@ -3062,6 +3125,8 @@ experiments are excluded from this revision.
 
 ### Active V2 limitations
 
+Current v0.25: M51 physical probe results are isolated, full 8K speculative verification not compiled, hidden mismatch unresolved. M53 packed storage is hypothetical; M54A cache subtraction is not measured. M55 results pending. See 9.86–9.92.
+
 The numerical screens use reused development activations and local MLP reconstruction metrics, not independent end-to-end coding scores. Ideal packed payload is not physical CMM. The 47-layer allocation assumes dense layer zero, and no compensated all-layer allocation has been measured. Sub-INT4 execution, resident soft compression, full 14B residency with draft, 8K/16K correctness, throughput and energy remain unverified. M50M is deferred, not a negative physical result.
 
 ### Suspended LittleBit V1 research opportunities
@@ -3098,6 +3163,8 @@ The numerical screens use reused development activations and local MLP reconstru
 19. M48 establishes one successful live client-side tool interaction. Full schema validation, multiple calls, tool failure handling, streaming interoperability, prompt injection resistance and agent reliability remain unverified. Prompt processing dominates the observed agent latency.
 
 ## 12. Conclusion
+
+Current v0.25 decision: preserve working 7B deployment, close tested M52/M53 primary approaches, defer KV experiments, and screen M55 structured operators under joint memory, compute and quality gates. No full 14B deployment or coding equivalence established.
 
 LittleBit has demonstrated substantial MLP weight compression, packed-factor
 execution and successful physical one-layer execution on AX8850. Those are
@@ -3733,3 +3800,8 @@ repository changes, compilation, commit or push were performed by the editor.
 ## v0.24 update — LittleBit V2 numerical and hardware feasibility
 
 **v0.24** — 4 December 2026. Adds M50D–M50M evidence, corrected theoretical memory accounting, selective pruning and compensation results, read-only compiler audit and the deferred physical experiment. M50 experiment numbering is retained; no missing intermediate experiment is invented. Evidence cutoff is the operator's DESIGN history extract and compiler inspection on 4 December. Historical cutoffs and licensing/authorship restrictions are retained. The editor did not independently rerun GPU or NPU experiments, inspect all raw JSON, compile models, change the repository, commit or push.
+
+
+## v0.25 update — M50N–M55 physical constraints and architectural exploration
+
+4 December 2026. Preserves v0.24 historical evidence; adds Sections 9.86–9.92. Evidence: operator terminal reports, prior numerical audit summaries and supplied M54A report. No new hardware run or repository change by editor. M55 approved, results pending. Earlier active-roadmap and parallelism statements are historical where superseded.
