@@ -2,12 +2,12 @@
 status: Experimental technical report; not peer reviewed
 subtitle: An experimental LittleBit-2 deployment study for resource-constrained coding language models
 title: Packed Binary Weight Inference on the Axera AX8850 NPU
-version: 0.25
+version: 0.26
 ---
 
 # Packed Binary Weight Inference on the Axera AX8850 NPU
 
-**Version 0.25 · 4 December 2026 · Experimental technical report**
+**Version 0.26 · 5 December 2026 · Experimental technical report**
 
 **Authorship:** To be supplied by the project owner before publication. Experimental development and drafting were assisted by ChatGPT.
 
@@ -81,6 +81,8 @@ resident soft compression remain unverified. M50M is approved but deferred
 pending a credible compilation route. At the v0.24 cutoff no new physical V2 result was claimed.
 
 M51A–B subsequently measure four native S4 14B 8K probe layers at 196.25 MiB mean incremental CMM and an 815 MiB head. Full residency remains projected, not achieved; conservative total 11021 MiB exceeds capacity by 3981 MiB. M52 and corrected M53 screens do not close the quality/storage gap. M54A finds no exposed independent KV precision in the installed LLM build interface. M55 structured operator exploration is approved, with results pending. No new full-model coding-quality or throughput claim is made.
+
+M60–M62 subsequently resolve full 48-layer `Qwen2.5-Coder-14B-Instruct` deployment on one Raspberry Pi 5 + AX8850 by combining a 4K-context (`4,095`-token) hybrid split (`38` resident S4 NPU layers + `10` NEON/OpenMP CPU INT4 tail layers + early-stopping CPU INT4 head), a zero-CMM Pi 5 CPU 0.5B INT4 draft (`35.154 tok/s`, `0 MiB` CMM), `m6` (`k=5`) speculative verification, and caller-owned native C++ KV prefix-aliasing (`6,718 MiB / 7,040 MiB` CMM, returning to `18 MiB` idle). On the 5-prompt coding suite (`363` visible tokens), the end-to-end 48-layer runtime measures `5.388 tok/s` decode (`86.667%` acceptance, `5.261` tokens/cycle) and `5.642 tok/s` prefill (`7.413 tok/s` prefill / `4.739 tok/s` decode at `512` prompt tokens; `5.938 tok/s` prefill / `4.350 tok/s` decode at `1,500` prompt tokens), with `362/363` tokens matching the `42+6` 1K reference and passing reset reproducibility. A persistent OpenAI-compatible HTTP server (`benchmarks/m62/m62_server.py`) passes a live two-turn `get_weather` tool-calling round trip (`6.343 tok/s` Turn 1 decode, `7.661 tok/s` prefill / `4.505 tok/s` Turn 2 decode). Conventional INT4/S4 arithmetic is used throughout; no native binary arithmetic or full sub-bit model is claimed.
 
 **Keywords:** edge AI, LittleBit-2, binary weights, AX8850, AXCL, Pulsar2, Joint-ITQ, quantization-aware training, coding LLMs, speculative decoding, multi-token verification.
 
@@ -205,6 +207,10 @@ fallback.
 - [9.90 M53 mixed precision and corrective audit](#990-m53-mixed-precision-and-corrective-audit)
 - [9.91 M54A KV feasibility and reconciled physical budget](#991-m54a-kv-feasibility-and-reconciled-physical-budget)
 - [9.92 Active M55 structured operator research (approved, results pending)](#992-active-m55-structured-operator-research-approved-results-pending)
+- [9.93 M60–M60B zero-compile hybrid components and 0.5B CPU draft](#993-m60m60b-zero-compile-hybrid-components-and-05b-cpu-draft)
+- [9.94 M61 two-layer parallel-2 probes and native KV prefix-aliasing](#994-m61-two-layer-parallel-2-probes-and-native-kv-prefix-aliasing)
+- [9.95 M62 full 48-layer 4K m6 deployment and measured throughput](#995-m62-full-48-layer-4k-m6-deployment-and-measured-throughput)
+- [9.96 M62 OpenAI-compatible HTTP API and tool-calling validation](#996-m62-openai-compatible-http-api-and-tool-calling-validation)
 - [10. Reproducibility](#10-reproducibility)
 - [11. Limitations and future work](#11-limitations-and-future-work)
 - [12. Conclusion](#12-conclusion)
@@ -2925,6 +2931,46 @@ For gate/up W[13824,5120], example A[108,40] and B[128,128] give 20,704 paramete
 
 Copilot task: M55-0 analytical gate, then A terms1/2/4/8/16/32/64 and higher only justified, factors64/128/256 where divisible; B blocks128/256/512/1024, 2–3 stages; C scalar and block variants with rectangular padding accounted. Start L27, matched original BF16 weights in FP32, dense G128 and per-row INT4 controls, FP32 and final INT4 structured outputs. Disjoint fit/validation/eval, reused data disclosed; aggregate and mean token L2, percentiles and mean token cosine. Advance to L4/6/42 only if ≥55% theoretical payload reduction (or compelling complementary mechanism), credible compute/depth and both errors ≤1.25× matched dense baseline. No all-layer screen yet. These gates are engineering choices, not capability guarantees. 30-minute benchmark budget, sequential GPU trials, ≥8 GiB available RAM/VRAM, 75% allocator cap, monitor resources. Self-tests for factorized equivalence, rectangular shapes, counts, scales, finite values, actual splits, teacher targets and compressed structure. New files `experiments/m55/`, M55_REPORT.md and audit archive with all helpers/results. No installs/downloads/compilation/deletion/config changes/production edits/commit/push. Await report and independently audit before next stage.
 
+### 9.93 M60–M60B zero-compile hybrid components and 0.5B CPU draft
+
+M60 and M60B (`benchmarks/m60/M60_REPORT.md`, `M60B_REPORT.md`) validated the three CPU/C++ building blocks for hybrid 14B speculative execution without running Pulsar2 compilation:
+
+- **Native C++ 1K sequential 14B hybrid (`native_14b_hybrid.cpp`):** Replicated the 42-NPU + 6-CPU 1K baseline with exact `18/18` token match against M59C, `RESET_REPRO_MATCH=PASS`, `6,660 MiB / 7,040 MiB` peak CMM (`18 MiB` idle post-cleanup), and **`1.946 tok/s`** (`513.957 ms/tok`, `5.141 s` `lru_cache` TTFT, `0.013 ms/tok` orchestration overhead) at 2 threads.
+- **Pi 5 CPU 0.5B INT4 draft (`export_draft_05b_int4.cpp`, `bench_draft_05b_cpu.cpp`):** Exported `Qwen2.5-Coder-0.5B-Instruct` to block-32 asymmetric-signed INT4 (`309,011,968` B / `294.70 MiB`, reusing mmap'd BF16 embeddings). At 2 threads on Pi 5, measured **`35.154 tok/s`** full decode (`28.446 ms/tok`, `21.729 ms/tok` cache-only), `360,512 kB` (`352.1 MiB`) host RSS, **`0 MiB` AX8850 CMM**, and coherent Python output matching `17/17` tokens before EOS on `add_numbers`.
+- **NEON + OpenMP batched CPU tail & head (`bench_tail_batch4.cpp`, `bench_tail_batch4_neon_attn.cpp`):** At 4 threads (`pos=64`), 6-layer batch-4 tail ran in `134.104 ms` (`2.706×` speedup vs 4× batch-1) and batch-4 CPU head ran in `55.861 ms` (`2.910×`). Vectorizing GQA attention with NEON + OpenMP (`max_abs_diff = 7.45e-9` scalar vs NEON attention, `0.0` full layer) cut `pos=512` 6-layer batch-4 tail from `204.624 ms` to **`156.304 ms`** (`6.519 ms` attention; `179.966 ms` at `pos=1024`, `200.579 ms` at `pos=2048`).
+- **0.5B INT4 → 14B coding acceptance (`bench_acceptance_14b.cpp`):** Replayed exact M41E deferred-last-proposal speculative scheduling against all 5 M41 coding traces (`363` visible / `368` total tokens, `EXACT_TRACE_MATCH=PASS`). Measured `m4` (`k=3`): `89.333%` (`268/300`, `3.630 vis/cyc`, `106.546 ms` draft/cyc); `m6` (`k=5`): `88.235%` (`300/340`, `5.338 vis/cyc`, `161.879 ms` draft/cyc); `m8` (`k=7`): `77.945%` (`311/399`, `6.368 vis/cyc`, `219.734 ms` draft/cyc).
+
+### 9.94 M61 two-layer parallel-2 probes and native KV prefix-aliasing
+
+M61 (`benchmarks/m61/M61_REPORT.md`) compiled 2-layer `vocab_size=256` probes under `littlebit-pulsar2-v7` `--parallel 2` (peak OMEN RAM `22,138 MiB` used / `9,529 MiB` minimum available out of `31,668 MiB`), ran batch-6 CPU timings, and tested native C++ KV prefix-aliasing (`test_kv_alias.cpp`):
+
+- **Unaliased 2-layer probes on Pi (`bench_m61_probe.cpp`):** `2K m4` (`cap=512, 1920`, `16m47s` build) took `173.50 MiB/layer` post-IO and `8.775 ms` exec at `cap=512`; `4K m4` (`cap=512, 2048, 3968`, `20m59s` build) took `202.00 MiB/layer` unaliased and `8.767 / 12.063 / 17.112 ms` exec; `2K m6` (`cap=512, 1920`, `16m24s` build) took `173.50 MiB/layer` unaliased and `9.350 / 13.927 ms` exec (`rel_l2 = 0.000`).
+- **Batch-6 NEON tail & head (`bench_tail_batch6_neon_attn.cpp`):** `SELF_TEST max_abs_diff = 0`; 6-layer `Tail6_NEON_b6` at 4 threads took `165.502 ms` (`pos=64`), `244.650 ms` (`pos=512`), `231.265 ms` (`pos=1024`), and `258.865 ms` (`pos=2048`); dense batch-6 LM head took `104.823 ms`.
+- **Native KV prefix-aliasing (`test_kv_alias.cpp`):** Binding verification groups (`g >= 2`) directly to `group 0`'s caller-owned `K_cache` and `V_cache` device buffers (`axclrtEngineDestroyIO` before buffer free) reduced `4K` per-layer CMM from `202.0` to **`176.500 MiB/layer`** (raising the 7,040 MiB cap from `33` to **`38 NPU layers + 10 CPU layers`** at `6,725 MiB` est.) and `2K m6` from `173.5` to `164.000 MiB/layer` (`41 + 7`), with **`0` bit diffs** and zero prefix mutation under non-zero masked suffix perturbations (`18 MiB` idle cleanup verified).
+
+### 9.95 M62 full 48-layer 4K m6 deployment and measured throughput
+
+M62 (`benchmarks/m62/M62_REPORT.md`) authorized Option A at **4K context (`4,095` tokens) with `m6` (`k=5`) verification**: `38` NPU layers (`0..37`) compiled on OMEN (`--kv_cache_len 4095 --prefill_len 6 --last_kv_cache_len 512 --last_kv_cache_len 2048 --last_kv_cache_len 3968 --chip AX650 --parallel 2 --check_level 0`, `6h 32m 04s`, `rc=0`, peak OMEN RAM `22,000 MiB` used / `9,667 MiB` min available, `6,319,034,930` B total across 38 `.axmodel` files) plus layers `38..41` exported to INT4 via `export_tail_layers.cpp` (`0 / 16,384,000` byte diff check on `layer_42/q_proj.bin`), combining with `42..47`, `cpu_head_int4`, and the 4K 0.5B CPU draft.
+
+Measured end-to-end results on Pi 5 + AX8850 (`native_14b_m6_4k.cpp`, logs `pi_self_test_cpu.log` and `pi_m62_4k_m6.log`):
+
+- **CMM & cleanup:** `idle = 18 MiB`, `loaded = 6,095 MiB`, **`aliased post-IO = 6,718 MiB / 7,040 MiB`**, `caps=[4095, 0, 512, 2048, 3968]`; post-run AXCL teardown returned to **`18 MiB`** (`44°C`, `throttled=0x50000` historical only).
+- **5-prompt coding suite (`p1`–`p5`, `227` prompt tokens, `363` generated tokens):**
+  - **Decode throughput:** **`5.388 tok/s`** (`67.376 s` total, `69` cycles, **`5.261`** visible tokens/cycle, **`86.667%`** draft acceptance `299/345`), a **`2.77×` speedup** over M60's `1.946 tok/s` 1K sequential runtime at `4×` context length.
+  - **Prefill throughput:** **`5.642 tok/s`** aggregate chunked-6 prefill (`40.235 s` incl. draft prefill; `6.29–7.18 tok/s` on `p2`–`p5`).
+  - **Cycle breakdown (`976.459 ms` mean):** NPU `353.388 ms`, KV D2D commit `10.353 ms`, 10-layer CPU tail `346.089 ms`, early-stopping `b4+b2` CPU head `104.491 ms` (`5.623` avg rows), 0.5B CPU draft `162.136 ms`.
+  - **Accuracy & repeatability:** `362 / 363` generated tokens matched the `42+6` 1K reference (`p1`–`p4` 100% exact; `p5` differed only at `pos 12` `"\n"` vs `"\n\n"` in a valid `OrderedDict` `LRUCache`), and `RESET_REPRO=PASS`.
+- **Long-context 4K probes:** `512`-token prompt measured **`7.413 tok/s`** prefill (`69.065 s`) and **`4.739 tok/s`** decode (`20.256 s`, `80/80` accept); `1,500`-token prompt measured **`5.938 tok/s`** prefill (`252.604 s`) and **`4.350 tok/s`** decode (`22.068 s`, `80/80` accept).
+
+### 9.96 M62 OpenAI-compatible HTTP API and tool-calling validation
+
+A persistent OpenAI-compatible HTTP server (`benchmarks/m62/m62_worker.cpp`, `m62_server.py`, `tool_protocol.py`, `serve_14b_m6_4k.sh`, `README.md`) wraps `Full14BM6Engine` behind `GET /health`, `GET /v1/models`, `POST /v1/chat/completions` (non-streaming and per-cycle SSE streaming, plus `tools` / `tool_choice` / `role: "tool"` history via `tool_protocol.py`), and `POST /shutdown` (restoring `18 MiB` idle CMM). Live HTTP tests from OMEN against `192.168.1.60:8080` measured:
+
+- **Coding chat test (`merge_sorted`, `49` prompt → `96` completion tokens):** `4.148 tok/s` cold first-request prefill (`11.813 s`), **`4.853 tok/s`** decode (`19.782 s`, `22` cycles, `4.364 tok/cyc`, `71.818%` accept).
+- **Two-turn `get_weather("Paris")` tool round trip:**
+  - **Turn 1 (`119` prompt → `24` completion tokens):** returned `finish_reason: "tool_calls"` with `name: "get_weather"`, `arguments: "{\"city\": \"Paris\"}"` at `5.388 tok/s` prefill (`22.087 s`) and **`6.343 tok/s`** decode (`3.783 s`, `4` cycles, `100.0%` accept `20/20`).
+  - **Turn 2 (`183` prompt → `16` completion tokens with `role: "tool"` JSON weather payload):** returned `finish_reason: "stop"` (`"The weather in Paris is partly cloudy with a temperature of 14°C."`) at **`7.661 tok/s`** prefill (`23.887 s`) and **`4.505 tok/s`** decode (`3.552 s`, `65.0%` accept `13/20`).
+
 ## 10. Reproducibility
 
 The following paths refer to the experimenter's existing `~/dev/littlebit.axcl` workspace, not files bundled with this report. Preserve the original scripts, checkpoints and logs before publication. The commands below reconstruct the build and benchmark workflow using those existing files.
@@ -3805,3 +3851,18 @@ repository changes, compilation, commit or push were performed by the editor.
 ## v0.25 update — M50N–M55 physical constraints and architectural exploration
 
 4 December 2026. Preserves v0.24 historical evidence; adds Sections 9.86–9.92. Evidence: operator terminal reports, prior numerical audit summaries and supplied M54A report. No new hardware run or repository change by editor. M55 approved, results pending. Earlier active-roadmap and parallelism statements are historical where superseded.
+
+
+## v0.26 update — M60–M62 full 48-layer 14B 4K speculative deployment and API
+
+**v0.26** — 5 December 2026. Preserves v0.25 historical evidence; adds Sections 9.93–9.96 documenting the Option A 14B hybrid 4K `m6` build, Pi 5 CPU 0.5B INT4 draft, NEON/OpenMP batched tail/head kernels, native C++ KV prefix-aliasing, measured end-to-end 48-layer throughput (`5.388 tok/s` decode / `5.642 tok/s` prefill on `p1`–`p5`, `4.739 tok/s` at 512 tokens, `4.350 tok/s` at 1,500 tokens), and the OpenAI-compatible HTTP + tool-calling server. Conventional INT4/S4 arithmetic is used throughout; no native binary arithmetic or full sub-bit model is claimed.
+
+| Workspace path | Purpose / Evidence |
+|---|---|
+| `benchmarks/m60/M60_REPORT.md`, `M60B_REPORT.md` | Option A CPU/draft/tail/acceptance measurements & logs |
+| `benchmarks/m60/*.cpp`, `m60b_targets.json`, `m60b_traces.txt` | Batch-4 scalar/NEON tail benchmarks, 0.5B CPU exporter/bench, 1K native hybrid |
+| `benchmarks/m61/M61_REPORT.md`, `*.py`, `*.sh`, `*.cpp` | 2-layer `parallel 2` OMEN probes, batch-6 NEON tail, native KV prefix-aliasing |
+| `benchmarks/m62/M62_REPORT.md`, `README.md` | Full 48-layer 4K `m6` measured report and HTTP/tool usage guide |
+| `benchmarks/m62/native_14b_m6_4k.cpp`, `export_tail_layers.cpp` | Full 48-layer benchmark harness & layers `38..41` INT4 exporter |
+| `benchmarks/m62/make_38layer_probe.py`, `run_m62_build.sh`, `sync_layers_to_pi.sh` | 38-layer Pulsar2 build (`rc=0`, `6h 32m 04s`) and incremental Pi sync scripts |
+| `benchmarks/m62/m62_worker.cpp`, `m62_server.py`, `tool_protocol.py`, `serve_14b_m6_4k.sh` | Persistent worker, OpenAI HTTP/SSE/tool-calling server, and Pi launcher |
