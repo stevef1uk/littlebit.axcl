@@ -41,6 +41,27 @@ python3 benchmarks/m63/test_8k_needle.py --target-tokens 4500
 /usr/bin/axcl/axcl-smi
 ```
 
+## OpenAI-compatible HTTP server (`:8000`)
+
+`serve_7b_m6_8k.sh` compiles `m63_worker` if needed and starts `m63_server.py` (supports `/health`, `/v1/models`, `/v1/chat/completions` with SSE streaming & client-side `tools`, and `/shutdown`; optional auth via `M63_API_KEY` or `M44C_API_KEY`).
+
+```bash
+cd ~/dev/littlebit.axcl
+chmod +x benchmarks/m63/serve_7b_m6_8k.sh
+# Optional bearer auth: export M63_API_KEY="$(openssl rand -hex 24)"
+HOST=0.0.0.0 PORT=8000 ./benchmarks/m63/serve_7b_m6_8k.sh
+```
+
+Quick check & clean shutdown:
+
+```bash
+curl -sf http://127.0.0.1:8000/health
+curl -sf http://127.0.0.1:8000/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{"model":"qwen2.5-coder-7b-m6-8k","messages":[{"role":"user","content":"Write a Python function add(a, b)."}],"max_tokens":64}'
+curl -sf -X POST http://127.0.0.1:8000/shutdown
+```
+
 ## Measured results summary
 
 | Workload | Prefill | Decode | Acceptance | Evidence |

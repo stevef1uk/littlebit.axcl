@@ -8,7 +8,7 @@ See also [DESIGN v0.26](docs/DESIGN.md), [REPRODUCIBILITY.md](REPRODUCIBILITY.md
 
 | Model | Context | AX8850 CMM | Typical Decode / Prefill | Default Interface | Best For |
 |---|---:|---:|---|---|---|
-| **Option A (New): `Qwen2.5-Coder-7B-Instruct` (`M63`)** | **`8,191` tok (8K)** | `5,066 MiB` | **`9.89 tok/s`** coding (`8.04` @ 512, `6.63` @ 2K, `4.20` @ 4.5K needle `PASS`) / **`18.93–22.70 tok/s`** prefill | CLI / benchmark | Fastest decode & prefill + 8K context |
+| **Option A (New): `Qwen2.5-Coder-7B-Instruct` (`M63`)** | **`8,191` tok (8K)** | `5,066 MiB` | **`9.89 tok/s`** coding (`8.04` @ 512, `6.63` @ 2K, `4.20` @ 4.5K needle `PASS`) / **`18.93–22.70 tok/s`** prefill | OpenAI HTTP (`:8000`) + CLI | Fastest decode & prefill + 8K context |
 | **Option B: `Qwen2.5-Coder-7B-Instruct` (`M44C`)** | `2,047` tok (`~512` fast spec prefix) | `4,892 MiB` | **`8.53 tok/s`** HumanEval-50 (`43/50 = 86.0%`; `7.77–8.02` ref; `6.07` at 1K) / `5.22 tok/s` prefill | OpenAI HTTP (`:8000`) | 7B OpenAI API server + SSE/tools |
 | **Option C: `Qwen2.5-Coder-14B-Instruct` (`M62`)** | **`4,095` tok (4K)** | `6,718 MiB` | **`5.39–5.62 tok/s`** (`40/50 = 80.0%` HumanEval-50; `4.74` @ 512, `4.35` @ 1.5K) / **`5.64–7.65 tok/s`** prefill | OpenAI HTTP (`:8080`) | 14B 4K OpenAI API server + SSE/tools |
 
@@ -34,7 +34,7 @@ Quick Pi accelerator check:
 
 ---
 
-## Option A — `Qwen2.5-Coder-7B-Instruct` (`M63`, 8K context, CLI/benchmark)
+## Option A — `Qwen2.5-Coder-7B-Instruct` (`M63`, 8K context, `:8000` OpenAI API)
 
 ### A1. Required directories under `models/` on the Pi
 
@@ -63,6 +63,17 @@ python3 benchmarks/m63/test_8k_needle.py --target-tokens 4500
 ```
 
 See [benchmarks/m63/README.md](benchmarks/m63/README.md) and [benchmarks/m63/M63_REPORT.md](benchmarks/m63/M63_REPORT.md) for measured results (`9.886 tok/s` decode, `18.926–22.704 tok/s` prefill, `NEEDLE_PASS=YES`).
+
+### A3. Start 7B 8K OpenAI API server (`http://PI_HOST:8000/v1`)
+
+```bash
+cd ~/dev/littlebit.axcl
+chmod +x benchmarks/m63/serve_7b_m6_8k.sh
+# Optional bearer auth: export M63_API_KEY="$(openssl rand -hex 24)"
+HOST=0.0.0.0 PORT=8000 ./benchmarks/m63/serve_7b_m6_8k.sh
+```
+
+Wait ~30–40s for initial model load (`curl -sf http://PI_HOST:8000/health` returns `cmm_aliased: 5066`, `max_context: 8191`). Model ID: `qwen2.5-coder-7b-m6-8k`. Supports non-streaming chat, per-cycle SSE streaming, `tools` / `tool_choice` / `role: "tool"`, and clean teardown via `POST /shutdown` (`curl -s -X POST http://127.0.0.1:8000/shutdown`).
 
 ---
 
@@ -156,5 +167,5 @@ Wait ~60–90s for initial model load (`curl -sf http://PI_HOST:8080/health` ret
 
 - **Context caps:** **`8,191` tokens** on 7B `M63` (`[512, 2048, 4096, 8128]` shape groups), **`4,095` tokens** on 14B `M62` (`[512, 2048, 3968]`), and `2,047` tokens on 7B `M44C` (`~512` speculative prefix).
 - **Coding evaluation:** Matched HumanEval-50 (`seed=2029`) measured **`43/50 (86.0%)`** on 7B `M44C` and **`40/50 (80.0%)`** on 14B `M62`; 7B `M63` shares the identical `m31` INT4 weights as `M44C` and passed the `4,525`-token 8K needle test (`NEEDLE_PASS=YES`).
-- **Tool calling:** Client-side execution only (`7B 2K` and `14B 4K` HTTP servers), one tool call per assistant reply, basic `required`/`additionalProperties` argument validation (not full JSON Schema), buffered output when streaming with active tools. (`7B 8K` currently ships the native C++ CLI/benchmark runtime.)
+- **Tool calling:** Client-side execution only across all three OpenAI HTTP servers (`7B 8K`, `7B 2K`, and `14B 4K`), one tool call per assistant reply, basic `required`/`additionalProperties` argument validation (not full JSON Schema), buffered output when streaming with active tools.
 - **Serving scope:** Single serialized resident worker (`n=1`, greedy), no TLS built in (expose only on a trusted LAN or behind a reverse proxy).
