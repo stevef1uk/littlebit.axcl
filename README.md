@@ -10,12 +10,12 @@ This is an experimental research repository, not a turnkey product or model-weig
 
 Run **one** model at a time on the AX8850 (`7,040 MiB` usable accelerator memory; shut down cleanly back to `18 MiB` idle before switching):
 
-| Model | Context Window | How it runs | Accelerator Memory | Measured Decode / Prefill | Runtime Guide |
-|---|---:|---|---:|---|---|
-| **`Qwen2.5-Coder-7B-Instruct`** *(fastest)* | `2,047` tokens | 100% NPU-resident (`28` layers + head) with NPU `0.5B` draft | `4,892 MiB` | **`~7.8–8.0 tok/s`** short (`6.1 tok/s` at 1K tokens) / `~5 tok/s` prefill | [7B runtime guide](benchmarks/m44c/README.md) |
-| **`Qwen2.5-Coder-14B-Instruct`** *(stronger coding + 4K)* | **`4,095` tokens (4K)** | Hybrid: `38` NPU layers + `10` NEON CPU layers + Pi 5 CPU `0.5B` draft (`0 MiB` NPU) | `6,718 MiB` | **`5.39 tok/s`** coding suite (`4.74` at 512 ctx; `4.35` at 1,500 ctx) / **`5.6–7.7 tok/s`** prefill | [14B 4K runtime guide](benchmarks/m62/README.md) |
+| Model | Context Window | How it runs | Accelerator Memory | HumanEval-50 (`pass@1`) | Measured Decode / Prefill | Pre-built Weights & Guide |
+|---|---:|---|---:|---:|---|---|
+| **`Qwen2.5-Coder-7B-Instruct`** *(fastest decode & higher pass@1)* | `2,047` tokens | 100% NPU-resident (`28` layers + head) with NPU `0.5B` draft | `4,892 MiB` | **`43 / 50 (86.0%)`** *(vs `88.4%` BF16 ref)* | **`8.53 tok/s`** HumanEval-50 (`7.77–8.02` ref; `6.07` at 1K) / `5.22 tok/s` prefill | [HF 7B weights](https://huggingface.co/Seahop/Qwen2.5-Coder-7B-Instruct-AX8850) · [7B guide](benchmarks/m44c/README.md) |
+| **`Qwen2.5-Coder-14B-Instruct`** *(4K context & faster prefill)* | **`4,095` tokens (4K)** | Hybrid: `38` NPU layers + `10` NEON CPU layers + Pi 5 CPU `0.5B` draft (`0 MiB` NPU) | `6,718 MiB` | **`40 / 50 (80.0%)`** *(`41/50` non-truncated vs `89.6%` BF16 ref)* | **`5.62 tok/s`** HumanEval-50 (`5.39` coding suite; `4.74` @ 512 / `4.35` @ 1,500) / **`7.65 tok/s`** prefill | [HF 14B weights](https://huggingface.co/Seahop/Qwen2.5-Coder-14B-Instruct-AX8850-4K) · [14B guide](benchmarks/m62/README.md) |
 
-> Throughput depends on prompt length and draft acceptance rate; sustained `8+ tok/s` across arbitrary long-context workloads or 8K context is not claimed. For milestone-by-milestone numbers and methodology, see [Results summary](docs/RESULTS_SUMMARY.md) and [Design v0.26](docs/DESIGN.md).
+> **Matched HumanEval-50 (`seed=2029`, direct Pi 5 USB-C power):** Both models ran the identical 50-problem coding subset cleanly (`38` passed by both, `2` solved only by 14B, `5` solved only by 7B; 14B also truncated `1` verbose response at the `384`-token cap). Throughput depends on prompt length and draft acceptance rate; sustained `8+ tok/s` at long context or 8K is not claimed. For per-task data and milestone history, see [HumanEval-50 report](benchmarks/m62/HUMANEVAL50_REPORT.md), [Results summary](docs/RESULTS_SUMMARY.md), and [Design v0.26](docs/DESIGN.md).
 
 ## Architecture
 
@@ -38,9 +38,9 @@ Both servers handle one serialized request at a time with greedy decoding. When 
 - [7B runtime guide](benchmarks/m44c/README.md) & [14B 4K runtime guide](benchmarks/m62/README.md): copy-pasteable `curl` chat, streaming, and tool-calling examples.
 - [Raspberry Pi deployment](docs/RPI_DEPLOYMENT.md) & [Reproducibility](REPRODUCIBILITY.md): OMEN build steps, Pi hardware setup, and verification gates.
 - [Using these techniques on other platforms](docs/PORTABILITY.md): running on x86 hosts with an AX8850, tight-VRAM GPUs, or other edge NPUs (and when to use `llama.cpp` / `vLLM` instead).
-- [Results summary](docs/RESULTS_SUMMARY.md), [Roadmap](docs/ROADMAP.md), and [Design v0.26](docs/DESIGN.md): full experimental history and negative results.
+- [Matched HumanEval-50 benchmark](benchmarks/m62/HUMANEVAL50_REPORT.md), [Results summary](docs/RESULTS_SUMMARY.md), [Roadmap](docs/ROADMAP.md), and [Design v0.26](docs/DESIGN.md): head-to-head 7B vs 14B evaluation and full experimental history.
 
-No model weights, compiled `.axmodel` graphs, vendor SDKs, drivers, API keys, or binaries are shipped in this repository.
+No model weights, compiled `.axmodel` graphs, vendor SDKs, drivers, API keys, or binaries are shipped inside this Git repository. Compiled AXModel & INT4 packages (`Apache-2.0`, derived from Qwen2.5-Coder, no SDK binaries included, **requires an AX8850 / AX650N accelerator**) are hosted separately on Hugging Face: [`Seahop/Qwen2.5-Coder-7B-Instruct-AX8850`](https://huggingface.co/Seahop/Qwen2.5-Coder-7B-Instruct-AX8850) and [`Seahop/Qwen2.5-Coder-14B-Instruct-AX8850-4K`](https://huggingface.co/Seahop/Qwen2.5-Coder-14B-Instruct-AX8850-4K).
 
 ## Hardware notes
 

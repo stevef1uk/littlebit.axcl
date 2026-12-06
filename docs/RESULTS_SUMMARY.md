@@ -7,9 +7,11 @@ Two OpenAI-compatible deployments are validated on one Raspberry Pi 5 (8 GB) + s
 | Deployment | Scope / Workload | Decode | Prefill | AX8850 CMM | Evidence |
 |---|---|---:|---:|---:|---|
 | **7B (`M44C`, 2K ctx)** | `3` ref prompts (`177` tok, exact vs M31) | **`7.774 tok/s`** | `~5 tok/s` | `4,892 MiB` | `benchmarks/m44c/README.md` |
+| **7B (`M44C`, HumanEval-50)** | Matched `50` tasks (`seed=2029`), **`43/50 (86.0%) pass@1`**, `89.1%` acc | **`8.531 tok/s`** | **`5.222 tok/s`** | `4,892 MiB` | `benchmarks/m62/HUMANEVAL50_REPORT.md` |
 | **7B (`M44C` / `M48`)** | `256`-tok coding / `1,007`-tok M45 / M48 tool trip | `8.024` / `6.073` / `9.525` | `~4.8–5 tok/s` | `4,892 MiB` | `docs/DESIGN.md` §9.73–9.78 |
 | **14B (`M60` 1K seq)** | `42` NPU + `6` CPU C++ sequential baseline | `1.946 tok/s` | `~5.14 s` TTFT | `6,660 MiB` | `benchmarks/m60/M60_REPORT.md` |
 | **14B (`M62` 4K `m6`)** | `5` coding prompts (`363` vis tok, `86.7%` acc, `362/363` vs ref) | **`5.388 tok/s`** | **`5.642 tok/s`** | **`6,718 MiB`** | `benchmarks/m62/M62_REPORT.md` |
+| **14B (`M62`, HumanEval-50)** | Matched `50` tasks (`seed=2029`), **`40/50 (80.0%) pass@1`**, `87.1%` acc | **`5.619 tok/s`** | **`7.651 tok/s`** | `6,718 MiB` | `benchmarks/m62/HUMANEVAL50_REPORT.md` |
 | **14B (`M62` long ctx)** | `512`-tok / `1,500`-tok prompts (`96` gen tok, `100%` acc) | `4.739 / 4.350 tok/s` | `7.413 / 5.938 tok/s` | `6,718 MiB` | `benchmarks/m62/pi_m62_4k_m6.log` |
 | **14B (`M62` tool trip)** | Live 2-turn `get_weather("Paris")` HTTP round trip | **`6.343 / 4.505 tok/s`** | **`5.388 / 7.661 tok/s`** | `6,718 MiB` | `docs/DESIGN.md` §9.96 |
 
