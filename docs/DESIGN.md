@@ -3857,6 +3857,23 @@ repository changes, compilation, commit or push were performed by the editor.
 
 **v0.26** — 5 December 2026. Preserves v0.25 historical evidence; adds Sections 9.93–9.96 documenting the Option A 14B hybrid 4K `m6` build, Pi 5 CPU 0.5B INT4 draft, NEON/OpenMP batched tail/head kernels, native C++ KV prefix-aliasing, measured end-to-end 48-layer throughput (`5.388 tok/s` decode / `5.642 tok/s` prefill on `p1`–`p5`, `4.739 tok/s` at 512 tokens, `4.350 tok/s` at 1,500 tokens), and the OpenAI-compatible HTTP + tool-calling server. Conventional INT4/S4 arithmetic is used throughout; no native binary arithmetic or full sub-bit model is claimed.
 
+### Measured deployment progress summary (7B and 14B on one Raspberry Pi 5 + AX8850)
+
+| Milestone | Decode throughput | Scope & what was actually measured |
+|---|---:|---|
+| Conventional 7B S4 baseline | `3.728 tokens/s` | Warm 80-token decode profile, Pulsar2 4.2 |
+| M31 full 7B RTN-INT4 | `4.270 tokens/s` | Single 17-token coding smoke test |
+| M44C native 7B + NPU 0.5B (`m4`) | **`7.774 tokens/s`** | 177 generated tokens across 3 reference prompts; exact token IDs vs M31 (`2.09×` cross-run vs `3.728`) |
+| M44C 7B interactive coding prompt | `8.024 tokens/s` | One 256-token generation; different workload |
+| M45 7B draft variant, long API call | `6.073 tokens/s` | One 1,007-token response; slower beyond the 512-position speculative prefix |
+| M48C–D 7B live Open-Meteo tool call | `9.525 / 8.006 tokens/s` | 24-token call + 38-token grounded weather reply |
+| Historical 14B 1K Python hybrid (`42+6`) | `1.795–1.838 tokens/s` | Persistent KV sequential 1K baseline (`1.946 tok/s` in native C++ M60) |
+| M62 native 14B 4K (`38+10` + CPU 0.5B `m6`) | **`5.388 tokens/s`** | 363 visible tokens across 5 coding prompts (`86.667%` accept, `5.642 tok/s` prefill, `2.77×` vs M60 sequential 1K) |
+| M62 14B long-context 4K probes | `4.739 / 4.350 tokens/s` | `512`-token prompt (`7.413 tok/s` prefill) and `1,500`-token prompt (`5.938 tok/s` prefill) |
+| M62 14B live 2-turn `get_weather` call | **`6.343 / 4.505 tokens/s`** | 24-token structured call (`5.388 tok/s` prefill, `100%` accept) + 16-token grounded answer (`7.661 tok/s` prefill) |
+
+### M60–M62 artifact inventory
+
 | Workspace path | Purpose / Evidence |
 |---|---|
 | `benchmarks/m60/M60_REPORT.md`, `M60B_REPORT.md` | Option A CPU/draft/tail/acceptance measurements & logs |
