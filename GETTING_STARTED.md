@@ -182,6 +182,82 @@ Wait ~60–90s for initial model load (`curl -sf http://PI_HOST:8080/health` ret
 
 ---
 
+## Sample `curl` commands (try the API)
+
+Set the endpoint once (for **Option A / 7B 8K** on `:8000`; for **Option C / 14B 4K**, change `API_URL` to `http://127.0.0.1:8080` and `MODEL` to `qwen2.5-coder-14b-m6-4k`). If you set a bearer key (`M63_API_KEY` or `M62_API_KEY`), add `-H "Authorization: Bearer $M63_API_KEY"` to each `curl`.
+
+```bash
+API_URL="http://127.0.0.1:8000"
+MODEL="qwen2.5-coder-7b-m6-8k"
+```
+
+### 1. Health & NPU memory check
+```bash
+curl -sf "$API_URL/health" | jq .
+```
+
+### 2. Coding completion (with tokens/sec telemetry)
+```bash
+curl -sf "$API_URL/v1/chat/completions" \
+  -H "Content-Type: application/json" \
+  -d "{
+    \"model\": \"$MODEL\",
+    \"messages\": [
+      {\"role\": \"user\", \"content\": \"Write a Python LRU cache class using OrderedDict.\"}
+    ],
+    \"max_tokens\": 256,
+    \"stream\": false
+  }" | jq '{reply: .choices[0].message.content, performance}'
+```
+
+### 3. Streaming SSE
+```bash
+curl -N "$API_URL/v1/chat/completions" \
+  -H "Content-Type: application/json" \
+  -d "{
+    \"model\": \"$MODEL\",
+    \"messages\": [
+      {\"role\": \"user\", \"content\": \"Write a Python function is_palindrome(s).\"}
+    ],
+    \"max_tokens\": 128,
+    \"stream\": true
+  }"
+```
+
+### 4. Tool calling (`tools` / `tool_choice`)
+```bash
+curl -sf "$API_URL/v1/chat/completions" \
+  -H "Content-Type: application/json" \
+  -d "{
+    \"model\": \"$MODEL\",
+    \"messages\": [{\"role\": \"user\", \"content\": \"What is the weather in Paris?\"}],
+    \"tools\": [{
+      \"type\": \"function\",
+      \"function\": {
+        \"name\": \"get_weather\",
+        \"description\": \"Get current weather for a city\",
+        \"parameters\": {
+          \"type\": \"object\",
+          \"properties\": {\"city\": {\"type\": \"string\"}},
+          \"required\": [\"city\"]
+        }
+      }
+    }],
+    \"tool_choice\": \"auto\",
+    \"max_tokens\": 128,
+    \"stream\": false
+  }" | jq '{finish_reason: .choices[0].finish_reason, tool_calls: .choices[0].message.tool_calls}'
+```
+
+*(Append the returned `tool_calls` message plus `{"role": "tool", "tool_call_id": "...", "content": "..."}` in a follow-up request so the model turns the tool output into a final answer.)*
+
+### 5. Clean shutdown (restores `18 MiB` idle CMM)
+```bash
+curl -sf -X POST "$API_URL/shutdown"
+```
+
+---
+
 ## Known limits
 
 - **Context caps:** **`8,191` tokens** on 7B `M63` (`[512, 2048, 4096, 8128]` shape groups), **`4,095` tokens** on 14B `M62` (`[512, 2048, 3968]`), and `2,047` tokens on 7B `M44C` (`~512` speculative prefix).
