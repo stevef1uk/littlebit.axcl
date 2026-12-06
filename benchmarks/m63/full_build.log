@@ -1,0 +1,81 @@
+=== M63 FULL 28L 7B 8K m6 BUILD START 2026-12-06T09:53:17+01:00 ===
+Config(
+    model_name='m31_qwen7b_rtn_int4',
+    model_type='qwen2',
+    num_hidden_layers=28,
+    num_attention_heads=28,
+    num_key_value_heads=4,
+    hidden_size=3584,
+    head_dim=0,
+    intermediate_size=18944,
+    vocab_size=152064,
+    rope_theta=1000000.0,
+    max_position_embeddings=32768,
+    rope_partial_factor=1.0,
+    rope_local_base_freq=None,
+    rms_norm_eps=1e-06,
+    norm_type='rms_norm',
+    hidden_act='silu',
+    hidden_act_param=0.03,
+    scale_depth=1.4,
+    scale_emb=1,
+    dim_model_base=256,
+    origin_model_type='',
+    quant=True,
+    quant_method='gptq',
+    quant_sym=True,
+    quant_bits=4,
+    quant_group_size=128,
+    rs_factor=32,
+    rs_high_freq_factor=4.0,
+    rs_low_freq_factor=1.0,
+    rs_original_max_position_embeddings=8192,
+    rs_rope_type='',
+    rs_alpha=None,
+    rs_beta_fast=None,
+    rs_beta_slow=None,
+    rs_mscale=None,
+    rs_mscale_all_dim=None,
+    rs_mrope_section=[16, 24, 24],
+    interleaved_mrope=False,
+    use_qk_norm=False,
+    qk_norm_after_rope=False,
+    layer_types=[],
+    max_kv_cache_len=8191
+)
+2026-12-06 16:53:21.210 | SUCCESS  | axnn.yamain.command.llm_build:llm_build:338 - prepare llm model done!
+building llm decode layers   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 28/28 3:39:35
+building llm post layer   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1/1 0:09:19
+2026-12-06 20:42:15.730 | SUCCESS  | axnn.yamain.command.llm_build:llm_build:450 - build llm model done!
+2026-12-06 20:50:19.002 | SUCCESS  | axnn.yamain.command.llm_build:llm_build:668 - check llm model done!
+=== M63 FULL BUILD END 2026-12-06T13:50:23+01:00 rc=0 ===
+total 4.5G
+-rw-r--r-- 1 root root 143M Dec  6 10:09 qwen2_p6_l0_together.axmodel
+-rw-r--r-- 1 root root 143M Dec  6 11:26 qwen2_p6_l10_together.axmodel
+-rw-r--r-- 1 root root 143M Dec  6 11:27 qwen2_p6_l11_together.axmodel
+-rw-r--r-- 1 root root 143M Dec  6 11:42 qwen2_p6_l12_together.axmodel
+-rw-r--r-- 1 root root 143M Dec  6 11:42 qwen2_p6_l13_together.axmodel
+-rw-r--r-- 1 root root 143M Dec  6 11:58 qwen2_p6_l14_together.axmodel
+-rw-r--r-- 1 root root 143M Dec  6 11:58 qwen2_p6_l15_together.axmodel
+-rw-r--r-- 1 root root 143M Dec  6 12:13 qwen2_p6_l16_together.axmodel
+-rw-r--r-- 1 root root 143M Dec  6 12:14 qwen2_p6_l17_together.axmodel
+-rw-r--r-- 1 root root 143M Dec  6 12:29 qwen2_p6_l18_together.axmodel
+-rw-r--r-- 1 root root 143M Dec  6 12:29 qwen2_p6_l19_together.axmodel
+-rw-r--r-- 1 root root 143M Dec  6 10:09 qwen2_p6_l1_together.axmodel
+-rw-r--r-- 1 root root 143M Dec  6 12:45 qwen2_p6_l20_together.axmodel
+-rw-r--r-- 1 root root 143M Dec  6 12:45 qwen2_p6_l21_together.axmodel
+-rw-r--r-- 1 root root 143M Dec  6 13:01 qwen2_p6_l22_together.axmodel
+-rw-r--r-- 1 root root 143M Dec  6 13:01 qwen2_p6_l23_together.axmodel
+-rw-r--r-- 1 root root 143M Dec  6 13:17 qwen2_p6_l24_together.axmodel
+-rw-r--r-- 1 root root 143M Dec  6 13:17 qwen2_p6_l25_together.axmodel
+-rw-r--r-- 1 root root 143M Dec  6 13:32 qwen2_p6_l26_together.axmodel
+-rw-r--r-- 1 root root 143M Dec  6 13:32 qwen2_p6_l27_together.axmodel
+-rw-r--r-- 1 root root 143M Dec  6 10:24 qwen2_p6_l2_together.axmodel
+-rw-r--r-- 1 root root 143M Dec  6 10:24 qwen2_p6_l3_together.axmodel
+-rw-r--r-- 1 root root 143M Dec  6 10:40 qwen2_p6_l4_together.axmodel
+-rw-r--r-- 1 root root 143M Dec  6 10:40 qwen2_p6_l5_together.axmodel
+-rw-r--r-- 1 root root 143M Dec  6 10:55 qwen2_p6_l6_together.axmodel
+-rw-r--r-- 1 root root 143M Dec  6 10:55 qwen2_p6_l7_together.axmodel
+-rw-r--r-- 1 root root 143M Dec  6 11:11 qwen2_p6_l8_together.axmodel
+-rw-r--r-- 1 root root 143M Dec  6 11:11 qwen2_p6_l9_together.axmodel
+-rw-r--r-- 1 root root 567M Dec  6 13:42 qwen2_post.axmodel

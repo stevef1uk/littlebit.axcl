@@ -6,6 +6,8 @@ Two OpenAI-compatible deployments are validated on one Raspberry Pi 5 (8 GB) + s
 
 | Deployment | Scope / Workload | Decode | Prefill | AX8850 CMM | Evidence |
 |---|---|---:|---:|---:|---|
+| **7B (`M63` 8K `m6`)** | `5` coding prompts (`227` in / `454` vis out, `82.9%` acc, `SPEC_EQ_GREEDY=PASS`) | **`9.886 tok/s`** | **`18.926 tok/s`** | **`5,066 MiB`** | `benchmarks/m63/M63_REPORT.md` |
+| **7B (`M63` long ctx)** | `512` / `2,048` / `4,525` (`NEEDLE_PASS=YES`, `100%` acc) | `8.037 / 6.626 / 4.195` | `22.704 / 15.668 / 10.390` | `5,066 MiB` | `benchmarks/m63/pi_m63_8k_needle.log` |
 | **7B (`M44C`, 2K ctx)** | `3` ref prompts (`177` tok, exact vs M31) | **`7.774 tok/s`** | `~5 tok/s` | `4,892 MiB` | `benchmarks/m44c/README.md` |
 | **7B (`M44C`, HumanEval-50)** | Matched `50` tasks (`seed=2029`), **`43/50 (86.0%) pass@1`**, `89.1%` acc | **`8.531 tok/s`** | **`5.222 tok/s`** | `4,892 MiB` | `benchmarks/m62/HUMANEVAL50_REPORT.md` |
 | **7B (`M44C` / `M48`)** | `256`-tok coding / `1,007`-tok M45 / M48 tool trip | `8.024` / `6.073` / `9.525` | `~4.8–5 tok/s` | `4,892 MiB` | `docs/DESIGN.md` §9.73–9.78 |

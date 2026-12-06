@@ -67,6 +67,26 @@ See [benchmarks/m62/README.md](../benchmarks/m62/README.md) for copy-pasteable `
 
 ---
 
+## Deployment C — `Qwen2.5-Coder-7B-Instruct` (`M63`, 8K context, CLI/benchmark)
+
+- **Model directories on Pi:**
+  - `models/m63_7b_28l_m6_ctx8192` (`qwen2_p6_l0_together.axmodel` … `l27`, `qwen2_post.axmodel`, `model.embed_tokens.weight.bfloat16.bin`, `tokenizer/`)
+  - `models/cpu_draft_05b_int4` (`296 MiB`, `0 MiB` CMM, shared with `M62`) + `models/qwen_coder_05b_s4_ctx1024/model.embed_tokens.weight.bfloat16.bin`
+- **CMM footprint:** `idle 18 MiB` → `loaded 4,608 MiB` → **`aliased 5,066 MiB / 7,040 MiB`** (`caps=[8191, 0, 512, 2048, 4096, 8128]`).
+- **Context & throughput:** **`8,191` tokens (8K)** (`m6`, `k=5`); **`9.886 tok/s` decode / `18.926 tok/s` prefill** on the 5-prompt `m60b` coding suite (`SPEC_EQ_GREEDY=PASS`, `RESET_REPRO=PASS`, `82.92%` acc), `8.037 tok/s` decode at `512` tok (`22.704 tok/s` prefill), `6.626 tok/s` decode at `2,048` tok (`15.668 tok/s` prefill, `100%` acc), and `NEEDLE_PASS=YES` on a `4,525`-token needle test (`10.390 tok/s` prefill, `4.195 tok/s` decode, `46–52°C`, `throttled=0x0`).
+
+```bash
+cd ~/dev/littlebit.axcl
+g++ -O3 -std=c++17 -fopenmp -march=armv8.2-a+fp16+dotprod -I/usr/include/axcl \
+  benchmarks/m63/native_7b_m6_8k.cpp -L/usr/lib/axcl -laxcl_rt -o benchmarks/m63/native_7b_m6_8k
+./benchmarks/m63/native_7b_m6_8k --benchmark
+python3 benchmarks/m63/test_8k_needle.py --target-tokens 4500
+```
+
+See [benchmarks/m63/README.md](../benchmarks/m63/README.md) and [benchmarks/m63/M63_REPORT.md](../benchmarks/m63/M63_REPORT.md) for full details.
+
+---
+
 ## Historical 14B demonstrations (superseded by M62)
 
 - Initial paged runtime (`runtime/qwen14b_paged.py`, 35 resident + 13 paged layers): `0.0310 tok/s`.

@@ -1,0 +1,20 @@
+file sink initialization failed: Failed opening file /tmp/axcl/axcl_logs.txt for writing: Permission denied
+file sink initialization failed: Failed opening file /tmp/axcl/axcl_logs.txt for writing: Permission denied
+file sink initialization failed: Failed opening file /tmp/axcl/axcl_logs.txt for writing: Permission denied
+file sink initialization failed: Failed opening file /tmp/axcl/axcl_logs.txt for writing: Permission denied
+M63_INIT cmm_idle=18 cmm_loaded=4608 cmm_aliased=5066 caps=[8191,0,512,2048,4096,8128]
+SPEC_EQ_GREEDY=PASS greedy_len=17 spec_len=17 greedy_dec_tok_s=3.518
+TRACE p1 prompt=39 vis=17 target_pp_s=1.905 pp_s=2.318 (16.828 tok/s) dec_s=1.576 dec_tok_s=10.789 cycles=3 acc=15/15 (100.000%)
+  P1_IDS: 73594 12669 198 750 912 32964 2877 11 293 982 262 470 264 488 293 198 73594
+TRACE p2 prompt=44 vis=88 target_pp_s=1.841 pp_s=2.256 (19.505 tok/s) dec_s=8.117 dec_tok_s=10.842 cycles=15 acc=74/75 (98.667%)
+TRACE p3 prompt=50 vis=41 target_pp_s=2.037 pp_s=2.534 (19.734 tok/s) dec_s=4.807 dec_tok_s=8.529 cycles=10 acc=32/50 (64.000%)
+TRACE p4 prompt=51 vis=52 target_pp_s=2.294 pp_s=2.848 (17.908 tok/s) dec_s=5.150 dec_tok_s=10.096 cycles=10 acc=43/50 (86.000%)
+TRACE p5 prompt=43 vis=256 target_pp_s=1.595 pp_s=2.039 (21.085 tok/s) dec_s=26.272 dec_tok_s=9.744 cycles=51 acc=205/255 (80.392%)
+
+=== 5-PROMPT AGGREGATE ===
+TOTAL_PROMPT=227 target_prefill_s=9.671 total_prefill_s=11.994 pp_tok_s=18.926
+TOTAL_VIS=454 dec_s=45.922 DEC_TOK_S=9.886 cycles=89 vis/cyc=5.101 acc=369/445 (82.921%)
+AVG_CYCLE_MS total=515.976 npu=182.018 commit=7.587 head=140.735 (avg_rows=5.101) draft=185.634
+RESET_REPRO=PASS
+LONG_CTX prompt=512 target_pp_s=16.616 pp_s=22.552 pp_tok_s=22.704 vis=78 dec_s=9.705 dec_tok_s=8.037 acc=64/75 (85.333%)
+LONG_CTX prompt=2048 target_pp_s=91.075 pp_s=130.709 pp_tok_s=15.668 vis=96 dec_s=14.488 dec_tok_s=6.626 acc=80/80 (100.000%)

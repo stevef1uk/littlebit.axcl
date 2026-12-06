@@ -1,0 +1,15 @@
+file sink initialization failed: Failed opening file /tmp/axcl/axcl_logs.txt for writing: Permission denied
+file sink initialization failed: Failed opening file /tmp/axcl/axcl_logs.txt for writing: Permission denied
+file sink initialization failed: Failed opening file /tmp/axcl/axcl_logs.txt for writing: Permission denied
+file sink initialization failed: Failed opening file /tmp/axcl/axcl_logs.txt for writing: Permission denied
+file sink initialization failed: Failed opening file /tmp/axcl/axcl_logs.txt for writing: Permission denied
+ALIAS_PROBE=models/m63_probe width=6 groups=6 CMM_idle=18 CMM_load_l1=305 CMM_aliased_io=338 (+33 IO) total/layer=160.000 MiB proj_28l_plus_550M_head=5048.000 MiB max_safe_npu_layers=42 (cmm_est=6738.000 MiB)
+  TEST_A aliased group=2 cap=512 rel_l2(out/k/v)=0.013/0.001/0.007
+  TEST_A aliased group=3 cap=2048 rel_l2(out/k/v)=0.013/0.001/0.007
+  TEST_A aliased group=4 cap=4096 rel_l2(out/k/v)=0.011/0.000/0.006
+  TEST_A aliased group=5 cap=8128 rel_l2(out/k/v)=0.011/0.000/0.006
+  TEST_B nonzero_suffix_bit_diffs=0 prefix_immutable_diffs=0 status=PASS
+  TIMING_ALIASED group=2 cap=512 exec_ms/layer=6.423 (med=6.424) exec+commit_ms/layer=6.737 (med=6.730)
+  TIMING_ALIASED group=3 cap=2048 exec_ms/layer=10.055 (med=10.051) exec+commit_ms/layer=10.353 (med=10.343)
+  TIMING_ALIASED group=4 cap=4096 exec_ms/layer=14.885 (med=14.875) exec+commit_ms/layer=15.184 (med=15.177)
+  TIMING_ALIASED group=5 cap=8128 exec_ms/layer=24.347 (med=24.355) exec+commit_ms/layer=24.645 (med=24.648)
