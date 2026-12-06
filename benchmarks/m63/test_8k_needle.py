@@ -1,16 +1,25 @@
-#!/usr/bin/env python3
+#!/usr/bin/python3
 import argparse
 import pathlib
 import subprocess
 import sys
-from transformers import AutoTokenizer
+from tokenizers import Tokenizer
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 MODEL_DIR = ROOT / "models/m63_7b_28l_m6_ctx8192"
 BIN = ROOT / "benchmarks/m63/native_7b_m6_8k"
+SYSTEM_PROMPT = "You are Qwen, created by Alibaba Cloud. You are a helpful assistant."
 
 
-def build_needle_prompt(tok, target_tokens: int, needle: str) -> str:
+def format_chatml(user_msg: str) -> str:
+    return (
+        f"<|im_start|>system\n{SYSTEM_PROMPT}<|im_end|>\n"
+        f"<|im_start|>user\n{user_msg}<|im_end|>\n"
+        "<|im_start|>assistant\n"
+    )
+
+
+def build_needle_prompt(tok: Tokenizer, target_tokens: int, needle: str) -> str:
     header = (
         "# Deployment configuration\n"
         "SERVICE_REGION = 'eu-west-1'\n"
@@ -35,16 +44,8 @@ def build_needle_prompt(tok, target_tokens: int, needle: str) -> str:
             f"    return total\n\n"
         )
         idx += 1
-        user_msg = "".join(chunks) + tail
-        rendered = tok.apply_chat_template(
-            [
-                {"role": "system", "content": "You are Qwen, created by Alibaba Cloud. You are a helpful assistant."},
-                {"role": "user", "content": user_msg},
-            ],
-            tokenize=False,
-            add_generation_prompt=True,
-        )
-        ids = tok.encode(rendered, add_special_tokens=False)
+        rendered = format_chatml("".join(chunks) + tail)
+        ids = tok.encode(rendered, add_special_tokens=True).ids
         if len(ids) >= target_tokens:
             return rendered
 
@@ -56,9 +57,9 @@ def main():
     ap.add_argument("--needle", default="COBALT-FALCON-9472")
     args = ap.parse_args()
 
-    tok = AutoTokenizer.from_pretrained(MODEL_DIR / "tokenizer", local_files_only=True)
+    tok = Tokenizer.from_file(str(MODEL_DIR / "tokenizer/tokenizer.json"))
     rendered = build_needle_prompt(tok, args.target_tokens, args.needle)
-    ids = tok.encode(rendered, add_special_tokens=False)
+    ids = tok.encode(rendered, add_special_tokens=True).ids
     print(f"NEEDLE_PROMPT tokens={len(ids)} needle={args.needle}", flush=True)
 
     payload = f"{args.max_tokens} " + " ".join(str(x) for x in ids) + "\n"
