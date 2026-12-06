@@ -1,48 +1,34 @@
 # LittleBit.AXCL roadmap
 
-**Updated: 3 December 2026.** This is a research prioritization document, **not authorization to run expensive compilations, modify firmware, train models or deploy changes.** Actual measurements and design decisions are in [DESIGN v0.23](DESIGN.md).
+**Updated: 6 December 2026.** Research prioritization document — **not** authorization to run expensive builds, change firmware, or overwrite validated models. Measurements and full engineering logs live in [DESIGN v0.26](DESIGN.md).
 
-## Current working result
+## Current working results
 
-The single-AX8850 Pi runs fully NPU-resident Qwen2.5-Coder-7B with a resident 0.5B speculative draft, native C++ AXCL inference and an OpenAI-compatible API. M44C achieved **7.774 decode t/s across three reference prompts** with 177 token IDs identical to M31; M48A–D verified one complete external tool round trip. Performance is workload- and prefix-dependent. 8 t/s at 8K context is not yet proven.
+Two OpenAI-compatible coding models run on one Raspberry Pi 5 (8 GB) + single AX8850 (`7,040 MiB` CMM):
 
-## 1. Preserve and make the 7B service reproducible — current
+1. **`Qwen2.5-Coder-7B-Instruct` (`M44C / M45 / M48`, 2K context):** fully NPU-resident (`4,892 MiB` CMM), `7.774 tok/s` across 3 reference prompts (`8.024 tok/s` 256-tok interactive, `6.073 tok/s` 1,007-tok reply, `9.525 / 8.006 tok/s` live Open-Meteo tool call).
+2. **`Qwen2.5-Coder-14B-Instruct` (`M62`, 4K context):** hybrid `38` KV-aliased S4 NPU layers (`6,718 MiB` CMM) + `10` NEON INT4 CPU layers + early-stopping CPU head + `0 MiB`-CMM CPU `0.5B` INT4 draft (`35.154 tok/s`), achieving **`5.388 tok/s`** decode / **`5.642 tok/s`** prefill on the 5-prompt coding suite (`86.667%` accept, `362/363` tokens matching `42+6` ref), `4.739 tok/s` at 512 tokens, `4.350 tok/s` at 1,500 tokens, and **`6.343 / 4.505 tok/s`** on a live 2-turn `get_weather` tool round trip.
 
-- Preserve the validated `benchmarks/m44c/native.cpp`, Python server, tool protocol and 177-token `reference.json`. Regression mismatch is a failure, never an invitation to rewrite reference IDs.
-- Document the optional M45 RTN-INT4 draft accurately: successful build and reference validation, but no meaningful matched end-to-end throughput improvement demonstrated.
-- Improve one-request prompt prefill latency and reduce repeated tokenizer/template processing only when controlled measurements justify work; 294-token tool replies currently require long native prefill.
-- Maintain clear metrics: prompt vs decode t/s, total and TTFT, speculative acceptance, CMM, cleanup and thermal conditions.
-- Keep API secret private; tool execution must stay with client unless explicitly designed and permissioned. Test additional tool-calling cases and agent interoperability with bounded costs.
+## 1. Preserve and harden both deployed services — current
 
-## 2. Longer useful context and consistent throughput — next hypothesis
+- Preserve `benchmarks/m44c/` (7B `177`-token exact M31 regression) and `benchmarks/m62/` (14B 4K `m6` benchmark + HTTP worker) untouched as verified baselines.
+- Share clean observability and operational safety: bearer auth, idle `18 MiB` CMM teardown checks, `/shutdown` hooks, and strict single-worker exclusion.
 
-- Goal: at least **8 tokens/s at 8K context**, preferably 10, with capable coding quality; an 8K service matters more than a short-context peak.
-- Investigate 512-position speculative-prefix ceiling and correct KV/prefix updates first. Do not equate 2K target capacity with an 8K deliverable.
-- Prior long-prefix group tests at 8K showed small hidden-state numerical differences and increasing latency. Resolve those before claiming long-context correctness.
-- New full model/large prefix compilations need a clear unanswered question, expected cost and explicit approval. Preserve existing settings; do not change parallelism, quantization or context silently.
+## 2. Prefill & CPU tail acceleration (next bounded 14B speedups)
 
-## 3. Larger models: feasibility before compilation — active M47
+- Currently on 14B M62 (`976.5 ms/cycle`), NPU execution is `353.4 ms` (`36%`) and the 10-layer CPU tail + head is `450.6 ms` (`46%`), while 1,500-token chunked prefill runs at `5.938 tok/s` (`252.6 s`).
+- Worth investigating without recompile: asynchronous draft/tail pipelining, INT8/mixed fast paths or cache tuning on Cortex-A76 for the 10 CPU layers (`38..47`), and persistent system-prompt KV prefix caching for faster multi-turn tool/chat TTFT.
 
-- Prefer a capable model larger than 7B, ideally 14B or better, without sacrificing usable speed or broad coding quality.
-- Historical compiled Qwen2.5-Coder-14B full48+head cannot fit the AX8850 entirely resident with its original weights and buffers; 42 NPU+6 CPU sustained roughly 1.795 t/s.
-- M47 Qwen3.5-9B GPTQ checkpoint metadata has been inspected **by safetensors headers only**. Vision/MTP separation, Qwen3.5 hybrid architecture compatibility, full-vocabulary head placement and actual device footprint are unverified.
-- Before any overnight build: verify downloaded checkpoint hashes/packing, inspect supported compiler architectures, make a small representative build only if likely to answer a material unknown, then estimate memory and performance from actual loaded graphs.
-- Do not infer inference feasibility solely from checkpoint file sizes or projected NPU bandwidth. Avoid changing drivers/firmware or involving multiple accelerators.
+## 3. Longer context (`8K`) & coding-quality benchmarking
 
-## 4. Learned LittleBit compression — suspended, preserved
+- **8K feasibility:** M61/M62 showed native KV prefix-aliasing saves significant CMM at 4K (`202 → 176.5 MiB/layer`). Extending to 8K (`8,191` tokens) on one AX8850 would drop NPU layer count further (`~32–34` layers est.) unless NPU KV compression becomes viable in Pulsar2; treat 8K speed/quality as unmeasured until probed.
+- **Broad coding evaluation:** Run held-out coding benchmarks (e.g. HumanEval / MBPP subsets) across original BF16, M31 7B, and M62 14B (`38` S4 + `10` INT4) rather than relying solely on 5–6 prompts.
 
-- Historical 14B layer-wise binary-factor compression produced compact MLP payloads, but later-layer quality and physical integration did not support a practical full 14B service.
-- Preserve source, manifests, representative data and negative results. Resume training or graph work only when there is a measured path to system-level quality and throughput improvements, with explicit approval.
+## 4. Learned LittleBit / structured-operator compression — suspended, preserved
 
-## 5. CPU-only / portable backends — not current priority
+- LittleBit V1 binary-factor MLPs and M50–M55 structured operators (pruning, Kronecker, butterfly) did not close the quality-per-CMM gap vs dense S4/INT4 in Pulsar2 (`llm_build` exposes no custom S4/sub-INT4 operator contract).
+- Keep all source, manifests, and reports preserved; only resume compilation work if vendor tooling adds native sub-INT4/binary matrix primitives or compressed KV attention.
 
-- CPU-only accelerated binary and INT4 kernels exist as research components; a complete competitive CPU-only 7B/14B inference service is not validated here.
-- Consider a common artifact format and portable runtime later, without derailing the single-AX8850 performance goal.
+## 5. Documentation consistency
 
-## 6. Documentation and distribution
-
-- Keep [README](../README.md), [overview](OVERVIEW.md), [results](RESULTS_SUMMARY.md), [deployment](RPI_DEPLOYMENT.md), [getting started](../GETTING_STARTED.md), [reproducibility](../REPRODUCIBILITY.md) and [native runtime](../benchmarks/m44c/README.md) consistent.
-- Publish reproducibility **scripts and evidence**, not model weights or vendor binaries without explicit redistribution rights; keep API keys and private data out of git.
-- Continue to distinguish a working prototype from a supported product, and exact M31 regression agreement from independent model-quality evaluation.
-
-Historical handover/next-task documents should not be treated as operational authority; the live design record and current operator instructions supersede them.
+- Keep [README](../README.md), [Overview](OVERVIEW.md), [Results summary](RESULTS_SUMMARY.md), [Raspberry Pi deployment](RPI_DEPLOYMENT.md), [Getting started](../GETTING_STARTED.md), [Reproducibility](../REPRODUCIBILITY.md), [M44C README](../benchmarks/m44c/README.md), and [M62 README](../benchmarks/m62/README.md) aligned with [DESIGN v0.26](DESIGN.md).

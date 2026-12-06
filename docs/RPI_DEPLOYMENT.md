@@ -1,47 +1,73 @@
-# Raspberry Pi deployment — current 7B M44C service
+# Raspberry Pi deployment — 7B (`M44C`) and 14B 4K (`M62`) services
 
-**Updated 3 December 2026.** The old paged 14B deployment is a **historical research benchmark**, not the recommended way to start LittleBit today. See [Getting started](../GETTING_STARTED.md) and the [M44C native guide](../benchmarks/m44c/README.md) for fuller model prerequisites.
+**Updated 6 December 2026.** Both **`Qwen2.5-Coder-7B-Instruct` (`M44C`)** and **`Qwen2.5-Coder-14B-Instruct` (`M62`, 4K context)** run natively on the single-AX8850 Raspberry Pi 5. The older `0.0310 tok/s` paged 14B runtime (`runtime/qwen14b_paged.py`) and `1.795 tok/s` Python 1K hybrid (`RESULTS_HYBRID_CPU_20261201.md`) remain historical predecessors, superseded for deployment by M44C (7B) and M62 (14B 4K).
 
-## Verified test environment
+## Verified Pi environment
 
-- Raspberry Pi 5, 8 GB RAM; one M5Stack LLM-8850AI / AX8850 (AXCL presents AX650N).
-- Debian 13 ARM64, AXCL firmware/driver 3.6.4 and axclhost 3.6.5 in the reported tests.
-- 7,040 MiB accelerator CMM; native 7B target + 0.5B draft previously loaded at 4,892 MiB, returning to 18 MiB after cleanup.
-- Native C++ runtime linked to installed AXCL headers and `/usr/lib/axcl/libaxcl_rt.so`, and Python 3/Transformers for API/tokenization.
+- Raspberry Pi 5, 8 GB RAM (`4× Cortex-A76`, `asimddp`); one M5Stack LLM-8850AI / AX8850 (AXCL reports `AX650N`).
+- Debian 13 ARM64, AXCL firmware/driver `3.6.4` and `axclhost` `3.6.5` in reported tests.
+- `7,040 MiB` usable accelerator CMM (`18 MiB` idle before/after clean shutdown).
+- Native C++ runtimes linked to `/usr/include/axcl` and `/usr/lib/axcl/libaxcl_rt.so`, and system `/usr/bin/python3` (`transformers` for 7B, `tokenizers` for 14B).
 
-The actual model binaries are *not* in Git. Required model directories are `models/m31_qwen7b_m4_ctx2048` (28 p4 AXModels, target head, BF16 embeddings, tokenizer) and `models/qwen_coder_05b_s4_ctx1024` (24 p128 AXModels, head, embedding, tokenizer). The independently verified `models/m45_qwen05b_s4_ctx1024` is an optional 0.5B draft substitute, not an automatic speed improvement. Consult the corresponding compile provenance rather than guessing filenames or settings.
+> **Mutual exclusion rule:** Run **one** AX8850 model server at a time. Before switching between 7B and 14B, stop the running server cleanly and confirm `/usr/bin/axcl/axcl-smi` reports **`18 MiB / 7040 MiB`**.
 
-## Build and validate on the Pi
+---
+
+## Deployment A — `Qwen2.5-Coder-7B-Instruct` (`M44C / M45 / M48`, `:8000`)
+
+- **Model directories on Pi:** `models/m31_qwen7b_m4_ctx2048` (`28` `p4` AXModels + `qwen2_post.axmodel` + BF16 embedding + tokenizer) and `models/qwen_coder_05b_s4_ctx1024` (or optional `models/m45_qwen05b_s4_ctx1024`).
+- **CMM footprint:** `4,892 MiB / 7,040 MiB` loaded (`18 MiB` idle post-cleanup).
+- **Context & throughput:** `2,047` tokens max (`~512` speculative prefix); `7.774 tok/s` on 177-token M31 reference (`8.024` interactive, `6.073` at 1,007 tokens, `9.525 / 8.006` in M48 tool round trip).
 
 ```bash
 cd ~/dev/littlebit.axcl
 export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"
-/usr/bin/python3 -c 'import transformers; print(transformers.__version__)'
 scripts/check_environment.sh pi
 scripts/build_runtime.sh
 scripts/benchmark.sh
-```
 
-Run only after the required model artifacts are installed and no other AX8850 worker is active. The native build compiles `benchmarks/m44c/native.cpp`, **not** the model AXModels. `scripts/benchmark.sh` loads the models and compares 177 generated token IDs over three prompts to the archived M31 reference. Historical aggregate was 7.774 decode t/s with the original draft; a local result can differ with hardware conditions. Verify native worker shutdown and idle CMM before restarting.
-
-## Start the OpenAI-compatible API
-
-```bash
-cd ~/dev/littlebit.axcl
+# Start OpenAI API (use M44C_API_KEY on LAN):
 umask 077
 if [ ! -e ~/.m44c_api.env ]; then
   printf 'export M44C_API_KEY=%q\n' "$(openssl rand -hex 24)" > ~/.m44c_api.env
 fi
-scripts/start_server.sh --host 0.0.0.0 --port 8000 \
-  --draft-model m45_qwen05b_s4_ctx1024
+scripts/start_server.sh --host 0.0.0.0 --port 8000
 ```
 
-Use `--draft-model qwen_coder_05b_s4_ctx1024` for the original draft. If M45 has not been installed, omit the flag (the original is the default). The API URL is `http://PI_HOST:8000/v1`, model name `qwen2.5-coder-7b`. The source script reads the private key file. Clients must supply a matching bearer token; **do not paste API keys into logs, GitHub or public messages**. Only use this unencrypted HTTP service on a trusted LAN or behind a secured gateway; don't expose to the internet.
+See [benchmarks/m44c/README.md](../benchmarks/m44c/README.md) for full details.
 
-Supported: text chat completions, SSE streaming, basic OpenAI-style `tools`/`tool_choice`/`tool_calls` and `tool` results, native prompt/decode timing and acceptance counts. Tools execute on the **client**, never automatically on the Pi. Limits: one generated tool call per reply, simple schema checks, greedy sampling, one resident worker, total target prompt+new tokens at most 2,047; speculative acceleration only inside first ~512 prefix positions. Broad model quality, long-context correctness, service recovery and full agent-framework compatibility are not proven.
+---
 
-## Historical 14B demonstration (not current)
+## Deployment B — `Qwen2.5-Coder-14B-Instruct` (`M62`, 4K context, `:8080`)
 
-Older `runtime/qwen14b_paged.py` used 35 resident and 13 paged 14B layers and achieved **0.0310 decode tokens/s** on a test. Later 42 NPU + 6 CPU INT4 layers with persistent KV achieved around **1.795 t/s** in a sustained experiment. Both were important research steps; neither is today's 7B native service. See [dated evidence](RESULTS_HYBRID_CPU_20261201.md) and [DESIGN](DESIGN.md).
+- **Model directories on Pi:**
+  - `models/m62_14b_38l_m6_ctx4096` (`qwen2_p6_l0_together.axmodel` … `l37`, `6,319,034,930` B total)
+  - `models/cpu_layers_int4_38_41` (`layer_38..41` INT4, `657 MiB`) + `models/cpu_layers_int4` (`layer_42..47` INT4, `985 MiB`)
+  - `models/cpu_head_int4` (`465 MiB`) + `models/cpu_draft_05b_int4` (`295 MiB`, `0 MiB` CMM, `352 MiB` RSS)
+  - Shared embeddings/tokenizer from `models/qwen_coder_14b_s4_ctx1024` and `models/qwen_coder_05b_s4_ctx1024`
+- **CMM footprint:** `idle 18 MiB` → `loaded 6,095 MiB` → **`aliased 6,718 MiB / 7,040 MiB`** (`caps=[4095, 0, 512, 2048, 3968]`).
+- **Context & throughput:** **`4,095` tokens** across the full 4K window (`m6`, `k=5`); `5.388 tok/s` decode / `5.642 tok/s` prefill on the 5-prompt suite (`362/363` match vs `42+6` ref, `RESET_REPRO=PASS`), `4.739 tok/s` at `512`-tok prompt (`7.413 tok/s` prefill), `4.350 tok/s` at `1,500`-tok prompt (`5.938 tok/s` prefill), `6.343 / 4.505 tok/s` in live 2-turn `get_weather` tool calling. Measured thermals `44–46°C`, zero active throttling.
 
-Vendor firmware/drivers are external; do not install or flash them based on this document. Compiled AXModels and model weights are not redistributed. The complete setup has not been independently repeated on a clean Pi.
+```bash
+cd ~/dev/littlebit.axcl
+g++ -O3 -std=c++17 -mcpu=cortex-a76 -fopenmp -I/usr/include/axcl \
+  benchmarks/m62/native_14b_m6_4k.cpp -L/usr/lib/axcl -laxcl_rt -o benchmarks/m62/native_14b_m6_4k
+./benchmarks/m62/native_14b_m6_4k --self-test-cpu   # 0 MiB CMM validation
+./benchmarks/m62/native_14b_m6_4k --benchmark       # full 48-layer 4K suite
+
+# Start OpenAI API with tool calling (optional M62_API_KEY env var):
+chmod +x benchmarks/m62/serve_14b_m6_4k.sh
+HOST=0.0.0.0 PORT=8080 ./benchmarks/m62/serve_14b_m6_4k.sh
+
+# Clean shutdown back to 18 MiB idle CMM:
+curl -s -X POST http://127.0.0.1:8080/shutdown
+```
+
+See [benchmarks/m62/README.md](../benchmarks/m62/README.md) for copy-pasteable `curl` chat, streaming, and tool-calling examples.
+
+---
+
+## Historical 14B demonstrations (superseded by M62)
+
+- Initial paged runtime (`runtime/qwen14b_paged.py`, 35 resident + 13 paged layers): `0.0310 tok/s`.
+- Unbatched 1K Python hybrid (`42` NPU + `6` CPU INT4 tail layers + CPU head, persistent KV): `1.795–1.838 tok/s` (`1.946 tok/s` in C++ M60 `benchmarks/m60/native_14b_hybrid.cpp`). See [RESULTS_HYBRID_CPU_20261201.md](RESULTS_HYBRID_CPU_20261201.md) and [DESIGN.md](DESIGN.md).

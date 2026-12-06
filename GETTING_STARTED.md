@@ -1,39 +1,51 @@
-# Getting started — native 7B inference on Raspberry Pi + AX8850
+# Getting started — deploying 7B (`M44C`) or 14B 4K (`M62`) on Raspberry Pi 5 + AX8850
 
-**Updated 3 December 2026.** This guide describes the validated M44C architecture and optional M45 draft. It is a reconstruction of operator tests, **not an independently proven clean-machine installation**. No compiled models, weights or vendor binaries are distributed. See [DESIGN v0.23](docs/DESIGN.md), [native runtime details](benchmarks/m44c/README.md) and [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
+**Updated 6 December 2026.** This guide covers **both deployable coding LLMs** on a single Raspberry Pi 5 (8 GB) + M5Stack AX8850 (`7,040 MiB` CMM). It documents tested operator workflows, **not** a clean-machine installer — no model weights, compiled `.axmodel` files, or vendor binaries are distributed in Git.
+
+See also [DESIGN v0.26](docs/DESIGN.md), [REPRODUCIBILITY.md](REPRODUCIBILITY.md), [7B native guide](benchmarks/m44c/README.md), and [14B 4K guide](benchmarks/m62/README.md).
+
+## Choose your model
+
+| Model | Context | AX8850 CMM | Typical Decode / Prefill | Default Port | Best For |
+|---|---:|---:|---|---:|---|
+| **Option A: `Qwen2.5-Coder-7B-Instruct` (`M44C`)** | `2,047` tok (`~512` fast spec prefix) | `4,892 MiB` | **`~7.8–8.0 tok/s`** (`6.1 tok/s` long) / `~5 tok/s` prefill | `:8000` | Fastest token rate, smaller CMM footprint |
+| **Option B: `Qwen2.5-Coder-14B-Instruct` (`M62`)** | **`4,095` tok (4K)** full window | `6,718 MiB` | **`~5.4 tok/s`** (`4.7` at 512 ctx, `4.4` at 1,500 ctx) / **`5.6–7.7 tok/s`** prefill | `:8080` | Stronger 14B coding accuracy, 4K context, tool calling |
+
+> **Important:** Run **only one** model server at a time on the AX8850. Stop any active worker cleanly and confirm `/usr/bin/axcl/axcl-smi` returns to **`18 MiB / 7,040 MiB`** before starting the other model.
+
+---
 
 ## 1. Prerequisites and environment
 
-- Raspberry Pi 5 (8 GB), **one** AX8850, Debian 13 ARM64, vendor AXCL/AXEngine installation compatible with tested driver/firmware 3.6.4 and axclhost 3.6.5.
-- `/usr/bin/python3` on the Pi with `transformers` available; `g++`, vendor AXCL headers and library; `openssl`, `curl` and `jq` if using the example scripts.
-- An OMEN/build workstation for **model preparation and AXModel compilation**. The previously used Pulsar2 containers are 4.2 (original draft and checkpoint prep) and 7.0-patch1-lite (M31 target, M45 optional draft). Preserve those version-specific builds; don't assume cross-compiler compatibility.
-- Sufficient model and disk storage. Verify source model hashes and the compiled artifact transfer; checkpoint provenance and limitations are in REPRODUCIBILITY.md.
+- **Pi target:** Raspberry Pi 5 (8 GB), **one** AX8850 / AX650N, Debian 13 ARM64, vendor AXCL runtime (`3.6.4` firmware/driver, `3.6.5` `axclhost` in tested runs), `g++`, AXCL headers/libs (`/usr/include/axcl`, `/usr/lib/axcl`), `curl`, `openssl`, `jq`.
+- **Pi Python (`/usr/bin/python3`):** `transformers` (for 7B `benchmarks/m44c/server.py`) and `tokenizers` (for 14B `benchmarks/m62/m62_server.py`). Do not modify the existing Python environment unnecessarily.
+- **OMEN build workstation:** Used for model conversion and Pulsar2 compilation (`Pulsar2 4.2` and `Pulsar2 7.0-patch1-lite` / `littlebit-pulsar2-v7`). Never rebuild existing verified `.axmodel` artifacts unless needed.
 
-From the cloned repository root on the Pi:
+Quick Pi environment check:
 
 ```bash
+cd ~/dev/littlebit.axcl
 export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"
 scripts/check_environment.sh pi
-/usr/bin/python3 -c 'import transformers; print(transformers.__version__)'
+/usr/bin/python3 -c 'import transformers, tokenizers; print(transformers.__version__)'
+/usr/bin/axcl/axcl-smi
 ```
 
-AXCL warns about `/tmp/axcl/axcl_logs.txt` permissions in some runs without affecting inference. A failed initialization, unknown device or changed firmware/driver is **not** a benign warning. Stop any previous AXCL worker cleanly; do not kill a model while it is loading or flash firmware as a routine repair.
+*(Note: AXCL may log a benign permission warning for `/tmp/axcl/axcl_logs.txt` during runs; a failed device open or non-18 MiB leaked CMM is NOT benign.)*
 
-## 2. Install exact local model artifacts
+---
 
-Required directories **under `models/` on the Pi**:
+## Option A — `Qwen2.5-Coder-7B-Instruct` (`M44C`, 2K context)
 
-| Directory | Compiled layers | Output head | Embedding file bytes |
-|---|---|---|---:|
-| `m31_qwen7b_m4_ctx2048` | `qwen2_p4_l0_together.axmodel` … `l27` | `qwen2_post.axmodel` | 1,089,994,752 |
-| `qwen_coder_05b_s4_ctx1024` | `qwen2_p128_l0_together.axmodel` … `l23` | `qwen2_post.axmodel` | 272,269,312 |
-| **Optional** `m45_qwen05b_s4_ctx1024` | 24 0.5B S4 AXModels compiled with Pulsar2 7.0 | `qwen2_post.axmodel` | same draft embedding symlink is valid |
+### A1. Required directories under `models/` on the Pi
 
-Each needs `model.embed_tokens.weight.bfloat16.bin` and tokenizer files at model root or `tokenizer/`. The optional M45 artifact was independently transferred and SHA256-checked by the operator and passed exact reference token-ID validation, but did not show a clearly meaningful matched end-to-end speed improvement. Do not mix draft artifacts or silently change defaults. No model files are in the Git repository.
+| Directory | Compiled AXModels | Output Head | Embedding (`model.embed_tokens.weight.bfloat16.bin`) |
+|---|---|---|---|
+| `models/m31_qwen7b_m4_ctx2048` | `qwen2_p4_l0_together.axmodel` … `l27` | `qwen2_post.axmodel` | `1,089,994,752` B |
+| `models/qwen_coder_05b_s4_ctx1024` | `qwen2_p128_l0_together.axmodel` … `l23` | `qwen2_post.axmodel` | `272,269,312` B |
+| *Optional:* `models/m45_qwen05b_s4_ctx1024` | 24 0.5B S4 layers (Pulsar2 7.0) | `qwen2_post.axmodel` | symlink to original 0.5B embedding |
 
-The repository's `scripts/deploy_rpi.sh` transfers prepared model directories and verifies checksums, but it does not install drivers or source code. Review its destination/overwrite restrictions first. Preserving compiled models is more important than rebuilding them without a specific reason.
-
-## 3. Build the **native runner only** and validate on Pi
+### A2. Compile native runner (`g++`) and run 177-token exact regression
 
 ```bash
 cd ~/dev/littlebit.axcl
@@ -42,48 +54,70 @@ scripts/build_runtime.sh
 scripts/benchmark.sh
 ```
 
-This invokes **g++**, not Pulsar2. The benchmark loads the 7B target and original 0.5B draft, validates three archived M31 prompt/output token sequences (**177 tokens total**) and reports decode throughput. Historical aggregate was **7.774 decode tokens/s**, with individual cases **7.442–8.344**, compared with an earlier **3.728 t/s conventional 7B** run using different compiled weights and workload. If token IDs differ, investigate; don't edit `reference.json` to make the test pass. Check idle CMM when finished (historical loaded 4,892 MiB/7,040 MiB, cleanup 18 MiB).
+Expected historical result: exact match on `177` reference token IDs (`benchmarks/m44c/reference.json`), `~7.774 tok/s`, loaded CMM `4,892 MiB`, cleanup to `18 MiB`. Optional M45 check: `/usr/bin/python3 benchmarks/m44c/run.py --draft-model m45_qwen05b_s4_ctx1024 --validate-only`.
 
-To validate the optional M45 draft without recompiling the models:
-
-```bash
-/usr/bin/python3 benchmarks/m44c/run.py \
-  --draft-model m45_qwen05b_s4_ctx1024 --validate-only
-```
-
-Interactive testing (re-runs reference prompts before user input):
+### A3. Start 7B OpenAI API server (`http://PI_HOST:8000/v1`)
 
 ```bash
-/usr/bin/python3 benchmarks/m44c/run.py --max-new-tokens 1024
-```
-
-## 4. Start the API server on Pi
-
-Loopback by default:
-
-```bash
+# Loopback only:
 scripts/start_server.sh
-```
 
-For **trusted LAN** access create a persistent key only once (do not print it):
-
-```bash
+# Trusted LAN (protected by bearer key):
 umask 077
 if [ ! -e ~/.m44c_api.env ]; then
   printf 'export M44C_API_KEY=%q\n' "$(openssl rand -hex 24)" > ~/.m44c_api.env
 fi
-scripts/start_server.sh --host 0.0.0.0 --port 8000 \
-  --draft-model m45_qwen05b_s4_ctx1024
+scripts/start_server.sh --host 0.0.0.0 --port 8000
 ```
 
-Omit `--draft-model` or choose `qwen_coder_05b_s4_ctx1024` to run the original draft. `scripts/start_server.sh` loads the key file; clients must privately set their own `M44C_API_KEY` to the **same** key (for example via a secret manager or local shell configuration). Never publish credentials or expose this unencrypted service directly to the internet. Use `scripts/test_api.sh http://PI_HOST:8000` on a client with `jq` and the bearer key available.
+Model ID: `qwen2.5-coder-7b`. Test with `scripts/test_api.sh http://PI_HOST:8000`.
 
-The API base URL is `http://PI_HOST:8000/v1`, model `qwen2.5-coder-7b`. `GET /v1/models`, `GET /health` and `POST /v1/chat/completions` are supported. Nonstreaming responses include native `timings` (separate prompt and decode processing and draft acceptance); SSE streaming is supported.
+---
 
-### Function calling (M48, client-side execution)
+## Option B — `Qwen2.5-Coder-14B-Instruct` (`M62`, 4K context)
 
-The server accepts standard basic OpenAI-style tool definitions and produces structured `tool_calls`. A compatible client must execute the named function itself and send a follow-up `role: "tool"` message with the matching `tool_call_id` and the tool's serialized result. M48D verified a complete loop using a MacBook client, Open-Meteo and a grounded weather response. **The Pi does not execute external tools itself.** See [native runtime guide](benchmarks/m44c/README.md) for a minimal API example. Tool handling supports one generated call per response and basic argument checks, not all JSON Schema features or all agent frameworks.
+### B1. Required directories under `models/` on the Pi
 
-## 5. Known limits
+| Directory | Contents | Approx Size |
+|---|---|---:|
+| `models/m62_14b_38l_m6_ctx4096` | `qwen2_p6_l0_together.axmodel` … `l37` (`4K m6`, Pulsar2 7.0 `--parallel 2`) | `5.88 GiB` |
+| `models/cpu_layers_int4_38_41` | `layer_38` … `layer_41` INT4 weights (`benchmarks/m62/export_tail_layers.cpp`) | `657 MiB` |
+| `models/cpu_layers_int4` | `layer_42` … `layer_47` INT4 weights | `985 MiB` |
+| `models/cpu_head_int4` | Dense INT4 LM head (`5120 → 152064`) + `final_norm` | `465 MiB` |
+| `models/cpu_draft_05b_int4` | Exported 24-layer 0.5B INT4 draft (`benchmarks/m60/export_draft_05b_int4.cpp`) | `295 MiB` |
+| `models/qwen_coder_14b_s4_ctx1024` | BF16 target embeddings (`model.embed_tokens.weight.bfloat16.bin`) + `tokenizer/` | shared |
+| `models/qwen_coder_05b_s4_ctx1024` | BF16 draft embeddings (`model.embed_tokens.weight.bfloat16.bin`) | shared |
 
-The target context is **2,047 tokens total (prompt plus new)**. Draft capacity is 1,023 tokens and the fast speculative path is constrained to approximately the first **512 positions**; longer completions fall back to slower sequential decoding. Greedy only, no multimodal inputs, no guaranteed concurrent requests, no full clean-install validation. Short calls can exceed 8 decode t/s; sustained 8 t/s at 8K is **not demonstrated**. The independent, broad coding-quality evaluation remains incomplete. Source and model compatibility should be rechecked after any compiler or runtime change.
+### B2. Compile on Pi and validate (`0 MiB` CPU check + full 48-layer benchmark)
+
+```bash
+cd ~/dev/littlebit.axcl
+g++ -O3 -std=c++17 -mcpu=cortex-a76 -fopenmp -I/usr/include/axcl \
+  benchmarks/m62/native_14b_m6_4k.cpp -L/usr/lib/axcl -laxcl_rt -o benchmarks/m62/native_14b_m6_4k
+
+# CPU tail + early-stop head + 4K 0.5B draft check (0 MiB CMM):
+./benchmarks/m62/native_14b_m6_4k --self-test-cpu
+
+# Full 48-layer 4K m6 suite (requires 18 MiB idle CMM; ~9-10 min):
+./benchmarks/m62/native_14b_m6_4k --benchmark
+/usr/bin/axcl/axcl-smi   # verify returns to 18 MiB / 7040 MiB
+```
+
+### B3. Start 14B 4K OpenAI API server (`http://PI_HOST:8080/v1`)
+
+```bash
+cd ~/dev/littlebit.axcl
+chmod +x benchmarks/m62/serve_14b_m6_4k.sh
+# Optional bearer auth: export M62_API_KEY="$(openssl rand -hex 24)"
+HOST=0.0.0.0 PORT=8080 ./benchmarks/m62/serve_14b_m6_4k.sh
+```
+
+Wait ~60–90s for initial model load (`curl -sf http://PI_HOST:8080/health` returns `cmm_aliased: 6718`, `max_context: 4095`). Model ID: `qwen2.5-coder-14b-m6-4k`. Supports non-streaming chat, per-cycle SSE streaming, `tools` / `tool_choice` / `role: "tool"`, and clean teardown via `POST /shutdown` (`curl -s -X POST http://PI_HOST:8080/shutdown`). See [benchmarks/m62/README.md](benchmarks/m62/README.md) for copy-pasteable `curl` examples.
+
+---
+
+## Known limits (both deployments)
+
+- **Context caps:** `2,047` tokens total on 7B (`~512` speculative prefix); **`4,095` tokens** total on 14B M62 (`[512, 2048, 3968]` shape groups). Neither currently provides 8K context.
+- **Tool calling:** Client-side execution only, one tool call per assistant reply, basic `required`/`additionalProperties` argument validation (not full JSON Schema), buffered output when streaming with active tools.
+- **Serving scope:** Single serialized resident worker (`n=1`, greedy), no TLS built in (expose only on a trusted LAN or behind a reverse proxy). Broad coding benchmarks against unquantized BF16 remain pending.

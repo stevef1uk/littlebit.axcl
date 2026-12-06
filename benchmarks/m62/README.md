@@ -4,6 +4,8 @@ Standalone Raspberry Pi 5 + AX8850 HTTP server and benchmark artifacts for the f
 
 - **Architecture:** `38` resident NPU layers (`0..37`, `6,718 MiB / 7,040 MiB` aliased CMM) + `10` NEON CPU INT4 layers (`38..47`) + early-stopping `b4+b2` CPU INT4 LM head + 4K CPU 0.5B INT4 draft.
 - **Measured 5-prompt coding benchmark ([M62_REPORT.md](M62_REPORT.md)):** `5.388 tok/s` generation (`86.7%` draft acceptance, `5.261` tok/cyc), `5.642 tok/s` prefill (`7.413 tok/s` at 512 tokens, `4.739 tok/s` decode; `4.350 tok/s` decode at `1,500` tokens).
+- **Measured live 2-turn tool round trip (`get_weather("Paris")`):** Turn 1 emitted structured `tool_calls` at `6.343 tok/s` decode (`100%` accept, `5.388 tok/s` prefill); Turn 2 produced a grounded answer at `7.661 tok/s` prefill / `4.505 tok/s` decode.
+- **Alternative deployment:** Looking for faster small-context decoding instead of 14B 4K? See the [7B M44C guide](../m44c/README.md) and [Getting started](../../GETTING_STARTED.md) (stop one worker cleanly back to `18 MiB` CMM before starting the other).
 
 ## Files
 
