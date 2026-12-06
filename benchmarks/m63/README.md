@@ -34,8 +34,8 @@ g++ -O3 -std=c++17 -fopenmp -march=armv8.2-a+fp16+dotprod -I/usr/include/axcl \
 # 5-prompt coding suite + greedy equivalence + reset reproducibility + 512/2048 long-context scaling
 ./benchmarks/m63/native_7b_m6_8k --benchmark
 
-# 4,525-token 8K needle-in-a-haystack verification (exercises group=5, cap=8128)
-/usr/bin/python3 benchmarks/m63/test_8k_needle.py --target-tokens 4500
+# 4,525-token 8K needle-in-a-haystack verification (requires `tokenizers`; uses .venv or /usr/bin/python3)
+.venv/bin/python benchmarks/m63/test_8k_needle.py --target-tokens 4500 || /usr/bin/python3 benchmarks/m63/test_8k_needle.py --target-tokens 4500
 
 # Verify clean NPU release (18 MiB / 7040 MiB)
 /usr/bin/axcl/axcl-smi

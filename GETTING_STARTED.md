@@ -20,13 +20,31 @@ See also [DESIGN v0.26](docs/DESIGN.md), [REPRODUCIBILITY.md](REPRODUCIBILITY.md
 
 - **Pi target:** Raspberry Pi 5 (8 GB), **one** AX8850 / AX650N, Debian 13 ARM64, vendor AXCL runtime (`3.6.4` firmware/driver, `3.6.5` `axclhost` in tested runs), `g++`, AXCL headers/libs (`/usr/include/axcl`, `/usr/lib/axcl`), `curl`, `openssl`, `jq`.
 - **Self-contained C++ deployments (`7B 8K` & `14B 4K`):** Built directly with `g++` inside `benchmarks/m63/` (`7B 8K`) and `benchmarks/m62/` (`14B 4K`); they do **not** use `scripts/build_runtime.sh` or `scripts/benchmark.sh` (which belong only to Option B / `M44C`).
-- **Pi Python (`/usr/bin/python3`):** `tokenizers` is all that is needed for `7B 8K` (`M63`) and `14B 4K` (`M62`); `transformers` is only needed for `7B 2K` (`M44C`). Do not modify the existing Python environment unnecessarily.
+- **Pi Python environment:**
+  - The C++ benchmark binaries (`native_7b_m6_8k`, `native_14b_m6_4k`) need **no Python packages**.
+  - Both OpenAI HTTP servers (`7B 8K` `M63` and `14B 4K` `M62`) plus `benchmarks/m63/test_8k_needle.py` require **only `tokenizers`**.
+  - Option B (`7B 2K` `M44C`) additionally requires `transformers`.
 - **OMEN build workstation:** Used only if recompiling checkpoints from scratch (`Pulsar2 4.2` / `Pulsar2 7.0-patch1-lite`). End users should download the pre-built weights from Hugging Face.
 
-Quick Pi accelerator check:
+### Python virtual environment setup (recommended on Debian 13 / Raspberry Pi)
+
+On Debian 13 (`PEP 668` externally managed system Python) or if `pyenv` shadows `python3`, create a small local `.venv` inside the repo:
 
 ```bash
-/usr/bin/python3 -c 'import transformers, tokenizers; print(transformers.__version__)'
+cd ~/dev/littlebit.axcl
+/usr/bin/python3 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip tokenizers
+# Optional (only needed for Option B / 7B 2K M44C):
+# pip install transformers
+```
+
+`serve_7b_m6_8k.sh` and `serve_14b_m6_4k.sh` automatically use `.venv/bin/python` if present (otherwise `/usr/bin/python3`, or override with `PYTHON=/path/to/python`).
+
+Quick Pi accelerator & Python check:
+
+```bash
+.venv/bin/python -c 'import tokenizers; print("tokenizers OK:", tokenizers.__version__)'
 /usr/bin/axcl/axcl-smi
 ```
 
@@ -57,7 +75,8 @@ g++ -O3 -std=c++17 -fopenmp -march=armv8.2-a+fp16+dotprod -I/usr/include/axcl \
 ./benchmarks/m63/native_7b_m6_8k --benchmark
 
 # 4,525-token 8K needle-in-a-haystack verification (exercises group=5, cap=8128):
-/usr/bin/python3 benchmarks/m63/test_8k_needle.py --target-tokens 4500
+# Requires `tokenizers` in .venv (or /usr/bin/python3):
+.venv/bin/python benchmarks/m63/test_8k_needle.py --target-tokens 4500
 
 /usr/bin/axcl/axcl-smi   # verify returns to 18 MiB / 7040 MiB
 ```

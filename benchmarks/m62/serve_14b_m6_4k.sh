@@ -6,7 +6,13 @@ cd "$ROOT"
 
 HOST="${HOST:-0.0.0.0}"
 PORT="${PORT:-8080}"
-PYTHON="${PYTHON:-/usr/bin/python3}"
+if [[ -z "${PYTHON:-}" ]]; then
+  if [[ -x "$ROOT/.venv/bin/python" ]]; then
+    PYTHON="$ROOT/.venv/bin/python"
+  else
+    PYTHON="/usr/bin/python3"
+  fi
+fi
 NPU_DIR="${NPU_DIR:-models/m62_14b_38l_m6_ctx4096}"
 WORKER="benchmarks/m62/m62_worker"
 
