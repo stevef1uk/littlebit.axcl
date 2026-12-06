@@ -37,6 +37,7 @@ Both servers handle one serialized request at a time with greedy decoding. When 
 - [Project overview](docs/OVERVIEW.md): how speculative decoding, KV prefix-aliasing, and the hybrid NPU/CPU split work.
 - [7B runtime guide](benchmarks/m44c/README.md) & [14B 4K runtime guide](benchmarks/m62/README.md): copy-pasteable `curl` chat, streaming, and tool-calling examples.
 - [Raspberry Pi deployment](docs/RPI_DEPLOYMENT.md) & [Reproducibility](REPRODUCIBILITY.md): OMEN build steps, Pi hardware setup, and verification gates.
+- [Using these techniques on other platforms](docs/PORTABILITY.md): running on x86 hosts with an AX8850, tight-VRAM GPUs, or other edge NPUs (and when to use `llama.cpp` / `vLLM` instead).
 - [Results summary](docs/RESULTS_SUMMARY.md), [Roadmap](docs/ROADMAP.md), and [Design v0.26](docs/DESIGN.md): full experimental history and negative results.
 
 No model weights, compiled `.axmodel` graphs, vendor SDKs, drivers, API keys, or binaries are shipped in this repository.
