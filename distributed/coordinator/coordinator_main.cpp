@@ -37,6 +37,11 @@ struct Stats {
   double decode_ms = 0.0;
 };
 
+struct Result {
+  uint32_t pos = 0;
+  int token = 0;
+};
+
 std::vector<int> parse_ids(const std::string& text) {
   std::string normalized = text;
   std::replace(normalized.begin(), normalized.end(), ',', ' ');
@@ -95,7 +100,7 @@ class Cluster {
     uint32_t request_id = 1;
     const auto p0 = std::chrono::steady_clock::now();
     send_tokens(request_id, 0, prompt);
-    ResultLogits result = read_result(request_id);
+    Result result = read_result(request_id);
     if (result.pos != static_cast<uint32_t>(prompt.size() - 1)) {
       throw ProtocolError("prefill result position mismatch");
     }
@@ -107,7 +112,7 @@ class Cluster {
         std::chrono::duration<double, std::milli>(p1 - p0).count();
 
     int pos = static_cast<int>(prompt.size());
-    int tok = argmax(result.logits);
+    int tok = result.token;
     std::vector<int> output;
     if (!is_stop_token(tok)) {
       output.push_back(tok);
@@ -126,7 +131,7 @@ class Cluster {
           throw ProtocolError("result position mismatch");
         }
         ++pos;
-        tok = argmax(result.logits);
+        tok = result.token;
         if (is_stop_token(tok)) break;
         ++decoded;
         output.push_back(tok);
@@ -230,20 +235,29 @@ class Cluster {
     f.pos_start = pos_start;
     f.tokens.reserve(tokens.size());
     for (int t : tokens) f.tokens.push_back(static_cast<int32_t>(t));
-    send_message(fds_.front().get(),
-                 make_message(MsgType::ForwardTokens, request_id,
-                              encode_forward_tokens(f)));
+    Message msg = make_message(MsgType::ForwardTokens, request_id,
+                               encode_forward_tokens(f));
+    msg.flags = kFlagWantToken;
+    send_message(fds_.front().get(), msg);
   }
 
-  ResultLogits read_result(uint32_t request_id) {
+  Result read_result(uint32_t request_id) {
     UniqueFd& last = fds_.back();
     while (true) {
       const Message msg = recv_message(last.get());
+      if (msg.type == MsgType::ResultToken) {
+        if (msg.request_id != request_id) {
+          throw ProtocolError("result request id mismatch");
+        }
+        const ResultToken token = decode_result_token(msg.payload);
+        return Result{token.pos, token.token};
+      }
       if (msg.type == MsgType::ResultLogits) {
         if (msg.request_id != request_id) {
           throw ProtocolError("result request id mismatch");
         }
-        return decode_result_logits(msg.payload);
+        const ResultLogits logits = decode_result_logits(msg.payload);
+        return Result{logits.pos, argmax(logits.logits)};
       }
       if (msg.type == MsgType::Error) {
         throw std::runtime_error(decode_error(msg.payload).message);

@@ -47,7 +47,7 @@ class CpuShard {
   std::vector<float> forward_hidden(const float* hidden, int n, int pos_start);
 
   // Final norm + LM head for one hidden row. Returns logits [vocab].
-  std::vector<float> head_logits(const float* hidden);
+  const std::vector<float>& head_logits(const float* hidden);
 
  private:
   void run_layers(float* hidden, int batch, int p0);

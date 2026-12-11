@@ -146,7 +146,7 @@ std::vector<float> CpuShard::forward_hidden(const float* hidden, int n,
   return out;
 }
 
-std::vector<float> CpuShard::head_logits(const float* hidden) {
+const std::vector<float>& CpuShard::head_logits(const float* hidden) {
   if (!opts_.owns_head) throw std::logic_error("shard does not own the head");
   if (hidden == nullptr) throw std::invalid_argument("null hidden input");
   rms_norm(hidden, final_norm_.data(), bufs_.normed.data(), cfg_.hidden,

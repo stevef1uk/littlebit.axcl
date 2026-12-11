@@ -107,6 +107,15 @@ void test_payloads() {
   roundtrip<ResultLogits>(logits, encode_result_logits, decode_result_logits,
                           MsgType::ResultLogits);
 
+  const ResultToken token{19, 151645};
+  roundtrip<ResultToken>(token, encode_result_token, decode_result_token,
+                         MsgType::ResultToken);
+  const ResultToken token_back =
+      decode_result_token(encode_result_token(token));
+  assert(token_back.pos == 19);
+  assert(token_back.token == 151645);
+  assert((kFlagWantToken & 1u) != 0);
+
   roundtrip<ErrorInfo>(ErrorInfo{17, "boom"}, encode_error, decode_error,
                        MsgType::Error);
 

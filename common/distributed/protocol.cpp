@@ -143,12 +143,13 @@ const char* msg_type_name(MsgType type) {
     case MsgType::Bye: return "BYE";
     case MsgType::Ping: return "PING";
     case MsgType::Pong: return "PONG";
+    case MsgType::ResultToken: return "RESULT_TOKEN";
   }
   return "UNKNOWN";
 }
 
 bool is_known_msg_type(uint16_t value) {
-  return value <= static_cast<uint16_t>(MsgType::Pong);
+  return value <= static_cast<uint16_t>(MsgType::ResultToken);
 }
 
 uint32_t crc32(const void* data, std::size_t size) {
@@ -299,6 +300,22 @@ ResultLogits decode_result_logits(const std::vector<uint8_t>& payload) {
     throw ProtocolError("invalid logits count");
   }
   r.floats(value.logits, count);
+  r.finish();
+  return value;
+}
+
+std::vector<uint8_t> encode_result_token(const ResultToken& value) {
+  Writer w;
+  w.u32(value.pos);
+  w.i32(value.token);
+  return w.finish();
+}
+
+ResultToken decode_result_token(const std::vector<uint8_t>& payload) {
+  Reader r(payload);
+  ResultToken value;
+  value.pos = r.u32();
+  value.token = r.i32();
   r.finish();
   return value;
 }

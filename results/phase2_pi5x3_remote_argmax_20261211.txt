@@ -1,0 +1,96 @@
+Phase 2: 3x Raspberry Pi 5 CPU cluster, remote-argmax tuning
+Date: 2026-12-11
+Branch: distributed_cpu
+Host: OMEN dev/build; coordinator on rpi5b
+
+Scope
+-----
+Use only the three wired Raspberry Pi 5 hosts:
+  w0 rpi5b 192.168.10.2  layers [0,8)  + embeddings, control 17800
+  w1 rpi5d 192.168.10.6  layers [8,16), control 17802, data 17803
+  w2 rpi58 192.168.10.3  layers [16,24) + head, control 17804, data 17805
+Coordinator runs on rpi5b (192.168.10.2), workers 127.0.0.1:17800,
+192.168.10.6:17802, 192.168.10.3:17804.
+rpi4-4 (192.168.10.4) was excluded. rpi5c was not used because it was not
+reachable over the wired network/hostname; this test is 3x Pi5 only.
+
+Change under test
+-----------------
+The coordinator now sets kFlagWantToken on each forward request. Every
+intermediate worker propagates the flag in ForwardHidden. The head worker
+computes argmax locally and returns RESULT_TOKEN (8-byte payload) instead of
+RESULT_LOGITS (608 KiB for vocab 151936). ResultLogits remains supported as a
+fallback and is decoded/argmaxed by the coordinator if received.
+Also included: worker shutdown now treats peer close as a normal stop.
+
+Build/deploy
+------------
+OMEN local build + ctest: 8/8 passed.
+rpi5b build-dist: 8/8 passed.
+rpi58 build-dist (via rpi5b): 8/8 passed.
+rpi5d has no CMake; copied build-dist/littlebit-worker from rpi5b.
+rpi5b/rpi5d worker sha256:
+  d4277ba371945dbdf56ee73ac6f09746d0537a6c3d54e00ac607e00c0053fbb0
+Both workers on rpi5b and rpi5d stopped cleanly after each test.
+
+One-shot measurements (Qwen2.5-Coder-0.5B INT4, max-pos 256)
+------------------------------------------------------------
+Baseline = rpi5b littlebit-cpu, 2 threads; cluster = 3 workers.
+Prompt: 9707 1879 374.
+All cluster sequences matched the single-node sequence exactly.
+
+gen=17, threads w0/w1/w2=2/2/2:
+  baseline prefill 83.278 ms, decode 587.698 ms, 27.2249 tok/s
+  cluster  prefill 158.473 ms, decode 593.986 ms, 26.9367 tok/s
+
+gen=17, threads=3/3/3:
+  baseline prefill 94.055 ms, decode 32.3202 tok/s
+  cluster  prefill 91.359 ms, decode 29.0686 tok/s
+
+gen=17, threads=2/2/3:
+  baseline prefill 75.910 ms, decode 31.8049 tok/s
+  cluster  prefill 83.816 ms, decode 29.9495 tok/s
+
+gen=17, threads=2/3/3:
+  baseline prefill 89.955 ms, decode 29.9748 tok/s
+  cluster  prefill 101.656 ms, decode 26.4767 tok/s
+
+gen=17, threads=2/2/4:
+  baseline prefill 102.048 ms, decode 32.2857 tok/s
+  cluster  prefill 86.589 ms, decode 26.3376 tok/s
+
+gen=49, threads=2/2/3 (same prompt, exact match):
+  baseline prefill 82.265 ms, decode 1470.29 ms, 32.6467 tok/s
+  cluster  prefill 114.385 ms, decode 1758.38 ms, 27.2979 tok/s
+
+Serve-mode parity (two GEN requests, then QUIT)
+-----------------------------------------------
+Cluster and baseline CHUNK/ERROR lines were identical:
+  GEN 5 1 2 3 4 5 6 7 8 -> 21122 10 9 61 62
+  GEN 4 9707 1879 374 264 10950 17847 13 358 2776 15713 -> 311 1492 0 2585
+serve_output_match=yes.
+
+Cluster DONE stats:
+  prompt 8:  prompt_eval_ms 169.584, decode_ms 164.991, decode_tok_s 24.244
+  prompt 10: prompt_eval_ms 172.154, decode_ms  99.358, decode_tok_s 30.194
+Baseline DONE stats:
+  prompt 8:  prompt_eval_ms 105.755, decode_ms 126.963, decode_tok_s 31.505
+  prompt 10: prompt_eval_ms 158.514, decode_ms  87.531, decode_tok_s 34.274
+
+Worker logs after QUIT:
+  w0 stopped
+  w1 stopped
+  w2 stopped
+
+Interpretation
+--------------
+Measured result: remote argmax removes the 608 KiB/token logits return path and
+gives 3xPi5 decode at roughly 84-94% of the rpi5b single-node baseline in these
+runs (27.3-29.9 tok/s cluster vs 29.9-32.6 tok/s baseline). Best observed was
+29.95 tok/s at gen=17 with 2/2/3 threads. There is run-to-run variance.
+Estimated remaining overhead is the two hidden-state network hops plus TCP
+wakeups; prefill is still slower than single-node because the prompt hidden
+state traverses all three hosts.
+
+No 7B model was tested here. No claim is made that the three-Pi cluster is
+faster than a single Pi for single-stream decode; it is approximately equal.

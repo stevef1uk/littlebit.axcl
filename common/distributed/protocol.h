@@ -26,6 +26,7 @@ enum class MsgType : uint16_t {
   Bye = 9,
   Ping = 10,
   Pong = 11,
+  ResultToken = 12,
 };
 
 const char* msg_type_name(MsgType type);
@@ -45,6 +46,10 @@ struct ProtocolError : std::runtime_error {
 // Hello role values.
 constexpr uint32_t kRoleCoordinator = 0;
 constexpr uint32_t kRolePrevious = 1;
+
+// Forward request flag: the head stage should return an argmax token instead of
+// the full logits vector.
+constexpr uint32_t kFlagWantToken = 1u;
 
 struct Hello {
   uint32_t role = kRoleCoordinator;
@@ -85,6 +90,11 @@ struct ResultLogits {
   std::vector<float> logits;
 };
 
+struct ResultToken {
+  uint32_t pos = 0;
+  int32_t token = 0;
+};
+
 struct ErrorInfo {
   int32_t code = 0;
   std::string message;
@@ -106,6 +116,9 @@ ForwardHidden decode_forward_hidden(const std::vector<uint8_t>& payload);
 
 std::vector<uint8_t> encode_result_logits(const ResultLogits& value);
 ResultLogits decode_result_logits(const std::vector<uint8_t>& payload);
+
+std::vector<uint8_t> encode_result_token(const ResultToken& value);
+ResultToken decode_result_token(const std::vector<uint8_t>& payload);
 
 std::vector<uint8_t> encode_error(const ErrorInfo& value);
 ErrorInfo decode_error(const std::vector<uint8_t>& payload);

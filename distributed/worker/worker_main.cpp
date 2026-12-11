@@ -1,6 +1,7 @@
 #include <sys/select.h>
 
 #include <algorithm>
+#include <cmath>
 #include <cstdlib>
 #include <iostream>
 #include <memory>
@@ -177,12 +178,18 @@ class Worker {
       if (ready < 0) {
         throw SocketError("select failed");
       }
-      if (FD_ISSET(control_.get(), &readfds)) {
-        handle(control_.get(), recv_message(control_.get()), true);
-      }
-      if (running_ && upstream_.valid() &&
-          FD_ISSET(upstream_.get(), &readfds)) {
-        handle(upstream_.get(), recv_message(upstream_.get()), false);
+      try {
+        if (FD_ISSET(control_.get(), &readfds)) {
+          handle(control_.get(), recv_message(control_.get()), true);
+        }
+        if (running_ && upstream_.valid() &&
+            FD_ISSET(upstream_.get(), &readfds)) {
+          handle(upstream_.get(), recv_message(upstream_.get()), false);
+        }
+      } catch (const std::exception& e) {
+        // A peer closing during shutdown is normal; stop without failing.
+        log(std::string("connection closed: ") + e.what());
+        running_ = false;
       }
     }
   }
@@ -204,7 +211,7 @@ class Worker {
           for (int32_t t : f.tokens) tokens.push_back(t);
           const std::vector<float> hidden =
               shard_.forward_tokens(tokens, static_cast<int>(f.pos_start));
-          finish(hidden, f.pos_start, msg.request_id);
+          finish(hidden, f.pos_start, msg.request_id, msg.flags);
           break;
         }
         case MsgType::ForwardHidden: {
@@ -216,7 +223,7 @@ class Worker {
               shard_.forward_hidden(f.hidden.data(),
                                     static_cast<int>(f.hidden.size() / f.dim),
                                     static_cast<int>(f.pos_start));
-          finish(hidden, f.pos_start, msg.request_id);
+          finish(hidden, f.pos_start, msg.request_id, msg.flags);
           break;
         }
         case MsgType::Ping:
@@ -241,17 +248,37 @@ class Worker {
     }
   }
 
+  static int argmax_token(const std::vector<float>& logits) {
+    float best = -INFINITY;
+    int best_id = 0;
+    for (std::size_t id = 0; id < logits.size(); ++id) {
+      if (!std::isfinite(logits[id])) throw ProtocolError("non-finite logit");
+      if (logits[id] > best) {
+        best = logits[id];
+        best_id = static_cast<int>(id);
+      }
+    }
+    return best_id;
+  }
+
   void finish(const std::vector<float>& hidden, uint32_t pos_start,
-              uint32_t request_id) {
+              uint32_t request_id, uint32_t flags) {
     const int n =
         static_cast<int>(hidden.size() / static_cast<size_t>(cfg_.hidden));
     if (n <= 0) throw ProtocolError("empty stage output");
     if (opts_.owns_head) {
       const float* last =
           hidden.data() + static_cast<size_t>(n - 1) * cfg_.hidden;
-      ResultLogits result;
-      result.pos = pos_start + static_cast<uint32_t>(n - 1);
-      result.logits = shard_.head_logits(last);
+      const uint32_t result_pos = pos_start + static_cast<uint32_t>(n - 1);
+      const std::vector<float>& logits = shard_.head_logits(last);
+      if ((flags & kFlagWantToken) != 0) {
+        const ResultToken result{result_pos, argmax_token(logits)};
+        send_message(control_.get(),
+                     make_message(MsgType::ResultToken, request_id,
+                                  encode_result_token(result)));
+        return;
+      }
+      const ResultLogits result{result_pos, logits};
       send_message(control_.get(),
                    make_message(MsgType::ResultLogits, request_id,
                                 encode_result_logits(result)));
@@ -262,9 +289,10 @@ class Worker {
     out.pos_start = pos_start;
     out.dim = static_cast<uint32_t>(cfg_.hidden);
     out.hidden = hidden;
-    send_message(downstream_fd_,
-                 make_message(MsgType::ForwardHidden, request_id,
-                              encode_forward_hidden(out)));
+    Message msg = make_message(MsgType::ForwardHidden, request_id,
+                               encode_forward_hidden(out));
+    msg.flags = flags;
+    send_message(downstream_fd_, msg);
   }
 
   void send_error(int fd, uint32_t request_id, int code,
