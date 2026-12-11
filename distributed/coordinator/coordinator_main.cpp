@@ -1,0 +1,441 @@
+#include <algorithm>
+#include <chrono>
+#include <cmath>
+#include <cstdlib>
+#include <functional>
+#include <iomanip>
+#include <iostream>
+#include <sstream>
+#include <stdexcept>
+#include <string>
+#include <vector>
+
+#include "common/distributed/protocol.h"
+#include "common/distributed/socket.h"
+#include "common/version.h"
+
+using namespace littlebit::distributed;
+using std::runtime_error;
+
+namespace {
+
+bool is_stop_token(int t) { return t == 151643 || t == 151645; }
+
+void usage() {
+  std::cerr
+      << "usage: littlebit-coordinator --workers H:P,H:P,... [options]\n"
+      << "  --prompt \"1 2 3\"   one-shot greedy generation\n"
+      << "  --gen N            tokens to generate (default 1)\n"
+      << "  --serve            line protocol (READY/GEN/CHUNK/DONE/QUIT/BYE)\n"
+      << "  --name NAME        hello name (default coordinator)\n";
+}
+
+struct Stats {
+  int prompt_tokens = 0;
+  int completion_tokens = 0;
+  double prompt_eval_ms = 0.0;
+  double decode_ms = 0.0;
+};
+
+std::vector<int> parse_ids(const std::string& text) {
+  std::string normalized = text;
+  std::replace(normalized.begin(), normalized.end(), ',', ' ');
+  std::istringstream iss(normalized);
+  std::vector<int> ids;
+  int id = 0;
+  while (iss >> id) ids.push_back(id);
+  return ids;
+}
+
+class Cluster {
+ public:
+  void connect(const std::vector<HostPort>& endpoints, const std::string& name) {
+    if (endpoints.empty()) throw std::runtime_error("no workers configured");
+    for (const HostPort& ep : endpoints) {
+      UniqueFd fd(connect_tcp(ep.host, ep.port, 240, 250));
+      send_message(fd.get(), make_message(MsgType::Hello, 0,
+                                          encode_hello(Hello{kRoleCoordinator,
+                                                             name})));
+      const Message reply = recv_message(fd.get());
+      if (reply.type == MsgType::Error) {
+        throw std::runtime_error("worker " + ep.host + ":" +
+                                 std::to_string(ep.port) + " rejected hello: " +
+                                 decode_error(reply.payload).message);
+      }
+      if (reply.type != MsgType::HelloAck) {
+        throw ProtocolError("expected HELLO_ACK from worker");
+      }
+      info_.push_back(decode_shard_info(reply.payload));
+      fds_.push_back(std::move(fd));
+    }
+    validate();
+  }
+
+  const std::vector<ShardInfo>& info() const { return info_; }
+  int layers() const { return layers_; }
+  int vocab() const { return vocab_; }
+  int max_pos() const { return max_pos_; }
+  int threads() const { return threads_; }
+
+  std::vector<int> generate(const std::vector<int>& prompt, int max_tokens,
+                            Stats* stats,
+                            const std::function<void(int)>& on_token = {}) {
+    if (prompt.empty()) throw std::runtime_error("empty prompt");
+    if (max_tokens < 1) throw std::runtime_error("max_tokens must be >= 1");
+    for (int id : prompt) {
+      if (id < 0 || id >= vocab_) throw std::runtime_error("prompt token out of range");
+    }
+
+    reset_all();
+
+    const int limit =
+        std::min<int>(max_tokens, max_pos_ - static_cast<int>(prompt.size()) + 1);
+    if (limit < 1) throw std::runtime_error("prompt longer than context");
+
+    uint32_t request_id = 1;
+    const auto p0 = std::chrono::steady_clock::now();
+    send_tokens(request_id, 0, prompt);
+    ResultLogits result = read_result(request_id);
+    if (result.pos != static_cast<uint32_t>(prompt.size() - 1)) {
+      throw ProtocolError("prefill result position mismatch");
+    }
+    const auto p1 = std::chrono::steady_clock::now();
+
+    Stats local;
+    local.prompt_tokens = static_cast<int>(prompt.size());
+    local.prompt_eval_ms =
+        std::chrono::duration<double, std::milli>(p1 - p0).count();
+
+    int pos = static_cast<int>(prompt.size());
+    int tok = argmax(result.logits);
+    std::vector<int> output;
+    if (!is_stop_token(tok)) {
+      output.push_back(tok);
+      if (on_token) on_token(tok);
+    }
+
+    int decoded = 0;
+    double decode_ms = 0.0;
+    if (!output.empty() && static_cast<int>(output.size()) < limit) {
+      const auto d0 = std::chrono::steady_clock::now();
+      while (static_cast<int>(output.size()) < limit) {
+        ++request_id;
+        send_tokens(request_id, static_cast<uint32_t>(pos), {tok});
+        result = read_result(request_id);
+        if (result.pos != static_cast<uint32_t>(pos)) {
+          throw ProtocolError("result position mismatch");
+        }
+        ++pos;
+        tok = argmax(result.logits);
+        if (is_stop_token(tok)) break;
+        ++decoded;
+        output.push_back(tok);
+        if (on_token) on_token(tok);
+      }
+      const auto d1 = std::chrono::steady_clock::now();
+      decode_ms = std::chrono::duration<double, std::milli>(d1 - d0).count();
+    }
+
+    local.completion_tokens = static_cast<int>(output.size());
+    local.decode_ms = decode_ms;
+    if (stats != nullptr) *stats = local;
+    return output;
+  }
+
+  void shutdown_all() {
+    for (auto& fd : fds_) {
+      try { send_simple(fd.get(), MsgType::Shutdown); } catch (...) {}
+    }
+    for (auto& fd : fds_) {
+      try {
+        while (true) {
+          const Message msg = recv_message(fd.get());
+          if (msg.type == MsgType::Bye) break;
+          if (msg.type == MsgType::Error) {
+            throw std::runtime_error(decode_error(msg.payload).message);
+          }
+        }
+      } catch (...) {
+      }
+    }
+    fds_.clear();
+  }
+
+ private:
+  void validate() {
+    layers_ = static_cast<int>(info_[0].layers);
+    vocab_ = static_cast<int>(info_[0].vocab);
+    max_pos_ = static_cast<int>(info_[0].max_pos);
+    threads_ = static_cast<int>(info_[0].threads);
+
+    if (layers_ <= 0 || vocab_ <= 0 || max_pos_ <= 0) {
+      throw runtime_error("invalid worker config");
+    }
+    if (!info_.front().owns_embed) {
+      throw runtime_error("first worker does not own embeddings");
+    }
+    if (!info_.back().owns_head) {
+      throw runtime_error("last worker does not own the LM head");
+    }
+    if (info_.front().layer_begin != 0) {
+      throw runtime_error("first worker does not start at layer 0");
+    }
+    if (info_.back().layer_end != static_cast<uint32_t>(layers_)) {
+      throw runtime_error("last worker does not end at the final layer");
+    }
+    for (std::size_t i = 0; i < info_.size(); ++i) {
+      const ShardInfo& s = info_[i];
+      if (s.layer_end <= s.layer_begin ||
+          s.layer_end > static_cast<uint32_t>(layers_)) {
+        throw runtime_error("invalid worker layer range");
+      }
+      if (i > 0 && s.layer_begin != info_[i - 1].layer_end) {
+        throw runtime_error("worker layer ranges are not contiguous");
+      }
+      if (static_cast<int>(s.layers) != layers_ ||
+          static_cast<int>(s.vocab) != vocab_ ||
+          static_cast<int>(s.hidden) != static_cast<int>(info_[0].hidden) ||
+          static_cast<int>(s.inter) != static_cast<int>(info_[0].inter) ||
+          static_cast<int>(s.head_dim) != static_cast<int>(info_[0].head_dim) ||
+          static_cast<int>(s.max_pos) != max_pos_) {
+        throw runtime_error("worker model configs differ");
+      }
+    }
+    if (info_.front().owns_embed && info_.back().owns_head) {
+      std::cerr << "[coordinator] cluster: " << info_.size() << " workers, "
+                << layers_ << " layers, vocab " << vocab_ << "\n";
+    }
+  }
+
+  void reset_all() {
+    try {
+      for (auto& fd : fds_) send_simple(fd.get(), MsgType::Reset);
+      for (auto& fd : fds_) {
+        while (true) {
+          const Message msg = recv_message(fd.get());
+          if (msg.type == MsgType::ResetAck) break;
+          if (msg.type == MsgType::Error) {
+            throw std::runtime_error(decode_error(msg.payload).message);
+          }
+        }
+      }
+    } catch (...) {
+      throw std::runtime_error("cluster reset failed");
+    }
+  }
+
+  void send_tokens(uint32_t request_id, uint32_t pos_start,
+                   const std::vector<int>& tokens) {
+    ForwardTokens f;
+    f.pos_start = pos_start;
+    f.tokens.reserve(tokens.size());
+    for (int t : tokens) f.tokens.push_back(static_cast<int32_t>(t));
+    send_message(fds_.front().get(),
+                 make_message(MsgType::ForwardTokens, request_id,
+                              encode_forward_tokens(f)));
+  }
+
+  ResultLogits read_result(uint32_t request_id) {
+    UniqueFd& last = fds_.back();
+    while (true) {
+      const Message msg = recv_message(last.get());
+      if (msg.type == MsgType::ResultLogits) {
+        if (msg.request_id != request_id) {
+          throw ProtocolError("result request id mismatch");
+        }
+        return decode_result_logits(msg.payload);
+      }
+      if (msg.type == MsgType::Error) {
+        throw std::runtime_error(decode_error(msg.payload).message);
+      }
+      if (msg.type == MsgType::Ping) {
+        send_simple(last.get(), MsgType::Pong, msg.request_id);
+        continue;
+      }
+      throw ProtocolError(std::string("unexpected message from last worker: ") +
+                          msg_type_name(msg.type));
+    }
+  }
+
+  static int argmax(const std::vector<float>& logits) {
+    float best = -INFINITY;
+    int best_id = 0;
+    for (std::size_t id = 0; id < logits.size(); ++id) {
+      if (!std::isfinite(logits[id])) throw runtime_error("non-finite logit");
+      if (logits[id] > best) {
+        best = logits[id];
+        best_id = static_cast<int>(id);
+      }
+    }
+    return best_id;
+  }
+
+  std::vector<UniqueFd> fds_;
+  std::vector<ShardInfo> info_;
+  int layers_ = 0;
+  int vocab_ = 0;
+  int max_pos_ = 0;
+  int threads_ = 1;
+};
+
+void print_chunks(const std::vector<int>& output) {
+  for (int t : output) std::cout << "CHUNK " << t << "\n";
+  std::cout << std::flush;
+}
+
+void run_serve(Cluster& cluster, const std::string& name) {
+  std::cout << "READY {"
+            << "\"backend\":\"distributed\","
+            << "\"kernel\":\"remote\","
+            << "\"name\":\"" << name << "\","
+            << "\"version\":\"" << littlebit::common::version() << "\","
+            << "\"max_context\":" << cluster.max_pos() << ","
+            << "\"vocab\":" << cluster.vocab() << ","
+            << "\"layers\":" << cluster.layers() << ","
+            << "\"threads\":" << cluster.threads()
+            << "}\n"
+            << std::flush;
+
+  std::string line;
+  while (std::getline(std::cin, line)) {
+    if (line.empty()) continue;
+    std::istringstream iss(line);
+    std::string cmd;
+    iss >> cmd;
+    if (cmd == "QUIT") break;
+    if (cmd != "GEN") {
+      std::cout << "ERROR unknown command: " << cmd << "\n" << std::flush;
+      continue;
+    }
+    int max_tokens = 0;
+    if (!(iss >> max_tokens) || max_tokens < 1 || max_tokens > 2048) {
+      std::cout << "ERROR invalid max_tokens (expected 1..2048)\n" << std::flush;
+      continue;
+    }
+    std::vector<int> prompt;
+    int id = 0;
+    bool bad = false;
+    while (iss >> id) {
+      if (id < 0 || id >= cluster.vocab()) { bad = true; break; }
+      prompt.push_back(id);
+    }
+    if (bad || prompt.empty() ||
+        static_cast<int>(prompt.size()) >= cluster.max_pos()) {
+      std::cout << "ERROR invalid prompt token count/range\n" << std::flush;
+      continue;
+    }
+
+    try {
+      const auto t0 = std::chrono::steady_clock::now();
+      Stats stats;
+      const std::vector<int> output = cluster.generate(
+          prompt, max_tokens, &stats,
+          [](int tok) { std::cout << "CHUNK " << tok << "\n" << std::flush; });
+      const auto t1 = std::chrono::steady_clock::now();
+
+      const double total_ms =
+          std::chrono::duration<double, std::milli>(t1 - t0).count();
+      const double prompt_tok_s =
+          stats.prompt_eval_ms > 0.0
+              ? 1000.0 * stats.prompt_tokens / stats.prompt_eval_ms
+              : 0.0;
+      const int decoded =
+          std::max(0, stats.completion_tokens - (output.empty() ? 0 : 1));
+      const double decode_tok_s =
+          stats.decode_ms > 0.0 ? 1000.0 * decoded / stats.decode_ms : 0.0;
+
+      std::cout << std::fixed << std::setprecision(3);
+      std::cout << "DONE {"
+                << "\"prompt_tokens\":" << stats.prompt_tokens << ","
+                << "\"completion_tokens\":" << stats.completion_tokens << ","
+                << "\"prompt_eval_ms\":" << stats.prompt_eval_ms << ","
+                << "\"prompt_tok_s\":" << prompt_tok_s << ","
+                << "\"decode_ms\":" << stats.decode_ms << ","
+                << "\"decode_tok_s\":" << decode_tok_s << ","
+                << "\"total_ms\":" << total_ms
+                << "}\n"
+                << std::flush;
+      std::cout.unsetf(std::ios::floatfield);
+    } catch (const std::exception& e) {
+      std::cout << "ERROR " << e.what() << "\n" << std::flush;
+    }
+  }
+  std::cout << "BYE\n" << std::flush;
+}
+
+} // namespace
+
+int main(int argc, char** argv) {
+  std::string workers;
+  std::string prompt_text;
+  std::string name = "coordinator";
+  int gen = 1;
+  bool serve = false;
+
+  try {
+    for (int i = 1; i < argc; ++i) {
+      const std::string a = argv[i];
+      auto value = [&]() -> std::string {
+        if (++i >= argc) throw std::runtime_error("missing value for " + a);
+        return argv[i];
+      };
+      if (a == "--workers") workers = value();
+      else if (a == "--prompt") prompt_text = value();
+      else if (a == "--gen") gen = std::stoi(value());
+      else if (a == "--name") name = value();
+      else if (a == "--serve") serve = true;
+      else if (a == "-h" || a == "--help") { usage(); return 0; }
+      else throw std::runtime_error("unknown arg: " + a);
+    }
+    if (workers.empty() || (!serve && prompt_text.empty())) {
+      usage();
+      return 2;
+    }
+  } catch (const std::exception& e) {
+    std::cerr << "error: " << e.what() << "\n";
+    usage();
+    return 2;
+  }
+
+  Cluster cluster;
+  try {
+    std::vector<HostPort> endpoints;
+    std::stringstream ss(workers);
+    std::string item;
+    while (std::getline(ss, item, ',')) {
+      if (!item.empty()) endpoints.push_back(parse_host_port(item));
+    }
+    cluster.connect(endpoints, name);
+
+    if (serve) {
+      run_serve(cluster, name);
+      cluster.shutdown_all();
+      return 0;
+    }
+
+    const std::vector<int> prompt = parse_ids(prompt_text);
+    if (prompt.empty()) throw std::runtime_error("empty --prompt");
+    Stats stats;
+    const std::vector<int> output = cluster.generate(prompt, gen, &stats);
+
+    const int decoded =
+        std::max(0, stats.completion_tokens - (output.empty() ? 0 : 1));
+    std::cerr << "prefill_ms " << stats.prompt_eval_ms << "\n";
+    std::cerr << "completion_tokens " << stats.completion_tokens << "\n";
+    if (stats.decode_ms > 0.0) {
+      std::cerr << "decode_ms_total " << stats.decode_ms << "\n";
+      std::cerr << "decode_tok_per_s "
+                << (1000.0 * decoded / stats.decode_ms) << "\n";
+    }
+    std::cout << "seq";
+    for (int t : output) std::cout << " " << t;
+    std::cout << "\n";
+
+    cluster.shutdown_all();
+  } catch (const std::exception& e) {
+    std::cerr << "error: " << e.what() << "\n";
+    try { cluster.shutdown_all(); } catch (...) {}
+    return 1;
+  }
+  return 0;
+}

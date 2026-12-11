@@ -1,0 +1,54 @@
+add_executable(test_backend unit/test_backend.cpp)
+target_link_libraries(test_backend PRIVATE littlebit_cpu)
+add_test(NAME backend COMMAND test_backend)
+
+add_executable(test_quant unit/test_quant.cpp)
+target_link_libraries(test_quant PRIVATE littlebit_cpu)
+add_test(NAME quant COMMAND test_quant)
+
+add_executable(test_ops unit/test_ops.cpp)
+target_link_libraries(test_ops PRIVATE littlebit_cpu)
+add_test(NAME ops COMMAND test_ops)
+
+add_executable(test_protocol unit/test_protocol.cpp)
+target_link_libraries(test_protocol PRIVATE littlebit_distributed)
+add_test(NAME protocol COMMAND test_protocol)
+
+add_executable(test_transformer unit/test_transformer.cpp)
+target_link_libraries(test_transformer PRIVATE littlebit_cpu)
+add_test(NAME transformer COMMAND test_transformer)
+
+add_test(
+  NAME no_axcl_in_cpu_backend
+  COMMAND ${CMAKE_COMMAND}
+          -DSCAN_DIRS=${CMAKE_SOURCE_DIR}/common\\;${CMAKE_SOURCE_DIR}/backends/arm_cpu
+          -P ${CMAKE_CURRENT_SOURCE_DIR}/check_no_axcl.cmake
+)
+
+find_package(Python3 COMPONENTS Interpreter QUIET)
+set(LITTLEBIT_MODEL_DIR ${CMAKE_SOURCE_DIR}/models/cpu_draft_05b_int4)
+if(Python3_Interpreter_FOUND AND EXISTS ${LITTLEBIT_MODEL_DIR})
+  add_test(
+    NAME line_protocol
+    COMMAND ${Python3_EXECUTABLE}
+            ${CMAKE_CURRENT_SOURCE_DIR}/integration/test_line_protocol.py
+            --worker $<TARGET_FILE:littlebit-cpu>
+            --model-dir ${LITTLEBIT_MODEL_DIR}
+            --threads 1
+            --max-pos 256
+  )
+  set_tests_properties(line_protocol PROPERTIES TIMEOUT 120)
+
+  add_test(
+    NAME distributed_line_protocol
+    COMMAND ${Python3_EXECUTABLE}
+            ${CMAKE_CURRENT_SOURCE_DIR}/integration/test_distributed.py
+            --worker $<TARGET_FILE:littlebit-worker>
+            --coordinator $<TARGET_FILE:littlebit-coordinator>
+            --cpu $<TARGET_FILE:littlebit-cpu>
+            --model-dir ${LITTLEBIT_MODEL_DIR}
+            --threads 1
+            --max-pos 256
+  )
+  set_tests_properties(distributed_line_protocol PROPERTIES TIMEOUT 240)
+endif()

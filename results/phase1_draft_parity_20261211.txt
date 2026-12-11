@@ -1,0 +1,65 @@
+Phase 1 gate: AXCL-host DraftEngine <-> CpuModel parity (measured)
+Host: rpi8c, 192.168.1.60, aarch64, 4 cores, 8063 MB RAM
+Date: 2026-12-11
+AXCL: driver/firmware V3.6.4_20250822020158, AX650N, CMM idle 18/7040 MiB
+Toolchain: g++ 14.2.0, CMake 3.31.x, OpenMP enabled
+
+Artifacts (byte-identical on OMEN and rpi8c):
+  embed fa8f961560d25293a0de13d7855335f76c738a42352cfd8446ec05db3b80c3ae
+  lm_head 3011d5dba87903502398c9acbad9dc60265591c20ae694e4514137cbfc2c77f5
+  norm f8fa0ac93ef31395f0a899e6f56c3c0f8feb6eb6a62f1eb1991c4c4c1cda32d7
+  layer_0/q_proj c8127b1a807fb2c70f92b3059b9ddc7217a4ca65ffa7c0cb2125c5d82750b12b
+  benchmarks/m62/m62_worker.cpp 54e9e640fb25d3346701ef008bdbc123f569efebc18fbc37bb23a361ff9d6876
+  valid ids: /tmp/valid_ids_05b.txt = 0..151664 (mirrors m62 read_ints fallback)
+  embed_tokens_bf16.bin in models/cpu_draft_05b_int4 is a symlink to the existing
+  qwen_coder_05b_s4_ctx1024 BF16 embedding.
+
+Build (source tree deployed additively; existing repo tracked files untouched):
+  cmake -S . -B build-gate -DLITTLEBIT_BUILD_AXCL=ON -DCMAKE_BUILD_TYPE=Release
+  cmake --build build-gate -j4
+  Result: build_rc=0; littlebit_axcl_worker and littlebit_draft_parity linked.
+  ldd build-gate/littlebit_axcl_worker includes:
+    libaxcl_rt.so, libaxcl_pkg.so, libaxcl_comm.so, libaxcl_token.so,
+    libaxcl_pcie_msg.so, libaxcl_pcie_dma.so
+  Unit/integration tests: ctest --test-dir build-gate => 6/6 passed.
+
+Parity probe (tools/draft_parity.cpp includes m62_worker.cpp with main renamed;
+no AXCL device calls; same INT4 artifacts and same valid-id set):
+  ./build-gate/littlebit_draft_parity --valid-ids /tmp/valid_ids_05b.txt \
+      --threads <1|4> --gen <N> [--prompt ids]
+
+Synthetic prompt 1..8, gen=16 (threads=1 and threads=4 identical):
+  prefill 21122 / 21122, cos_prefill 0.998840
+  divergence at generated token 9 on identical prefix
+    draft top: 83:14.13480 77:14.06706 26056:13.22278 65:12.73603 ...
+    cpu   top: 77:14.09161 83:14.07176 26056:13.10289 65:12.77740 ...
+    draft's 83: draft=14.134795 cpu=14.071761 (delta 0.0630)
+    cpu's   77: draft=14.067061 cpu=14.091609 (delta 0.0245)
+  Top-5 sets identical; only the top-1/top-2 ranking swaps with a 0.020-0.068
+  logit margin. This prompt was previously measured as ill-conditioned against
+  the float32 NumPy reference (reference next=31; DraftEngine=21122=reference #2).
+
+Synthetic prompts (ids 100..119, 9707,1879,374,264,10950,17847,13), gen=16:
+  prompt 1 len=20: prefill 271/271, cos_prefill 0.999966, cos_final 0.999956 PASS
+  prompt 2 len=7:  prefill 429/429, cos_prefill 0.999928, cos_final 0.999940 PASS
+
+Realistic tokenized prompts (tokenizer.json, OMEN):
+  "def fibonacci(n):\n"                                      4 ids
+  "The capital of France is"                                 5 ids
+  "Write a Python function that adds two integers.\n"        9 ids
+  gen=32, threads=1: PARITY PASS, rc=0; cos_prefill 0.999772/0.999948/0.999865
+  gen=32, threads=4: PARITY PASS, rc=0; identical token streams and cosines
+
+Interpretation:
+  - Measured 32-token greedy-token equality on all realistic prompts at 1 and 4
+    threads, including prompts whose lengths exercise 4+1 and 4+4+1 prefill.
+  - The only divergence is the known ill-conditioned synthetic 1..8 prompt at a
+    top-2 near-tie (<0.07 logits), with identical top-5 candidate sets. This is
+    consistent with kernel accumulation-order differences, not a logic defect.
+  - The AXCL worker target builds and links against libaxcl_rt on the AXCL host.
+  - No AXCL context was created by the parity probe; CMM remained 18 MiB idle.
+
+Caveats:
+  - Full DraftEngine-vs-NPU speculative-verify parity was not re-run (requires
+    loading the 14B NPU model; not part of this probe).
+  - Token equality is established for the tested prompts and token budget only.

@@ -1,0 +1,64 @@
+Phase 2 distributed CPU pipeline - Raspberry Pi cluster evidence
+Date: 2026-12-11
+Status: Phase 2 MVP (transport + shard worker + coordinator) passes local and
+three-host tests. Token streams match the single-node CPU backend exactly.
+
+Topology (cross-host test)
+--------------------------
+worker w0: rpi5b  192.168.10.2  layers [0,8)   + embeddings  control 17800
+worker w1: rpi4-4 192.168.10.4  layers [8,16)                  control 17802, data 17803
+worker w2: rpi58  192.168.10.3  layers [16,24) + final norm/head control 17804, data 17805
+coordinator: OMEN 192.168.10.5
+Data path: classic direct chaining w0 -> w1 -> w2; RESULT_LOGITS returns on w2's
+control connection. Binary frame protocol: 24-byte header, magic 0x3244424C,
+version 1, CRC32 payload.
+
+Builds
+------
+Source synced additively (rsync, no --delete) from OMEN to rpi5b, then rpi5b to
+rpi58 and rpi4-4.
+rpi5b and rpi58: build-dist, Release, default CPU tune.
+rpi4-4: build-dist first used the default cortex-a76 -mcpu and aborted tests
+with SIGILL (rc=-4). Rebuilt separately as build-dist-a72 with
+-DLITTLEBIT_CPU_TUNE=cortex-a72 -DLITTLEBIT_FORCE_SCALAR=ON; all tests then
+passed. build-dist was preserved.
+
+Per-host test results
+---------------------
+rpi5b  build-dist      ctest 8/8 passed, distributed_line_protocol 3.27 s
+rpi58  build-dist      ctest 8/8 passed, distributed_line_protocol 3.28 s
+rpi4-4 build-dist      ctest 6/8, line_protocol and distributed_line_protocol
+                       failed (SIGILL) -> configuration problem, not logic
+rpi4-4 build-dist-a72  ctest 8/8 passed, distributed_line_protocol 32.13 s
+OMEN   /tmp/lb-build   ctest 8/8 passed, distributed_line_protocol 2.10 s
+
+Cross-host measurement 1: prompt [9707, 1879, 374], greedy 8 tokens
+-------------------------------------------------------------------
+Single-node OMEN baseline:
+  seq 264 4285 15473 4128 429 374 1483 311
+  prefill 97.19 ms, decode 215.44 ms total, 32.49 tok/s
+Three-host cluster, 1 thread per worker:
+  seq 264 4285 15473 4128 429 374 1483 311   (exact match)
+  prefill 579.08 ms, decode 1334.64 ms total, 5.24 tok/s
+
+Cross-host measurement 2: prompt [9707, 1879, 374, 264, 10950, 17847, 13,
+358, 2776, 15713, 498], greedy 6 tokens (exercises 4+4+3 chunked prefill)
+-----------------------------------------------------------------------
+Single-node OMEN baseline:
+  seq 1730 419 10950 13 1052 525
+  prefill 277.92 ms, decode 156.60 ms total, 31.93 tok/s
+Three-host cluster, 1 thread per worker:
+  seq 1730 419 10950 13 1052 525   (exact match)
+  prefill 1909.26 ms, decode 940.44 ms total, 5.32 tok/s
+
+Cleanup verification after the runs
+-----------------------------------
+rpi5b, rpi58, rpi4-4: no littlebit processes, ports 17800-17805 free,
+temperatures 49.9/47.7/48.7 C, get_throttled=0x0.
+
+Measured versus estimated
+-------------------------
+All numbers above are measured. No estimated or extrapolated performance
+figures are recorded here. The cluster is slower than single-node OMEN at this
+stage because each token traverses three networks/hosts and rpi4-4 runs scalar
+kernels; no optimization was attempted.
