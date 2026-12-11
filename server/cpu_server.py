@@ -51,11 +51,13 @@ def format_chatml(messages):
 class WorkerClient:
     """Thread-safe persistent subprocess client for littlebit-cpu --serve."""
 
-    def __init__(self, worker_bin, model_dir, tokenizer_path, threads, max_pos):
+    def __init__(self, worker_bin, model_dir, tokenizer_path, threads, max_pos,
+                 *, command=None, generation_mode=None):
         self.tokenizer = Tokenizer.from_file(tokenizer_path)
         self.lock = threading.Lock()
+        self.generation_mode = generation_mode
         self.proc = subprocess.Popen(
-            [
+            command if command is not None else [
                 worker_bin,
                 "--model-dir",
                 model_dir,
@@ -71,7 +73,11 @@ class WorkerClient:
             text=True,
             bufsize=1,
         )
-        self.meta = self._wait_ready()
+        try:
+            self.meta = self._wait_ready()
+        except BaseException:
+            self.shutdown()
+            raise
 
     def _wait_ready(self):
         while True:
@@ -90,7 +96,8 @@ class WorkerClient:
         with self.lock:
             if self.proc.poll() is not None:
                 raise RuntimeError(f"CPU worker not running (rc={self.proc.returncode})")
-            cmd = f"GEN {max_tokens} " + " ".join(str(t) for t in token_ids) + "\n"
+            mode = f" {self.generation_mode}" if self.generation_mode else ""
+            cmd = f"GEN{mode} {max_tokens} " + " ".join(str(t) for t in token_ids) + "\n"
             self.proc.stdin.write(cmd)
             self.proc.stdin.flush()
 
@@ -115,6 +122,8 @@ class WorkerClient:
                                 on_delta(delta)
                 elif s.startswith("DONE "):
                     stats = json.loads(s[5:])
+                    if self.generation_mode is not None:
+                        stats["prompt_tokens"] = len(token_ids)
                     text = self.tokenizer.decode(all_ids, skip_special_tokens=True)
                     if on_delta is not None and len(text) > len(emitted_text):
                         on_delta(text[len(emitted_text):])
@@ -352,6 +361,33 @@ class ReusableThreadingHTTPServer(ThreadingHTTPServer):
     allow_reuse_address = True
 
 
+def serve(worker, host, port, api_key, model_name):
+    server_ref = [None]
+    try:
+        srv = ReusableThreadingHTTPServer(
+            (host, port), make_handler(worker, server_ref, api_key, model_name)
+        )
+    except OSError:
+        worker.shutdown()
+        raise
+    server_ref[0] = srv
+
+    def on_signal(signum, _frame):
+        sys.stderr.write(f"[server] signal {signum}, shutting down...\n")
+        threading.Thread(target=srv.shutdown, daemon=True).start()
+
+    signal.signal(signal.SIGINT, on_signal)
+    signal.signal(signal.SIGTERM, on_signal)
+
+    try:
+        sys.stderr.write(f"[server] listening on http://{host}:{port}\n")
+        srv.serve_forever()
+    finally:
+        worker.shutdown()
+        srv.server_close()
+        sys.stderr.write("[server] exited cleanly\n")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--host", default="127.0.0.1")
@@ -373,26 +409,7 @@ def main():
     )
     sys.stderr.write(f"[server] worker ready: {json.dumps(worker.meta)}\n")
 
-    server_ref = [None]
-    srv = ReusableThreadingHTTPServer(
-        (args.host, args.port), make_handler(worker, server_ref, api_key, args.model_name)
-    )
-    server_ref[0] = srv
-
-    def on_signal(signum, _frame):
-        sys.stderr.write(f"[server] signal {signum}, shutting down...\n")
-        threading.Thread(target=srv.shutdown, daemon=True).start()
-
-    signal.signal(signal.SIGINT, on_signal)
-    signal.signal(signal.SIGTERM, on_signal)
-
-    try:
-        sys.stderr.write(f"[server] listening on http://{args.host}:{args.port}\n")
-        srv.serve_forever()
-    finally:
-        worker.shutdown()
-        srv.server_close()
-        sys.stderr.write("[server] exited cleanly\n")
+    serve(worker, args.host, args.port, api_key, args.model_name)
 
 
 if __name__ == "__main__":

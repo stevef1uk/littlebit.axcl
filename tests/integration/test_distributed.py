@@ -31,6 +31,26 @@ def free_ports(count):
     return ports
 
 
+def parse_splits(text):
+    ranges = []
+    try:
+        for item in text.split(","):
+            bounds = item.split(":")
+            if len(bounds) != 2:
+                raise ValueError
+            begin, end = (int(value) for value in bounds)
+            if begin < 0 or end <= begin:
+                raise ValueError
+            if begin != (ranges[-1][1] if ranges else 0):
+                raise ValueError
+            ranges.append((begin, end))
+    except ValueError as exc:
+        raise ValueError("splits must be contiguous ranges starting at 0") from exc
+    if not ranges:
+        raise ValueError("at least one layer split is required")
+    return ranges
+
+
 class Line:
     def __init__(self, argv, name):
         self.name = name
@@ -94,35 +114,41 @@ def main():
     ap.add_argument("--coordinator", required=True)
     ap.add_argument("--cpu", required=True)
     ap.add_argument("--model-dir", required=True)
+    ap.add_argument("--model-config", default="qwen2_5_coder_0_5b")
+    ap.add_argument("--splits", default="0:8,8:16,16:24")
     ap.add_argument("--threads", type=int, default=1)
     ap.add_argument("--max-pos", type=int, default=256)
     args = ap.parse_args()
 
-    ports = free_ports(6)
-    control = ports[0:3]
-    data = ports[3:6]
+    try:
+        ranges = parse_splits(args.splits)
+    except ValueError as exc:
+        ap.error(str(exc))
+
+    ports = free_ports(2 * len(ranges) - 1)
+    control = ports[:len(ranges)]
+    data = ports[len(ranges):]
 
     base = ["--model-dir", args.model_dir, "--threads", str(args.threads),
-            "--max-pos", str(args.max_pos)]
+            "--max-pos", str(args.max_pos), "--model-config", args.model_config]
 
     procs = []
     try:
-        procs.append(Line(
-            [args.worker] + base +
-            ["--layers", "16:24", "--head", "--name", "w2",
-             "--listen", f"127.0.0.1:{control[2]}",
-             "--data-listen", f"127.0.0.1:{data[2]}"], "w2"))
-        procs.append(Line(
-            [args.worker] + base +
-            ["--layers", "8:16", "--name", "w1",
-             "--listen", f"127.0.0.1:{control[1]}",
-             "--data-listen", f"127.0.0.1:{data[1]}",
-             "--next", f"127.0.0.1:{data[2]}"], "w1"))
-        procs.append(Line(
-            [args.worker] + base +
-            ["--layers", "0:8", "--embed", "--name", "w0",
-             "--listen", f"127.0.0.1:{control[0]}",
-             "--next", f"127.0.0.1:{data[1]}"], "w0"))
+        for i, (begin, end) in enumerate(ranges):
+            command = [args.worker] + base + [
+                "--layers", f"{begin}:{end}",
+                "--name", f"w{i}",
+                "--listen", f"127.0.0.1:{control[i]}",
+            ]
+            if i == 0:
+                command.append("--embed")
+            else:
+                command.extend(["--data-listen", f"127.0.0.1:{data[i - 1]}"])
+            if i == len(ranges) - 1:
+                command.append("--head")
+            else:
+                command.extend(["--next", f"127.0.0.1:{data[i]}"])
+            procs.append(Line(command, f"w{i}"))
 
         cluster = Line(
             [args.coordinator, "--serve",
@@ -138,6 +164,8 @@ def main():
             fail(f"coordinator backend {c_ready['backend']}")
         if c_ready["max_context"] != args.max_pos:
             fail(f"max_context {c_ready['max_context']} != {args.max_pos}")
+        if ranges[-1][1] != c_ready["layers"]:
+            fail(f"last split ends at {ranges[-1][1]} != layers {c_ready['layers']}")
         for key in ("vocab", "layers"):
             if c_ready[key] != s_ready[key]:
                 fail(f"cluster {key} {c_ready[key]} != single {s_ready[key]}")

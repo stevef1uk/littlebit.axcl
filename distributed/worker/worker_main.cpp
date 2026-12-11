@@ -17,7 +17,7 @@
 using namespace littlebit::distributed;
 using littlebit::cpu::CpuShard;
 using littlebit::cpu::ModelConfig;
-using littlebit::cpu::qwen2_5_coder_0_5b;
+using littlebit::cpu::model_config_from_name;
 using littlebit::cpu::ShardOptions;
 
 namespace {
@@ -32,6 +32,7 @@ void usage() {
       << "  --data-listen H:P    listen for upstream worker data\n"
       << "  --threads N          intra-op threads (default 1)\n"
       << "  --max-pos N          KV cache length (default 4096)\n"
+      << "  --model-config NAME model config (default qwen2_5_coder_0_5b)\n"
       << "  --name NAME          log prefix\n";
 }
 
@@ -201,6 +202,15 @@ class Worker {
           shard_.reset();
           send_simple(fd, MsgType::ResetAck, msg.request_id);
           break;
+        case MsgType::Rollback: {
+          if (!control) {
+            throw ProtocolError("rollback is only valid on control connection");
+          }
+          const CachePosition position = decode_cache_position(msg.payload);
+          shard_.rollback(static_cast<int>(position.pos));
+          send_simple(fd, MsgType::RollbackAck, msg.request_id);
+          break;
+        }
         case MsgType::ForwardTokens: {
           if (!opts_.owns_embed) {
             throw ProtocolError("tokens reached a shard without embeddings");
@@ -267,6 +277,20 @@ class Worker {
         static_cast<int>(hidden.size() / static_cast<size_t>(cfg_.hidden));
     if (n <= 0) throw ProtocolError("empty stage output");
     if (opts_.owns_head) {
+      if ((flags & kFlagWantTokenBatch) != 0) {
+        const std::vector<int> predicted =
+            shard_.head_tokens(hidden.data(), n);
+        ResultTokens result;
+        result.pos_start = pos_start;
+        result.tokens.reserve(predicted.size());
+        for (int token : predicted) {
+          result.tokens.push_back(static_cast<int32_t>(token));
+        }
+        send_message(control_.get(),
+                     make_message(MsgType::ResultTokens, request_id,
+                                  encode_result_tokens(result)));
+        return;
+      }
       const float* last =
           hidden.data() + static_cast<size_t>(n - 1) * cfg_.hidden;
       const uint32_t result_pos = pos_start + static_cast<uint32_t>(n - 1);
@@ -331,6 +355,7 @@ int main(int argc, char** argv) {
   std::string listen;
   std::string data_listen;
   std::string next;
+  std::string model_config = "qwen2_5_coder_0_5b";
   std::string name = "shard";
   int threads = 1;
   int max_pos = 4096;
@@ -351,6 +376,7 @@ int main(int argc, char** argv) {
       else if (a == "--next") next = value();
       else if (a == "--threads") threads = std::stoi(value());
       else if (a == "--max-pos") max_pos = std::stoi(value());
+      else if (a == "--model-config") model_config = value();
       else if (a == "--name") name = value();
       else if (a == "--embed") embed = true;
       else if (a == "--head") head = true;
@@ -379,7 +405,7 @@ int main(int argc, char** argv) {
     opts.owns_head = head;
     opts.threads = threads;
 
-    const ModelConfig cfg = qwen2_5_coder_0_5b(max_pos);
+    const ModelConfig cfg = model_config_from_name(model_config, max_pos);
     if (opts.owns_embed && opts.layer_begin != 0) {
       throw std::runtime_error("--embed requires layer range starting at 0");
     }

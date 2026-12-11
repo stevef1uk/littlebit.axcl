@@ -37,6 +37,7 @@ class CpuShard {
   int position() const { return pos_; }
 
   void reset();
+  void rollback(int new_pos);
 
   // Embeds `ids` and runs the owned layers. `pos_start` must equal position().
   // Returns hidden states [ids.size(), hidden].
@@ -48,6 +49,7 @@ class CpuShard {
 
   // Final norm + LM head for one hidden row. Returns logits [vocab].
   const std::vector<float>& head_logits(const float* hidden);
+  std::vector<int> head_tokens(const float* hidden, int count);
 
  private:
   void run_layers(float* hidden, int batch, int p0);

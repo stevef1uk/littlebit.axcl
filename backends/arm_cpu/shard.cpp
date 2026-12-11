@@ -1,6 +1,7 @@
 #include "shard.h"
 
 #include <algorithm>
+#include <cmath>
 #include <cstring>
 #include <stdexcept>
 
@@ -72,6 +73,13 @@ CpuShard::CpuShard(const ModelConfig& config, const std::string& model_dir,
 void CpuShard::reset() {
   pos_ = 0;
   for (auto& c : caches_) c.reset();
+}
+
+void CpuShard::rollback(int new_pos) {
+  if (new_pos < 0 || new_pos > pos_) {
+    throw std::invalid_argument("invalid rollback position");
+  }
+  pos_ = new_pos;
 }
 
 void CpuShard::embed_token(int token, float* out) const {
@@ -154,6 +162,44 @@ const std::vector<float>& CpuShard::head_logits(const float* hidden) {
   int4_matmul_bn(lm_head_.as<common::Block>(), bufs_.normed.data(),
                  logits_.data(), cfg_.hidden, cfg_.vocab, 1, ws_, threads_);
   return logits_;
+}
+
+std::vector<int> CpuShard::head_tokens(const float* hidden, int count) {
+  if (!opts_.owns_head) throw std::logic_error("shard does not own the head");
+  if (hidden == nullptr) throw std::invalid_argument("null hidden input");
+  if (count <= 0 || count > kPrefillChunk) {
+    throw std::invalid_argument("invalid hidden batch size");
+  }
+
+  const int H = cfg_.hidden;
+  bufs_.ensure(cfg_.layer_dims(), count);
+  for (int i = 0; i < count; ++i) {
+    rms_norm(hidden + static_cast<size_t>(i) * H, final_norm_.data(),
+             bufs_.normed.data() + static_cast<size_t>(i) * H, H,
+             cfg_.rms_eps);
+  }
+
+  std::vector<float> logits(static_cast<size_t>(count) * cfg_.vocab);
+  int4_matmul_bn(lm_head_.as<common::Block>(), bufs_.normed.data(),
+                 logits.data(), H, cfg_.vocab, count, ws_, threads_);
+
+  std::vector<int> tokens(static_cast<size_t>(count), 0);
+  for (int row = 0; row < count; ++row) {
+    const float* row_logits =
+        logits.data() + static_cast<size_t>(row) * cfg_.vocab;
+    float best = -INFINITY;
+    for (int id = 0; id < cfg_.vocab; ++id) {
+      const float value = row_logits[id];
+      if (!std::isfinite(value)) {
+        throw std::runtime_error("non-finite logit");
+      }
+      if (value > best) {
+        best = value;
+        tokens[static_cast<size_t>(row)] = id;
+      }
+    }
+  }
+  return tokens;
 }
 
 } // namespace littlebit::cpu

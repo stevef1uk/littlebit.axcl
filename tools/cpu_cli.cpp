@@ -13,7 +13,7 @@
 #include "model.h"
 
 using littlebit::cpu::CpuModel;
-using littlebit::cpu::qwen2_5_coder_0_5b;
+using littlebit::cpu::model_config_from_name;
 
 namespace {
 
@@ -34,6 +34,7 @@ void usage() {
   std::cerr
       << "usage: littlebit-cpu --model-dir DIR --tokens 1,2,3 [options]\n"
       << "       littlebit-cpu --model-dir DIR --serve\n"
+      << "  --model-config NAME model config (default qwen2_5_coder_0_5b)\n"
       << "  --max-pos N        KV cache length (default 4096)\n"
       << "  --threads N        worker threads (default 1)\n"
       << "  --gen N            generate N tokens greedily after prefill\n"
@@ -149,6 +150,7 @@ void run_serve(CpuModel& model) {
 
 int main(int argc, char** argv) {
   std::string model_dir;
+  std::string model_config = "qwen2_5_coder_0_5b";
   std::string tokens_str;
   std::string logits_out;
   std::string valid_ids;
@@ -165,6 +167,7 @@ int main(int argc, char** argv) {
         return argv[i];
       };
       if (a == "--model-dir") model_dir = next();
+      else if (a == "--model-config") model_config = next();
       else if (a == "--tokens") tokens_str = next();
       else if (a == "--max-pos") max_pos = std::stoi(next());
       else if (a == "--threads") threads = std::stoi(next());
@@ -186,7 +189,7 @@ int main(int argc, char** argv) {
   }
 
   try {
-    const auto cfg = qwen2_5_coder_0_5b(max_pos);
+    const auto cfg = model_config_from_name(model_config, max_pos);
     CpuModel model(cfg, model_dir, threads, valid_ids);
 
     if (serve) {

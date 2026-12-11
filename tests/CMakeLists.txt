@@ -18,6 +18,14 @@ add_executable(test_transformer unit/test_transformer.cpp)
 target_link_libraries(test_transformer PRIVATE littlebit_cpu)
 add_test(NAME transformer COMMAND test_transformer)
 
+if(LITTLEBIT_EXPERIMENTAL_BATCH)
+  target_compile_options(test_quant PRIVATE -UNDEBUG)
+  target_compile_options(test_transformer PRIVATE -UNDEBUG)
+  add_executable(test_batch_prototype unit/test_batch_prototype_20261211.cpp)
+  target_link_libraries(test_batch_prototype PRIVATE littlebit_cpu)
+  add_test(NAME batch_prototype COMMAND test_batch_prototype)
+endif()
+
 add_test(
   NAME no_axcl_in_cpu_backend
   COMMAND ${CMAKE_COMMAND}

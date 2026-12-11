@@ -114,7 +114,19 @@ void test_payloads() {
       decode_result_token(encode_result_token(token));
   assert(token_back.pos == 19);
   assert(token_back.token == 151645);
+  roundtrip<ResultTokens>(ResultTokens{19, {10, 11, 12}},
+                          encode_result_tokens, decode_result_tokens,
+                          MsgType::ResultTokens);
+  const ResultTokens tokens_back =
+      decode_result_tokens(encode_result_tokens(ResultTokens{19, {10, 11, 12}}));
+  assert(tokens_back.pos_start == 19);
+  assert((tokens_back.tokens == std::vector<int32_t>{10, 11, 12}));
+  const CachePosition position{23};
+  roundtrip<CachePosition>(position, encode_cache_position,
+                           decode_cache_position, MsgType::Rollback);
+  assert(decode_cache_position(encode_cache_position(position)).pos == 23);
   assert((kFlagWantToken & 1u) != 0);
+  assert((kFlagWantTokenBatch & 2u) != 0);
 
   roundtrip<ErrorInfo>(ErrorInfo{17, "boom"}, encode_error, decode_error,
                        MsgType::Error);

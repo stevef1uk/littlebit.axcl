@@ -62,6 +62,8 @@ struct ModelConfig {
 };
 
 ModelConfig qwen2_5_coder_0_5b(int max_pos = 4096);
+ModelConfig qwen2_5_coder_7b(int max_pos = 4096);
+ModelConfig model_config_from_name(const std::string& name, int max_pos);
 
 class LayerWeightsFile;
 

@@ -144,12 +144,15 @@ const char* msg_type_name(MsgType type) {
     case MsgType::Ping: return "PING";
     case MsgType::Pong: return "PONG";
     case MsgType::ResultToken: return "RESULT_TOKEN";
+    case MsgType::Rollback: return "ROLLBACK";
+    case MsgType::RollbackAck: return "ROLLBACK_ACK";
+    case MsgType::ResultTokens: return "RESULT_TOKENS";
   }
   return "UNKNOWN";
 }
 
 bool is_known_msg_type(uint16_t value) {
-  return value <= static_cast<uint16_t>(MsgType::ResultToken);
+  return value <= static_cast<uint16_t>(MsgType::ResultTokens);
 }
 
 uint32_t crc32(const void* data, std::size_t size) {
@@ -316,6 +319,45 @@ ResultToken decode_result_token(const std::vector<uint8_t>& payload) {
   ResultToken value;
   value.pos = r.u32();
   value.token = r.i32();
+  r.finish();
+  return value;
+}
+
+std::vector<uint8_t> encode_result_tokens(const ResultTokens& value) {
+  if (value.tokens.empty() ||
+      value.tokens.size() > kMaxPayloadBytes / sizeof(int32_t)) {
+    throw ProtocolError("invalid result token count");
+  }
+  Writer w;
+  w.u32(value.pos_start);
+  w.u32(static_cast<uint32_t>(value.tokens.size()));
+  for (int32_t token : value.tokens) w.i32(token);
+  return w.finish();
+}
+
+ResultTokens decode_result_tokens(const std::vector<uint8_t>& payload) {
+  Reader r(payload);
+  ResultTokens value;
+  value.pos_start = r.u32();
+  const uint32_t count = r.u32();
+  if (count == 0 || count > kMaxPayloadBytes / sizeof(int32_t)) {
+    throw ProtocolError("invalid result token count");
+  }
+  r.ints(value.tokens, count);
+  r.finish();
+  return value;
+}
+
+std::vector<uint8_t> encode_cache_position(const CachePosition& value) {
+  Writer w;
+  w.u32(value.pos);
+  return w.finish();
+}
+
+CachePosition decode_cache_position(const std::vector<uint8_t>& payload) {
+  Reader r(payload);
+  CachePosition value;
+  value.pos = r.u32();
   r.finish();
   return value;
 }

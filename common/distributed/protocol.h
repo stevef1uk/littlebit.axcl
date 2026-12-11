@@ -9,7 +9,7 @@
 namespace littlebit::distributed {
 
 constexpr uint32_t kMagic = 0x3244424Cu; // bytes 'L','B','D','2'
-constexpr uint16_t kProtocolVersion = 1;
+constexpr uint16_t kProtocolVersion = 2;
 constexpr uint32_t kHeaderBytes = 24;
 constexpr uint32_t kMaxPayloadBytes = 256u * 1024u * 1024u;
 
@@ -27,6 +27,9 @@ enum class MsgType : uint16_t {
   Ping = 10,
   Pong = 11,
   ResultToken = 12,
+  Rollback = 13,
+  RollbackAck = 14,
+  ResultTokens = 15,
 };
 
 const char* msg_type_name(MsgType type);
@@ -50,6 +53,7 @@ constexpr uint32_t kRolePrevious = 1;
 // Forward request flag: the head stage should return an argmax token instead of
 // the full logits vector.
 constexpr uint32_t kFlagWantToken = 1u;
+constexpr uint32_t kFlagWantTokenBatch = 2u;
 
 struct Hello {
   uint32_t role = kRoleCoordinator;
@@ -95,6 +99,15 @@ struct ResultToken {
   int32_t token = 0;
 };
 
+struct ResultTokens {
+  uint32_t pos_start = 0;
+  std::vector<int32_t> tokens;
+};
+
+struct CachePosition {
+  uint32_t pos = 0;
+};
+
 struct ErrorInfo {
   int32_t code = 0;
   std::string message;
@@ -119,6 +132,12 @@ ResultLogits decode_result_logits(const std::vector<uint8_t>& payload);
 
 std::vector<uint8_t> encode_result_token(const ResultToken& value);
 ResultToken decode_result_token(const std::vector<uint8_t>& payload);
+
+std::vector<uint8_t> encode_result_tokens(const ResultTokens& value);
+ResultTokens decode_result_tokens(const std::vector<uint8_t>& payload);
+
+std::vector<uint8_t> encode_cache_position(const CachePosition& value);
+CachePosition decode_cache_position(const std::vector<uint8_t>& payload);
 
 std::vector<uint8_t> encode_error(const ErrorInfo& value);
 ErrorInfo decode_error(const std::vector<uint8_t>& payload);
