@@ -59,4 +59,19 @@ if(Python3_Interpreter_FOUND AND EXISTS ${LITTLEBIT_MODEL_DIR})
             --max-pos 256
   )
   set_tests_properties(distributed_line_protocol PROPERTIES TIMEOUT 240)
+
+  add_test(
+    NAME distributed_pipelined_prefill
+    COMMAND ${Python3_EXECUTABLE}
+            ${CMAKE_CURRENT_SOURCE_DIR}/integration/test_distributed.py
+            --worker $<TARGET_FILE:littlebit-worker>
+            --coordinator $<TARGET_FILE:littlebit-coordinator>
+            --cpu $<TARGET_FILE:littlebit-cpu>
+            --model-dir ${LITTLEBIT_MODEL_DIR}
+            --draft-model-dir ${LITTLEBIT_MODEL_DIR}
+            --threads 1
+            --max-pos 256
+            --prefill-chunk 32
+  )
+  set_tests_properties(distributed_pipelined_prefill PROPERTIES TIMEOUT 240)
 endif()

@@ -118,6 +118,8 @@ def main():
     ap.add_argument("--splits", default="0:8,8:16,16:24")
     ap.add_argument("--threads", type=int, default=1)
     ap.add_argument("--max-pos", type=int, default=256)
+    ap.add_argument("--prefill-chunk", type=int, default=0)
+    ap.add_argument("--draft-model-dir")
     args = ap.parse_args()
 
     try:
@@ -150,9 +152,13 @@ def main():
                 command.extend(["--next", f"127.0.0.1:{data[i]}"])
             procs.append(Line(command, f"w{i}"))
 
-        cluster = Line(
-            [args.coordinator, "--serve",
-             "--workers", ",".join(f"127.0.0.1:{p}" for p in control)], "coordinator")
+        coord_cmd = [args.coordinator, "--serve",
+                     "--workers", ",".join(f"127.0.0.1:{p}" for p in control),
+                     "--prefill-chunk", str(args.prefill_chunk)]
+        if args.draft_model_dir:
+            coord_cmd += ["--draft-model-dir", args.draft_model_dir,
+                          "--draft-threads", str(args.threads)]
+        cluster = Line(coord_cmd, "coordinator")
         procs.append(cluster)
 
         single = Line(
@@ -175,6 +181,8 @@ def main():
             ([10, 11, 12], 3),
             ([9707, 1879, 374, 264, 10950, 17847, 13], 8),
         ]
+        if args.prefill_chunk:
+            prompts.extend((list(range(1, length + 1)), 4) for length in (31, 32, 33, 65))
         for ids, gen in prompts:
             c_chunks, c_stats = cluster.gen(gen, ids)
             s_chunks, s_stats = single.gen(gen, ids)

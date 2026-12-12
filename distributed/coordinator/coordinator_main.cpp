@@ -2,6 +2,7 @@
 #include <chrono>
 #include <cmath>
 #include <cstdlib>
+#include <deque>
 #include <functional>
 #include <iomanip>
 #include <iostream>
@@ -9,6 +10,7 @@
 #include <sstream>
 #include <stdexcept>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "common/distributed/protocol.h"
@@ -33,6 +35,7 @@ void usage() {
       << "  --max-pos N        cap worker context length\n"
       << "  --draft-model-dir DIR  enable local 0.5B speculative draft\n"
       << "  --draft-threads N  local draft threads (default 1)\n"
+      << "  --prefill-chunk N  pipeline target prefill in chunks (default 0, disabled)\n"
       << "  --serve            line protocol (READY/GEN/CHUNK/DONE/QUIT/BYE)\n"
       << "  --name NAME        hello name (default coordinator)\n";
 }
@@ -70,6 +73,11 @@ class Cluster {
   void set_max_pos_cap(int max_pos) {
     if (max_pos <= 0) throw std::invalid_argument("--max-pos must be positive");
     max_pos_cap_ = max_pos;
+  }
+
+  void set_prefill_chunk(int chunk) {
+    if (chunk < 0) throw std::invalid_argument("--prefill-chunk must be nonnegative");
+    prefill_chunk_ = chunk;
   }
 
   void connect(const std::vector<HostPort>& endpoints, const std::string& name) {
@@ -119,13 +127,9 @@ class Cluster {
         std::min<int>(max_tokens, max_pos_ - static_cast<int>(prompt.size()) + 1);
     if (limit < 1) throw std::runtime_error("prompt longer than context");
 
-    uint32_t request_id = 1;
+    uint32_t request_id = 0;
     const auto p0 = std::chrono::steady_clock::now();
-    send_tokens(request_id, 0, prompt);
-    Result result = read_result(request_id);
-    if (result.pos != static_cast<uint32_t>(prompt.size() - 1)) {
-      throw ProtocolError("prefill result position mismatch");
-    }
+    Result result = prefill_target(prompt, request_id);
     const auto p1 = std::chrono::steady_clock::now();
 
     Stats local;
@@ -189,6 +193,31 @@ class Cluster {
   }
 
  private:
+  Result prefill_target(const std::vector<int>& prompt, uint32_t& request_id) {
+    const std::size_t chunk = prefill_chunk_ > 0
+        ? static_cast<std::size_t>(prefill_chunk_) : prompt.size();
+    std::deque<std::pair<uint32_t, uint32_t>> pending;
+    Result result;
+    auto receive = [&]() {
+      const auto expected = pending.front();
+      pending.pop_front();
+      result = read_result(expected.first);
+      if (result.pos != expected.second) {
+        throw ProtocolError("prefill result position mismatch");
+      }
+    };
+    for (std::size_t pos = 0; pos < prompt.size(); pos += chunk) {
+      const std::size_t end = std::min(pos + chunk, prompt.size());
+      ++request_id;
+      send_tokens(request_id, static_cast<uint32_t>(pos),
+                  std::vector<int>(prompt.begin() + pos, prompt.begin() + end));
+      pending.emplace_back(request_id, static_cast<uint32_t>(end - 1));
+      if (pending.size() == 2) receive();
+    }
+    while (!pending.empty()) receive();
+    return result;
+  }
+
   std::vector<int> generate_speculative(
       const std::vector<int>& prompt, int max_tokens, CpuModel& draft,
       Stats* stats, const std::function<void(int)>& on_token) {
@@ -211,15 +240,11 @@ class Cluster {
 
     Stats local;
     local.prompt_tokens = static_cast<int>(prompt.size());
-    uint32_t request_id = 1;
+    uint32_t request_id = 0;
 
     const auto p0 = std::chrono::steady_clock::now();
-    send_tokens(request_id, 0, prompt);
-    const Result first = read_result(request_id);
+    const Result first = prefill_target(prompt, request_id);
     const auto p1 = std::chrono::steady_clock::now();
-    if (first.pos != static_cast<uint32_t>(prompt.size() - 1)) {
-      throw ProtocolError("prefill result position mismatch");
-    }
     local.prompt_eval_ms =
         std::chrono::duration<double, std::milli>(p1 - p0).count();
 
@@ -547,6 +572,7 @@ class Cluster {
   int max_pos_ = 0;
   int threads_ = 1;
   int max_pos_cap_ = 0;
+  int prefill_chunk_ = 0;
 };
 
 void print_chunks(const std::vector<int>& output) {
@@ -659,6 +685,7 @@ int main(int argc, char** argv) {
   int gen = 1;
   int max_pos = 0;
   int draft_threads = 1;
+  int prefill_chunk = 0;
   bool serve = false;
 
   try {
@@ -679,6 +706,12 @@ int main(int argc, char** argv) {
       }
       else if (a == "--draft-model-dir") draft_model_dir = value();
       else if (a == "--draft-threads") draft_threads = std::stoi(value());
+      else if (a == "--prefill-chunk") {
+        prefill_chunk = std::stoi(value());
+        if (prefill_chunk < 0) {
+          throw std::invalid_argument("--prefill-chunk must be nonnegative");
+        }
+      }
       else if (a == "--name") name = value();
       else if (a == "--serve") serve = true;
       else if (a == "-h" || a == "--help") { usage(); return 0; }
@@ -697,6 +730,7 @@ int main(int argc, char** argv) {
   Cluster cluster;
   try {
     if (max_pos > 0) cluster.set_max_pos_cap(max_pos);
+    cluster.set_prefill_chunk(prefill_chunk);
     std::vector<HostPort> endpoints;
     std::stringstream ss(workers);
     std::string item;

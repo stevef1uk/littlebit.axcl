@@ -6,6 +6,19 @@ Both deployments use speculative decoding with a `0.5B` draft model and expose a
 
 This is an experimental research repository, not a turnkey product or model-weight distribution. Both working runtimes use conventional INT4 quantization (no native binary arithmetic or full sub-bit model is claimed); the earlier binary-factor compression research is preserved separately in [Design v0.26](docs/DESIGN.md).
 
+## Current CPU-only cluster baseline
+
+The experimental four-Pi configuration uses two independent
+`Qwen2.5-Coder-7B-Instruct` CPU target replicas with CPU `0.5B` speculative
+drafts on four Raspberry Pi 5s (8 GB each). Chunk-16 target prefill is the
+two-replica server default. In a bounded two-request benchmark it measured
+**4.49 combined output tokens/s including prefill** and **3.45 decode
+tokens/s per request**. The 2.5GbE network is not currently uniform: rpi5d's
+adapter currently connects at USB 2.0 speed and negotiates a 1 Gb/s Ethernet
+link, while the other three report 2.5 Gb/s. See the [four-Pi baseline](docs/four-pi-baseline.md)
+for methodology and limitations. The accelerator configurations below remain
+separate, earlier deployments.
+
 ## Choose between two deployable models
 
 Run **one** model at a time on the AX8850 (`7,040 MiB` usable accelerator memory; shut down cleanly back to `18 MiB` idle before switching):

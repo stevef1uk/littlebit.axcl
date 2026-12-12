@@ -91,11 +91,16 @@ class WorkerClient:
             if s.startswith("ERROR "):
                 raise RuntimeError(s[6:])
 
+    def is_alive(self):
+        return self.proc.poll() is None
+
     def generate(self, token_ids, max_tokens, on_delta=None):
         """Run one generation under lock; calls on_delta(text) per chunk if provided."""
         with self.lock:
             if self.proc.poll() is not None:
                 raise RuntimeError(f"CPU worker not running (rc={self.proc.returncode})")
+            started = time.monotonic()
+            first_token_ms = None
             mode = f" {self.generation_mode}" if self.generation_mode else ""
             cmd = f"GEN{mode} {max_tokens} " + " ".join(str(t) for t in token_ids) + "\n"
             self.proc.stdin.write(cmd)
@@ -112,6 +117,8 @@ class WorkerClient:
                 if s.startswith("CHUNK"):
                     ids = [int(x) for x in s.split()[1:]]
                     if ids:
+                        if first_token_ms is None:
+                            first_token_ms = (time.monotonic() - started) * 1000.0
                         all_ids.extend(ids)
                         if on_delta is not None:
                             full = self.tokenizer.decode(all_ids, skip_special_tokens=True)
@@ -122,6 +129,7 @@ class WorkerClient:
                                 on_delta(delta)
                 elif s.startswith("DONE "):
                     stats = json.loads(s[5:])
+                    stats["first_token_ms"] = first_token_ms
                     if self.generation_mode is not None:
                         stats["prompt_tokens"] = len(token_ids)
                     text = self.tokenizer.decode(all_ids, skip_special_tokens=True)
@@ -176,7 +184,7 @@ def make_handler(worker, server_ref, api_key, model_name):
             if not self._check_auth():
                 return
             if self.path == "/health":
-                alive = worker.proc.poll() is None
+                alive = worker.is_alive()
                 self._send_json(200 if alive else 503, {"status": "ok" if alive else "failed", "model": model_name, "worker": worker.meta})
             elif self.path == "/v1/models":
                 self._send_json(
