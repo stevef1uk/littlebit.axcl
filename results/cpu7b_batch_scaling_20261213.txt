@@ -1,0 +1,82 @@
+=== PRE HEALTH ===
+temp=45.5'C
+throttled=0x0
+MemAvailable: 6083760
+SwapTotal: 8388592
+SwapFree: 8388592
+=== RUN ===
+KERNEL neon_reuse_enabled=1 threads=4 reps=7 kv_pos=128
+PARITY OK small_b1_scalar_vs_base values=7 diff=0 max_abs=0
+PARITY OK small_b1_scalar_vs_reuse values=7 diff=0 max_abs=0
+PARITY OK small_b2_scalar_vs_base values=14 diff=0 max_abs=0
+PARITY OK small_b2_scalar_vs_reuse values=14 diff=0 max_abs=0
+PARITY OK small_b4_scalar_vs_base values=28 diff=0 max_abs=0
+PARITY OK small_b4_scalar_vs_reuse values=28 diff=0 max_abs=0
+PARITY OK small_b8_scalar_vs_base values=56 diff=0 max_abs=0
+PARITY OK small_b8_scalar_vs_reuse values=56 diff=0 max_abs=0
+PARITY OK small_b16_scalar_vs_base values=112 diff=0 max_abs=0
+PARITY OK small_b16_scalar_vs_reuse values=112 diff=0 max_abs=0
+
+=== MATMUL SWEEP (threads=4 reps=7) ===
+shape,in,out,weight_mib,batch,base_med_ms,base_min_ms,reuse_med_ms,reuse_min_ms,reuse_ms_per_tok,reuse_eff_vs_b1,reuse_speedup_vs_base
+PARITY OK q_o_proj_b1 values=3584 diff=0 max_abs=0
+q_o_proj,3584,3584,7.66,1,0.584,0.551,0.588,0.568,0.588,1.00x,0.99x
+PARITY OK q_o_proj_b2 values=7168 diff=0 max_abs=0
+q_o_proj,3584,3584,7.66,2,0.964,0.898,0.704,0.683,0.352,1.67x,1.37x
+PARITY OK q_o_proj_b4 values=14336 diff=0 max_abs=0
+q_o_proj,3584,3584,7.66,4,1.810,1.708,1.153,1.127,0.288,2.04x,1.57x
+PARITY OK q_o_proj_b8 values=28672 diff=0 max_abs=0
+q_o_proj,3584,3584,7.66,8,3.107,2.724,2.271,1.789,0.284,2.07x,1.37x
+PARITY OK q_o_proj_b16 values=57344 diff=0 max_abs=0
+q_o_proj,3584,3584,7.66,16,5.356,5.278,3.249,3.150,0.203,2.90x,1.65x
+PARITY OK k_v_proj_b1 values=512 diff=0 max_abs=0
+k_v_proj,3584,512,1.09,1,0.051,0.051,0.052,0.051,0.052,1.00x,0.99x
+PARITY OK k_v_proj_b2 values=1024 diff=0 max_abs=0
+k_v_proj,3584,512,1.09,2,0.103,0.103,0.086,0.085,0.043,1.21x,1.20x
+PARITY OK k_v_proj_b4 values=2048 diff=0 max_abs=0
+k_v_proj,3584,512,1.09,4,0.207,0.206,0.151,0.151,0.038,1.37x,1.37x
+PARITY OK k_v_proj_b8 values=4096 diff=0 max_abs=0
+k_v_proj,3584,512,1.09,8,0.445,0.422,0.295,0.292,0.037,1.40x,1.51x
+PARITY OK k_v_proj_b16 values=8192 diff=0 max_abs=0
+k_v_proj,3584,512,1.09,16,0.853,0.848,0.555,0.548,0.035,1.49x,1.54x
+PARITY OK gate_up_proj_b1 values=18944 diff=0 max_abs=0
+gate_up_proj,3584,18944,40.47,1,3.641,3.489,3.512,3.389,3.512,1.00x,1.04x
+PARITY OK gate_up_proj_b2 values=37888 diff=0 max_abs=0
+gate_up_proj,3584,18944,40.47,2,4.285,4.147,3.588,3.507,1.794,1.96x,1.19x
+PARITY OK gate_up_proj_b4 values=75776 diff=0 max_abs=0
+gate_up_proj,3584,18944,40.47,4,7.308,7.141,5.161,5.077,1.290,2.72x,1.42x
+PARITY OK gate_up_proj_b8 values=151552 diff=0 max_abs=0
+gate_up_proj,3584,18944,40.47,8,14.218,14.152,9.707,9.363,1.213,2.89x,1.46x
+PARITY OK gate_up_proj_b16 values=303104 diff=0 max_abs=0
+gate_up_proj,3584,18944,40.47,16,28.479,27.062,16.650,16.195,1.041,3.38x,1.71x
+PARITY OK down_proj_b1 values=3584 diff=0 max_abs=0
+down_proj,18944,3584,40.47,1,3.669,3.488,3.635,3.462,3.635,1.00x,1.01x
+PARITY OK down_proj_b2 values=7168 diff=0 max_abs=0
+down_proj,18944,3584,40.47,2,4.395,4.121,3.676,3.631,1.838,1.98x,1.20x
+PARITY OK down_proj_b4 values=14336 diff=0 max_abs=0
+down_proj,18944,3584,40.47,4,7.583,7.249,5.050,4.903,1.263,2.88x,1.50x
+PARITY OK down_proj_b8 values=28672 diff=0 max_abs=0
+down_proj,18944,3584,40.47,8,14.687,13.998,9.900,9.212,1.238,2.94x,1.48x
+PARITY OK down_proj_b16 values=57344 diff=0 max_abs=0
+down_proj,18944,3584,40.47,16,28.199,27.498,22.975,22.143,1.436,2.53x,1.23x
+
+=== 7B SINGLE-LAYER MULTI-SEQ DECODE SWEEP (weight_mib=138.91 kv_pos=128 threads=4 reps=7) ===
+batch,base_total_ms,reuse_total_ms,reuse_matmul_ms,reuse_other_ms,reuse_ms_per_tok,reuse_eff_vs_b1,proj_28L_agg_tok_s,proj_28L_per_seq_tok_s
+PARITY OK layer_b1 values=3584 diff=0 max_abs=0
+1,13.802,13.944,13.168,0.738,13.944,1.00x,2.561,2.561
+PARITY OK layer_b2 values=7168 diff=0 max_abs=0
+2,17.652,15.137,13.546,1.586,7.569,1.84x,4.719,2.359
+PARITY OK layer_b4 values=14336 diff=0 max_abs=0
+4,29.059,22.049,18.363,2.991,5.512,2.53x,6.479,1.620
+PARITY OK layer_b8 values=28672 diff=0 max_abs=0
+8,58.257,40.682,34.194,5.880,5.085,2.74x,7.023,0.878
+PARITY OK layer_b16 values=57344 diff=0 max_abs=0
+16,110.234,76.552,64.829,11.760,4.784,2.91x,7.465,0.467
+
+DONE
+=== POST HEALTH ===
+temp=57.1'C
+throttled=0x0
+MemAvailable: 6022480
+SwapTotal: 8388592
+SwapFree: 8388592

@@ -1,0 +1,30 @@
+7B long prompt_len=177
+SAVED_REF_TOKENS:  [262, 3190, 262, 8116, 5612, 551, 61037, 7424, 1119, 11030, 11, 7681, 9846, 1095, 553, 320, 3790, 11, 11441, 1326, 262, 25100, 8318, 8225, 39270, 11, 323, 24231, 817, 38589, 3076, 39270]
+SAVED_REF_DECODED: '    """\n    Summarize telemetry records into windows, deduplicating by (host, timestamp),\n    dropping invalid negative latency, and computing per-host mean latency'
+
+=== butterfly_run1 (reduce=butterfly) ===
+TOP5 step=9 reduce=butterfly margin=0.486068 t1=11030(' windows'):14.905896 t2=817(' per'):14.419828 t3=15394(' tum'):14.372021 t4=264(' a'):13.869938 t5=8356(' fixed'):13.346725
+TOP5 step=10 reduce=butterfly margin=0.018177 t1=315(' of'):18.338163 t2=11(','):18.319986 t3=382('.\n\n'):17.923929 t4=323(' and'):17.526554 t5=448(' with'):17.197094
+TOP5 step=11 reduce=butterfly margin=1.934132 t1=3241(' window'):17.944881 t2=1565(' `'):16.010750 t3=364(" '"):15.314369 t4=882(' time'):15.281497 t5=264(' a'):15.181802
+TOKENS: [262, 3190, 262, 8116, 5612, 551, 61037, 7424, 1119, 11030, 315, 3241, 21416, 382, 262, 13522, 510, 262, 481, 7424, 25, 1759, 315, 45225, 320, 13035, 21416, 11, 3468, 11, 17319, 11771]
+DECODED: '    """\n    Summarize telemetry records into windows of window_ms.\n\n    Parameters:\n    - records: List of tuples (timestamp_ms, host, cpu_temp'
+
+=== butterfly_run2 (reduce=butterfly) ===
+TOP5 step=9 reduce=butterfly margin=0.486068 t1=11030(' windows'):14.905896 t2=817(' per'):14.419828 t3=15394(' tum'):14.372021 t4=264(' a'):13.869938 t5=8356(' fixed'):13.346725
+TOP5 step=10 reduce=butterfly margin=0.018177 t1=315(' of'):18.338163 t2=11(','):18.319986 t3=382('.\n\n'):17.923929 t4=323(' and'):17.526554 t5=448(' with'):17.197094
+TOP5 step=11 reduce=butterfly margin=1.934132 t1=3241(' window'):17.944881 t2=1565(' `'):16.010750 t3=364(" '"):15.314369 t4=882(' time'):15.281497 t5=264(' a'):15.181802
+TOKENS: [262, 3190, 262, 8116, 5612, 551, 61037, 7424, 1119, 11030, 315, 3241, 21416, 382, 262, 13522, 510, 262, 481, 7424, 25, 1759, 315, 45225, 320, 13035, 21416, 11, 3468, 11, 17319, 11771]
+DECODED: '    """\n    Summarize telemetry records into windows of window_ms.\n\n    Parameters:\n    - records: List of tuples (timestamp_ms, host, cpu_temp'
+
+=== sequential_run1 (reduce=sequential) ===
+TOP5 step=9 reduce=sequential margin=0.404809 t1=11030(' windows'):14.825644 t2=817(' per'):14.420835 t3=15394(' tum'):14.393570 t4=264(' a'):13.865459 t5=8356(' fixed'):13.334050
+TOP5 step=10 reduce=sequential margin=0.013891 t1=11(','):18.327669 t2=315(' of'):18.313778 t3=382('.\n\n'):17.917683 t4=323(' and'):17.487804 t5=448(' with'):17.141146
+TOP5 step=11 reduce=sequential margin=0.769548 t1=7681(' ded'):17.722597 t2=11589(' handling'):16.953049 t3=24231(' computing'):16.868244 t4=25100(' dropping'):15.821937 t5=17592(' removing'):15.748274
+TOKENS: [262, 3190, 262, 8116, 5612, 551, 61037, 7424, 1119, 11030, 11, 7681, 9846, 1095, 553, 320, 3790, 11, 11441, 1326, 262, 25100, 8318, 8225, 39270, 11, 323, 24231, 817, 38589, 3076, 39270]
+DECODED: '    """\n    Summarize telemetry records into windows, deduplicating by (host, timestamp),\n    dropping invalid negative latency, and computing per-host mean latency'
+
+=== SUMMARY ===
+butterfly_run1 == butterfly_run2 (repeatability): True
+butterfly_run1 == saved_ref: False (prefix match=10/32)
+sequential_run1 == saved_ref: True (prefix match=32/32)
+butterfly_run1 == sequential_run1: False (prefix match=10/32)

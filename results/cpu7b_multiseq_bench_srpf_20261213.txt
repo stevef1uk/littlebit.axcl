@@ -1,0 +1,197 @@
+PROMPT p0 len=34
+PROMPT p1 len=38
+PROMPT p2 len=37
+PROMPT p3 len=30
+PROMPT short len=21
+PROMPT long len=177
+
+==================== SCENARIO: 1req_baseline ====================
+PRE_HEALTH rpi5d temp_c=45.5 throttle=0x0 avail_kib=7631280 swap_kib=0
+PRE_HEALTH rpi58 temp_c=46.6 throttle=0x0 avail_kib=6117616 swap_kib=0
+PREFILL_ADMIT replica=0 req=0 slot=0 prompt_len=34 admit_ms=7.54
+PREFILL_CHUNK step=0 replica=0 req=0 slot=0 take=16 progress=16/34
+PREFILL_CHUNK step=1 replica=0 req=0 slot=0 take=16 progress=32/34
+PREFILL_CHUNK step=2 replica=0 req=0 slot=0 take=2 progress=34/34
+PREFILL_DONE replica=0 req=0 slot=0 done_ms=4450.54
+REQ id=0 replica=0 slot=0 prompt_len=34 gen_len=32 arrive_ms=0.07 admit_ms=7.54 queue_ms=7.47 ttft_ms=4450.47 tpot_ms=403.12 complete_ms=16947.32 tokens=262,421,537,26992,510,286,470,4167,1066,262,671,15967,26992,553,1191,882,198,262,26992,10614,4857,27504,856,25,856,58,15,2546,1066,262,26001,284
+SUMMARY total_reqs=1 total_gen_tokens=32 wall_s=16.9544 agg_tok_s=1.887 mean_queue_ms=7.47 mean_ttft_ms=4450.47 p95_ttft_ms=4450.47 mean_tpot_ms=403.12 mean_complete_ms=16947.32 p95_complete_ms=16947.32 total_steps=34
+POST_HEALTH rpi5d cpu_pct=42.8% temp_c=51.6 throttle=0x0 avail_kib=7607216 swap_kib=0
+POST_HEALTH rpi58 cpu_pct=52.5% temp_c=51.0 throttle=0x0 avail_kib=6114320 swap_kib=0
+
+==================== SCENARIO: 2req_replicas_b1 ====================
+PRE_HEALTH rpi5d temp_c=51.0 throttle=0x0 avail_kib=7608560 swap_kib=0
+PRE_HEALTH rpi58 temp_c=51.0 throttle=0x0 avail_kib=6094112 swap_kib=0
+PRE_HEALTH rpi4-4 temp_c=45.0 throttle=0x0 avail_kib=7295536 swap_kib=64
+PRE_HEALTH rpi5b temp_c=46.6 throttle=0x0 avail_kib=6969024 swap_kib=0
+PREFILL_ADMIT replica=1 req=1 slot=0 prompt_len=38 admit_ms=7.59
+PREFILL_CHUNK step=0 replica=1 req=1 slot=0 take=16 progress=16/38
+PREFILL_ADMIT replica=0 req=0 slot=0 prompt_len=34 admit_ms=8.01
+PREFILL_CHUNK step=0 replica=0 req=0 slot=0 take=16 progress=16/34
+PREFILL_CHUNK step=1 replica=1 req=1 slot=0 take=16 progress=32/38
+PREFILL_CHUNK step=1 replica=0 req=0 slot=0 take=16 progress=32/34
+PREFILL_CHUNK step=2 replica=1 req=1 slot=0 take=6 progress=38/38
+PREFILL_CHUNK step=2 replica=0 req=0 slot=0 take=2 progress=34/34
+PREFILL_DONE replica=0 req=0 slot=0 done_ms=4436.45
+PREFILL_DONE replica=1 req=1 slot=0 done_ms=4922.45
+REQ id=0 replica=0 slot=0 prompt_len=34 gen_len=32 arrive_ms=0.07 admit_ms=8.01 queue_ms=7.94 ttft_ms=4436.38 tpot_ms=407.96 complete_ms=17083.25 tokens=262,421,537,26992,510,286,470,4167,1066,262,671,15967,26992,553,1191,882,198,262,26992,10614,4857,27504,856,25,856,58,15,2546,1066,262,26001,284
+REQ id=1 replica=1 slot=0 prompt_len=38 gen_len=32 arrive_ms=0.16 admit_ms=7.59 queue_ms=7.43 ttft_ms=4922.29 tpot_ms=399.28 complete_ms=17300.03 tokens=262,707,1304,2327,3804,721,11,8654,982,286,656,20087,284,53213,741,286,656,59168,284,8654,271,262,707,633,1193,11,1376,982,286,421,1376,537
+SUMMARY total_reqs=2 total_gen_tokens=64 wall_s=17.3076 agg_tok_s=3.698 mean_queue_ms=7.69 mean_ttft_ms=4679.34 p95_ttft_ms=4898.00 mean_tpot_ms=403.62 mean_complete_ms=17191.64 p95_complete_ms=17289.19 total_steps=68
+POST_HEALTH rpi5d cpu_pct=41.2% temp_c=50.5 throttle=0x0 avail_kib=7606800 swap_kib=0
+POST_HEALTH rpi58 cpu_pct=51.9% temp_c=52.7 throttle=0x0 avail_kib=6110016 swap_kib=0
+POST_HEALTH rpi4-4 cpu_pct=43.7% temp_c=49.9 throttle=0x0 avail_kib=7306896 swap_kib=64
+POST_HEALTH rpi5b cpu_pct=49.6% temp_c=52.1 throttle=0x0 avail_kib=6965408 swap_kib=0
+
+==================== SCENARIO: 2req_cb_1rep_b2 ====================
+PRE_HEALTH rpi5d temp_c=50.5 throttle=0x0 avail_kib=7606768 swap_kib=0
+PRE_HEALTH rpi58 temp_c=52.1 throttle=0x0 avail_kib=6093984 swap_kib=0
+PREFILL_ADMIT replica=0 req=0 slot=0 prompt_len=34 admit_ms=7.92
+PREFILL_ADMIT replica=0 req=1 slot=1 prompt_len=38 admit_ms=15.75
+PREFILL_CHUNK step=0 replica=0 req=0 slot=0 take=16 progress=16/34
+PREFILL_CHUNK step=1 replica=0 req=0 slot=0 take=16 progress=32/34
+PREFILL_CHUNK step=2 replica=0 req=0 slot=0 take=2 progress=34/34
+PREFILL_CHUNK step=2 replica=0 req=1 slot=1 take=14 progress=14/38
+PREFILL_DONE replica=0 req=0 slot=0 done_ms=6038.70
+PREFILL_CHUNK step=3 replica=0 req=1 slot=1 take=15 progress=29/38
+PREFILL_CHUNK step=4 replica=0 req=1 slot=1 take=9 progress=38/38
+PREFILL_DONE replica=0 req=1 slot=1 done_ms=9455.56
+REQ id=0 replica=0 slot=0 prompt_len=34 gen_len=32 arrive_ms=0.07 admit_ms=7.92 queue_ms=7.84 ttft_ms=6038.62 tpot_ms=505.12 complete_ms=21697.23 tokens=262,421,537,26992,510,286,470,4167,1066,262,671,15967,26992,553,1191,882,198,262,26992,10614,4857,27504,856,25,856,58,15,2546,1066,262,26001,284
+REQ id=1 replica=0 slot=1 prompt_len=38 gen_len=32 arrive_ms=0.11 admit_ms=15.75 queue_ms=15.64 ttft_ms=9455.45 tpot_ms=420.86 complete_ms=22502.16 tokens=262,707,1304,2327,3804,721,11,8654,982,286,656,20087,284,53213,741,286,656,59168,284,8654,271,262,707,633,1193,11,1376,982,286,421,1376,537
+SUMMARY total_reqs=2 total_gen_tokens=64 wall_s=22.5094 agg_tok_s=2.843 mean_queue_ms=11.74 mean_ttft_ms=7747.04 p95_ttft_ms=9284.61 mean_tpot_ms=462.99 mean_complete_ms=22099.69 p95_complete_ms=22461.91 total_steps=36
+POST_HEALTH rpi5d cpu_pct=43.2% temp_c=53.2 throttle=0x0 avail_kib=7612816 swap_kib=0
+POST_HEALTH rpi58 cpu_pct=52.4% temp_c=54.9 throttle=0x0 avail_kib=6104208 swap_kib=0
+
+==================== SCENARIO: 4req_replicas_b1 ====================
+PRE_HEALTH rpi5d temp_c=51.6 throttle=0x0 avail_kib=7609584 swap_kib=0
+PRE_HEALTH rpi58 temp_c=54.3 throttle=0x0 avail_kib=6091056 swap_kib=0
+PRE_HEALTH rpi4-4 temp_c=46.6 throttle=0x0 avail_kib=7294256 swap_kib=64
+PRE_HEALTH rpi5b temp_c=47.7 throttle=0x0 avail_kib=6906272 swap_kib=0
+PREFILL_ADMIT replica=1 req=1 slot=0 prompt_len=38 admit_ms=7.48
+PREFILL_CHUNK step=0 replica=1 req=1 slot=0 take=16 progress=16/38
+PREFILL_ADMIT replica=0 req=0 slot=0 prompt_len=34 admit_ms=7.79
+PREFILL_CHUNK step=0 replica=0 req=0 slot=0 take=16 progress=16/34
+PREFILL_CHUNK step=1 replica=1 req=1 slot=0 take=16 progress=32/38
+PREFILL_CHUNK step=1 replica=0 req=0 slot=0 take=16 progress=32/34
+PREFILL_CHUNK step=2 replica=1 req=1 slot=0 take=6 progress=38/38
+PREFILL_CHUNK step=2 replica=0 req=0 slot=0 take=2 progress=34/34
+PREFILL_DONE replica=0 req=0 slot=0 done_ms=4557.86
+PREFILL_DONE replica=1 req=1 slot=0 done_ms=4903.20
+PREFILL_ADMIT replica=0 req=2 slot=0 prompt_len=37 admit_ms=17093.35
+PREFILL_CHUNK step=34 replica=0 req=2 slot=0 take=16 progress=16/37
+PREFILL_ADMIT replica=1 req=3 slot=0 prompt_len=30 admit_ms=17319.97
+PREFILL_CHUNK step=34 replica=1 req=3 slot=0 take=16 progress=16/30
+PREFILL_CHUNK step=35 replica=0 req=2 slot=0 take=16 progress=32/37
+PREFILL_CHUNK step=35 replica=1 req=3 slot=0 take=14 progress=30/30
+PREFILL_CHUNK step=36 replica=0 req=2 slot=0 take=5 progress=37/37
+PREFILL_DONE replica=1 req=3 slot=0 done_ms=21246.21
+PREFILL_DONE replica=0 req=2 slot=0 done_ms=21982.79
+REQ id=0 replica=0 slot=0 prompt_len=34 gen_len=32 arrive_ms=0.09 admit_ms=7.79 queue_ms=7.71 ttft_ms=4557.78 tpot_ms=403.91 complete_ms=17078.84 tokens=262,421,537,26992,510,286,470,4167,1066,262,671,15967,26992,553,1191,882,198,262,26992,10614,4857,27504,856,25,856,58,15,2546,1066,262,26001,284
+REQ id=1 replica=1 slot=0 prompt_len=38 gen_len=32 arrive_ms=0.15 admit_ms=7.48 queue_ms=7.33 ttft_ms=4903.06 tpot_ms=400.11 complete_ms=17306.48 tokens=262,707,1304,2327,3804,721,11,8654,982,286,656,20087,284,53213,741,286,656,59168,284,8654,271,262,707,633,1193,11,1376,982,286,421,1376,537
+REQ id=2 replica=0 slot=0 prompt_len=37 gen_len=32 arrive_ms=0.15 admit_ms=17093.35 queue_ms=17093.20 ttft_ms=21982.64 tpot_ms=415.38 complete_ms=34859.57 tokens=262,2115,11,1290,284,220,15,11,2422,21096,8,481,220,16,198,262,1393,2115,2651,1290,510,286,5099,284,320,2359,488,1290,8,442,220,17
+REQ id=3 replica=1 slot=0 prompt_len=30 gen_len=32 arrive_ms=0.15 admit_ms=17319.97 queue_ms=17319.82 ttft_ms=21246.06 tpot_ms=396.88 complete_ms=33549.43 tokens=262,1102,284,5613,262,369,1376,11,897,304,2839,9615,3932,286,501,3097,284,282,14129,11849,65884,792,9863,421,9252,770,1376,198,286,421,11402,3679
+SUMMARY total_reqs=4 total_gen_tokens=128 wall_s=34.8668 agg_tok_s=3.671 mean_queue_ms=8607.01 mean_ttft_ms=13172.38 p95_ttft_ms=21872.15 mean_tpot_ms=404.07 mean_complete_ms=25698.58 p95_complete_ms=34663.05 total_steps=135
+POST_HEALTH rpi5d cpu_pct=42.6% temp_c=52.7 throttle=0x0 avail_kib=7593200 swap_kib=0
+POST_HEALTH rpi58 cpu_pct=52.5% temp_c=56.0 throttle=0x0 avail_kib=6081616 swap_kib=0
+POST_HEALTH rpi4-4 cpu_pct=42.9% temp_c=50.5 throttle=0x0 avail_kib=7302160 swap_kib=64
+POST_HEALTH rpi5b cpu_pct=49.2% temp_c=54.3 throttle=0x0 avail_kib=6941856 swap_kib=0
+
+==================== SCENARIO: 4req_cb_2rep_b2 ====================
+PRE_HEALTH rpi5d temp_c=52.1 throttle=0x0 avail_kib=7596576 swap_kib=0
+PRE_HEALTH rpi58 temp_c=54.3 throttle=0x0 avail_kib=6079904 swap_kib=0
+PRE_HEALTH rpi4-4 temp_c=49.9 throttle=0x0 avail_kib=7279888 swap_kib=64
+PRE_HEALTH rpi5b temp_c=53.2 throttle=0x0 avail_kib=6941232 swap_kib=0
+PREFILL_ADMIT replica=1 req=1 slot=0 prompt_len=38 admit_ms=7.58
+PREFILL_ADMIT replica=0 req=0 slot=0 prompt_len=34 admit_ms=8.09
+PREFILL_ADMIT replica=1 req=2 slot=1 prompt_len=37 admit_ms=15.00
+PREFILL_CHUNK step=0 replica=1 req=2 slot=1 take=16 progress=16/37
+PREFILL_ADMIT replica=0 req=3 slot=1 prompt_len=30 admit_ms=15.77
+PREFILL_CHUNK step=0 replica=0 req=3 slot=1 take=16 progress=16/30
+PREFILL_CHUNK step=1 replica=1 req=2 slot=1 take=16 progress=32/37
+PREFILL_CHUNK step=1 replica=0 req=3 slot=1 take=14 progress=30/30
+PREFILL_CHUNK step=1 replica=0 req=0 slot=0 take=2 progress=2/34
+PREFILL_CHUNK step=2 replica=1 req=2 slot=1 take=5 progress=37/37
+PREFILL_CHUNK step=2 replica=1 req=1 slot=0 take=11 progress=11/38
+PREFILL_DONE replica=0 req=3 slot=1 done_ms=4091.22
+PREFILL_CHUNK step=2 replica=0 req=0 slot=0 take=15 progress=17/34
+PREFILL_DONE replica=1 req=2 slot=1 done_ms=5864.25
+PREFILL_CHUNK step=3 replica=1 req=1 slot=0 take=15 progress=26/38
+PREFILL_CHUNK step=3 replica=0 req=0 slot=0 take=15 progress=32/34
+PREFILL_CHUNK step=4 replica=1 req=1 slot=0 take=12 progress=38/38
+PREFILL_CHUNK step=4 replica=0 req=0 slot=0 take=2 progress=34/34
+PREFILL_DONE replica=0 req=0 slot=0 done_ms=8508.30
+PREFILL_DONE replica=1 req=1 slot=0 done_ms=9842.49
+REQ id=0 replica=0 slot=0 prompt_len=34 gen_len=32 arrive_ms=0.08 admit_ms=8.09 queue_ms=8.01 ttft_ms=8508.22 tpot_ms=419.65 complete_ms=21517.41 tokens=262,421,537,26992,510,286,470,4167,1066,262,671,15967,26992,553,1191,882,198,262,26992,10614,4857,27504,856,25,856,58,15,2546,1066,262,26001,284
+REQ id=1 replica=1 slot=0 prompt_len=38 gen_len=32 arrive_ms=0.14 admit_ms=7.58 queue_ms=7.45 ttft_ms=9842.35 tpot_ms=415.81 complete_ms=22732.37 tokens=262,707,1304,2327,3804,721,11,8654,982,286,656,20087,284,53213,741,286,656,59168,284,8654,271,262,707,633,1193,11,1376,982,286,421,1376,537
+REQ id=2 replica=1 slot=1 prompt_len=37 gen_len=32 arrive_ms=0.14 admit_ms=15.00 queue_ms=14.86 ttft_ms=5864.11 tpot_ms=518.79 complete_ms=21946.64 tokens=262,2115,11,1290,284,220,15,11,2422,21096,8,481,220,16,198,262,1393,2115,2651,1290,510,286,5099,284,320,2359,488,1290,8,442,220,17
+REQ id=3 replica=0 slot=1 prompt_len=30 gen_len=32 arrive_ms=0.14 admit_ms=15.77 queue_ms=15.63 ttft_ms=4091.08 tpot_ms=521.80 complete_ms=20266.89 tokens=262,1102,284,5613,262,369,1376,11,897,304,2839,9615,3932,286,501,3097,284,282,14129,11849,65884,792,9863,421,9252,770,1376,198,286,421,11402,3679
+SUMMARY total_reqs=4 total_gen_tokens=128 wall_s=22.7392 agg_tok_s=5.629 mean_queue_ms=11.49 mean_ttft_ms=7076.44 p95_ttft_ms=9642.23 mean_tpot_ms=469.01 mean_complete_ms=21615.83 p95_complete_ms=22614.51 total_steps=72
+POST_HEALTH rpi5d cpu_pct=40.1% temp_c=53.2 throttle=0x0 avail_kib=7600592 swap_kib=0
+POST_HEALTH rpi58 cpu_pct=50.3% temp_c=55.4 throttle=0x0 avail_kib=6097280 swap_kib=0
+POST_HEALTH rpi4-4 cpu_pct=44.6% temp_c=53.2 throttle=0x0 avail_kib=7291760 swap_kib=64
+POST_HEALTH rpi5b cpu_pct=49.6% temp_c=57.6 throttle=0x0 avail_kib=6949664 swap_kib=0
+
+==================== SCENARIO: mixed_serial_b1 ====================
+PRE_HEALTH rpi5d temp_c=52.1 throttle=0x0 avail_kib=7599168 swap_kib=0
+PRE_HEALTH rpi58 temp_c=55.4 throttle=0x0 avail_kib=6085872 swap_kib=0
+PREFILL_ADMIT replica=0 req=0 slot=0 prompt_len=177 admit_ms=7.93
+PREFILL_CHUNK step=0 replica=0 req=0 slot=0 take=16 progress=16/177
+PREFILL_CHUNK step=1 replica=0 req=0 slot=0 take=16 progress=32/177
+PREFILL_CHUNK step=2 replica=0 req=0 slot=0 take=16 progress=48/177
+PREFILL_CHUNK step=3 replica=0 req=0 slot=0 take=16 progress=64/177
+PREFILL_CHUNK step=4 replica=0 req=0 slot=0 take=16 progress=80/177
+PREFILL_CHUNK step=5 replica=0 req=0 slot=0 take=16 progress=96/177
+PREFILL_CHUNK step=6 replica=0 req=0 slot=0 take=16 progress=112/177
+PREFILL_CHUNK step=7 replica=0 req=0 slot=0 take=16 progress=128/177
+PREFILL_CHUNK step=8 replica=0 req=0 slot=0 take=16 progress=144/177
+PREFILL_CHUNK step=9 replica=0 req=0 slot=0 take=16 progress=160/177
+PREFILL_CHUNK step=10 replica=0 req=0 slot=0 take=16 progress=176/177
+PREFILL_CHUNK step=11 replica=0 req=0 slot=0 take=1 progress=177/177
+PREFILL_DONE replica=0 req=0 slot=0 done_ms=23592.39
+PREFILL_ADMIT replica=0 req=1 slot=0 prompt_len=21 admit_ms=36611.32
+PREFILL_CHUNK step=43 replica=0 req=1 slot=0 take=16 progress=16/21
+PREFILL_CHUNK step=44 replica=0 req=1 slot=0 take=5 progress=21/21
+PREFILL_DONE replica=0 req=1 slot=0 done_ms=39464.87
+REQ id=0 replica=0 slot=0 prompt_len=177 gen_len=32 arrive_ms=0.07 admit_ms=7.93 queue_ms=7.86 ttft_ms=23592.32 tpot_ms=419.48 complete_ms=36596.31 tokens=262,3190,262,8116,5612,551,61037,7424,1119,11030,11,7681,9846,1095,553,320,3790,11,11441,1326,262,25100,8318,8225,39270,11,323,24231,817,38589,3076,39270
+REQ id=1 replica=0 slot=0 prompt_len=21 gen_len=32 arrive_ms=500.07 admit_ms=36611.32 queue_ms=36111.25 ttft_ms=38964.80 tpot_ms=405.11 complete_ms=51523.18 tokens=262,470,2629,1956,334,17,369,600,304,2088,7,16,11,308,10,16,1171,13874,3989,1986,729,5711,264,13823,7493,311,29629,916,279,2088,504,220
+SUMMARY total_reqs=2 total_gen_tokens=64 wall_s=52.0301 agg_tok_s=1.230 mean_queue_ms=18059.56 mean_ttft_ms=31278.56 p95_ttft_ms=38196.18 mean_tpot_ms=412.30 mean_complete_ms=44059.75 p95_complete_ms=50776.84 total_steps=76
+POST_HEALTH rpi5d cpu_pct=43.3% temp_c=54.3 throttle=0x0 avail_kib=7594528 swap_kib=0
+POST_HEALTH rpi58 cpu_pct=51.2% temp_c=57.6 throttle=0x0 avail_kib=6102640 swap_kib=0
+
+==================== SCENARIO: mixed_cb_chunk16 ====================
+PRE_HEALTH rpi5d temp_c=53.8 throttle=0x0 avail_kib=7591552 swap_kib=0
+PRE_HEALTH rpi58 temp_c=56.0 throttle=0x0 avail_kib=6102464 swap_kib=0
+PREFILL_ADMIT replica=0 req=0 slot=0 prompt_len=177 admit_ms=7.02
+PREFILL_CHUNK step=0 replica=0 req=0 slot=0 take=16 progress=16/177
+PREFILL_ADMIT replica=0 req=1 slot=1 prompt_len=21 admit_ms=2100.11
+PREFILL_CHUNK step=1 replica=0 req=1 slot=1 take=16 progress=16/21
+PREFILL_CHUNK step=2 replica=0 req=1 slot=1 take=5 progress=21/21
+PREFILL_CHUNK step=2 replica=0 req=0 slot=0 take=11 progress=27/177
+PREFILL_DONE replica=0 req=1 slot=1 done_ms=6043.57
+PREFILL_CHUNK step=3 replica=0 req=0 slot=0 take=15 progress=42/177
+PREFILL_CHUNK step=4 replica=0 req=0 slot=0 take=15 progress=57/177
+PREFILL_CHUNK step=5 replica=0 req=0 slot=0 take=15 progress=72/177
+PREFILL_CHUNK step=6 replica=0 req=0 slot=0 take=15 progress=87/177
+PREFILL_CHUNK step=7 replica=0 req=0 slot=0 take=15 progress=102/177
+PREFILL_CHUNK step=8 replica=0 req=0 slot=0 take=15 progress=117/177
+PREFILL_CHUNK step=9 replica=0 req=0 slot=0 take=15 progress=132/177
+PREFILL_CHUNK step=10 replica=0 req=0 slot=0 take=15 progress=147/177
+PREFILL_CHUNK step=11 replica=0 req=0 slot=0 take=15 progress=162/177
+PREFILL_CHUNK step=12 replica=0 req=0 slot=0 take=15 progress=177/177
+PREFILL_DONE replica=0 req=0 slot=0 done_ms=27553.45
+REQ id=0 replica=0 slot=0 prompt_len=177 gen_len=32 arrive_ms=0.07 admit_ms=7.02 queue_ms=6.95 ttft_ms=27553.38 tpot_ms=433.59 complete_ms=40994.59 tokens=262,3190,262,8116,5612,551,61037,7424,1119,11030,11,7681,9846,1095,553,320,3790,11,11441,1326,262,25100,8318,8225,39270,11,323,24231,817,38589,3076,39270
+REQ id=1 replica=0 slot=1 prompt_len=21 gen_len=32 arrive_ms=500.07 admit_ms=2100.11 queue_ms=1600.04 ttft_ms=5543.50 tpot_ms=990.75 complete_ms=36256.86 tokens=262,470,2629,1956,334,17,369,600,304,2088,7,16,11,308,10,16,1171,13874,3989,1986,729,5711,264,13823,7493,311,29629,916,279,2088,504,220
+SUMMARY total_reqs=2 total_gen_tokens=64 wall_s=41.0016 agg_tok_s=1.561 mean_queue_ms=803.49 mean_ttft_ms=16548.44 p95_ttft_ms=26452.88 mean_tpot_ms=712.17 mean_complete_ms=38625.72 p95_complete_ms=40757.70 total_steps=44
+POST_HEALTH rpi5d cpu_pct=43.2% temp_c=55.4 throttle=0x0 avail_kib=7595120 swap_kib=0
+POST_HEALTH rpi58 cpu_pct=50.6% temp_c=57.6 throttle=0x0 avail_kib=6042960 swap_kib=0
+
+==================== PARITY CHECKS ====================
+PARITY OK 1req_baseline[0] == 2req_replicas_b1[0] (32 tokens)
+PARITY OK 1req_baseline[0] == 2req_cb_1rep_b2[0] (32 tokens)
+PARITY OK 2req_replicas_b1[1] == 2req_cb_1rep_b2[1] (32 tokens)
+PARITY OK 4req_replicas_b1[0] == 4req_cb_2rep_b2[0] (32 tokens)
+PARITY OK 4req_replicas_b1[1] == 4req_cb_2rep_b2[1] (32 tokens)
+PARITY OK 4req_replicas_b1[2] == 4req_cb_2rep_b2[2] (32 tokens)
+PARITY OK 4req_replicas_b1[3] == 4req_cb_2rep_b2[3] (32 tokens)
+PARITY OK mixed_serial_b1[0] == mixed_cb_chunk16[0] (32 tokens)
+PARITY OK mixed_serial_b1[1] == mixed_cb_chunk16[1] (32 tokens)
+
+ALL 7 SCENARIOS AND TOKEN-ID PARITY CHECKS PASSED

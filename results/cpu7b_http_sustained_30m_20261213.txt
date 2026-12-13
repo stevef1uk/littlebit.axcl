@@ -1,0 +1,19 @@
+PRE_HEALTH rpi5d temp_c=46.6 throttle=0x0 avail_kib=7608016 swap_kib=0
+PRE_HEALTH rpi58 temp_c=46.1 throttle=0x0 avail_kib=6064736 swap_kib=0
+PRE_HEALTH rpi4-4 temp_c=46.1 throttle=0x0 avail_kib=7285936 swap_kib=64
+PRE_HEALTH rpi5b temp_c=46.6 throttle=0x0 avail_kib=6960560 swap_kib=0
+START_OK duration_s=1800 interval_s=300 clients=8 config={'event': 'ready', 'replicas': 2, 'max_slots_per_replica': 4, 'pipeline_depth': 2, 'prefill_chunk': 16, 'max_batch_tokens': 16, 'max_queue': 32, 'max_pos': 512, 'vocab': 152064}
+SAMPLE t=61s active=8 queued=0 completed=7 gen_toks=345 agg_tok_s=5.626 | rpi5d=64.9%/60.4C/7305MiB rpi58=74.8%/57.1C/5822MiB rpi4-4=66.4%/58.7C/6908MiB rpi5b=72.5%/67.0C/6672MiB
+SAMPLE t=122s active=8 queued=0 completed=17 gen_toks=817 agg_tok_s=6.684 | rpi5d=57.4%/62.6C/7311MiB rpi58=68.8%/64.8C/5846MiB rpi4-4=65.6%/60.4C/6914MiB rpi5b=73.6%/69.2C/6585MiB
+SAMPLE t=183s active=7 queued=1 completed=30 gen_toks=1169 agg_tok_s=6.383 | rpi5d=60.0%/64.2C/7305MiB rpi58=68.5%/64.8C/5841MiB rpi4-4=62.6%/62.6C/6908MiB rpi5b=68.3%/68.6C/6670MiB
+SAMPLE t=244s active=7 queued=1 completed=39 gen_toks=1565 agg_tok_s=6.413 | rpi5d=65.2%/62.0C/7301MiB rpi58=76.5%/63.1C/5825MiB rpi4-4=65.7%/67.0C/6914MiB rpi5b=74.0%/72.5C/6671MiB
+SAMPLE t=305s active=8 queued=0 completed=51 gen_toks=2034 agg_tok_s=6.669 | rpi5d=64.1%/62.0C/7306MiB rpi58=76.5%/67.0C/5766MiB rpi4-4=65.8%/64.8C/6911MiB rpi5b=71.6%/71.4C/6676MiB
+INTERVAL 00-05m reqs=50 toks=1856 tok_s=6.187 mean_ttft=10747ms p95_ttft=29712ms mean_tpot=886ms mean_comp=43354ms p95_comp=67312ms mean_q=1217ms max_active=8 max_q=1 | rpi5d:cpu=61.9%,maxT=64.2C,minMem=7301MiB rpi58:cpu=72.1%,maxT=64.8C,minMem=5822MiB rpi4-4:cpu=65.1%,maxT=67.0C,minMem=6908MiB rpi5b:cpu=72.1%,maxT=72.5C,minMem=6585MiB
+SAMPLE t=365s active=8 queued=0 completed=63 gen_toks=2477 agg_tok_s=6.77 | rpi5d=59.5%/66.4C/7305MiB rpi58=71.0%/67.0C/5807MiB rpi4-4=63.5%/66.4C/6912MiB rpi5b=73.5%/74.7C/6672MiB
+SAMPLE t=426s active=8 queued=0 completed=72 gen_toks=2802 agg_tok_s=6.564 | rpi5d=58.2%/65.9C/7303MiB rpi58=67.4%/64.8C/5799MiB rpi4-4=59.8%/64.2C/6914MiB rpi5b=64.6%/71.4C/6662MiB
+SAMPLE t=487s active=8 queued=0 completed=82 gen_toks=3168 agg_tok_s=6.495 | rpi5d=54.6%/59.8C/7305MiB rpi58=63.9%/64.8C/5826MiB rpi4-4=66.6%/66.4C/6907MiB rpi5b=74.6%/67.0C/6669MiB
+SAMPLE t=548s active=8 queued=0 completed=93 gen_toks=3590 agg_tok_s=6.543 | rpi5d=58.0%/64.2C/7305MiB rpi58=67.3%/64.8C/5811MiB rpi4-4=62.2%/68.1C/6911MiB rpi5b=71.0%/74.1C/6671MiB
+SAMPLE t=609s active=7 queued=1 completed=104 gen_toks=4017 agg_tok_s=6.59 | rpi5d=59.2%/62.6C/7305MiB rpi58=71.5%/64.2C/5816MiB rpi4-4=63.1%/63.1C/6917MiB rpi5b=70.5%/68.6C/6669MiB
+INTERVAL 05-10m reqs=51 toks=1904 tok_s=6.347 mean_ttft=10620ms p95_ttft=28169ms mean_tpot=949ms mean_comp=45865ms p95_comp=71956ms mean_q=879ms max_active=8 max_q=0 | rpi5d:cpu=58.9%,maxT=66.4C,minMem=7303MiB rpi58:cpu=69.2%,maxT=67.0C,minMem=5766MiB rpi4-4:cpu=63.6%,maxT=68.1C,minMem=6907MiB rpi5b:cpu=71.1%,maxT=74.7C,minMem=6662MiB
+SAMPLE t=670s active=8 queued=0 completed=115 gen_toks=4383 agg_tok_s=6.538 | rpi5d=58.4%/63.1C/7303MiB rpi58=69.2%/65.3C/5819MiB rpi4-4=61.0%/65.3C/6911MiB rpi5b=65.8%/68.6C/6674MiB
+SAMPLE t=731s active=8 queued=0 completed=126 gen_toks=4849 agg_tok_s=6.63 | rpi5d=59.0%/64.2C/7304MiB rpi58=71.7%/63.1C/5735MiB rpi4-4=66.0%/67.0C/6929MiB rpi5b=75.7%/74.7C/6676MiB

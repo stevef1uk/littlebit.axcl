@@ -1,0 +1,15 @@
+=== PHASE 1: INITIAL START + PRE-RESTART PARITY ===
+PASS [PRE-RESTART] p0 EXACT 32/32 chunks=33 ttft=3445ms complete=12952ms
+CLEAN_CHECK[PRE_RESTART_STOP] rpi5d temp_c=52.7 throttle=0x0 avail_mib=7238 procs=CLEAN
+CLEAN_CHECK[PRE_RESTART_STOP] rpi58 temp_c=55.4 throttle=0x0 avail_mib=5808 procs=CLEAN
+CLEAN_CHECK[PRE_RESTART_STOP] rpi4-4 temp_c=53.2 throttle=0x0 avail_mib=6995 procs=CLEAN
+CLEAN_CHECK[PRE_RESTART_STOP] rpi5b temp_c=56.0 throttle=0x0 avail_mib=6585 procs=CLEAN
+
+=== PHASE 2: FULL 4-RANK RESTART + 2 SIMULTANEOUS STREAMING REQUESTS ===
+PASS [POST-RESTART 2-CONCURRENT] p0 & p1 BOTH EXACT 32/32 in 17.98s (3.560 agg tok/s) p0_ttft=4628ms p1_ttft=7201ms active=0 completed=2
+CLEAN_CHECK[POST_RESTART_STOP] rpi5d temp_c=54.3 throttle=0x0 avail_mib=7233 procs=CLEAN
+CLEAN_CHECK[POST_RESTART_STOP] rpi58 temp_c=56.5 throttle=0x0 avail_mib=5773 procs=CLEAN
+CLEAN_CHECK[POST_RESTART_STOP] rpi4-4 temp_c=54.9 throttle=0x0 avail_mib=7003 procs=CLEAN
+CLEAN_CHECK[POST_RESTART_STOP] rpi5b temp_c=56.0 throttle=0x0 avail_mib=6582 procs=CLEAN
+
+ALL 14B TP-4 HTTP RESTART + 2-CONCURRENT PARITY CHECKS PASSED

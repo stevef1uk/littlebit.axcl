@@ -1,0 +1,23 @@
+PRE_HEALTH rpi5d temp_c=49.4 throttle=0x0 avail_kib=7602240
+PRE_HEALTH rpi58 temp_c=51.0 throttle=0x0 avail_kib=6025488
+PRE_HEALTH rpi4-4 temp_c=49.9 throttle=0x0 avail_kib=7275360
+PRE_HEALTH rpi5b temp_c=51.6 throttle=0x0 avail_kib=6959968
+START_OK /health config={'event': 'ready', 'replicas': 2, 'max_slots_per_replica': 4, 'pipeline_depth': 2, 'prefill_chunk': 16, 'max_batch_tokens': 16, 'max_queue': 8, 'max_pos': 512, 'vocab': 152064}
+PASS [API] GET /v1/models
+PASS [T1] Token-ID parity (non-stream & stream == 32/32 ref) ttft=4434ms complete=17018ms
+PASS [T2] 1-client chat stream: 32 toks ttft=6030ms complete=18646ms
+PASS [T3] 4 simultaneous clients: 128 toks in 22.22s (5.760 tok/s) mean_ttft=7057ms max_ttft=9301ms max_comp=22207ms (100% parity)
+PASS [T4] 8 simultaneous clients: 256 toks in 27.01s (9.479 tok/s) mean_ttft=8889ms max_ttft=11900ms max_comp=26995ms (100% parity) | rpi5d=70.4%/56.5C rpi58=83.9%/60.9C rpi4-4=73.6%/57.1C rpi5b=82.0%/60.9C
+PASS [T5] Mixed long+short: short_ttft=2942ms short_comp=15429ms long_ttft=23574ms long_comp=36514ms (100% parity)
+PASS [T6] 6 staggered varied coding prompts: 144 toks in 27.36s (5.264 tok/s)
+PASS [T7] Cancellation (prefill + decode disconnect): active=0 total_cancelled=2
+PASS [T8] Queue saturation overload: 200s=14 429s=6
+HEALTH_BEFORE_RESTART active=0 queued=0 completed=37 cancelled=2 errors=6 agg_tok_s=4.298
+PASS [T10a] Clean shutdown verified (0 leftover processes, all rc=0)
+PASS [T10b] Restart & recovery verified (32/32 exact token-ID parity)
+POST_HEALTH rpi5d temp_c=56.5 throttle=0x0 avail_kib=7598816 procs=CLEAN
+POST_HEALTH rpi58 temp_c=57.6 throttle=0x0 avail_kib=6080752 procs=CLEAN
+POST_HEALTH rpi4-4 temp_c=53.8 throttle=0x0 avail_kib=7270256 procs=CLEAN
+POST_HEALTH rpi5b temp_c=53.2 throttle=0x0 avail_kib=6953856 procs=CLEAN
+
+ALL ACCEPTANCE TESTS (1-8 AND 10) PASSED ON FOUR-PI 7B CLUSTER

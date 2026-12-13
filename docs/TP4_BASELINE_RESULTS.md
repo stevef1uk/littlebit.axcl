@@ -1,0 +1,72 @@
+# Reproducible TP-4 Baseline & Measured Results
+
+All numbers below are **measured** on the four-Pi 5 (8 GB) 2.5 GbE cluster using greedy decoding (`temperature=0`, no draft model). Raw logs are preserved untouched in `results/`.
+
+## 1. 14B TP-4 & 7B TP-4 Core Concurrency (512 Context, `chunk=16`, FP32 KV)
+
+| Model & Scenario | Reqs | Prefill / TTFT | Median TPOT | Single-User Decode | Aggregate tok/s | Peak RSS / Pi | Parity vs Reference | Raw Log |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **14B TP-4 `1req_p0`** (34 tok) | 1 | `3.58 s` | `310.7 ms` | **`3.169 tok/s`** | `2.395` | `2,146 MiB` | **EXACT 32/32** | [cpu14b_tp4_bench_20261213.txt](../results/cpu14b_tp4_bench_20261213.txt) |
+| **14B TP-4 `1req_long`** (177 tok) | 1 | `17.90 s` | `308.9 ms` | **`3.189 tok/s`** | `1.158` | `2,151 MiB` | **EXACT 32/32** | [cpu14b_tp4_bench_20261213.txt](../results/cpu14b_tp4_bench_20261213.txt) |
+| **14B TP-4 `2req_cb_b2`** | 2 | `4.65–7.22 s` | `344.6–347.4 ms` | `2.44–2.88 tok/s` | **`3.555`** | `2,199 MiB` | **EXACT 32/32 ×2** | [cpu14b_tp4_bench_20261213.txt](../results/cpu14b_tp4_bench_20261213.txt) |
+| **14B TP-4 `4req_cb_b4`** | 4 | `3.12–14.80 s` | `467.8–481.7 ms` | `1.37–2.24 tok/s` | **`4.472`** | `2,301 MiB` | **EXACT 32/32 ×4** | [cpu14b_tp4_bench_20261213.txt](../results/cpu14b_tp4_bench_20261213.txt) |
+| **7B TP-4 `1req_p0`** (34 tok) | 1 | `2.69 s` | `166.1 ms` | **`5.948 tok/s`** | `4.048` | `1,080 MiB` | **EXACT 32/32** | [cpu7b_tp4_regression_20261213.txt](../results/cpu7b_tp4_regression_20261213.txt) |
+| **7B TP-4 `2req_cb_b2`** | 2 | `2.29–3.56 s` | `182.9–185.3 ms` | `4.61–5.38 tok/s` | **`6.864`** | `1,097 MiB` | **EXACT 32/32 ×2** | [cpu7b_tp4_regression_20261213.txt](../results/cpu7b_tp4_regression_20261213.txt) |
+| **7B TP-4 `4req_cb_b4`** | 4 | `1.55–7.24 s` | `232.2–254.1 ms` | `2.72–4.34 tok/s` | **`8.898`** | `1,130 MiB` | **EXACT 32/32 ×4** | [cpu7b_tp4_regression_20261213.txt](../results/cpu7b_tp4_regression_20261213.txt) |
+
+*14B reference generated independently on OMEN x86-64 single-node (`cpu14b_omen_reference_20261213.json`): 288/288 tokens matched across all 9 streams.*
+
+## 2. 14B TP-4 Persistent HTTP Service Acceptance & Restart
+
+| Test | Measured Result | Direct TP-4 Baseline | HTTP Overhead | Log |
+| :--- | :--- | :---: | :---: | :--- |
+| **Single stream** (`p0`) | **EXACT 32/32**, TTFT `3,347 ms`, TPOT `305 ms` (`3.28 tok/s`), valid SSE + `[DONE]` | TTFT `3,579 ms`, TPOT `315.5 ms` | **< 1%** | [cpu14b_tp4_http_acceptance_20261213.txt](../results/cpu14b_tp4_http_acceptance_20261213.txt) |
+| **4 simultaneous streams** (`p0..p3`) | `128` toks in `28.70 s` (**`4.460 tok/s`**), **EXACT 32/32 ×4** | `28.623 s` (`4.472 tok/s`) | **+0.27%** (`+74 ms`) | [cpu14b_tp4_http_acceptance_20261213.txt](../results/cpu14b_tp4_http_acceptance_20261213.txt) |
+| **Cancellation** (prefill `/cancel` + decode disconnect) | `active=0`, `total_cancelled=2`, zero leaked KV slots | — | — | [cpu14b_tp4_http_acceptance_20261213.txt](../results/cpu14b_tp4_http_acceptance_20261213.txt) |
+| **Queue saturation** (`max_queue=4`, 12 concurrent) | `200s=5`, `429s=7` (`code=queue_full` + `request_id`) | — | — | [cpu14b_tp4_http_acceptance_20261213.txt](../results/cpu14b_tp4_http_acceptance_20261213.txt) |
+| **Full 4-rank restart + 2 concurrent streams** (`p0`, `p1`) | Pre-restart `p0` **EXACT 32/32** → clean stop (`CLEAN` ×4) → restart → `p0` & `p1` **BOTH EXACT 32/32** in `17.98 s` (**`3.560 tok/s`**), `active=0`, clean stop | `18.005 s` (`3.555 tok/s`) | **< 0.1%** | [cpu14b_tp4_http_restart_test_20261213.txt](../results/cpu14b_tp4_http_restart_test_20261213.txt) |
+
+## 3. 4K & 8K Long-Context Scaling (FP16 KV-Cache + NEON GQA)
+
+Raw log: [cpu_tp4_longctx_bench_20261213.txt](../results/cpu_tp4_longctx_bench_20261213.txt).
+
+| Model | `max_pos` / KV | Prompt Len | Prefill tok/s | TTFT | Decode tok/s | Median TPOT | Decode Attn | Peak RSS / Pi | Peak Temp | Parity / Needle Recall |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **7B TP-4** | `4K` / `f16` | `34` tok | `19.14` | `1.78 s` | **`6.328`** | `155.2 ms` | `0.6 ms/tok` | `1,121.6 MiB` | `54.9°C` | **EXACT 32/32** |
+| **7B TP-4** | `4K` / `f16` | `3,840` tok | `18.22` | `210.8 s` | **`5.659`** | `175.7 ms` | `16.6 ms/tok` | `1,126.0 MiB` | `65.3°C` | Exact (`"ORION-4829-DELTA"`) |
+| **7B TP-4** | `8K` / `f16` | `7,680` tok | `15.55` | `494.0 s` | **`5.060`** | `191.7 ms` | `32.9 ms/tok` | `1,181.8 MiB` | `65.9°C` | Exact (`"ORION-4829-DELTA"` + func def) |
+| **14B TP-4** | `4K` / `f16` | `34` tok | `9.77` | `3.48 s` | **`3.146`** | `299.5 ms` | `1.4 ms/tok` | `2,290.0 MiB` | `56.5°C` | **EXACT 32/32** |
+| **14B TP-4** | `4K` / `f16` | `3,840` tok | `8.38` | `458.4 s` | **`2.618`** | `364.2 ms` | `51.9 ms/tok` | `2,294.2 MiB` | `64.8°C` | Exact (`"ORION-4829-DELTA"`) |
+| **14B TP-4** | `8K` / `f16` | `7,680` tok | `6.43` | `1,195.2 s` | **`2.251`** | `442.4 ms` | `105.7 ms/tok` | `2,486.5 MiB` | `66.4°C` | Exact (`"ORION-4829-DELTA"`) |
+
+**4-Slot Memory Feasibility on 14B TP-4 (FP16 KV):**
+- `max_pos=4096, slots=4`: **`2,869.5 MiB`** RSS/Pi (`throttled=0x0`, `~5.7–7.0 GiB` free).
+- `max_pos=8192, slots=4`: **`3,637.6 MiB`** RSS/Pi (`throttled=0x0`, `~5.6–7.0 GiB` free).
+
+## 4. 7B Long-Prompt Token-10 Diagnostic
+
+Raw log: [cpu7b_token10_diag_20261213.txt](../results/cpu7b_token10_diag_20261213.txt), tool: [diag_7b_long_token10_20261213.cpp](../benchmarks/diag_7b_long_token10_20261213.cpp).
+
+- **Observation:** On the 177-token `long` prompt, 7B TP-4 diverged from the single-stream reference at token 10 (`"...into windows"`).
+- **Top-2 logits & margin at token 10:**
+  - **Butterfly (`((p0+p1)+(p2+p3))`):** `315 (' of') = 18.338163` vs `11 (',') = 18.319986` (**margin = `0.018177`**, `< 0.1%`).
+  - **Sequential (`(((p0+p1)+p2)+p3)`):** `11 (',') = 18.327669` vs `315 (' of') = 18.313778` (**margin = `0.013891`**).
+- **Root cause verified:** Changing **only** the 4-rank FP32 reduction order to sequential on the identical TP-4 shards restores **`EXACT 32/32`** parity against the saved reference.
+- **Repeatability & impact:** Repeated butterfly runs are bit-for-bit identical (`butterfly_run1 == butterfly_run2`). Choosing `' of'` vs `','` branches the remaining 21 tokens into two equally coherent Python docstrings. Butterfly reduction is retained as the TP-4 default.
+
+## 5. Reproducing the Baseline
+
+```bash
+# 14B TP-4 core benchmark (1, 2, 4 concurrent)
+python3 -u results/cpu14b_tp4_bench_20261213.py
+
+# 7B TP-4 regression benchmark
+python3 -u results/cpu7b_tp4_regression_20261213.py
+
+# 14B TP-4 HTTP acceptance + full 4-rank restart test
+python3 -u results/cpu14b_tp4_http_acceptance_20261213.py
+python3 -u results/cpu14b_tp4_http_restart_test_20261213.py
+
+# 4K & 8K long-context benchmark (7B & 14B)
+python3 -u results/cpu_tp4_longctx_bench_20261213.py
+```

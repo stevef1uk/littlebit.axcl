@@ -1,0 +1,125 @@
+PROMPT p0 len=34
+PROMPT p1 len=38
+PROMPT p2 len=37
+PROMPT p3 len=30
+PROMPT short len=21
+PROMPT long len=177
+
+==================== SCENARIO: 1req_baseline ====================
+PRE_HEALTH rpi5d temp_c=47.7 throttle=0x0 avail_kib=7626880 swap_kib=0
+PRE_HEALTH rpi58 temp_c=45.5 throttle=0x0 avail_kib=6065232 swap_kib=0
+REQ id=0 replica=0 slot=0 prompt_len=34 gen_len=32 arrive_ms=0.13 admit_ms=7.35 queue_ms=7.22 ttft_ms=4446.35 tpot_ms=404.09 complete_ms=16973.22 tokens=262,421,537,26992,510,286,470,4167,1066,262,671,15967,26992,553,1191,882,198,262,26992,10614,4857,27504,856,25,856,58,15,2546,1066,262,26001,284
+SUMMARY total_reqs=1 total_gen_tokens=32 wall_s=16.9803 agg_tok_s=1.885 mean_queue_ms=7.22 mean_ttft_ms=4446.35 p95_ttft_ms=4446.35 mean_tpot_ms=404.09 mean_complete_ms=16973.22 p95_complete_ms=16973.22 total_steps=34
+POST_HEALTH rpi5d cpu_pct=43.0% temp_c=49.9 throttle=0x0 avail_kib=7609680 swap_kib=0
+POST_HEALTH rpi58 cpu_pct=53.0% temp_c=50.5 throttle=0x0 avail_kib=6024672 swap_kib=0
+WARN worker rpi58 rc=1 err=[multiseq-worker 1req_baseline_r0s1] listening on 0.0.0.0:19101
+[multiseq-worker 1req_baseline_r0s1] accepted upstream data connection
+[multiseq-worker 1req_baseline_r0s1] ready layers [14,28) max_slots=2
+[multiseq-worker 1req_baseline_r0s1] fatal: connection closed
+
+==================== SCENARIO: 2req_replicas_b1 ====================
+PRE_HEALTH rpi5d temp_c=49.9 throttle=0x0 avail_kib=7610144 swap_kib=0
+PRE_HEALTH rpi58 temp_c=51.0 throttle=0x0 avail_kib=5998160 swap_kib=0
+PRE_HEALTH rpi4-4 temp_c=45.0 throttle=0x0 avail_kib=7313472 swap_kib=64
+PRE_HEALTH rpi5b temp_c=48.3 throttle=0x0 avail_kib=6977056 swap_kib=0
+REQ id=0 replica=1 slot=0 prompt_len=34 gen_len=32 arrive_ms=0.08 admit_ms=7.39 queue_ms=7.32 ttft_ms=4342.69 tpot_ms=396.52 complete_ms=16634.93 tokens=262,421,537,26992,510,286,470,4167,1066,262,671,15967,26992,553,1191,882,198,262,26992,10614,4857,27504,856,25,856,58,15,2546,1066,262,26001,284
+REQ id=1 replica=0 slot=0 prompt_len=38 gen_len=32 arrive_ms=0.13 admit_ms=7.78 queue_ms=7.65 ttft_ms=4999.79 tpot_ms=410.53 complete_ms=17726.34 tokens=262,707,1304,2327,3804,721,11,8654,982,286,656,20087,284,53213,741,286,656,59168,284,8654,271,262,707,633,1193,11,1376,982,286,421,1376,537
+SUMMARY total_reqs=2 total_gen_tokens=64 wall_s=17.7335 agg_tok_s=3.609 mean_queue_ms=7.48 mean_ttft_ms=4671.24 p95_ttft_ms=4966.94 mean_tpot_ms=403.53 mean_complete_ms=17180.63 p95_complete_ms=17671.77 total_steps=68
+POST_HEALTH rpi5d cpu_pct=41.8% temp_c=52.1 throttle=0x0 avail_kib=7609984 swap_kib=0
+POST_HEALTH rpi58 cpu_pct=51.1% temp_c=53.2 throttle=0x0 avail_kib=6063328 swap_kib=0
+POST_HEALTH rpi4-4 cpu_pct=41.3% temp_c=48.8 throttle=0x0 avail_kib=7301088 swap_kib=64
+POST_HEALTH rpi5b cpu_pct=47.0% temp_c=54.3 throttle=0x0 avail_kib=6962224 swap_kib=0
+WARN worker rpi58 rc=1 err=[multiseq-worker 2req_replicas_b1_r0s1] listening on 0.0.0.0:19121
+[multiseq-worker 2req_replicas_b1_r0s1] accepted upstream data connection
+[multiseq-worker 2req_replicas_b1_r0s1] ready layers [14,28) max_slots=2
+[multiseq-worker 2req_replicas_b1_r0s1] fatal: connection closed
+
+==================== SCENARIO: 2req_cb_1rep_b2 ====================
+PRE_HEALTH rpi5d temp_c=51.0 throttle=0x0 avail_kib=7607952 swap_kib=0
+PRE_HEALTH rpi58 temp_c=52.1 throttle=0x0 avail_kib=6039344 swap_kib=0
+REQ id=0 replica=0 slot=0 prompt_len=34 gen_len=32 arrive_ms=0.07 admit_ms=7.43 queue_ms=7.36 ttft_ms=5977.34 tpot_ms=511.04 complete_ms=21819.65 tokens=262,421,537,26992,510,286,470,4167,1066,262,671,15967,26992,553,1191,882,198,262,26992,10614,4857,27504,856,25,856,58,15,2546,1066,262,26001,284
+REQ id=1 replica=0 slot=1 prompt_len=38 gen_len=32 arrive_ms=0.11 admit_ms=14.64 queue_ms=14.53 ttft_ms=9566.91 tpot_ms=422.28 complete_ms=22657.74 tokens=262,707,1304,2327,3804,721,11,8654,982,286,656,20087,284,53213,741,286,656,59168,284,8654,271,262,707,633,1193,11,1376,982,286,421,1376,537
+SUMMARY total_reqs=2 total_gen_tokens=64 wall_s=22.6648 agg_tok_s=2.824 mean_queue_ms=10.94 mean_ttft_ms=7772.12 p95_ttft_ms=9387.43 mean_tpot_ms=466.66 mean_complete_ms=22238.69 p95_complete_ms=22615.83 total_steps=36
+POST_HEALTH rpi5d cpu_pct=42.8% temp_c=53.8 throttle=0x0 avail_kib=7607776 swap_kib=0
+POST_HEALTH rpi58 cpu_pct=53.2% temp_c=54.9 throttle=0x0 avail_kib=6047296 swap_kib=0
+WARN worker rpi58 rc=1 err=[multiseq-worker 2req_cb_1rep_b2_r0s1] listening on 0.0.0.0:19141
+[multiseq-worker 2req_cb_1rep_b2_r0s1] accepted upstream data connection
+[multiseq-worker 2req_cb_1rep_b2_r0s1] ready layers [14,28) max_slots=2
+[multiseq-worker 2req_cb_1rep_b2_r0s1] fatal: connection closed
+
+==================== SCENARIO: 4req_replicas_b1 ====================
+PRE_HEALTH rpi5d temp_c=52.1 throttle=0x0 avail_kib=7607856 swap_kib=0
+PRE_HEALTH rpi58 temp_c=54.3 throttle=0x0 avail_kib=6028320 swap_kib=0
+PRE_HEALTH rpi4-4 temp_c=46.6 throttle=0x0 avail_kib=7292944 swap_kib=64
+PRE_HEALTH rpi5b temp_c=49.9 throttle=0x0 avail_kib=6941824 swap_kib=0
+REQ id=0 replica=0 slot=0 prompt_len=34 gen_len=32 arrive_ms=0.12 admit_ms=7.82 queue_ms=7.70 ttft_ms=4510.72 tpot_ms=405.84 complete_ms=17091.82 tokens=262,421,537,26992,510,286,470,4167,1066,262,671,15967,26992,553,1191,882,198,262,26992,10614,4857,27504,856,25,856,58,15,2546,1066,262,26001,284
+REQ id=1 replica=1 slot=0 prompt_len=38 gen_len=32 arrive_ms=0.17 admit_ms=7.01 queue_ms=6.84 ttft_ms=4878.25 tpot_ms=397.84 complete_ms=17211.36 tokens=262,707,1304,2327,3804,721,11,8654,982,286,656,20087,284,53213,741,286,656,59168,284,8654,271,262,707,633,1193,11,1376,982,286,421,1376,537
+REQ id=2 replica=0 slot=0 prompt_len=37 gen_len=32 arrive_ms=0.17 admit_ms=17105.55 queue_ms=17105.38 ttft_ms=21984.07 tpot_ms=404.94 complete_ms=34537.12 tokens=262,2115,11,1290,284,220,15,11,2422,21096,8,481,220,16,198,262,1393,2115,2651,1290,510,286,5099,284,320,2359,488,1290,8,442,220,17
+REQ id=3 replica=1 slot=0 prompt_len=30 gen_len=32 arrive_ms=0.17 admit_ms=17224.87 queue_ms=17224.70 ttft_ms=21145.09 tpot_ms=400.53 complete_ms=33561.57 tokens=262,1102,284,5613,262,369,1376,11,897,304,2839,9615,3932,286,501,3097,284,282,14129,11849,65884,792,9863,421,9252,770,1376,198,286,421,11402,3679
+SUMMARY total_reqs=4 total_gen_tokens=128 wall_s=34.5442 agg_tok_s=3.705 mean_queue_ms=8586.15 mean_ttft_ms=13129.53 p95_ttft_ms=21858.23 mean_tpot_ms=402.29 mean_complete_ms=25600.47 p95_complete_ms=34390.79 total_steps=135
+POST_HEALTH rpi5d cpu_pct=42.9% temp_c=54.3 throttle=0x0 avail_kib=7602032 swap_kib=0
+POST_HEALTH rpi58 cpu_pct=52.5% temp_c=56.0 throttle=0x0 avail_kib=6107632 swap_kib=0
+POST_HEALTH rpi4-4 cpu_pct=43.3% temp_c=51.0 throttle=0x0 avail_kib=7302832 swap_kib=64
+POST_HEALTH rpi5b cpu_pct=49.5% temp_c=55.4 throttle=0x0 avail_kib=6966368 swap_kib=0
+WARN worker rpi58 rc=1 err=[multiseq-worker 4req_replicas_b1_r0s1] listening on 0.0.0.0:19161
+[multiseq-worker 4req_replicas_b1_r0s1] accepted upstream data connection
+[multiseq-worker 4req_replicas_b1_r0s1] ready layers [14,28) max_slots=2
+[multiseq-worker 4req_replicas_b1_r0s1] fatal: connection closed
+
+==================== SCENARIO: 4req_cb_2rep_b2 ====================
+PRE_HEALTH rpi5d temp_c=53.2 throttle=0x0 avail_kib=7604080 swap_kib=0
+PRE_HEALTH rpi58 temp_c=54.9 throttle=0x0 avail_kib=6100112 swap_kib=0
+PRE_HEALTH rpi4-4 temp_c=50.5 throttle=0x0 avail_kib=7287728 swap_kib=64
+PRE_HEALTH rpi5b temp_c=53.2 throttle=0x0 avail_kib=6967472 swap_kib=0
+REQ id=0 replica=0 slot=0 prompt_len=34 gen_len=32 arrive_ms=0.08 admit_ms=7.91 queue_ms=7.83 ttft_ms=6094.65 tpot_ms=472.15 complete_ms=20731.34 tokens=262,421,537,26992,510,286,470,4167,1066,262,671,15967,26992,553,1191,882,198,262,26992,10614,4857,27504,856,25,856,58,15,2546,1066,262,26001,284
+REQ id=1 replica=1 slot=0 prompt_len=38 gen_len=32 arrive_ms=0.15 admit_ms=7.70 queue_ms=7.55 ttft_ms=5987.71 tpot_ms=520.33 complete_ms=22117.93 tokens=262,707,1304,2327,3804,721,11,8654,982,286,656,20087,284,53213,741,286,656,59168,284,8654,271,262,707,633,1193,11,1376,982,286,421,1376,537
+REQ id=2 replica=1 slot=1 prompt_len=37 gen_len=32 arrive_ms=0.15 admit_ms=15.21 queue_ms=15.06 ttft_ms=9915.04 tpot_ms=419.47 complete_ms=22918.70 tokens=262,2115,11,1290,284,220,15,11,2422,21096,8,481,220,16,198,262,1393,2115,2651,1290,510,286,5099,284,320,2359,488,1290,8,442,220,17
+REQ id=3 replica=0 slot=1 prompt_len=30 gen_len=32 arrive_ms=0.15 admit_ms=15.74 queue_ms=15.59 ttft_ms=8535.30 tpot_ms=420.24 complete_ms=21562.69 tokens=262,1102,284,5613,262,369,1376,11,897,304,2839,9615,3932,286,501,3097,284,282,14129,11849,65884,792,9863,421,9252,770,1376,198,286,421,11402,3679
+SUMMARY total_reqs=4 total_gen_tokens=128 wall_s=22.9258 agg_tok_s=5.583 mean_queue_ms=11.51 mean_ttft_ms=7633.17 p95_ttft_ms=9708.08 mean_tpot_ms=458.05 mean_complete_ms=21832.66 p95_complete_ms=22798.58 total_steps=72
+POST_HEALTH rpi5d cpu_pct=39.9% temp_c=54.3 throttle=0x0 avail_kib=7607824 swap_kib=0
+POST_HEALTH rpi58 cpu_pct=49.4% temp_c=56.0 throttle=0x0 avail_kib=6111632 swap_kib=0
+POST_HEALTH rpi4-4 cpu_pct=44.2% temp_c=53.8 throttle=0x0 avail_kib=7289072 swap_kib=64
+POST_HEALTH rpi5b cpu_pct=49.4% temp_c=57.6 throttle=0x0 avail_kib=6965648 swap_kib=0
+WARN worker rpi58 rc=1 err=[multiseq-worker 4req_cb_2rep_b2_r0s1] listening on 0.0.0.0:19181
+[multiseq-worker 4req_cb_2rep_b2_r0s1] accepted upstream data connection
+[multiseq-worker 4req_cb_2rep_b2_r0s1] ready layers [14,28) max_slots=2
+[multiseq-worker 4req_cb_2rep_b2_r0s1] fatal: connection closed
+
+==================== SCENARIO: mixed_serial_b1 ====================
+PRE_HEALTH rpi5d temp_c=51.6 throttle=0x0 avail_kib=7608992 swap_kib=0
+PRE_HEALTH rpi58 temp_c=55.4 throttle=0x0 avail_kib=6117344 swap_kib=0
+REQ id=0 replica=0 slot=0 prompt_len=177 gen_len=32 arrive_ms=0.07 admit_ms=7.73 queue_ms=7.65 ttft_ms=23954.96 tpot_ms=422.77 complete_ms=37060.94 tokens=262,3190,262,8116,5612,551,61037,7424,1119,11030,11,7681,9846,1095,553,320,3790,11,11441,1326,262,25100,8318,8225,39270,11,323,24231,817,38589,3076,39270
+REQ id=1 replica=0 slot=0 prompt_len=21 gen_len=32 arrive_ms=500.07 admit_ms=37074.88 queue_ms=36574.81 ttft_ms=39451.93 tpot_ms=401.84 complete_ms=51909.10 tokens=262,470,2629,1956,334,17,369,600,304,2088,7,16,11,308,10,16,1171,13874,3989,1986,729,5711,264,13823,7493,311,29629,916,279,2088,504,220
+SUMMARY total_reqs=2 total_gen_tokens=64 wall_s=52.4165 agg_tok_s=1.221 mean_queue_ms=18291.23 mean_ttft_ms=31703.45 p95_ttft_ms=38677.08 mean_tpot_ms=412.31 mean_complete_ms=44485.02 p95_complete_ms=51166.69 total_steps=76
+POST_HEALTH rpi5d cpu_pct=43.0% temp_c=54.9 throttle=0x0 avail_kib=7608240 swap_kib=0
+POST_HEALTH rpi58 cpu_pct=51.0% temp_c=57.6 throttle=0x0 avail_kib=6108512 swap_kib=0
+WARN worker rpi58 rc=1 err=[multiseq-worker mixed_serial_b1_r0s1] listening on 0.0.0.0:19201
+[multiseq-worker mixed_serial_b1_r0s1] accepted upstream data connection
+[multiseq-worker mixed_serial_b1_r0s1] ready layers [14,28) max_slots=2
+[multiseq-worker mixed_serial_b1_r0s1] fatal: connection closed
+
+==================== SCENARIO: mixed_cb_chunk16 ====================
+PRE_HEALTH rpi5d temp_c=53.2 throttle=0x0 avail_kib=7606480 swap_kib=0
+PRE_HEALTH rpi58 temp_c=56.5 throttle=0x0 avail_kib=6089360 swap_kib=0
+REQ id=0 replica=0 slot=0 prompt_len=177 gen_len=32 arrive_ms=0.06 admit_ms=6.97 queue_ms=6.91 ttft_ms=25369.02 tpot_ms=460.51 complete_ms=39644.79 tokens=262,3190,262,8116,5612,551,61037,7424,1119,11030,11,7681,9846,1095,553,320,3790,11,11441,1326,262,25100,8318,8225,39270,11,323,24231,817,38589,3076,39270
+REQ id=1 replica=0 slot=1 prompt_len=21 gen_len=32 arrive_ms=500.07 admit_ms=2178.32 queue_ms=1678.25 ttft_ms=25884.01 tpot_ms=440.88 complete_ms=39551.32 tokens=262,470,2629,1956,334,17,369,600,304,2088,7,16,11,308,10,16,1171,13874,3989,1986,729,5711,264,13823,7493,311,29629,916,279,2088,504,220
+SUMMARY total_reqs=2 total_gen_tokens=64 wall_s=40.0595 agg_tok_s=1.598 mean_queue_ms=842.58 mean_ttft_ms=25626.52 p95_ttft_ms=25858.26 mean_tpot_ms=450.69 mean_complete_ms=39598.06 p95_complete_ms=39640.12 total_steps=44
+POST_HEALTH rpi5d cpu_pct=43.2% temp_c=54.9 throttle=0x0 avail_kib=7606944 swap_kib=0
+POST_HEALTH rpi58 cpu_pct=50.2% temp_c=57.6 throttle=0x0 avail_kib=6119088 swap_kib=0
+WARN worker rpi58 rc=1 err=[multiseq-worker mixed_cb_chunk16_r0s1] listening on 0.0.0.0:19221
+[multiseq-worker mixed_cb_chunk16_r0s1] accepted upstream data connection
+[multiseq-worker mixed_cb_chunk16_r0s1] ready layers [14,28) max_slots=2
+[multiseq-worker mixed_cb_chunk16_r0s1] fatal: connection closed
+
+==================== PARITY CHECKS ====================
+PARITY OK 1req_baseline[0] == 2req_replicas_b1[0] (32 tokens)
+PARITY OK 1req_baseline[0] == 2req_cb_1rep_b2[0] (32 tokens)
+PARITY OK 2req_replicas_b1[1] == 2req_cb_1rep_b2[1] (32 tokens)
+PARITY OK 4req_replicas_b1[0] == 4req_cb_2rep_b2[0] (32 tokens)
+PARITY OK 4req_replicas_b1[1] == 4req_cb_2rep_b2[1] (32 tokens)
+PARITY OK 4req_replicas_b1[2] == 4req_cb_2rep_b2[2] (32 tokens)
+PARITY OK 4req_replicas_b1[3] == 4req_cb_2rep_b2[3] (32 tokens)
+PARITY OK mixed_serial_b1[0] == mixed_cb_chunk16[0] (32 tokens)
+PARITY OK mixed_serial_b1[1] == mixed_cb_chunk16[1] (32 tokens)
+
+ALL 7 SCENARIOS AND TOKEN-ID PARITY CHECKS PASSED

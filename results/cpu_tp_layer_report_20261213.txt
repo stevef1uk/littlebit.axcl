@@ -1,0 +1,33 @@
+
+==================== TP WORLD=1 ====================
+CORRECTNESS model=7B W=1 | q_local_bitwise_diff=0 q_max_abs=0.00e+00 | layer_out max_abs=0.000e+00 max_rel=0.000e+00 cos=1.00000000
+TP_BENCH model=7B W=1 cache=warm | total_med=12.745ms p95=13.829ms sd=0.489ms | comp=12.745ms comm=0.000ms (ar1=0.000 ar2=0.000) sync=0.000ms | ops(qkv=0.870 attn_o=1.233 gu=7.155 down=3.456) | lm_head=27.674ms | agg_bw=11.43GB/s tx_bytes=0 | proj_28L=384.5ms (2.60 tok/s)
+TP_BENCH model=7B W=1 cache=cold | total_med=12.979ms p95=14.113ms sd=0.435ms | comp=12.979ms comm=0.000ms (ar1=0.000 ar2=0.000) sync=0.000ms | ops(qkv=1.148 attn_o=1.265 gu=7.077 down=3.463) | lm_head=27.943ms | agg_bw=11.22GB/s tx_bytes=0 | proj_28L=391.4ms (2.56 tok/s)
+CORRECTNESS model=14B W=1 | q_local_bitwise_diff=0 q_max_abs=0.00e+00 | layer_out max_abs=0.000e+00 max_rel=0.000e+00 cos=1.00000000
+TP_BENCH model=14B W=1 cache=warm | total_med=15.041ms p95=15.887ms sd=0.564ms | comp=15.041ms comm=0.000ms (ar1=0.000 ar2=0.000) sync=0.000ms | ops(qkv=1.909 attn_o=2.174 gu=7.284 down=3.584) | lm_head=39.238ms | agg_bw=11.44GB/s tx_bytes=0 | proj_48L=761.2ms (1.31 tok/s)
+TP_BENCH model=14B W=1 cache=cold | total_med=15.547ms p95=17.929ms sd=0.929ms | comp=15.547ms comm=0.000ms (ar1=0.000 ar2=0.000) sync=0.000ms | ops(qkv=2.529 attn_o=2.171 gu=7.291 down=3.539) | lm_head=40.159ms | agg_bw=11.07GB/s tx_bytes=0 | proj_48L=786.4ms (1.27 tok/s)
+NODE_HEALTH rpi5d cpu_pct=43.6% temp_c=51.6 throttle=0x0 avail_mib=7230 swap_kib=0
+
+==================== TP WORLD=2 ====================
+CORRECTNESS model=7B W=2 | q_local_bitwise_diff=0 q_max_abs=0.00e+00 | layer_out max_abs=4.578e-04 max_rel=1.569e-06 cos=1.00000000
+TP_BENCH model=7B W=2 cache=warm | total_med=7.261ms p95=8.739ms sd=0.828ms | comp=6.413ms comm=0.848ms (ar1=0.301 ar2=0.547) sync=0.017ms | ops(qkv=0.479 attn_o=0.617 gu=3.567 down=1.714) | lm_head=14.708ms | agg_bw=20.06GB/s tx_bytes=28672 | proj_28L=218.0ms (4.59 tok/s)
+TP_BENCH model=7B W=2 cache=cold | total_med=7.605ms p95=11.699ms sd=1.603ms | comp=6.911ms comm=0.693ms (ar1=0.255 ar2=0.438) sync=0.340ms | ops(qkv=0.640 attn_o=0.649 gu=3.566 down=1.744) | lm_head=14.748ms | agg_bw=19.15GB/s tx_bytes=28672 | proj_28L=227.7ms (4.39 tok/s)
+CORRECTNESS model=14B W=2 | q_local_bitwise_diff=0 q_max_abs=0.00e+00 | layer_out max_abs=2.289e-05 max_rel=2.523e-03 cos=1.00000000
+TP_BENCH model=14B W=2 cache=warm | total_med=8.624ms p95=11.428ms sd=1.348ms | comp=7.751ms comm=0.873ms (ar1=0.439 ar2=0.434) sync=0.015ms | ops(qkv=1.000 attn_o=1.073 gu=3.702 down=1.800) | lm_head=20.932ms | agg_bw=19.95GB/s tx_bytes=40960 | proj_48L=434.9ms (2.30 tok/s)
+TP_BENCH model=14B W=2 cache=cold | total_med=8.679ms p95=11.603ms sd=2.087ms | comp=7.856ms comm=0.823ms (ar1=0.247 ar2=0.576) sync=0.396ms | ops(qkv=1.246 attn_o=1.108 gu=3.694 down=1.815) | lm_head=21.833ms | agg_bw=19.82GB/s tx_bytes=40960 | proj_48L=438.4ms (2.28 tok/s)
+NODE_HEALTH rpi5d cpu_pct=37.8% temp_c=51.6 throttle=0x0 avail_mib=7208 swap_kib=0
+NODE_HEALTH rpi58 cpu_pct=41.4% temp_c=51.6 throttle=0x0 avail_mib=5865 swap_kib=2048
+
+==================== TP WORLD=4 ====================
+CORRECTNESS model=7B W=4 | q_local_bitwise_diff=0 q_max_abs=0.00e+00 | layer_out max_abs=4.883e-04 max_rel=1.368e-06 cos=1.00000000
+TP_BENCH model=7B W=4 cache=warm | total_med=4.357ms p95=8.197ms sd=2.115ms | comp=3.291ms comm=1.067ms (ar1=0.554 ar2=0.513) sync=0.237ms | ops(qkv=0.264 attn_o=0.311 gu=1.867 down=0.878) | lm_head=8.016ms | agg_bw=33.43GB/s tx_bytes=57344 | proj_28L=130.0ms (7.69 tok/s)
+TP_BENCH model=7B W=4 cache=cold | total_med=4.401ms p95=6.766ms sd=1.453ms | comp=3.542ms comm=0.859ms (ar1=0.450 ar2=0.409) sync=0.252ms | ops(qkv=0.390 attn_o=0.359 gu=1.864 down=0.890) | lm_head=8.003ms | agg_bw=33.10GB/s tx_bytes=57344 | proj_28L=131.2ms (7.62 tok/s)
+CORRECTNESS model=14B W=4 | q_local_bitwise_diff=0 q_max_abs=0.00e+00 | layer_out max_abs=2.289e-05 max_rel=3.894e-03 cos=1.00000000
+TP_BENCH model=14B W=4 cache=warm | total_med=5.068ms p95=8.327ms sd=1.296ms | comp=3.934ms comm=1.134ms (ar1=0.576 ar2=0.558) sync=0.259ms | ops(qkv=0.528 attn_o=0.558 gu=1.955 down=0.925) | lm_head=10.830ms | agg_bw=33.94GB/s tx_bytes=81920 | proj_48L=254.1ms (3.94 tok/s)
+TP_BENCH model=14B W=4 cache=cold | total_med=5.553ms p95=9.016ms sd=1.212ms | comp=4.276ms comm=1.277ms (ar1=0.583 ar2=0.694) sync=0.592ms | ops(qkv=0.744 attn_o=0.586 gu=1.936 down=0.913) | lm_head=12.077ms | agg_bw=30.98GB/s tx_bytes=81920 | proj_48L=278.6ms (3.59 tok/s)
+NODE_HEALTH rpi5d cpu_pct=31.1% temp_c=51.6 throttle=0x0 avail_mib=7114 swap_kib=0
+NODE_HEALTH rpi58 cpu_pct=36.7% temp_c=50.5 throttle=0x0 avail_mib=5768 swap_kib=2048
+NODE_HEALTH rpi4-4 cpu_pct=31.3% temp_c=48.3 throttle=0x0 avail_mib=6927 swap_kib=64
+NODE_HEALTH rpi5b cpu_pct=32.4% temp_c=52.7 throttle=0x0 avail_mib=6648 swap_kib=0
+
+DONE_ALL_TP_BENCHMARKS

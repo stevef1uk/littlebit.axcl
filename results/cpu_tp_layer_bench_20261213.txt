@@ -1,0 +1,17 @@
+
+=== TP WORLD=1 ===
+PARITY OK 7B W=1 ar=f32 max_abs=0.000e+00 max_rel=0.000e+00
+TP_RESULT model=7B W=1 ar=f32 kv=128 | layer_ms=12.761 (comp=12.759 allreduce=0.001) | lm_head_ms=27.713 | proj_full_28L_ms=385.0 (2.60 tok/s)
+PARITY OK 7B W=1 ar=bf16 max_abs=0.000e+00 max_rel=0.000e+00
+TP_RESULT model=7B W=1 ar=bf16 kv=128 | layer_ms=12.671 (comp=12.670 allreduce=0.001) | lm_head_ms=27.545 | proj_full_28L_ms=382.3 (2.62 tok/s)
+PARITY OK 14B W=1 ar=f32 max_abs=0.000e+00 max_rel=0.000e+00
+TP_RESULT model=14B W=1 ar=f32 kv=128 | layer_ms=14.927 (comp=14.925 allreduce=0.000) | lm_head_ms=39.554 | proj_full_48L_ms=756.0 (1.32 tok/s)
+PARITY OK 14B W=1 ar=bf16 max_abs=0.000e+00 max_rel=0.000e+00
+TP_RESULT model=14B W=1 ar=bf16 kv=128 | layer_ms=15.055 (comp=15.053 allreduce=0.001) | lm_head_ms=39.298 | proj_full_48L_ms=761.9 (1.31 tok/s)
+
+=== TP WORLD=2 ===
+Traceback (most recent call last):
+  File "<string>", line 25, in <module>
+  File "<string>", line 21, in run_w
+RuntimeError: rank 0 (rpi5d) rc=1: TP PARITY FAIL 14B W=2 ar=bf16 max_abs=0.272604 max_rel=0.210658
+

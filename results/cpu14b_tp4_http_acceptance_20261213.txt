@@ -1,0 +1,18 @@
+PRE_HEALTH rpi5d temp_c=46.6 throttle=0x0 avail_mib=7331
+PRE_HEALTH rpi58 temp_c=48.3 throttle=0x0 avail_mib=5891
+PRE_HEALTH rpi4-4 temp_c=46.1 throttle=0x0 avail_mib=6941
+PRE_HEALTH rpi5b temp_c=47.2 throttle=0x0 avail_mib=6724
+START_OK /health config={'event': 'ready', 'mode': 'tp', 'world': 4, 'model_config': 'qwen2_5_coder_14b', 'max_slots_per_replica': 4, 'prefill_chunk': 16, 'max_batch_tokens': 16, 'max_queue': 4, 'max_pos': 512, 'vocab': 152064}
+PASS [API] GET /v1/models
+PASS [T1] 14B HTTP parity (non-stream & stream == EXACT 32/32) ttft=3347ms tpot=305ms complete=12814ms
+PASS [T2] 14B chat stream: 32 toks ttft=4589ms tpot=312ms
+PASS [T3] 4 simultaneous 14B clients: 128 toks in 28.70s (4.460 tok/s) mean_ttft=10206ms max_comp=28697ms (EXACT 32/32 x4)
+PASS [T4] Cancellation (prefill + decode disconnect): active=0 total_cancelled=2
+PASS [T5] Queue saturation overload: 200s=5 429s=7
+HEALTH_FINAL active=0 queued=0 completed=12 cancelled=2 errors=7 mean_ttft_ms=9982.85 p95_ttft_ms=17927.72
+POST_HEALTH rpi5d temp_c=57.1 throttle=0x0 avail_mib=7219 procs=CLEAN
+POST_HEALTH rpi58 temp_c=58.7 throttle=0x0 avail_mib=5799 procs=CLEAN
+POST_HEALTH rpi4-4 temp_c=57.1 throttle=0x0 avail_mib=6897 procs=CLEAN
+POST_HEALTH rpi5b temp_c=61.5 throttle=0x0 avail_mib=6698 procs=CLEAN
+
+ALL 14B TP-4 HTTP ACCEPTANCE TESTS PASSED WITH CLEAN 4-RANK SHUTDOWN

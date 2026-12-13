@@ -1,0 +1,49 @@
+=== PRE HEALTH ===
+temp=51.0'C
+throttled=0x0
+=== RUN ===
+PASS matmul_reuse_t1_b1 (n=19 diff=0 max_abs=0)
+PASS matmul_reuse_t1_b2 (n=38 diff=0 max_abs=0)
+PASS matmul_reuse_t1_b3 (n=57 diff=0 max_abs=0)
+PASS matmul_reuse_t1_b4 (n=76 diff=0 max_abs=0)
+PASS matmul_reuse_t1_b5 (n=95 diff=0 max_abs=0)
+PASS matmul_reuse_t1_b7 (n=133 diff=0 max_abs=0)
+PASS matmul_reuse_t1_b8 (n=152 diff=0 max_abs=0)
+PASS matmul_reuse_t1_b9 (n=171 diff=0 max_abs=0)
+PASS matmul_reuse_t1_b13 (n=247 diff=0 max_abs=0)
+PASS matmul_reuse_t1_b16 (n=304 diff=0 max_abs=0)
+PASS matmul_reuse_t4_b1 (n=19 diff=0 max_abs=0)
+PASS matmul_reuse_t4_b2 (n=38 diff=0 max_abs=0)
+PASS matmul_reuse_t4_b3 (n=57 diff=0 max_abs=0)
+PASS matmul_reuse_t4_b4 (n=76 diff=0 max_abs=0)
+PASS matmul_reuse_t4_b5 (n=95 diff=0 max_abs=0)
+PASS matmul_reuse_t4_b7 (n=133 diff=0 max_abs=0)
+PASS matmul_reuse_t4_b8 (n=152 diff=0 max_abs=0)
+PASS matmul_reuse_t4_b9 (n=171 diff=0 max_abs=0)
+PASS matmul_reuse_t4_b13 (n=247 diff=0 max_abs=0)
+PASS matmul_reuse_t4_b16 (n=304 diff=0 max_abs=0)
+PASS layer_init_prefill (n=320 diff=0 max_abs=0)
+PASS layer_init_prefill (n=128 diff=0 max_abs=0)
+PASS layer_init_prefill (n=576 diff=0 max_abs=0)
+PASS layer_init_prefill (n=64 diff=0 max_abs=0)
+PASS layer_mixed_prefill_decode (n=448 diff=0 max_abs=0)
+PASS layer_pure_decode_step0 (n=256 diff=0 max_abs=0)
+PASS layer_pure_decode_step1 (n=256 diff=0 max_abs=0)
+PASS layer_pure_decode_step2 (n=256 diff=0 max_abs=0)
+PASS layer_pure_decode_step3 (n=256 diff=0 max_abs=0)
+PASS layer_pure_decode_step4 (n=256 diff=0 max_abs=0)
+PASS layer_pure_decode_step5 (n=256 diff=0 max_abs=0)
+PASS kv_k_slot0 (n=1536 diff=0 max_abs=0)
+PASS kv_v_slot0 (n=1536 diff=0 max_abs=0)
+PASS kv_k_slot1 (n=1536 diff=0 max_abs=0)
+PASS kv_v_slot1 (n=1536 diff=0 max_abs=0)
+PASS kv_k_slot2 (n=1536 diff=0 max_abs=0)
+PASS kv_v_slot2 (n=1536 diff=0 max_abs=0)
+PASS kv_k_slot3 (n=1536 diff=0 max_abs=0)
+PASS kv_v_slot3 (n=1536 diff=0 max_abs=0)
+PASS 2-stage pipeline continuous batching (5 reqs, max_slots=3, chunk=4): exact token-ID match
+PASS rollback_slot parity: exact token-ID match
+ALL MILESTONE 2 PARITY TESTS PASSED
+=== POST HEALTH ===
+temp=51.6'C
+throttled=0x0

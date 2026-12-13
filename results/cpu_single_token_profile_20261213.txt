@@ -1,0 +1,31 @@
+=== PRE HEALTH ===
+temp=53.2'C
+throttled=0x0
+=== RUN ===
+
+=== DRAM READ BANDWIDTH CEILING (48 MiB) ===
+DRAM_READ threads=1 med_ms=3.749 bw_gbps=13.42
+DRAM_READ threads=2 med_ms=3.872 bw_gbps=13.00
+DRAM_READ threads=4 med_ms=4.167 bw_gbps=12.08
+
+=== BATCH=1 MATVEC KERNEL COMPARISON (threads=4 reps=7) ===
+shape,weight_mib,base_ms,base_gbps,neon4row_ms,neon4row_gbps,speedup,max_abs
+7b_q_o,7.66,0.566,14.18,0.727,11.04,0.78x,3.58e-07
+7b_gate_up,40.47,3.589,11.82,4.536,9.36,0.79x,5.96e-07
+7b_down,40.47,3.556,11.93,4.995,8.50,0.71x,9.54e-07
+7b_lm_head,324.84,29.342,11.61,34.879,9.77,0.84x,4.77e-07
+14b_q_o,15.62,1.288,12.72,1.846,8.87,0.70x,4.77e-07
+14b_gate_up,42.19,3.861,11.46,5.370,8.24,0.72x,4.77e-07
+14b_down,42.19,4.709,9.40,7.310,6.05,0.64x,8.34e-07
+14b_lm_head,464.06,41.930,11.61,54.783,8.88,0.77x,8.34e-07
+
+=== SINGLE-TOKEN PER-OP LAYER BREAKDOWN (threads=4) ===
+LAYER_PROF 7B kv_pos=128 total=14.337ms | norms=0.010 qkv=0.960 rope_kv=0.011 attn=0.537 o=0.723 gate_up=7.558 silu=0.169 down=3.834 | proj_28L_ms=401.4 (2.49 tok/s excl head)
+LAYER_PROF 7B kv_pos=512 total=15.103ms | norms=0.010 qkv=0.919 rope_kv=0.011 attn=2.132 o=0.721 gate_up=7.489 silu=0.169 down=3.721 | proj_28L_ms=422.9 (2.36 tok/s excl head)
+LAYER_PROF 14B kv_pos=128 total=16.559ms | norms=0.014 qkv=2.047 rope_kv=0.017 attn=0.775 o=1.448 gate_up=7.818 silu=0.128 down=3.832 | proj_48L_ms=794.8 (1.26 tok/s excl head)
+LAYER_PROF 14B kv_pos=512 total=17.749ms | norms=0.013 qkv=2.017 rope_kv=0.016 attn=3.048 o=1.419 gate_up=7.399 silu=0.127 down=3.785 | proj_48L_ms=852.0 (1.17 tok/s excl head)
+
+DONE
+=== POST HEALTH ===
+temp=56.0'C
+throttled=0x0
