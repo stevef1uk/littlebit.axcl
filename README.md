@@ -6,11 +6,11 @@ This branch is a CPU-only distributed inference cluster built on custom LittleBi
 
 ## Headline Measured Results (4× Raspberry Pi 5 8 GB, 2.5 GbE)
 
-| Engine & Model | Mode | Single-Request Decode | 4-Req / 8-Req Aggregate | 4K / 8K Decode (FP16 KV) | Peak RSS / Pi | Correctness |
-| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| **14B TP-4** (`Qwen2.5-Coder-14B` INT4) | 4-way Tensor Parallel + Continuous Batching + HTTP | **`3.17–3.28 tok/s`** (`~305–311 ms` TPOT) | **`4.47 tok/s`** (4 reqs, HTTP `4.46 tok/s`) | **`2.62 tok/s`** (4K) / **`2.25 tok/s`** (8K) | `2.3 GiB` (512) · `3.6 GiB` (8K×4 slots) | **EXACT 32/32** vs OMEN ref (all 9 streams + restart) |
-| **7B TP-4** (`Qwen2.5-Coder-7B` INT4) | 4-way Tensor Parallel + Continuous Batching | **`5.95–6.33 tok/s`** (`~155–166 ms` TPOT) | **`8.90 tok/s`** (4 reqs) | **`5.66 tok/s`** (4K) / **`5.06 tok/s`** (8K) | `1.1 GiB` (512–8K) | **EXACT 32/32** (`p0..p3`, `f32`/`f16` KV; see [token-10 note](docs/TP4_BASELINE_RESULTS.md#7b-long-prompt-token-10-diagnostic)) |
-| **7B Pipeline** (`Qwen2.5-Coder-7B` INT4) | 2 Replicas × 2-Stage Pipeline (Depth 2) + SRPF + HTTP | `1.89 tok/s` (`~403 ms` TPOT) | **`9.67 tok/s`** (8 reqs) · `6.27 tok/s` sustained | 512 baseline | `~1.8 GiB` | **EXACT 32/32** (100% parity across acceptance + sustained runs) |
+| Engine & Model | Mode | HumanEval-50 (`pass@1`) | Single-Request Decode | 4-Req / 8-Req Aggregate | 4K / 8K Decode (FP16 KV) | Peak RSS / Pi |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **14B TP-4** (`Qwen2.5-Coder-14B` INT4) | 4-way Tensor Parallel + Continuous Batching + HTTP | **`43/50 (86.0%)`** *(vs `89.6%` BF16)* | **`3.17–3.28 tok/s`** (`~305–311 ms` TPOT) | **`4.47 tok/s`** (4 reqs, HTTP `4.46 tok/s`) | **`2.62 tok/s`** (4K) / **`2.25 tok/s`** (8K) | `2.3 GiB` (512) · `3.6 GiB` (8K×4 slots) |
+| **7B TP-4** (`Qwen2.5-Coder-7B` INT4) | 4-way Tensor Parallel + Continuous Batching + HTTP | **`44/50 (88.0%)`** *(vs `88.4%` BF16)* | **`5.95–6.33 tok/s`** (`~155–166 ms` TPOT) | **`8.90 tok/s`** (4 reqs) | **`5.66 tok/s`** (4K) / **`5.06 tok/s`** (8K) | `1.1 GiB` (512–8K) |
+| **7B Pipeline** (`Qwen2.5-Coder-7B` INT4) | 2 Replicas × 2-Stage Pipeline (Depth 2) + SRPF + HTTP | *Same 7B INT4 weights* | `1.89 tok/s` (`~403 ms` TPOT) | **`9.67 tok/s`** (8 reqs) · `6.27 tok/s` sustained | 512 baseline | `~1.8 GiB` |
 
 *All cluster runs verified `throttled=0x0`, `51–66°C`, zero swap pressure, and clean 4-node shutdown.*
 

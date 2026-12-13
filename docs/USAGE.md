@@ -12,10 +12,10 @@ python3 -u server/tp14b_http_server_20261213.py \
   --host 127.0.0.1 --port 18891 \
   --base-port 19860 --max-pos 512 --max-slots 4 \
   --prefill-chunk 16 --max-batch-tokens 16 --max-queue 4 --threads 4 \
-  --rank-spec "0,stevef@192.168.10.6,192.168.10.6,/home/stevef/dev/littlebit.axcl/multiseq-bin-20261213/tp-daemon,/home/stevef/dev/littlebit.axcl/models/cpu_qwen14b_tp4_r0_20261213" \
-  --rank-spec "1,pi@192.168.10.3,192.168.10.3,/home/pi/dev/littlebit.axcl/multiseq-build-20261213/tp-daemon,/home/pi/dev/littlebit.axcl/models/cpu_qwen14b_tp4_r1_20261213" \
-  --rank-spec "2,pi@192.168.10.4,192.168.10.4,/home/pi/dev/littlebit.axcl/multiseq-bin-20261213/tp-daemon,/home/pi/dev/littlebit.axcl/models/cpu_qwen14b_tp4_r2_20261213" \
-  --rank-spec "3,pi@192.168.10.2,192.168.10.2,/home/pi/dev/littlebit.axcl/multiseq-bin-20261213/tp-daemon,/home/pi/dev/littlebit.axcl/models/cpu_qwen14b_tp4_r3_20261213"
+  --rank-spec "stevef@192.168.10.6|192.168.10.6|/home/stevef/dev/littlebit.axcl/multiseq-bin-20261213/tp-daemon|/home/stevef/dev/littlebit.axcl/models/cpu_qwen14b_tp4_r0_20261213" \
+  --rank-spec "pi@192.168.10.3|192.168.10.3|/home/pi/dev/littlebit.axcl/multiseq-build-20261213/tp-daemon|/home/pi/dev/littlebit.axcl/models/cpu_qwen14b_tp4_r1_20261213" \
+  --rank-spec "pi@192.168.10.4|192.168.10.4|/home/pi/dev/littlebit.axcl/multiseq-bin-20261213/tp-daemon|/home/pi/dev/littlebit.axcl/models/cpu_qwen14b_tp4_r2_20261213" \
+  --rank-spec "pi@192.168.10.2|192.168.10.2|/home/pi/dev/littlebit.axcl/multiseq-bin-20261213/tp-daemon|/home/pi/dev/littlebit.axcl/models/cpu_qwen14b_tp4_r3_20261213"
 ```
 
 ## Endpoints

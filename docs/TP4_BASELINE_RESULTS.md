@@ -54,7 +54,19 @@ Raw log: [cpu7b_token10_diag_20261213.txt](../results/cpu7b_token10_diag_2026121
 - **Root cause verified:** Changing **only** the 4-rank FP32 reduction order to sequential on the identical TP-4 shards restores **`EXACT 32/32`** parity against the saved reference.
 - **Repeatability & impact:** Repeated butterfly runs are bit-for-bit identical (`butterfly_run1 == butterfly_run2`). Choosing `' of'` vs `','` branches the remaining 21 tokens into two equally coherent Python docstrings. Butterfly reduction is retained as the TP-4 default.
 
-## 5. Reproducing the Baseline
+## 5. Model Quality — Matched HumanEval-50 (`seed=2029`, `max_tokens=384`)
+
+Evaluated end-to-end through the live 4-Pi TP-4 HTTP server (`concurrency=4`, `max_pos=1024`, greedy `temperature=0`, SHA256-verified `HumanEval.jsonl.gz`, `CANONICAL_SELF_TEST=50/50 PASS`) using [cpu_tp4_humaneval_20261213.py](../results/cpu_tp4_humaneval_20261213.py):
+
+| Model (4-Pi TP-4 INT4) | HumanEval-50 `pass@1` | Truncated | Failure Breakdown | Total Wall (4-way) | End-to-End Gen tok/s | Median TTFT | Peak Temp | Raw Log & JSONL |
+| :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :--- |
+| **`Qwen2.5-Coder-7B` TP-4** | **`44 / 50 (88.0%)`** *(vs `88.4%` BF16)* | `0` | `6` assertion, `0` syntax/runtime/timeout | `11m 34s` (`693.9 s`) | **`5.998 tok/s`** (`4,162` tok) | `12.55 s` | `64.2°C` | [cpu7b_tp4_humaneval50_20261213.txt](../results/cpu7b_tp4_humaneval50_20261213.txt) |
+| **`Qwen2.5-Coder-14B` TP-4** | **`43 / 50 (86.0%)`** *(vs `89.6%` BF16)* | `0` | `6` assertion, `1` runtime, `0` syntax/timeout | `26m 55s` (`1,614.7 s`) | **`3.508 tok/s`** (`5,665` tok) | `24.49 s` | `64.8°C` | [cpu14b_tp4_humaneval50_20261213.txt](../results/cpu14b_tp4_humaneval50_20261213.txt) |
+
+- **Problem overlap:** `40/50` passed by both, `3` solved only by 14B (`HumanEval/93, 121, 141`), `4` solved only by 7B (`HumanEval/54, 74, 108, 134`), `3` missed by both (`HumanEval/120, 132, 163`).
+- Both models outperform the earlier single-Pi AX8850 scores (`43/50 = 86.0%` for 7B, `40/50 = 80.0%` for 14B) with zero truncations and zero throttling (`throttled=0x0`).
+
+## 6. Reproducing the Baseline
 
 ```bash
 # 14B TP-4 core benchmark (1, 2, 4 concurrent)

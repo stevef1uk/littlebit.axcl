@@ -1,0 +1,65 @@
+DATASET_SHA256=b796127e635a67f93fb35c04f4cb03cf06f38c8072ee7cee8833d7bee06979ef MODEL=14b N=50 CONC=4 MAX_POS=1024
+CANONICAL_SELF_TEST=50/50 PASS
+PRE_HEALTH rpi5d temp_c=53.2 throttle=0x0 avail_mib=7324
+PRE_HEALTH rpi58 temp_c=54.3 throttle=0x0 avail_mib=5800
+PRE_HEALTH rpi4-4 temp_c=52.1 throttle=0x0 avail_mib=7041
+PRE_HEALTH rpi5b temp_c=53.8 throttle=0x0 avail_mib=6629
+SERVER_READY model=qwen2.5-coder-14b-int4-tp4 max_pos=1024 slots=4
+[01/50] HumanEval/138  status=pass            ptok=127 ctok= 91 ttft= 21.5s wall= 92.7s finish=stop running_pass=1/1 (100.0%)
+[02/50] HumanEval/65   status=pass            ptok=136 ctok=137 ttft= 38.8s wall=129.2s finish=stop running_pass=2/2 (100.0%)
+[03/50] HumanEval/139  status=pass            ptok=147 ctok=130 ttft= 51.7s wall=129.6s finish=stop running_pass=3/3 (100.0%)
+[04/50] HumanEval/62   status=pass            ptok=160 ctok=125 ttft= 60.6s wall=131.2s finish=stop running_pass=4/4 (100.0%)
+[05/50] HumanEval/45   status=pass            ptok= 96 ctok= 56 ttft= 12.2s wall= 46.1s finish=stop running_pass=5/5 (100.0%)
+[06/50] HumanEval/13   status=pass            ptok=122 ctok= 83 ttft= 21.6s wall=102.6s finish=stop running_pass=6/6 (100.0%)
+[07/50] HumanEval/24   status=pass            ptok=103 ctok= 81 ttft= 12.9s wall= 53.2s finish=stop running_pass=7/7 (100.0%)
+[08/50] HumanEval/71   status=pass            ptok=173 ctok=199 ttft= 45.8s wall=192.2s finish=stop running_pass=8/8 (100.0%)
+[09/50] HumanEval/73   status=pass            ptok=207 ctok=215 ttft= 63.2s wall=223.1s finish=stop running_pass=9/9 (100.0%)
+[10/50] HumanEval/43   status=pass            ptok=207 ctok= 43 ttft= 26.2s wall= 57.6s finish=stop running_pass=10/10 (100.0%)
+[11/50] HumanEval/17   status=pass            ptok=222 ctok=269 ttft= 70.5s wall=272.2s finish=stop running_pass=11/11 (100.0%)
+[12/50] HumanEval/93   status=pass            ptok=159 ctok=126 ttft= 20.4s wall=133.9s finish=stop running_pass=12/12 (100.0%)
+[13/50] HumanEval/66   status=pass            ptok=170 ctok= 25 ttft= 23.1s wall= 55.7s finish=stop running_pass=13/13 (100.0%)
+[14/50] HumanEval/74   status=assertion_error ptok=243 ctok= 72 ttft= 42.7s wall= 88.7s finish=stop running_pass=13/14 (92.9%) err=AssertionError
+[15/50] HumanEval/42   status=pass            ptok=163 ctok=124 ttft= 22.4s wall=131.1s finish=stop running_pass=14/15 (93.3%)
+[16/50] HumanEval/15   status=pass            ptok=118 ctok= 84 ttft= 15.3s wall= 84.1s finish=stop running_pass=15/16 (93.8%)
+[17/50] HumanEval/59   status=pass            ptok=119 ctok=235 ttft= 15.2s wall=234.8s finish=stop running_pass=16/17 (94.1%)
+[18/50] HumanEval/157  status=pass            ptok=159 ctok= 80 ttft= 23.0s wall=104.7s finish=stop running_pass=17/18 (94.4%)
+[19/50] HumanEval/104  status=pass            ptok=165 ctok= 83 ttft= 38.8s wall=126.0s finish=stop running_pass=18/19 (94.7%)
+[20/50] HumanEval/120  status=assertion_error ptok=273 ctok= 18 ttft= 35.7s wall= 63.3s finish=stop running_pass=18/20 (90.0%) err=AssertionError
+[21/50] HumanEval/7    status=pass            ptok=143 ctok=105 ttft= 18.2s wall=142.5s finish=stop running_pass=19/21 (90.5%)
+[22/50] HumanEval/86   status=pass            ptok=180 ctok= 53 ttft= 33.4s wall=112.8s finish=stop running_pass=20/22 (90.9%)
+[23/50] HumanEval/140  status=pass            ptok=156 ctok= 61 ttft= 29.4s wall=123.1s finish=stop running_pass=21/23 (91.3%)
+[24/50] HumanEval/142  status=pass            ptok=221 ctok= 74 ttft= 40.4s wall=149.3s finish=stop running_pass=22/24 (91.7%)
+[25/50] HumanEval/121  status=pass            ptok=153 ctok= 38 ttft= 19.8s wall= 39.8s finish=stop running_pass=23/25 (92.0%)
+[26/50] HumanEval/153  status=pass            ptok=327 ctok= 81 ttft= 55.4s wall=134.6s finish=stop running_pass=24/26 (92.3%)
+[27/50] HumanEval/102  status=pass            ptok=149 ctok=143 ttft= 37.4s wall=157.5s finish=stop running_pass=25/27 (92.6%)
+[28/50] HumanEval/105  status=pass            ptok=329 ctok=191 ttft= 43.1s wall=241.7s finish=stop running_pass=26/28 (92.9%)
+[29/50] HumanEval/41   status=pass            ptok=201 ctok=159 ttft= 26.8s wall=148.2s finish=stop running_pass=27/29 (93.1%)
+[30/50] HumanEval/163  status=assertion_error ptok=156 ctok=159 ttft= 23.7s wall=144.3s finish=stop running_pass=27/30 (90.0%) err=AssertionError: Test 1
+[31/50] HumanEval/114  status=pass            ptok=138 ctok= 61 ttft= 17.8s wall= 77.8s finish=stop running_pass=28/31 (90.3%)
+[32/50] HumanEval/18   status=pass            ptok=138 ctok=152 ttft= 19.2s wall=146.7s finish=stop running_pass=29/32 (90.6%)
+[33/50] HumanEval/151  status=pass            ptok=189 ctok= 41 ttft= 24.4s wall= 45.5s finish=stop running_pass=30/33 (90.9%)
+[34/50] HumanEval/85   status=pass            ptok=105 ctok= 82 ttft= 14.1s wall= 93.4s finish=stop running_pass=31/34 (91.2%)
+[35/50] HumanEval/156  status=pass            ptok=158 ctok=277 ttft= 21.7s wall=277.9s finish=stop running_pass=32/35 (91.4%)
+[36/50] HumanEval/149  status=pass            ptok=237 ctok= 78 ttft= 31.1s wall=106.1s finish=stop running_pass=33/36 (91.7%)
+[37/50] HumanEval/132  status=assertion_error ptok=183 ctok= 73 ttft= 23.9s wall= 90.4s finish=stop running_pass=33/37 (89.2%) err=AssertionError
+[38/50] HumanEval/81   status=pass            ptok=320 ctok=234 ttft= 42.5s wall=271.3s finish=stop running_pass=34/38 (89.5%)
+[39/50] HumanEval/52   status=pass            ptok=134 ctok= 30 ttft= 17.5s wall= 32.3s finish=stop running_pass=35/39 (89.7%)
+[40/50] HumanEval/79   status=pass            ptok=197 ctok= 56 ttft= 25.9s wall= 76.3s finish=stop running_pass=36/40 (90.0%)
+[41/50] HumanEval/155  status=pass            ptok=118 ctok=132 ttft= 15.4s wall=149.1s finish=stop running_pass=37/41 (90.2%)
+[42/50] HumanEval/54   status=assertion_error ptok=190 ctok= 37 ttft= 24.6s wall= 43.8s finish=stop running_pass=37/42 (88.1%) err=AssertionError
+[43/50] HumanEval/147  status=pass            ptok=218 ctok=274 ttft= 28.2s wall=278.4s finish=stop running_pass=38/43 (88.4%)
+[44/50] HumanEval/141  status=pass            ptok=264 ctok=174 ttft= 38.1s wall=174.1s finish=stop running_pass=39/44 (88.6%)
+[45/50] HumanEval/6    status=pass            ptok=162 ctok=200 ttft= 21.4s wall=199.1s finish=stop running_pass=40/45 (88.9%)
+[46/50] HumanEval/134  status=assertion_error ptok=187 ctok=109 ttft= 24.3s wall=131.1s finish=stop running_pass=40/46 (87.0%) err=AssertionError
+[47/50] HumanEval/152  status=pass            ptok=280 ctok= 29 ttft= 56.0s wall= 85.4s finish=stop running_pass=41/47 (87.2%)
+[48/50] HumanEval/80   status=pass            ptok=171 ctok= 58 ttft= 27.6s wall= 84.2s finish=stop running_pass=42/48 (87.5%)
+[49/50] HumanEval/9    status=pass            ptok=150 ctok=146 ttft= 19.4s wall=138.9s finish=stop running_pass=43/49 (87.8%)
+[50/50] HumanEval/108  status=runtime_error   ptok=178 ctok= 82 ttft= 22.7s wall= 55.5s finish=stop running_pass=43/50 (86.0%) err=ValueError: invalid literal for int() with base 10: '-'
+POST_HEALTH rpi5d temp_c=62.6 throttle=0x0 avail_mib=7350 swap_kib=896 procs=CLEAN
+POST_HEALTH rpi58 temp_c=60.9 throttle=0x0 avail_mib=5802 swap_kib=133120 procs=CLEAN
+POST_HEALTH rpi4-4 temp_c=60.9 throttle=0x0 avail_mib=7018 swap_kib=256 procs=CLEAN
+POST_HEALTH rpi5b temp_c=64.8 throttle=0x0 avail_mib=6591 swap_kib=11264 procs=CLEAN
+
+=== HUMANEVAL SUMMARY ===
+MODEL=qwen2.5-coder-14b-int4-tp4 PASS@1=43/50 (86.0%) TRUNCATED=0 STATUS_COUNTS={'pass': 43, 'assertion_error': 6, 'runtime_error': 1}
+TOTAL_WALL=1614.7s TOTAL_GEN_TOKENS=5665 AGG_GEN_TOK_S=3.508 MEDIAN_TTFT=24.49s OUT_JSONL=results/cpu14b_tp4_humaneval50_20261213.jsonl
