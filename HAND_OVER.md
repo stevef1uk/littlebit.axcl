@@ -16,6 +16,11 @@ checking the source, logs, current machine state and the owner's instructions.
   evidence, or discard another person's changes. Keep existing paged runtimes.
   Some research sources and logs remain untracked and are not available in a
   fresh clone; preserve the OMEN worktree and inspect the actual Git status.
+- Repository cleanup produced local commits that were not pushed as of this
+  handover update. Check the branch and upstream before assuming a remote
+  clone contains them. Local build trees, executables, HumanEval data and
+  outputs, and recovered third-party system files are excluded from Git, not
+  deleted.
 - Ask before privileged commands, service changes, reboots, destructive
   operations, dependency upgrades, large downloads, GPU training/benchmarks,
   compiler jobs, Git pushes or publication. Do not modify the existing Python
