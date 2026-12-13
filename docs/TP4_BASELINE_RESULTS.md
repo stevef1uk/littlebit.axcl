@@ -79,6 +79,20 @@ Raw log: [cpu32b_tp4_bench_20261213.txt](../results/cpu32b_tp4_bench_20261213.tx
 
 *Memory & parity caveats:* On the initial cold `32b_p0_512_f16` run, `rpi58` (tightest RAM node) pushed `+580 MiB` of idle background pages to swap (`swap_kib` rose to `720 MiB`); subsequent runs (`short`, `long`, and `4K` at `5,036.1 MiB` RSS) ran cleanly with no active swap thrashing and `throttled=0x0` on all 4 Pis. All startup conditions are **not** swap-free, and full reference parity is **not** claimed for 32B (`short` `32/32`, `p0` `30/32`, `long` `23/32`).
 
+### 32B Numerical Parity Diagnostic (`results/cpu32b_parity_diagnostic_20261213.txt`)
+
+- **Reproduced all three non-exact cases** (`p0` 512 & 4096 at step 15; `long` 512 at step 23):
+  - `p0` (`512` & `4096` identical): `1191 (' start') = 30.375254` vs `5916 (' starting') = 30.302422` (**margin `0.072832`**, `0.24%`).
+  - `long` (`512`): `707 (' def') = 22.209442` vs `671 (' #') = 22.111832` (**margin `0.097610`**, `0.44%`).
+- **Determinism:** 100% bit-for-bit repeatable across repeated butterfly runs (`bf1 == bf2` on all cases).
+- **Unresolved cross-ISA gap:** Switching collective reduction from butterfly to sequential (`(((p0+p1)+p2)+p3)`) and switching `f16` → `f32` KV shifted margins (`p0`: `0.073 → 0.096 → 0.054`; `long`: `0.098 → 0.046 → 0.053`) without flipping either argmax against the x86-64 AVX2 OMEN reference, indicating residual cross-ISA SIMD accumulation-order sensitivity across 64 layers.
+- **Reduction cost:** Sequential reduction slows decode by **`3.5–5.2%`** (`+27–39 ms/tok`: `1.522 → 1.463` on `p0_512`, `1.528 → 1.474` on `p0_4096`, `1.534 → 1.454` on `long_512`) without resolving parity; butterfly remains the default.
+
+### 32B HumanEval-10 HTTP Pilot (`results/cpu32b_humaneval10_20261213.txt`)
+
+- **Config:** `Qwen2.5-Coder-32B-Instruct` LittleBit INT4 TP-4 via live OpenAI HTTP server (`max_pos=1024`, `slots=1`, `concurrency=1`, `max_tokens=384`, `seed=2029`, first 10 problems, `CANONICAL_SELF_TEST=10/10 PASS`).
+- **Measured:** **`9 / 10 (90.0% pass@1)`** (`1` assertion error on `HumanEval/65`, `0` runtime/syntax/timeout/truncation), `904` tokens in `888.4 s` (`1.018 agg tok/s`), median TTFT `27.12 s`, median completion `74.74 s`, `59.3–63.1°C`, `throttled=0x0`, `procs=CLEAN`. *(Not directly comparable to 50-problem `concurrency=4` 7B/14B runs.)*
+
 ### 7B / 14B / 32B Measured TP-4 Scaling Summary (4× Raspberry Pi 5, 2.5 GbE)
 
 | Model (LittleBit INT4 TP-4) | Active Weights / Pi | Single-User Decode (Short) | Peak RSS / Pi (`4K` FP16 KV, 1 slot) |

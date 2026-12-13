@@ -1,0 +1,25 @@
+DATASET_SHA256=b796127e635a67f93fb35c04f4cb03cf06f38c8072ee7cee8833d7bee06979ef MODEL=32b N=10 CONC=1 MAX_POS=1024
+CANONICAL_SELF_TEST=10/10 PASS
+PRE_HEALTH rpi5d temp_c=56.5 throttle=0x0 avail_mib=7329
+PRE_HEALTH rpi58 temp_c=57.1 throttle=0x0 avail_mib=6125
+PRE_HEALTH rpi4-4 temp_c=56.0 throttle=0x0 avail_mib=7146
+PRE_HEALTH rpi5b temp_c=57.6 throttle=0x0 avail_mib=6753
+SERVER_READY model=qwen2.5-coder-32b-int4-tp4 max_pos=1024 slots=1
+[01/10] HumanEval/65   status=assertion_error ptok=136 ctok= 47 ttft= 26.0s wall= 56.3s finish=stop running_pass=0/1 (0.0%) err=AssertionError
+[02/10] HumanEval/62   status=pass            ptok=160 ctok=127 ttft= 30.6s wall=114.5s finish=stop running_pass=1/2 (50.0%)
+[03/10] HumanEval/139  status=pass            ptok=147 ctok=130 ttft= 28.2s wall=114.2s finish=stop running_pass=2/3 (66.7%)
+[04/10] HumanEval/138  status=pass            ptok=127 ctok= 50 ttft= 24.6s wall= 56.9s finish=stop running_pass=3/4 (75.0%)
+[05/10] HumanEval/45   status=pass            ptok= 96 ctok= 56 ttft= 18.2s wall= 54.2s finish=stop running_pass=4/5 (80.0%)
+[06/10] HumanEval/71   status=pass            ptok=173 ctok= 93 ttft= 34.2s wall= 95.8s finish=stop running_pass=5/6 (83.3%)
+[07/10] HumanEval/73   status=pass            ptok=207 ctok= 56 ttft= 40.5s wall= 77.3s finish=stop running_pass=6/7 (85.7%)
+[08/10] HumanEval/13   status=pass            ptok=122 ctok= 55 ttft= 23.6s wall= 59.3s finish=stop running_pass=7/8 (87.5%)
+[09/10] HumanEval/17   status=pass            ptok=222 ctok=209 ttft= 43.7s wall=185.5s finish=stop running_pass=8/9 (88.9%)
+[10/10] HumanEval/24   status=pass            ptok=103 ctok= 81 ttft= 19.6s wall= 72.2s finish=stop running_pass=9/10 (90.0%)
+POST_HEALTH rpi5d temp_c=59.8 throttle=0x0 avail_mib=7326 swap_kib=24144 procs=CLEAN
+POST_HEALTH rpi58 temp_c=59.8 throttle=0x0 avail_mib=6121 swap_kib=642240 procs=CLEAN
+POST_HEALTH rpi4-4 temp_c=59.3 throttle=0x0 avail_mib=7143 swap_kib=54816 procs=CLEAN
+POST_HEALTH rpi5b temp_c=63.1 throttle=0x0 avail_mib=6753 swap_kib=57344 procs=CLEAN
+
+=== HUMANEVAL SUMMARY ===
+MODEL=qwen2.5-coder-32b-int4-tp4 PASS@1=9/10 (90.0%) TRUNCATED=0 STATUS_COUNTS={'assertion_error': 1, 'pass': 9}
+TOTAL_WALL=888.4s TOTAL_GEN_TOKENS=904 AGG_GEN_TOK_S=1.018 MEDIAN_TTFT=27.12s OUT_JSONL=results/cpu32b_humaneval10_20261213.jsonl

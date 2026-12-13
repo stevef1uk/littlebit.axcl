@@ -51,6 +51,16 @@ MODEL_SPECS = {
             "pi@192.168.10.2|192.168.10.2|/home/pi/dev/littlebit.axcl/multiseq-bin-20261213/tp-daemon|/home/pi/dev/littlebit.axcl/models/cpu_qwen7b_tp4_r3_20261213",
         ],
     },
+    "32b": {
+        "model_config": "qwen2_5_coder_32b",
+        "model_id": "qwen2.5-coder-32b-int4-tp4",
+        "rank_specs": [
+            "stevef@192.168.10.6|192.168.10.6|/home/stevef/dev/littlebit.axcl/multiseq-bin-20261213/tp-daemon|/home/stevef/dev/littlebit.axcl/models/cpu_qwen32b_tp4_r0_20261213",
+            "pi@192.168.10.3|192.168.10.3|/home/pi/dev/littlebit.axcl/multiseq-build-20261213/tp-daemon|/home/pi/dev/littlebit.axcl/models/cpu_qwen32b_tp4_r1_20261213",
+            "pi@192.168.10.4|192.168.10.4|/home/pi/dev/littlebit.axcl/multiseq-bin-20261213/tp-daemon|/home/pi/dev/littlebit.axcl/models/cpu_qwen32b_tp4_r2_20261213",
+            "pi@192.168.10.2|192.168.10.2|/home/pi/dev/littlebit.axcl/multiseq-bin-20261213/tp-daemon|/home/pi/dev/littlebit.axcl/models/cpu_qwen32b_tp4_r3_20261213",
+        ],
+    },
 }
 
 
@@ -159,7 +169,7 @@ def solve_one(port: int, model_id: str, idx: int, problem: dict):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", choices=["14b", "7b"], required=True)
+    ap.add_argument("--model", choices=["14b", "7b", "32b"], required=True)
     ap.add_argument("--limit", type=int, default=50)
     ap.add_argument("--concurrency", type=int, default=4)
     ap.add_argument("--max-pos", type=int, default=1024)

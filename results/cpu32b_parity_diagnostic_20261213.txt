@@ -1,0 +1,97 @@
+=== CASE 1: p0 (max_pos=512, first_diff=15) ===
+REF_p0 DECODED: '    if not intervals:\n        return []\n\n    # Sort intervals based on the starting point\n    sorted_intervals = sorted(intervals, key=lambda x: x['
+
+=== p0_512_bf1 (max_pos=512 kv=f16 reduce=butterfly inspect=15) ===
+TOP5 step=14 reduce=butterfly margin=4.682018 t1=279(' the'):29.973782 t2=1191(' start'):25.291763 t3=862(' their'):24.774517 t4=5916(' starting'):24.289276 t5=364(" '"):16.279640
+TOP5 step=15 reduce=butterfly margin=0.072832 t1=1191(' start'):30.375254 t2=5916(' starting'):30.302422 t3=1156(' first'):23.105246 t4=4722(' lower'):19.451637 t5=7167(' beginning'):19.303997
+TOP5 step=16 reduce=butterfly margin=3.648018 t1=882(' time'):27.325840 t2=897(' value'):23.677822 t3=315(' of'):22.583279 t4=198('\n'):21.297577 t5=3039(' times'):20.887348
+SPEED: decode_tok_s=1.522 tpot_med_ms=649.0
+PARITY: DIFF(30/32, first_diff=15)
+DECODED: '    if not intervals:\n        return []\n\n    # Sort intervals based on the start time\n    sorted_intervals = sorted(intervals, key=lambda x: x['
+
+=== p0_512_bf2 (max_pos=512 kv=f16 reduce=butterfly inspect=15) ===
+TOP5 step=14 reduce=butterfly margin=4.682018 t1=279(' the'):29.973782 t2=1191(' start'):25.291763 t3=862(' their'):24.774517 t4=5916(' starting'):24.289276 t5=364(" '"):16.279640
+TOP5 step=15 reduce=butterfly margin=0.072832 t1=1191(' start'):30.375254 t2=5916(' starting'):30.302422 t3=1156(' first'):23.105246 t4=4722(' lower'):19.451637 t5=7167(' beginning'):19.303997
+TOP5 step=16 reduce=butterfly margin=3.648018 t1=882(' time'):27.325840 t2=897(' value'):23.677822 t3=315(' of'):22.583279 t4=198('\n'):21.297577 t5=3039(' times'):20.887348
+SPEED: decode_tok_s=1.433 tpot_med_ms=655.1
+PARITY: DIFF(30/32, first_diff=15)
+DECODED: '    if not intervals:\n        return []\n\n    # Sort intervals based on the start time\n    sorted_intervals = sorted(intervals, key=lambda x: x['
+
+=== p0_512_seq_f16 (max_pos=512 kv=f16 reduce=sequential inspect=15) ===
+TOP5 step=14 reduce=sequential margin=4.611767 t1=279(' the'):29.964947 t2=1191(' start'):25.353180 t3=862(' their'):24.728481 t4=5916(' starting'):24.237614 t5=364(" '"):16.373844
+TOP5 step=15 reduce=sequential margin=0.095827 t1=1191(' start'):30.401497 t2=5916(' starting'):30.305670 t3=1156(' first'):23.185999 t4=4722(' lower'):19.488705 t5=7167(' beginning'):19.311783
+TOP5 step=16 reduce=sequential margin=3.615353 t1=882(' time'):27.347944 t2=897(' value'):23.732592 t3=315(' of'):22.579885 t4=198('\n'):21.280954 t5=3039(' times'):20.990120
+SPEED: decode_tok_s=1.463 tpot_med_ms=680.5
+PARITY: DIFF(30/32, first_diff=15)
+DECODED: '    if not intervals:\n        return []\n\n    # Sort intervals based on the start time\n    sorted_intervals = sorted(intervals, key=lambda x: x['
+
+=== p0_512_seq_f32 (max_pos=512 kv=f32 reduce=sequential inspect=15) ===
+TOP5 step=14 reduce=sequential margin=4.728346 t1=279(' the'):30.042068 t2=1191(' start'):25.313723 t3=862(' their'):24.770496 t4=5916(' starting'):24.247604 t5=364(" '"):16.260717
+TOP5 step=15 reduce=sequential margin=0.053520 t1=1191(' start'):30.358665 t2=5916(' starting'):30.305145 t3=1156(' first'):23.149008 t4=4722(' lower'):19.425924 t5=7167(' beginning'):19.347111
+TOP5 step=16 reduce=sequential margin=3.651110 t1=882(' time'):27.313044 t2=897(' value'):23.661934 t3=315(' of'):22.531515 t4=198('\n'):21.250013 t5=3039(' times'):20.957819
+SPEED: decode_tok_s=1.437 tpot_med_ms=689.8
+PARITY: DIFF(30/32, first_diff=15)
+DECODED: '    if not intervals:\n        return []\n\n    # Sort intervals based on the start time\n    sorted_intervals = sorted(intervals, key=lambda x: x['
+DETERMINISM p0_512 (bf1 == bf2): True
+
+=== CASE 2: p0 (max_pos=4096, first_diff=15) ===
+
+=== p0_4k_bf (max_pos=4096 kv=f16 reduce=butterfly inspect=15) ===
+TOP5 step=14 reduce=butterfly margin=4.682018 t1=279(' the'):29.973782 t2=1191(' start'):25.291763 t3=862(' their'):24.774517 t4=5916(' starting'):24.289276 t5=364(" '"):16.279640
+TOP5 step=15 reduce=butterfly margin=0.072832 t1=1191(' start'):30.375254 t2=5916(' starting'):30.302422 t3=1156(' first'):23.105246 t4=4722(' lower'):19.451637 t5=7167(' beginning'):19.303997
+TOP5 step=16 reduce=butterfly margin=3.648018 t1=882(' time'):27.325840 t2=897(' value'):23.677822 t3=315(' of'):22.583279 t4=198('\n'):21.297577 t5=3039(' times'):20.887348
+SPEED: decode_tok_s=1.528 tpot_med_ms=648.4
+PARITY: DIFF(30/32, first_diff=15)
+DECODED: '    if not intervals:\n        return []\n\n    # Sort intervals based on the start time\n    sorted_intervals = sorted(intervals, key=lambda x: x['
+
+=== p0_4k_seq_f16 (max_pos=4096 kv=f16 reduce=sequential inspect=15) ===
+TOP5 step=14 reduce=sequential margin=4.611767 t1=279(' the'):29.964947 t2=1191(' start'):25.353180 t3=862(' their'):24.728481 t4=5916(' starting'):24.237614 t5=364(" '"):16.373844
+TOP5 step=15 reduce=sequential margin=0.095827 t1=1191(' start'):30.401497 t2=5916(' starting'):30.305670 t3=1156(' first'):23.185999 t4=4722(' lower'):19.488705 t5=7167(' beginning'):19.311783
+TOP5 step=16 reduce=sequential margin=3.615353 t1=882(' time'):27.347944 t2=897(' value'):23.732592 t3=315(' of'):22.579885 t4=198('\n'):21.280954 t5=3039(' times'):20.990120
+SPEED: decode_tok_s=1.474 tpot_med_ms=675.7
+PARITY: DIFF(30/32, first_diff=15)
+DECODED: '    if not intervals:\n        return []\n\n    # Sort intervals based on the start time\n    sorted_intervals = sorted(intervals, key=lambda x: x['
+CONSISTENCY p0_4k_bf == p0_512_bf1: True
+
+=== CASE 3: long (max_pos=512, first_diff=23) ===
+REF_long DECODED: '    from collections import defaultdict\n    from statistics import mean, median_high\n    from math import isinf\n\n    # Deduplicate records by (host, timestamp'
+
+=== long_512_bf1 (max_pos=512 kv=f16 reduce=butterfly inspect=23) ===
+TOP5 step=22 reduce=butterfly margin=12.898167 t1=262('   '):30.709042 t2=1066('    \n'):17.810875 t3=7452('\tdef'):16.348534 t4=257('    '):15.927974 t5=197('\t'):15.691295
+TOP5 step=23 reduce=butterfly margin=0.097610 t1=707(' def'):22.209442 t2=671(' #'):22.111832 t3=536(' class'):18.433023 t4=7681(' ded'):18.025761 t5=421(' if'):17.656792
+TOP5 step=24 reduce=butterfly margin=2.518908 t1=281(' p'):20.582783 t2=12564(' compute'):18.063875 t3=2697(' valid'):18.012066 t4=633(' get'):17.702654 t5=65157(' percentile'):17.300692
+SPEED: decode_tok_s=1.534 tpot_med_ms=645.0
+PARITY: DIFF(23/32, first_diff=23)
+DECODED: '    from collections import defaultdict\n    from statistics import mean, median_high\n    from math import isinf\n\n    def p95(data):\n        if len'
+
+=== long_512_bf2 (max_pos=512 kv=f16 reduce=butterfly inspect=23) ===
+TOP5 step=22 reduce=butterfly margin=12.898167 t1=262('   '):30.709042 t2=1066('    \n'):17.810875 t3=7452('\tdef'):16.348534 t4=257('    '):15.927974 t5=197('\t'):15.691295
+TOP5 step=23 reduce=butterfly margin=0.097610 t1=707(' def'):22.209442 t2=671(' #'):22.111832 t3=536(' class'):18.433023 t4=7681(' ded'):18.025761 t5=421(' if'):17.656792
+TOP5 step=24 reduce=butterfly margin=2.518908 t1=281(' p'):20.582783 t2=12564(' compute'):18.063875 t3=2697(' valid'):18.012066 t4=633(' get'):17.702654 t5=65157(' percentile'):17.300692
+SPEED: decode_tok_s=1.541 tpot_med_ms=642.4
+PARITY: DIFF(23/32, first_diff=23)
+DECODED: '    from collections import defaultdict\n    from statistics import mean, median_high\n    from math import isinf\n\n    def p95(data):\n        if len'
+
+=== long_512_seq_f16 (max_pos=512 kv=f16 reduce=sequential inspect=23) ===
+TOP5 step=22 reduce=sequential margin=13.029657 t1=262('   '):30.666176 t2=1066('    \n'):17.636518 t3=7452('\tdef'):16.230738 t4=257('    '):15.886433 t5=197('\t'):15.695887
+TOP5 step=23 reduce=sequential margin=0.045803 t1=707(' def'):22.284742 t2=671(' #'):22.238939 t3=536(' class'):18.513735 t4=7681(' ded'):18.084324 t5=421(' if'):17.717556
+TOP5 step=24 reduce=sequential margin=2.494352 t1=281(' p'):20.577908 t2=2697(' valid'):18.083555 t3=12564(' compute'):18.057913 t4=633(' get'):17.713774 t5=374(' is'):17.370298
+SPEED: decode_tok_s=1.454 tpot_med_ms=684.4
+PARITY: DIFF(23/32, first_diff=23)
+DECODED: '    from collections import defaultdict\n    from statistics import mean, median_high\n    from math import isinf\n\n    def p95(data):\n        if len'
+
+=== long_512_seq_f32 (max_pos=512 kv=f32 reduce=sequential inspect=23) ===
+TOP5 step=22 reduce=sequential margin=12.995146 t1=262('   '):30.721273 t2=1066('    \n'):17.726128 t3=7452('\tdef'):16.282862 t4=257('    '):15.929056 t5=197('\t'):15.741233
+TOP5 step=23 reduce=sequential margin=0.053364 t1=707(' def'):22.245543 t2=671(' #'):22.192179 t3=536(' class'):18.504629 t4=7681(' ded'):18.124235 t5=421(' if'):17.705875
+TOP5 step=24 reduce=sequential margin=2.561493 t1=281(' p'):20.594854 t2=12564(' compute'):18.033361 t3=2697(' valid'):17.964798 t4=633(' get'):17.725576 t5=65157(' percentile'):17.335983
+SPEED: decode_tok_s=1.455 tpot_med_ms=683.2
+PARITY: DIFF(23/32, first_diff=23)
+DECODED: '    from collections import defaultdict\n    from statistics import mean, median_high\n    from math import isinf\n\n    def p95(data):\n        if len'
+DETERMINISM long_512 (bf1 == bf2): True
+
+=== PERFORMANCE COST SUMMARY (butterfly vs sequential FP32 reduction) ===
+p0_512:   butterfly=1.522 tok/s (649.0 ms) vs sequential_f16=1.463 tok/s (680.5 ms)
+p0_4096:  butterfly=1.528 tok/s (648.4 ms) vs sequential_f16=1.474 tok/s (675.7 ms)
+long_512: butterfly=1.534 tok/s (645.0 ms) vs sequential_f16=1.454 tok/s (684.4 ms)
+
+ALL 32B PARITY DIAGNOSTICS COMPLETE
