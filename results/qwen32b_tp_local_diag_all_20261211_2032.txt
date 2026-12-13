@@ -1,0 +1,42 @@
+REFERENCE_STEP repeat=0 pos=0 batch=4 ms=144.471
+REFERENCE_STEP repeat=0 pos=4 batch=1 ms=31.0178
+REFERENCE_STEP repeat=0 pos=5 batch=1 ms=31.1363
+REFERENCE_STEP repeat=0 pos=6 batch=1 ms=31.0093
+REFERENCE_STEP repeat=1 pos=0 batch=4 ms=123.681
+REFERENCE_STEP repeat=1 pos=4 batch=1 ms=31.5379
+REFERENCE_STEP repeat=1 pos=5 batch=1 ms=31.4938
+REFERENCE_STEP repeat=1 pos=6 batch=1 ms=31.3822
+PHASE index=0 phase=0 max_abs=2.38418579e-06
+PHASE index=0 phase=1 max_abs=0.0207331181
+STEP index=0 batch=4 seconds=0.037032 max_abs=0.0207333565 relative_rms=0.00109114428
+PHASE index=1 phase=0 max_abs=1.1920929e-06
+PHASE index=1 phase=1 max_abs=2.28881836e-05
+STEP index=1 batch=1 seconds=0.013768 max_abs=2.47955322e-05 relative_rms=5.31835951e-07
+PHASE index=2 phase=0 max_abs=1.43051147e-06
+PHASE index=2 phase=1 max_abs=1.8119812e-05
+STEP index=2 batch=1 seconds=0.008494 max_abs=1.8119812e-05 relative_rms=6.53976883e-07
+PHASE index=3 phase=0 max_abs=1.43051147e-06
+PHASE index=3 phase=1 max_abs=1.90734863e-05
+STEP index=3 batch=1 seconds=0.008353 max_abs=1.90734863e-05 relative_rms=5.64227776e-07
+PHASE index=4 phase=0 max_abs=2.38418579e-06
+PHASE index=4 phase=1 max_abs=0.0207331181
+STEP index=4 batch=4 seconds=0.034656 max_abs=0.0207333565 relative_rms=0.00109114428
+PHASE index=5 phase=0 max_abs=1.1920929e-06
+PHASE index=5 phase=1 max_abs=2.28881836e-05
+STEP index=5 batch=1 seconds=0.008004 max_abs=2.47955322e-05 relative_rms=5.31835951e-07
+PHASE index=6 phase=0 max_abs=1.43051147e-06
+PHASE index=6 phase=1 max_abs=1.8119812e-05
+STEP index=6 batch=1 seconds=0.008026 max_abs=1.8119812e-05 relative_rms=6.53976883e-07
+PHASE index=7 phase=0 max_abs=1.43051147e-06
+PHASE index=7 phase=1 max_abs=1.90734863e-05
+STEP index=7 batch=1 seconds=0.008559 max_abs=1.90734863e-05 relative_rms=5.64227776e-07
+WORKER_EXIT rank=0 code=0
+WORKER_EXIT rank=1 code=0
+WORKER_EXIT rank=2 code=0
+WORKER_EXIT rank=3 code=0
+Traceback (most recent call last):
+  File "/home/stevef/dev/littlebit.axcl/results/qwen32b_tp_layer_compare_20261211_2027.py", line 138, in <module>
+    main()
+  File "/home/stevef/dev/littlebit.axcl/results/qwen32b_tp_layer_compare_20261211_2027.py", line 128, in main
+    raise RuntimeError(f"layer reference mismatch in {mismatches} steps")
+RuntimeError: layer reference mismatch in 2 steps

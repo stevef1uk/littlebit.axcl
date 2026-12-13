@@ -1,0 +1,37 @@
+REFERENCE_STEP repeat=0 pos=0 batch=4 ms=140.055
+REFERENCE_STEP repeat=0 pos=4 batch=1 ms=31.6114
+REFERENCE_STEP repeat=0 pos=5 batch=1 ms=32.3677
+REFERENCE_STEP repeat=0 pos=6 batch=1 ms=31.8555
+REFERENCE_STEP repeat=1 pos=0 batch=4 ms=127.65
+REFERENCE_STEP repeat=1 pos=4 batch=1 ms=31.9891
+REFERENCE_STEP repeat=1 pos=5 batch=1 ms=31.968
+REFERENCE_STEP repeat=1 pos=6 batch=1 ms=31.87
+PHASE index=0 phase=0 max_abs=2.38418579e-06
+PHASE index=0 phase=1 max_abs=1.52587891e-05
+STEP index=0 batch=4 seconds=0.037088 max_abs=1.52587891e-05 relative_rms=4.59643104e-07
+PHASE index=1 phase=0 max_abs=1.1920929e-06
+PHASE index=1 phase=1 max_abs=2.47955322e-05
+STEP index=1 batch=1 seconds=0.008313 max_abs=2.47955322e-05 relative_rms=4.77210847e-07
+PHASE index=2 phase=0 max_abs=1.43051147e-06
+PHASE index=2 phase=1 max_abs=1.33514404e-05
+STEP index=2 batch=1 seconds=0.008181 max_abs=1.33514404e-05 relative_rms=4.86805163e-07
+PHASE index=3 phase=0 max_abs=1.43051147e-06
+PHASE index=3 phase=1 max_abs=1.71661377e-05
+STEP index=3 batch=1 seconds=0.008407 max_abs=1.71661377e-05 relative_rms=4.79709797e-07
+PHASE index=4 phase=0 max_abs=2.38418579e-06
+PHASE index=4 phase=1 max_abs=1.52587891e-05
+STEP index=4 batch=4 seconds=0.034253 max_abs=1.52587891e-05 relative_rms=4.59643104e-07
+PHASE index=5 phase=0 max_abs=1.1920929e-06
+PHASE index=5 phase=1 max_abs=2.47955322e-05
+STEP index=5 batch=1 seconds=0.008692 max_abs=2.47955322e-05 relative_rms=4.77210847e-07
+PHASE index=6 phase=0 max_abs=1.43051147e-06
+PHASE index=6 phase=1 max_abs=1.33514404e-05
+STEP index=6 batch=1 seconds=0.008361 max_abs=1.33514404e-05 relative_rms=4.86805163e-07
+PHASE index=7 phase=0 max_abs=1.43051147e-06
+PHASE index=7 phase=1 max_abs=1.71661377e-05
+STEP index=7 batch=1 seconds=0.010056 max_abs=1.71661377e-05 relative_rms=4.79709797e-07
+WORKER_EXIT rank=0 code=0
+WORKER_EXIT rank=1 code=0
+WORKER_EXIT rank=2 code=0
+WORKER_EXIT rank=3 code=0
+PASS all ranks match the one-layer reference within tolerance

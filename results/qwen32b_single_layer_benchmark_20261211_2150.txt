@@ -1,0 +1,12 @@
+HEALTH rpi58 temp_c=46.6 throttle=0x0 available_kib=5741264 swap_free_kib=8105360 oom_kill=0 pgmajfault=57049 pswpin=4390 pswpout=20203
+Traceback (most recent call last):
+  File "/home/stevef/dev/littlebit.axcl/results/qwen32b_single_layer_benchmark_20261211_2150.py", line 126, in <module>
+    main()
+  File "/home/stevef/dev/littlebit.axcl/results/qwen32b_single_layer_benchmark_20261211_2150.py", line 55, in main
+    health()
+  File "/home/stevef/dev/littlebit.axcl/results/qwen32b_single_layer_benchmark_20261211_2150.py", line 47, in health
+    journal = subprocess.run(
+              ^^^^^^^^^^^^^^^
+  File "/home/stevef/.pyenv/versions/3.12.2/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['ssh', '-o', 'BatchMode=yes', '-o', 'StrictHostKeyChecking=yes', '-o', 'ConnectTimeout=8', 'pi@192.168.10.3', 'journalctl', '-k', '-b', '--no-pager', '--since', '2026-12-11T21:52:05']' returned non-zero exit status 1.

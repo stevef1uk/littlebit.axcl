@@ -1,0 +1,17 @@
+HEALTH omen cpu_c=54.0 available_kib=25299276 swap_free_kib=4659548 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77158912000
+HEALTH rpi5b cpu_c=48.3 throttle=0x0 available_kib=6416336 swap_free_kib=8176544 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=46.6 throttle=0x0 available_kib=5735168 swap_free_kib=8105360 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=44.4 throttle=0x0 available_kib=7602944 swap_free_kib=2015360 memory_full_avg10=None oom_kill=0
+HEALTH rpi8c cpu_c=47.7 throttle=0x50000 available_kib=7622512 swap_free_kib=10481632 memory_full_avg10=None oom_kill=0
+NPU_CMM_MIB 18
+Traceback (most recent call last):
+  File "/home/stevef/.copilot/session-state/9c0ed041-e7a6-4795-b562-8d7320d89619/files/qwen32b_tp_rpi8c_20261211_2046.py", line 107, in <module>
+    setup()
+  File "/home/stevef/.copilot/session-state/9c0ed041-e7a6-4795-b562-8d7320d89619/files/qwen32b_tp_rpi8c_20261211_2046.py", line 63, in setup
+    health(baselines)
+  File "/home/stevef/.copilot/session-state/9c0ed041-e7a6-4795-b562-8d7320d89619/files/qwen32b_tp_rpi8c_20261211_2046.py", line 36, in health
+    journal = subprocess.run(
+              ^^^^^^^^^^^^^^^
+  File "/home/stevef/.pyenv/versions/3.12.2/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['ssh', '-o', 'BatchMode=yes', '-o', 'StrictHostKeyChecking=yes', '-o', 'ConnectTimeout=8', 'stevef@192.168.1.60', 'journalctl', '-k', '-b', '--no-pager', '--since', '2026-12-11T20:47:03+0100']' returned non-zero exit status 1.

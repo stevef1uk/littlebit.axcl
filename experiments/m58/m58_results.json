@@ -1,0 +1,929 @@
+{
+  "experiment": "M58",
+  "gpu_preflight": {
+    "gpu_name": "NVIDIA GeForce RTX 4070 SUPER",
+    "free_mib": 11619.625,
+    "total_mib": 11867.125
+  },
+  "peak_rss_mib": 1424.515625,
+  "peak_cuda_allocated_mib": 6469.54248046875,
+  "peak_cuda_reserved_mib": 7700.0,
+  "layers": [
+    {
+      "layer": 4,
+      "module": "mlp",
+      "attention_supported": false,
+      "attention_note": "No attention input activations exist in local real_coding_v1 data.",
+      "provenance": {
+        "checkpoint": "checkpoints/Qwen2.5-Coder-14B-Instruct",
+        "activations": "training/activations/layer_04/real_coding_v1/test.pt",
+        "cal_range": [
+          0,
+          2048
+        ],
+        "eval_range": [
+          2048,
+          4096
+        ],
+        "cal_tokens": 2048,
+        "eval_tokens": 2048,
+        "historical_reuse": true,
+        "note": "Both portions originate from the same historical test.pt file. They contain disjoint sequences/source files but do not constitute an independent held-out dataset. Exploratory screening only."
+      },
+      "gptq_config": {
+        "hessian": "H = (2 / N_cal) * X^T X (FP32)",
+        "damping": "0.01 * mean(diag(H))",
+        "group_size": 128,
+        "block_size": 128,
+        "order": "sequential",
+        "scale_dtype": "float16",
+        "requantization": "final int8 codes in [-limit, limit] * float16 scales"
+      },
+      "projections": {
+        "gate_proj": {
+          "storage_int4": {
+            "shape": [
+              13824,
+              5120
+            ],
+            "bits": 4,
+            "group_size": 128,
+            "groups": 552960,
+            "raw_bytes": 36495360,
+            "payload_bytes": 35389440,
+            "scale_bytes": 1105920,
+            "header_bytes": 64,
+            "total_bytes": 36495424
+          },
+          "storage_int3": {
+            "shape": [
+              13824,
+              5120
+            ],
+            "bits": 3,
+            "group_size": 128,
+            "groups": 552960,
+            "raw_bytes": 27648000,
+            "payload_bytes": 26542080,
+            "scale_bytes": 1105920,
+            "header_bytes": 64,
+            "total_bytes": 27648064
+          },
+          "dense_bf16_ref": {
+            "relative_l2": 0.0,
+            "cosine": 1.0,
+            "mean_token_relative_l2": 0.0
+          },
+          "int4_rtn_g128": {
+            "relative_l2": 0.018930455669760704,
+            "cosine": 0.9998235702514648,
+            "mean_token_relative_l2": 0.018963653594255447
+          },
+          "int3_rtn_g128": {
+            "relative_l2": 0.04721105098724365,
+            "cosine": 0.9989230632781982,
+            "mean_token_relative_l2": 0.047263793647289276
+          },
+          "int3_gptq_g128": {
+            "relative_l2": 0.016393646597862244,
+            "cosine": 0.999865710735321,
+            "mean_token_relative_l2": 0.01618034392595291,
+            "gptq_meta": {
+              "dead_columns": 0,
+              "effective_damp_percent": 0.01,
+              "block_size": 128,
+              "group_size": 128,
+              "order": "sequential"
+            }
+          }
+        },
+        "up_proj": {
+          "storage_int4": {
+            "shape": [
+              13824,
+              5120
+            ],
+            "bits": 4,
+            "group_size": 128,
+            "groups": 552960,
+            "raw_bytes": 36495360,
+            "payload_bytes": 35389440,
+            "scale_bytes": 1105920,
+            "header_bytes": 64,
+            "total_bytes": 36495424
+          },
+          "storage_int3": {
+            "shape": [
+              13824,
+              5120
+            ],
+            "bits": 3,
+            "group_size": 128,
+            "groups": 552960,
+            "raw_bytes": 27648000,
+            "payload_bytes": 26542080,
+            "scale_bytes": 1105920,
+            "header_bytes": 64,
+            "total_bytes": 27648064
+          },
+          "dense_bf16_ref": {
+            "relative_l2": 0.0,
+            "cosine": 1.0,
+            "mean_token_relative_l2": 0.0
+          },
+          "int4_rtn_g128": {
+            "relative_l2": 0.09035710245370865,
+            "cosine": 0.9959883689880371,
+            "mean_token_relative_l2": 0.09049342572689056
+          },
+          "int3_rtn_g128": {
+            "relative_l2": 0.18317970633506775,
+            "cosine": 0.9841521978378296,
+            "mean_token_relative_l2": 0.18360701203346252
+          },
+          "int3_gptq_g128": {
+            "relative_l2": 0.08159419894218445,
+            "cosine": 0.9966932535171509,
+            "mean_token_relative_l2": 0.08013371378183365,
+            "gptq_meta": {
+              "dead_columns": 0,
+              "effective_damp_percent": 0.01,
+              "block_size": 128,
+              "group_size": 128,
+              "order": "sequential"
+            }
+          }
+        },
+        "down_proj": {
+          "storage_int4": {
+            "shape": [
+              5120,
+              13824
+            ],
+            "bits": 4,
+            "group_size": 128,
+            "groups": 552960,
+            "raw_bytes": 36495360,
+            "payload_bytes": 35389440,
+            "scale_bytes": 1105920,
+            "header_bytes": 64,
+            "total_bytes": 36495424
+          },
+          "storage_int3": {
+            "shape": [
+              5120,
+              13824
+            ],
+            "bits": 3,
+            "group_size": 128,
+            "groups": 552960,
+            "raw_bytes": 27648000,
+            "payload_bytes": 26542080,
+            "scale_bytes": 1105920,
+            "header_bytes": 64,
+            "total_bytes": 27648064
+          },
+          "dense_bf16_ref": {
+            "relative_l2": 0.0,
+            "cosine": 0.9999999403953552,
+            "mean_token_relative_l2": 0.0
+          },
+          "int4_rtn_g128": {
+            "relative_l2": 0.04105614870786667,
+            "cosine": 0.9991576075553894,
+            "mean_token_relative_l2": 0.10401948541402817
+          },
+          "int3_rtn_g128": {
+            "relative_l2": 0.052362971007823944,
+            "cosine": 0.9986288547515869,
+            "mean_token_relative_l2": 0.24410748481750488
+          },
+          "int3_gptq_g128": {
+            "relative_l2": 0.02459055371582508,
+            "cosine": 0.9996976852416992,
+            "mean_token_relative_l2": 0.26285049319267273,
+            "gptq_meta": {
+              "dead_columns": 0,
+              "effective_damp_percent": 0.01,
+              "block_size": 128,
+              "group_size": 128,
+              "order": "sequential"
+            }
+          }
+        }
+      },
+      "mlp_end_to_end": {
+        "dense_bf16_ref": {
+          "relative_l2": 0.0,
+          "cosine": 0.9999999403953552,
+          "mean_token_relative_l2": 0.0
+        },
+        "int4_rtn_g128": {
+          "relative_l2": 0.04544113576412201,
+          "cosine": 0.999107301235199,
+          "mean_token_relative_l2": 0.18331566452980042
+        },
+        "int3_rtn_g128": {
+          "relative_l2": 0.06142164766788483,
+          "cosine": 0.9984394311904907,
+          "mean_token_relative_l2": 0.4077022969722748
+        },
+        "int3_gptq_g128": {
+          "relative_l2": 0.029784273356199265,
+          "cosine": 0.9995577335357666,
+          "mean_token_relative_l2": 0.296291708946228
+        }
+      },
+      "mlp_storage_int4_bytes": 109486272,
+      "mlp_storage_int3_bytes": 82944192,
+      "seconds": 3.2026301871519536
+    },
+    {
+      "layer": 6,
+      "module": "mlp",
+      "attention_supported": false,
+      "attention_note": "No attention input activations exist in local real_coding_v1 data.",
+      "provenance": {
+        "checkpoint": "checkpoints/Qwen2.5-Coder-14B-Instruct",
+        "activations": "training/activations/layer_06/real_coding_v1/test.pt",
+        "cal_range": [
+          0,
+          2048
+        ],
+        "eval_range": [
+          2048,
+          4096
+        ],
+        "cal_tokens": 2048,
+        "eval_tokens": 2048,
+        "historical_reuse": true,
+        "note": "Both portions originate from the same historical test.pt file. They contain disjoint sequences/source files but do not constitute an independent held-out dataset. Exploratory screening only."
+      },
+      "gptq_config": {
+        "hessian": "H = (2 / N_cal) * X^T X (FP32)",
+        "damping": "0.01 * mean(diag(H))",
+        "group_size": 128,
+        "block_size": 128,
+        "order": "sequential",
+        "scale_dtype": "float16",
+        "requantization": "final int8 codes in [-limit, limit] * float16 scales"
+      },
+      "projections": {
+        "gate_proj": {
+          "storage_int4": {
+            "shape": [
+              13824,
+              5120
+            ],
+            "bits": 4,
+            "group_size": 128,
+            "groups": 552960,
+            "raw_bytes": 36495360,
+            "payload_bytes": 35389440,
+            "scale_bytes": 1105920,
+            "header_bytes": 64,
+            "total_bytes": 36495424
+          },
+          "storage_int3": {
+            "shape": [
+              13824,
+              5120
+            ],
+            "bits": 3,
+            "group_size": 128,
+            "groups": 552960,
+            "raw_bytes": 27648000,
+            "payload_bytes": 26542080,
+            "scale_bytes": 1105920,
+            "header_bytes": 64,
+            "total_bytes": 27648064
+          },
+          "dense_bf16_ref": {
+            "relative_l2": 0.0,
+            "cosine": 1.0,
+            "mean_token_relative_l2": 0.0
+          },
+          "int4_rtn_g128": {
+            "relative_l2": 0.025313450023531914,
+            "cosine": 0.9996796250343323,
+            "mean_token_relative_l2": 0.025367019698023796
+          },
+          "int3_rtn_g128": {
+            "relative_l2": 0.0594804584980011,
+            "cosine": 0.9982447624206543,
+            "mean_token_relative_l2": 0.05959641933441162
+          },
+          "int3_gptq_g128": {
+            "relative_l2": 0.031894486397504807,
+            "cosine": 0.9994935989379883,
+            "mean_token_relative_l2": 0.031306736171245575,
+            "gptq_meta": {
+              "dead_columns": 0,
+              "effective_damp_percent": 0.01,
+              "block_size": 128,
+              "group_size": 128,
+              "order": "sequential"
+            }
+          }
+        },
+        "up_proj": {
+          "storage_int4": {
+            "shape": [
+              13824,
+              5120
+            ],
+            "bits": 4,
+            "group_size": 128,
+            "groups": 552960,
+            "raw_bytes": 36495360,
+            "payload_bytes": 35389440,
+            "scale_bytes": 1105920,
+            "header_bytes": 64,
+            "total_bytes": 36495424
+          },
+          "storage_int3": {
+            "shape": [
+              13824,
+              5120
+            ],
+            "bits": 3,
+            "group_size": 128,
+            "groups": 552960,
+            "raw_bytes": 27648000,
+            "payload_bytes": 26542080,
+            "scale_bytes": 1105920,
+            "header_bytes": 64,
+            "total_bytes": 27648064
+          },
+          "dense_bf16_ref": {
+            "relative_l2": 0.0,
+            "cosine": 1.0000001192092896,
+            "mean_token_relative_l2": 0.0
+          },
+          "int4_rtn_g128": {
+            "relative_l2": 0.13929109275341034,
+            "cosine": 0.9904544949531555,
+            "mean_token_relative_l2": 0.1397024691104889
+          },
+          "int3_rtn_g128": {
+            "relative_l2": 0.2620701789855957,
+            "cosine": 0.9666398763656616,
+            "mean_token_relative_l2": 0.2628253996372223
+          },
+          "int3_gptq_g128": {
+            "relative_l2": 0.16846239566802979,
+            "cosine": 0.9860479831695557,
+            "mean_token_relative_l2": 0.16361603140830994,
+            "gptq_meta": {
+              "dead_columns": 0,
+              "effective_damp_percent": 0.01,
+              "block_size": 128,
+              "group_size": 128,
+              "order": "sequential"
+            }
+          }
+        },
+        "down_proj": {
+          "storage_int4": {
+            "shape": [
+              5120,
+              13824
+            ],
+            "bits": 4,
+            "group_size": 128,
+            "groups": 552960,
+            "raw_bytes": 36495360,
+            "payload_bytes": 35389440,
+            "scale_bytes": 1105920,
+            "header_bytes": 64,
+            "total_bytes": 36495424
+          },
+          "storage_int3": {
+            "shape": [
+              5120,
+              13824
+            ],
+            "bits": 3,
+            "group_size": 128,
+            "groups": 552960,
+            "raw_bytes": 27648000,
+            "payload_bytes": 26542080,
+            "scale_bytes": 1105920,
+            "header_bytes": 64,
+            "total_bytes": 27648064
+          },
+          "dense_bf16_ref": {
+            "relative_l2": 0.0,
+            "cosine": 0.9999998807907104,
+            "mean_token_relative_l2": 0.0
+          },
+          "int4_rtn_g128": {
+            "relative_l2": 0.11448431760072708,
+            "cosine": 0.9934977293014526,
+            "mean_token_relative_l2": 0.11460950970649719
+          },
+          "int3_rtn_g128": {
+            "relative_l2": 0.26551133394241333,
+            "cosine": 0.9663086533546448,
+            "mean_token_relative_l2": 0.26677918434143066
+          },
+          "int3_gptq_g128": {
+            "relative_l2": 0.5350116491317749,
+            "cosine": 0.8817224502563477,
+            "mean_token_relative_l2": 0.519628643989563,
+            "gptq_meta": {
+              "dead_columns": 0,
+              "effective_damp_percent": 0.01,
+              "block_size": 128,
+              "group_size": 128,
+              "order": "sequential"
+            }
+          }
+        }
+      },
+      "mlp_end_to_end": {
+        "dense_bf16_ref": {
+          "relative_l2": 0.0,
+          "cosine": 0.9999998807907104,
+          "mean_token_relative_l2": 0.0
+        },
+        "int4_rtn_g128": {
+          "relative_l2": 0.1666772961616516,
+          "cosine": 0.9862322807312012,
+          "mean_token_relative_l2": 0.2039361596107483
+        },
+        "int3_rtn_g128": {
+          "relative_l2": 0.37993931770324707,
+          "cosine": 0.9294286370277405,
+          "mean_token_relative_l2": 0.4530578851699829
+        },
+        "int3_gptq_g128": {
+          "relative_l2": 0.556100606918335,
+          "cosine": 0.8728033304214478,
+          "mean_token_relative_l2": 0.5637632012367249
+        }
+      },
+      "mlp_storage_int4_bytes": 109486272,
+      "mlp_storage_int3_bytes": 82944192,
+      "seconds": 3.0602563770953566
+    },
+    {
+      "layer": 27,
+      "module": "mlp",
+      "attention_supported": false,
+      "attention_note": "No attention input activations exist in local real_coding_v1 data.",
+      "provenance": {
+        "checkpoint": "checkpoints/Qwen2.5-Coder-14B-Instruct",
+        "activations": "training/activations/layer_27/real_coding_v1/test.pt",
+        "cal_range": [
+          0,
+          2048
+        ],
+        "eval_range": [
+          2048,
+          4096
+        ],
+        "cal_tokens": 2048,
+        "eval_tokens": 2048,
+        "historical_reuse": true,
+        "note": "Both portions originate from the same historical test.pt file. They contain disjoint sequences/source files but do not constitute an independent held-out dataset. Exploratory screening only."
+      },
+      "gptq_config": {
+        "hessian": "H = (2 / N_cal) * X^T X (FP32)",
+        "damping": "0.01 * mean(diag(H))",
+        "group_size": 128,
+        "block_size": 128,
+        "order": "sequential",
+        "scale_dtype": "float16",
+        "requantization": "final int8 codes in [-limit, limit] * float16 scales"
+      },
+      "projections": {
+        "gate_proj": {
+          "storage_int4": {
+            "shape": [
+              13824,
+              5120
+            ],
+            "bits": 4,
+            "group_size": 128,
+            "groups": 552960,
+            "raw_bytes": 36495360,
+            "payload_bytes": 35389440,
+            "scale_bytes": 1105920,
+            "header_bytes": 64,
+            "total_bytes": 36495424
+          },
+          "storage_int3": {
+            "shape": [
+              13824,
+              5120
+            ],
+            "bits": 3,
+            "group_size": 128,
+            "groups": 552960,
+            "raw_bytes": 27648000,
+            "payload_bytes": 26542080,
+            "scale_bytes": 1105920,
+            "header_bytes": 64,
+            "total_bytes": 27648064
+          },
+          "dense_bf16_ref": {
+            "relative_l2": 0.0,
+            "cosine": 0.9999999403953552,
+            "mean_token_relative_l2": 0.0
+          },
+          "int4_rtn_g128": {
+            "relative_l2": 0.07731360197067261,
+            "cosine": 0.9970282316207886,
+            "mean_token_relative_l2": 0.07750996947288513
+          },
+          "int3_rtn_g128": {
+            "relative_l2": 0.17836438119411469,
+            "cosine": 0.9845113754272461,
+            "mean_token_relative_l2": 0.17881882190704346
+          },
+          "int3_gptq_g128": {
+            "relative_l2": 0.24397648870944977,
+            "cosine": 0.9714785814285278,
+            "mean_token_relative_l2": 0.24396932125091553,
+            "gptq_meta": {
+              "dead_columns": 0,
+              "effective_damp_percent": 0.01,
+              "block_size": 128,
+              "group_size": 128,
+              "order": "sequential"
+            }
+          }
+        },
+        "up_proj": {
+          "storage_int4": {
+            "shape": [
+              13824,
+              5120
+            ],
+            "bits": 4,
+            "group_size": 128,
+            "groups": 552960,
+            "raw_bytes": 36495360,
+            "payload_bytes": 35389440,
+            "scale_bytes": 1105920,
+            "header_bytes": 64,
+            "total_bytes": 36495424
+          },
+          "storage_int3": {
+            "shape": [
+              13824,
+              5120
+            ],
+            "bits": 3,
+            "group_size": 128,
+            "groups": 552960,
+            "raw_bytes": 27648000,
+            "payload_bytes": 26542080,
+            "scale_bytes": 1105920,
+            "header_bytes": 64,
+            "total_bytes": 27648064
+          },
+          "dense_bf16_ref": {
+            "relative_l2": 0.0,
+            "cosine": 1.0,
+            "mean_token_relative_l2": 0.0
+          },
+          "int4_rtn_g128": {
+            "relative_l2": 0.10692822933197021,
+            "cosine": 0.9943324327468872,
+            "mean_token_relative_l2": 0.10713915526866913
+          },
+          "int3_rtn_g128": {
+            "relative_l2": 0.2465391606092453,
+            "cosine": 0.9708453416824341,
+            "mean_token_relative_l2": 0.24696068465709686
+          },
+          "int3_gptq_g128": {
+            "relative_l2": 0.3398052453994751,
+            "cosine": 0.946847677230835,
+            "mean_token_relative_l2": 0.3394179940223694,
+            "gptq_meta": {
+              "dead_columns": 0,
+              "effective_damp_percent": 0.01,
+              "block_size": 128,
+              "group_size": 128,
+              "order": "sequential"
+            }
+          }
+        },
+        "down_proj": {
+          "storage_int4": {
+            "shape": [
+              5120,
+              13824
+            ],
+            "bits": 4,
+            "group_size": 128,
+            "groups": 552960,
+            "raw_bytes": 36495360,
+            "payload_bytes": 35389440,
+            "scale_bytes": 1105920,
+            "header_bytes": 64,
+            "total_bytes": 36495424
+          },
+          "storage_int3": {
+            "shape": [
+              5120,
+              13824
+            ],
+            "bits": 3,
+            "group_size": 128,
+            "groups": 552960,
+            "raw_bytes": 27648000,
+            "payload_bytes": 26542080,
+            "scale_bytes": 1105920,
+            "header_bytes": 64,
+            "total_bytes": 27648064
+          },
+          "dense_bf16_ref": {
+            "relative_l2": 0.0,
+            "cosine": 1.0,
+            "mean_token_relative_l2": 0.0
+          },
+          "int4_rtn_g128": {
+            "relative_l2": 0.0821266919374466,
+            "cosine": 0.9966403841972351,
+            "mean_token_relative_l2": 0.12297697365283966
+          },
+          "int3_rtn_g128": {
+            "relative_l2": 0.1814422607421875,
+            "cosine": 0.9838706254959106,
+            "mean_token_relative_l2": 0.2849287986755371
+          },
+          "int3_gptq_g128": {
+            "relative_l2": 0.23389394581317902,
+            "cosine": 0.9736788272857666,
+            "mean_token_relative_l2": 0.37215790152549744,
+            "gptq_meta": {
+              "dead_columns": 0,
+              "effective_damp_percent": 0.01,
+              "block_size": 128,
+              "group_size": 128,
+              "order": "sequential"
+            }
+          }
+        }
+      },
+      "mlp_end_to_end": {
+        "dense_bf16_ref": {
+          "relative_l2": 0.0,
+          "cosine": 1.0,
+          "mean_token_relative_l2": 0.0
+        },
+        "int4_rtn_g128": {
+          "relative_l2": 0.1173822283744812,
+          "cosine": 0.993340015411377,
+          "mean_token_relative_l2": 0.18073110282421112
+        },
+        "int3_rtn_g128": {
+          "relative_l2": 0.2864811420440674,
+          "cosine": 0.9682992696762085,
+          "mean_token_relative_l2": 0.42551517486572266
+        },
+        "int3_gptq_g128": {
+          "relative_l2": 0.3684893548488617,
+          "cosine": 0.9420779347419739,
+          "mean_token_relative_l2": 0.5874782204627991
+        }
+      },
+      "mlp_storage_int4_bytes": 109486272,
+      "mlp_storage_int3_bytes": 82944192,
+      "seconds": 2.9356684118974954
+    },
+    {
+      "layer": 42,
+      "module": "mlp",
+      "attention_supported": false,
+      "attention_note": "No attention input activations exist in local real_coding_v1 data.",
+      "provenance": {
+        "checkpoint": "checkpoints/Qwen2.5-Coder-14B-Instruct",
+        "activations": "training/activations/layer_42/real_coding_v1/test.pt",
+        "cal_range": [
+          0,
+          2048
+        ],
+        "eval_range": [
+          2048,
+          4096
+        ],
+        "cal_tokens": 2048,
+        "eval_tokens": 2048,
+        "historical_reuse": true,
+        "note": "Both portions originate from the same historical test.pt file. They contain disjoint sequences/source files but do not constitute an independent held-out dataset. Exploratory screening only."
+      },
+      "gptq_config": {
+        "hessian": "H = (2 / N_cal) * X^T X (FP32)",
+        "damping": "0.01 * mean(diag(H))",
+        "group_size": 128,
+        "block_size": 128,
+        "order": "sequential",
+        "scale_dtype": "float16",
+        "requantization": "final int8 codes in [-limit, limit] * float16 scales"
+      },
+      "projections": {
+        "gate_proj": {
+          "storage_int4": {
+            "shape": [
+              13824,
+              5120
+            ],
+            "bits": 4,
+            "group_size": 128,
+            "groups": 552960,
+            "raw_bytes": 36495360,
+            "payload_bytes": 35389440,
+            "scale_bytes": 1105920,
+            "header_bytes": 64,
+            "total_bytes": 36495424
+          },
+          "storage_int3": {
+            "shape": [
+              13824,
+              5120
+            ],
+            "bits": 3,
+            "group_size": 128,
+            "groups": 552960,
+            "raw_bytes": 27648000,
+            "payload_bytes": 26542080,
+            "scale_bytes": 1105920,
+            "header_bytes": 64,
+            "total_bytes": 27648064
+          },
+          "dense_bf16_ref": {
+            "relative_l2": 0.0,
+            "cosine": 1.0,
+            "mean_token_relative_l2": 0.0
+          },
+          "int4_rtn_g128": {
+            "relative_l2": 0.08700370788574219,
+            "cosine": 0.9962363243103027,
+            "mean_token_relative_l2": 0.08733384311199188
+          },
+          "int3_rtn_g128": {
+            "relative_l2": 0.20263493061065674,
+            "cosine": 0.980110764503479,
+            "mean_token_relative_l2": 0.20341916382312775
+          },
+          "int3_gptq_g128": {
+            "relative_l2": 0.29387375712394714,
+            "cosine": 0.9595859050750732,
+            "mean_token_relative_l2": 0.29003995656967163,
+            "gptq_meta": {
+              "dead_columns": 0,
+              "effective_damp_percent": 0.01,
+              "block_size": 128,
+              "group_size": 128,
+              "order": "sequential"
+            }
+          }
+        },
+        "up_proj": {
+          "storage_int4": {
+            "shape": [
+              13824,
+              5120
+            ],
+            "bits": 4,
+            "group_size": 128,
+            "groups": 552960,
+            "raw_bytes": 36495360,
+            "payload_bytes": 35389440,
+            "scale_bytes": 1105920,
+            "header_bytes": 64,
+            "total_bytes": 36495424
+          },
+          "storage_int3": {
+            "shape": [
+              13824,
+              5120
+            ],
+            "bits": 3,
+            "group_size": 128,
+            "groups": 552960,
+            "raw_bytes": 27648000,
+            "payload_bytes": 26542080,
+            "scale_bytes": 1105920,
+            "header_bytes": 64,
+            "total_bytes": 27648064
+          },
+          "dense_bf16_ref": {
+            "relative_l2": 0.0,
+            "cosine": 1.0,
+            "mean_token_relative_l2": 0.0
+          },
+          "int4_rtn_g128": {
+            "relative_l2": 0.11029670387506485,
+            "cosine": 0.9939793944358826,
+            "mean_token_relative_l2": 0.11121106147766113
+          },
+          "int3_rtn_g128": {
+            "relative_l2": 0.257367879152298,
+            "cosine": 0.9684591889381409,
+            "mean_token_relative_l2": 0.2594636380672455
+          },
+          "int3_gptq_g128": {
+            "relative_l2": 0.37368690967559814,
+            "cosine": 0.936733067035675,
+            "mean_token_relative_l2": 0.3694009482860565,
+            "gptq_meta": {
+              "dead_columns": 0,
+              "effective_damp_percent": 0.01,
+              "block_size": 128,
+              "group_size": 128,
+              "order": "sequential"
+            }
+          }
+        },
+        "down_proj": {
+          "storage_int4": {
+            "shape": [
+              5120,
+              13824
+            ],
+            "bits": 4,
+            "group_size": 128,
+            "groups": 552960,
+            "raw_bytes": 36495360,
+            "payload_bytes": 35389440,
+            "scale_bytes": 1105920,
+            "header_bytes": 64,
+            "total_bytes": 36495424
+          },
+          "storage_int3": {
+            "shape": [
+              5120,
+              13824
+            ],
+            "bits": 3,
+            "group_size": 128,
+            "groups": 552960,
+            "raw_bytes": 27648000,
+            "payload_bytes": 26542080,
+            "scale_bytes": 1105920,
+            "header_bytes": 64,
+            "total_bytes": 27648064
+          },
+          "dense_bf16_ref": {
+            "relative_l2": 0.0,
+            "cosine": 1.0,
+            "mean_token_relative_l2": 0.0
+          },
+          "int4_rtn_g128": {
+            "relative_l2": 0.11852920055389404,
+            "cosine": 0.9930475354194641,
+            "mean_token_relative_l2": 0.1185043677687645
+          },
+          "int3_rtn_g128": {
+            "relative_l2": 0.2757953703403473,
+            "cosine": 0.9639681577682495,
+            "mean_token_relative_l2": 0.2758927345275879
+          },
+          "int3_gptq_g128": {
+            "relative_l2": 0.40641912817955017,
+            "cosine": 0.9265502691268921,
+            "mean_token_relative_l2": 0.39350974559783936,
+            "gptq_meta": {
+              "dead_columns": 0,
+              "effective_damp_percent": 0.01,
+              "block_size": 128,
+              "group_size": 128,
+              "order": "sequential"
+            }
+          }
+        }
+      },
+      "mlp_end_to_end": {
+        "dense_bf16_ref": {
+          "relative_l2": 0.0,
+          "cosine": 1.0,
+          "mean_token_relative_l2": 0.0
+        },
+        "int4_rtn_g128": {
+          "relative_l2": 0.19022215902805328,
+          "cosine": 0.9823636412620544,
+          "mean_token_relative_l2": 0.18754303455352783
+        },
+        "int3_rtn_g128": {
+          "relative_l2": 0.45663583278656006,
+          "cosine": 0.9096156358718872,
+          "mean_token_relative_l2": 0.4490901231765747
+        },
+        "int3_gptq_g128": {
+          "relative_l2": 0.7126798033714294,
+          "cosine": 0.8146811723709106,
+          "mean_token_relative_l2": 0.6770467758178711
+        }
+      },
+      "mlp_storage_int4_bytes": 109486272,
+      "mlp_storage_int3_bytes": 82944192,
+      "seconds": 2.940674633020535
+    }
+  ]
+}

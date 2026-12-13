@@ -1,0 +1,17 @@
+REFERENCE_STEP repeat=0 pos=0 batch=4 ms=139.648
+REFERENCE_STEP repeat=0 pos=4 batch=1 ms=31.1552
+REFERENCE_STEP repeat=0 pos=5 batch=1 ms=30.9097
+REFERENCE_STEP repeat=0 pos=6 batch=1 ms=30.9111
+REFERENCE_STEP repeat=1 pos=0 batch=4 ms=123.195
+REFERENCE_STEP repeat=1 pos=4 batch=1 ms=30.9969
+REFERENCE_STEP repeat=1 pos=5 batch=1 ms=31.6277
+REFERENCE_STEP repeat=1 pos=6 batch=1 ms=31.9168
+PHASE index=0 phase=0 max_abs=2.38418579e-06
+PHASE index=0 phase=1 max_abs=0.0207331181
+STEP index=0 batch=4 seconds=0.037591 max_abs=0.0207333565 relative_rms=0.00109114428
+Traceback (most recent call last):
+  File "/home/stevef/dev/littlebit.axcl/results/qwen32b_tp_layer_compare_20261211_2027.py", line 130, in <module>
+    main()
+  File "/home/stevef/dev/littlebit.axcl/results/qwen32b_tp_layer_compare_20261211_2027.py", line 113, in main
+    raise RuntimeError(f"layer reference mismatch at step {step}")
+RuntimeError: layer reference mismatch at step 0

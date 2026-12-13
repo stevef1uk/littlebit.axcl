@@ -17,6 +17,7 @@
 /training/activations/
 /training/logs/
 /evaluation/results/
+/evaluation/datasets/
 
 # Python environments
 .venv/
@@ -30,6 +31,12 @@ __pycache__/
 # Local CMake build trees
 /build/
 /build-*/
+/benchmarks/m60/export_draft_05b_int4
+/benchmarks/m62/export_tail_layers
+/benchmarks/m62/humaneval50_*.jsonl
+
+# Local recovery of system and third-party source files
+/research/m22c_energy_aware/results/m22h/recovered_sources/files/
 
 # Binary files
 *.axmodel

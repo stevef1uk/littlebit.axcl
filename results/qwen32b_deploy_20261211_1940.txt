@@ -1,0 +1,10 @@
+HEALTH omen cpu_c=45.875 available_kib=26086860 swap_free_kib=4405456 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77608468480
+Traceback (most recent call last):
+  File "/home/stevef/.copilot/session-state/9c0ed041-e7a6-4795-b562-8d7320d89619/files/qwen32b_deploy_20261211_1940.py", line 139, in <module>
+    main()
+  File "/home/stevef/.copilot/session-state/9c0ed041-e7a6-4795-b562-8d7320d89619/files/qwen32b_deploy_20261211_1940.py", line 104, in main
+    health(baselines)
+  File "/home/stevef/.copilot/session-state/9c0ed041-e7a6-4795-b562-8d7320d89619/files/qwen32b_deploy_20261211_1940.py", line 59, in health
+    pressure = float(lines[4].split()[1].split("=")[1])
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range

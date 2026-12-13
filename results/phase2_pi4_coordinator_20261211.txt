@@ -1,0 +1,65 @@
+Phase 2 four-Raspberry-Pi distributed run with on-Pi coordinator
+Date: 2026-12-11
+Status: passed. The model is split across four RPIs and the coordinator runs on
+rpi5b. OMEN is not in the inference/control path; it was used only for SSH
+orchestration and development builds.
+
+Topology
+--------
+coordinator: rpi5b 192.168.10.2 (also worker w0)
+worker w0:  rpi5b 192.168.10.2  layers [0,6)   + embeddings  control 17800
+worker w1:  rpi5d 192.168.10.6  layers [6,12)                 control 17802, data 17803
+worker w2:  rpi4-4 192.168.10.4 layers [12,18)                control 17804, data 17805
+worker w3:  rpi58 192.168.10.3  layers [18,24) + norm/head    control 17806, data 17807
+
+Data path: w0 -> w1 -> w2 -> w3, direct worker-to-worker chaining; RESULT_LOGITS
+returns to the coordinator over w3's control connection.
+
+Build and deployment notes
+--------------------------
+rpi5b, rpi58: build-dist (Release).
+rpi4-4: build-dist-a72 with -DLITTLEBIT_CPU_TUNE=cortex-a72 and
+-DLITTLEBIT_FORCE_SCALAR=ON (default cortex-a76 build SIGILLs on Pi 4).
+rpi5d: no CMake installed; copied the existing aarch64 worker binary from
+rpi5b. rpi5d runs Debian 13 / glibc 2.41; rpi5b binary was built on Debian 12 /
+glibc 2.36 and loads successfully (verified with ldd).
+Shutdown handling was adjusted so a peer closing during startup/teardown is
+logged as "connection closed" and exits cleanly instead of returning an error.
+
+Test 1: one-shot call, prompt [9707, 1879, 374], greedy 8 tokens
+--------------------------------------------------------------
+Single-node baseline on rpi5b:
+  seq 264 4285 15473 4128 429 374 1483 311
+  prefill 162.65 ms, decode 362.14 ms, 19.33 tok/s
+Four-RPI cluster with coordinator on rpi5b:
+  seq 264 4285 15473 4128 429 374 1483 311   (exact match)
+  prefill 525.78 ms, decode 1266.44 ms, 5.53 tok/s
+
+Test 2: two sequential line-protocol calls through the on-Pi coordinator
+-----------------------------------------------------------------------
+Request A: prompt [1..8], 5 tokens
+Request B: prompt [9707,1879,374,264,10950,17847,13,358,2776,15713], 4 tokens
+(exercises 4+4+2 chunked prefill)
+
+CHUNK output was identical between the four-RPI cluster and single-node rpi5b:
+  A: 21122 10 9 61 62
+  B: 311 1492 0 2585
+Coordinator READY reported backend=distributed, kernel=remote, layers=24,
+vocab=151936, max_context=256.
+Measured cluster timings:
+  A: prefill 1231.67 ms, decode 646.81 ms, 6.18 tok/s
+  B: prefill 1387.11 ms, decode 468.58 ms, 6.40 tok/s
+Measured single-node rpi5b baseline:
+  A: prefill 343.20 ms, decode 215.53 ms, 18.56 tok/s
+  B: prefill 398.08 ms, decode 155.90 ms, 19.24 tok/s
+
+Cleanup verification
+--------------------
+rpi5b, rpi5d, rpi58, rpi4-4: no littlebit processes, ports 17800-17807 free,
+temperatures 48.3/44.4/47.7/46.7 C, get_throttled=0x0.
+
+Measured versus estimated
+-------------------------
+All numbers are measured. No estimated or extrapolated figures are recorded.
+OMEN did not participate in inference or cluster control, and no performance
+tuning was attempted in this run.

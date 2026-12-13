@@ -1,0 +1,46 @@
+7B CPU target rpi58 preflight (measured)
+Date: 2026-12-11
+
+SSH and host health
+-------------------
+SSH key authentication as pi@192.168.10.3 succeeded; hostname: rpi58.
+rpi58: Debian 12, glibc 2.36, g++ 12.2.0, CMake 3.25.1.
+Before transfer: 5.4 GiB available memory, 141 GiB free disk, 46.6 C,
+throttled=0x0. Its existing services were not changed.
+During transfer: sampled rpi58 temperatures 46.6-49.4 C, throttled=0x0;
+available memory remained at least 5.2 GiB and swap used was 56 MiB.
+rpi5d sampled temperatures 44.4-47.7 C and throttled=0x0.
+
+Target shard
+------------
+Source: rpi5d
+  /home/stevef/dev/littlebit.axcl/models/cpu_qwen7b_full_cpu_20261211_1422
+Destination: rpi58
+  /home/pi/dev/littlebit.axcl/cpu7b-stage1-20261211-1441
+Transferred layers [14,28), lm_head_int4.bin and norm_fp32.bin.
+Source payload: 2,380,449,792 bytes, excluding directory entries.
+The SHA-256 of sorted per-file SHA-256 output, including relative names, was
+identical on both hosts:
+  8c307c4e0404c0f3d38778c89a2ad1f79d228cda81320cc2f62d42b72985fe65
+This is a transfer-integrity fingerprint, not a model-quality result.
+
+Worker compatibility blocker
+----------------------------
+The ARM worker built on rpi8c was copied to the new rpi58 directory and its
+SHA-256 matched the rpi5d copy:
+  3b02a13c7e9311a3da746c7c4eadfdf8968a557e7e01a872e15abb60f12d209e
+It cannot run on rpi58: ldd reports missing GLIBC_2.38 and GLIBCXX_3.4.32.
+The existing rpi58 build-dist/littlebit-worker is runnable but rejects
+--model-config, so it cannot load the 7B configuration.
+
+The current CPU sources and tests were staged separately at:
+  /home/pi/dev/littlebit.axcl/cpu7b-build-src-20261211-1441
+An rsync checksum dry run found no differences from the selected OMEN sources.
+No compiler job was started: explicit approval for an isolated rpi58 native
+CPU-only build is required. Do not use the incompatible worker in the shard
+directory.
+
+No 7B network generation or speculative run was performed. No test workers
+remained on rpi5d or rpi58; rpi8c reported 18 MiB / 7040 MiB idle CMM with
+no listed AXCL process. axcl-smi reported a log-file permission warning while
+still returning its CMM and process table.
