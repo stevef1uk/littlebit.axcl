@@ -96,13 +96,29 @@ Raw log: [cpu32b_tp4_bench_20261213.txt](../results/cpu32b_tp4_bench_20261213.tx
 - **Node health:** Live `tp-daemon` RSS `4,905–4,934 MiB`/Pi, `59.8–62.0°C` post (`71.9°C` peak mid-run on `rpi5b`), `rpi58` swap flat (`642 → 643 MiB`), `throttled=0x0`, `procs=CLEAN`.
 - **Concurrency caveat:** Because this 32B run used **`concurrency=1, slots=1`** while the earlier 7B (`5.998 tok/s`) and 14B (`3.508 tok/s`) HumanEval-50 runs used **`concurrency=4, slots=4`**, throughput and latency are **not directly comparable** across those runs (only `pass@1` on the identical 50-problem greedy subset is matched).
 
+### 32B TP-4 HTTP Concurrency Scaling (`max_pos=1024`, `slots=4`, FP32 KV, `chunk=16`)
+
+Measured via the live OpenAI-compatible HTTP service (`server/tp14b_http_server_20261213.py` + `tp-daemon`, `32` generated tokens/request on `p0..p3`). Raw log: [cpu32b_tp4_concurrency_20261213.txt](../results/cpu32b_tp4_concurrency_20261213.txt) · Script: [cpu32b_tp4_concurrency_20261213.py](../results/cpu32b_tp4_concurrency_20261213.py).
+
+| HTTP Concurrency | Total Gen Tokens | Wall Time | Aggregate tok/s *(incl. prefill)* | Scaling vs `conc=1` | Mean TTFT | Mean TPOT *(per-req decode)* | Max Complete | Determinism (`p0` vs `conc=1`) |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`conc=1`** (`p0`) | `32` | `28.16 s` | **`1.136 tok/s`** | `1.00×` | `7.71 s` | `659.6 ms` (`1.516 tok/s`) | `28.16 s` | Baseline |
+| **`conc=2`** (`p0, p1`) | `64` | `36.26 s` | **`1.765 tok/s`** | **`1.55×`** | `11.57 s` | `775.2 ms` (`1.290 tok/s`) | `36.25 s` | **Bit-for-bit identical (`True`)** |
+| **`conc=4`** (`p0..p3`) | `128` | `56.34 s` | **`2.272 tok/s`** | **`2.00×`** | `19.84 s` | `1,101.4 ms` (`0.908 tok/s`) | `56.33 s` | **Bit-for-bit identical (`True`)** |
+
+*Per-node health at `slots=4, max_pos=1024` (after `conc=4`):*
+- `rpi5d` (rank 0): `5,303 MiB` peak RSS, `+8 MiB` swap delta, `60.4°C`, `throttled=0x0`, `procs=CLEAN`
+- `rpi58` (rank 1): `5,295 MiB` peak RSS, `+14 MiB` swap delta *(no thrashing)*, `60.4°C`, `throttled=0x0`, `procs=CLEAN`
+- `rpi4-4` (rank 2): `5,296 MiB` peak RSS, `+4 MiB` swap delta, `59.3°C`, `throttled=0x0`, `procs=CLEAN`
+- `rpi5b` (rank 3): `5,296 MiB` peak RSS, `+21 MiB` swap delta, `62.6°C`, `throttled=0x0`, `procs=CLEAN`
+
 ### 7B / 14B / 32B Measured TP-4 Scaling Summary (4× Raspberry Pi 5, 2.5 GbE)
 
-| Model (LittleBit INT4 TP-4) | Active Weights / Pi | Single-User Decode (Short) | Peak RSS / Pi (`4K` FP16 KV, 1 slot) |
-| :--- | :---: | :---: | :---: |
-| **`Qwen2.5-Coder-7B`** | `1.08 GiB` | **`5.95–6.33 tok/s`** | `1,126 MiB` |
-| **`Qwen2.5-Coder-14B`** | `2.07 GiB` | **`3.17–3.28 tok/s`** | `2,294 MiB` |
-| **`Qwen2.5-Coder-32B`** | `4.66 GiB` | **`1.31–1.50 tok/s`** | `5,036 MiB` |
+| Model (LittleBit INT4 TP-4) | Active Weights / Pi | Single-Request Decode *(per-req)* | 4-Request Aggregate *(incl. prefill, 128 gen tok)* | Peak RSS / Pi (`4K` FP16 KV, 1 slot) |
+| :--- | :---: | :---: | :---: | :---: |
+| **`Qwen2.5-Coder-7B`** | `1.08 GiB` | **`5.95–6.33 tok/s`** | **`8.898 tok/s`** *(direct TP)* | `1,126 MiB` |
+| **`Qwen2.5-Coder-14B`** | `2.07 GiB` | **`3.17–3.28 tok/s`** | **`4.472 tok/s`** *(direct TP)* · **`4.460 tok/s`** *(HTTP)* | `2,294 MiB` |
+| **`Qwen2.5-Coder-32B`** | `4.66 GiB` | **`1.31–1.52 tok/s`** | **`2.272 tok/s`** *(HTTP)* | `5,036 MiB` (`5,303 MiB` at `1K×4` FP32 KV) |
 
 ## 7. Cross-Platform ARM64 Portability Check — Apple M2 Pro (CPU-Only NEON)
 

@@ -1,0 +1,36 @@
+PRE_HEALTH rpi5d avail_mib=7395 swap_kib=23088 temp_c=44.4 throttle=0x0
+PRE_HEALTH rpi58 avail_mib=6163 swap_kib=643264 temp_c=46.6 throttle=0x0
+PRE_HEALTH rpi4-4 avail_mib=7134 swap_kib=48000 temp_c=45.0 throttle=0x0
+PRE_HEALTH rpi5b avail_mib=6748 swap_kib=57344 temp_c=47.7 throttle=0x0
+SERVER_READY {'event': 'ready', 'mode': 'tp', 'world': 4, 'model_config': 'qwen2_5_coder_32b', 'max_slots_per_replica': 4, 'prefill_chunk': 16, 'max_batch_tokens': 16, 'max_queue': 8, 'max_pos': 1024, 'vocab': 152064}
+
+=== 32B TP-4 CONC=1 (p0, slots=4, max_pos=1024) ===
+CONC=1 wall=28.16s agg_tok_s=1.136 ttft=7707ms tpot=659.6ms complete=28156ms gen=32
+HEALTH[CONC1] rpi5d VmHWM:=5298MiB VmRSS:=5298MiBavail_mib=6854 swap_kib=31184 (delta=+8096) temp_c=56.0 throttle=0x0
+HEALTH[CONC1] rpi58 VmHWM:=5270MiB VmRSS:=5255MiBavail_mib=5677 swap_kib=675008 (delta=+31744) temp_c=54.3 throttle=0x0
+HEALTH[CONC1] rpi4-4 VmHWM:=5295MiB VmRSS:=5295MiBavail_mib=6531 swap_kib=51696 (delta=+3696) temp_c=52.1 throttle=0x0
+HEALTH[CONC1] rpi5b VmHWM:=5295MiB VmRSS:=5295MiBavail_mib=6219 swap_kib=74752 (delta=+17408) temp_c=56.5 throttle=0x0
+
+=== 32B TP-4 CONC=2 (p0, p1 simultaneous) ===
+CONC=2 wall=36.26s tot_tok=64 agg_tok_s=1.765 mean_ttft=11568ms mean_tpot=775.2ms max_comp=36251ms p0_det=True
+HEALTH[CONC2] rpi5d VmHWM:=5300MiB VmRSS:=5300MiBavail_mib=6843 swap_kib=31184 (delta=+8096) temp_c=58.2 throttle=0x0
+HEALTH[CONC2] rpi58 VmHWM:=5275MiB VmRSS:=5265MiBavail_mib=5653 swap_kib=675008 (delta=+31744) temp_c=57.6 throttle=0x0
+HEALTH[CONC2] rpi4-4 VmHWM:=5296MiB VmRSS:=5296MiBavail_mib=6523 swap_kib=51696 (delta=+3696) temp_c=56.0 throttle=0x0
+HEALTH[CONC2] rpi5b VmHWM:=5295MiB VmRSS:=5295MiBavail_mib=6217 swap_kib=78848 (delta=+21504) temp_c=59.3 throttle=0x0
+
+=== 32B TP-4 CONC=4 (p0..p3 simultaneous) ===
+  req p0: gen=32 ttft=20995ms tpot=1074.5ms complete=54306ms
+  req p1: gen=32 ttft=28418ms tpot=900.4ms complete=56330ms
+  req p2: gen=32 ttft=23942ms tpot=1002.3ms complete=55013ms
+  req p3: gen=32 ttft=5997ms tpot=1428.4ms complete=50276ms
+CONC=4 wall=56.34s tot_tok=128 agg_tok_s=2.272 mean_ttft=19838ms mean_tpot=1101.4ms max_comp=56330ms p0_det=True
+HEALTH[CONC4] rpi5d VmHWM:=5303MiB VmRSS:=5303MiBavail_mib=6838 swap_kib=31136 (delta=+8048) temp_c=60.4 throttle=0x0
+HEALTH[CONC4] rpi58 VmHWM:=5295MiB VmRSS:=5295MiBavail_mib=5638 swap_kib=657600 (delta=+14336) temp_c=60.4 throttle=0x0
+HEALTH[CONC4] rpi4-4 VmHWM:=5296MiB VmRSS:=5296MiBavail_mib=6589 swap_kib=51680 (delta=+3680) temp_c=59.3 throttle=0x0
+HEALTH[CONC4] rpi5b VmHWM:=5296MiB VmRSS:=5296MiBavail_mib=6207 swap_kib=78848 (delta=+21504) temp_c=62.6 throttle=0x0
+SHUTDOWN_CHECK rpi5d procs=CLEAN
+SHUTDOWN_CHECK rpi58 procs=CLEAN
+SHUTDOWN_CHECK rpi4-4 procs=CLEAN
+SHUTDOWN_CHECK rpi5b procs=CLEAN
+
+ALL 32B TP-4 CONCURRENCY TESTS COMPLETE
