@@ -1,0 +1,537 @@
+BOOT_IDS {"rpi5d": "28f83945-a63f-421d-90b0-fb749dbf3d31", "rpi58": "469de581-f1a2-4601-ae87-75693847594f", "rpi4-4": "844fc6bd-d060-4891-b40c-4f908b99589d", "rpi5b": "a8a4ad0f-50e7-4956-afd7-41d2da92499b"}
+HEALTH rpi5d temp_c 43.9 throttle 0x0 available_kib 7651968 swap_used_kib 0
+HEALTH rpi58 temp_c 48.3 throttle 0x0 available_kib 6111552 swap_used_kib 0
+HEALTH rpi4-4 temp_c 42.2 throttle 0x0 available_kib 7312656 swap_used_kib 48
+HEALTH rpi5b temp_c 48.3 throttle 0x0 available_kib 6973136 swap_used_kib 0
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+CONFIG chunk 16 stages [["rpi58", "/home/pi/dev/littlebit.axcl/cpu7b-batch-proto-src-20261211-1507/build/littlebit-worker", "/home/pi/dev/littlebit.axcl/cpu7b-stage1-20261211-1441", "14:28", "--head", "192.168.10.3:17971", "192.168.10.3:17972", ""], ["rpi5d", "/home/stevef/dev/littlebit.axcl-7b-batch-proto-bin-20261211-1507/littlebit-worker", "/home/stevef/dev/littlebit.axcl/models/cpu_qwen7b_full_cpu_20261211_1422", "0:14", "--embed", "192.168.10.6:17970", "", "192.168.10.3:17972"], ["rpi5b", "/home/pi/dev/littlebit.axcl/cpu7b-scaling-worker-20261211-2234/littlebit-worker", "/home/pi/dev/littlebit.axcl/cpu7b-replica-tail-20261211-2335", "14:28", "--head", "192.168.10.2:18071", "192.168.10.2:18072", ""], ["rpi4-4", "/home/pi/dev/littlebit.axcl/bin/littlebit-worker-prefill-20261212", "/home/pi/dev/littlebit.axcl/models/cpu_qwen7b_full_cpu_20261211_1422", "0:14", "--embed", "192.168.10.4:18070", "", "192.168.10.2:18072"]]
+LINE 236710
+LINE 5928
+LINE 97086
+LINE 28189
+LINE 28200
+[worker rpi5d] control connected
+[worker rpi5d] coordinator hello from coordinator
+[worker rpi58] control connected
+[worker rpi58] coordinator hello from coordinator
+[coordinator] cluster: 2 workers, 28 layers, vocab 152064
+[worker rpi5d] connected to downstream 192.168.10.3:17972
+[worker rpi5d] ready layers [0,14)
+[worker rpi58] accepted upstream rpi5d
+[worker rpi58] ready layers [14,28)
+[worker rpi4-4] control connected
+[worker rpi4-4] coordinator hello from coordinator
+[worker rpi4-4] connected to downstream 192.168.10.2:18072
+[worker rpi4-4] ready layers [0,14)
+[worker rpi5b] control connected
+[worker rpi5b] coordinator hello from coordinator
+[worker rpi5b] accepted upstream rpi4-4
+[worker rpi5b] ready layers [14,28)
+[coordinator] cluster: 2 workers, 28 layers, vocab 152064
+[server] listening on http://127.0.0.1:18082
+[http] 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+READY 16 {"status": "ok", "model": "qwen2.5-coder-7b-replicas", "worker": {"backend": "distributed", "kernel": "remote", "mode": "speculative", "name": "coordinator", "version": "0.1.0-distributed-cpu-phase1", "max_context": 512, "vocab": 152064, "layers": 28, "threads": 4, "replicas": 2}}
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+HEALTH rpi5d temp_c 54.9 throttle 0x0 available_kib 7419824 swap_used_kib 0
+HEALTH rpi58 temp_c 57.1 throttle 0x0 available_kib 6113488 swap_used_kib 0
+HEALTH rpi4-4 temp_c 55.4 throttle 0x0 available_kib 7106608 swap_used_kib 48
+HEALTH rpi5b temp_c 63.1 throttle 0x0 available_kib 6927952 swap_used_kib 0
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 49.4 throttle 0x0 available_kib 7517808 swap_used_kib 0
+HEALTH rpi58 temp_c 53.8 throttle 0x0 available_kib 6092720 swap_used_kib 0
+HEALTH rpi4-4 temp_c 52.1 throttle 0x0 available_kib 7086256 swap_used_kib 48
+HEALTH rpi5b temp_c 56.0 throttle 0x0 available_kib 6935296 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "16-warmup", "elapsed_s": 12.322579459752887, "cpu_busy_ticks": 1853, "cpu_total_ticks": 4918, "rx_bytes": 41717, "tx_bytes": 1219976}
+RESOURCE {"host": "rpi58", "phase": "16-warmup", "elapsed_s": 12.268007633276284, "cpu_busy_ticks": 2553, "cpu_total_ticks": 4866, "rx_bytes": 1037295, "tx_bytes": 2163479}
+RESOURCE {"host": "rpi4-4", "phase": "16-warmup", "elapsed_s": 12.237441167701036, "cpu_busy_ticks": 2507, "cpu_total_ticks": 4870, "rx_bytes": 63231, "tx_bytes": 643183}
+RESOURCE {"host": "rpi5b", "phase": "16-warmup", "elapsed_s": 12.238211713498458, "cpu_busy_ticks": 1809, "cpu_total_ticks": 4872, "rx_bytes": 2801641, "tx_bytes": 47884}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 52.1 throttle 0x0 available_kib 7584320 swap_used_kib 0
+HEALTH rpi58 temp_c 56.5 throttle 0x0 available_kib 6087568 swap_used_kib 0
+HEALTH rpi4-4 temp_c 55.4 throttle 0x0 available_kib 7117216 swap_used_kib 64
+HEALTH rpi5b temp_c 58.7 throttle 0x0 available_kib 6942112 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "16-warmup", "elapsed_s": 12.445744443219155, "cpu_busy_ticks": 1611, "cpu_total_ticks": 4966, "rx_bytes": 43007, "tx_bytes": 900634}
+RESOURCE {"host": "rpi58", "phase": "16-warmup", "elapsed_s": 12.440838625654578, "cpu_busy_ticks": 2065, "cpu_total_ticks": 4950, "rx_bytes": 950683, "tx_bytes": 2200188}
+RESOURCE {"host": "rpi4-4", "phase": "16-warmup", "elapsed_s": 12.441095430636778, "cpu_busy_ticks": 2371, "cpu_total_ticks": 4945, "rx_bytes": 73527, "tx_bytes": 905647}
+RESOURCE {"host": "rpi5b", "phase": "16-warmup", "elapsed_s": 12.426123332465068, "cpu_busy_ticks": 1962, "cpu_total_ticks": 4935, "rx_bytes": 3003823, "tx_bytes": 55227}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 52.1 throttle 0x0 available_kib 7596992 swap_used_kib 0
+HEALTH rpi58 temp_c 57.1 throttle 0x0 available_kib 6097376 swap_used_kib 0
+HEALTH rpi4-4 temp_c 50.5 throttle 0x0 available_kib 7116240 swap_used_kib 64
+HEALTH rpi5b temp_c 52.1 throttle 0x0 available_kib 6937024 swap_used_kib 0
+BATCH 16-warmup {"requests": [{"prompt": "Complete this Python function. Return only code and do not mutate the input.\n\ndef merge_intervals(intervals):\n    \"\"\"Merge overlapping or touching integer intervals.\n\n    The input may be empty, unsorted, contain duplicates, or contain nested\n    ranges. Return a new list of (start, end) tuples sorted by start.\n    For example, [(5, 7), (1, 3), (2, 6), (9, 10)] becomes\n    [(1, 7), (9, 10)], and [(1, 2), (2, 4)] becomes [(1, 4)].\n    \"\"\"\n", "text": "    # Your code here\n    pass\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n", "start": 1837517.503050053, "first": 1837531.033109185, "end": 1837557.837082248, "ttft_s": 13.530059132026508, "latency_s": 40.33403219492175, "stats": {"prompt_tokens": 133, "completion_tokens": 96, "prompt_eval_ms": 11280.13, "prompt_tok_s": 11.791, "decode_ms": 26803.733, "decode_tok_s": 3.544, "draft_proposed": 86, "draft_accepted": 59, "draft_acceptance": 0.686, "target_only_fallbacks": 0, "draft_prefill_ms": 2239.969, "draft_ms": 3557.729, "verify_ms": 23238.697, "total_ms": 40328.013, "first_token_ms": 13524.44290099993, "replica": 1, "queue_wait_ms": 0.3799010000875569, "wall_ms": 40328.999}, "usage": {"prompt_tokens": 133, "completion_tokens": 96, "total_tokens": 229}}, {"prompt": "Implement a Python function that parses an application log and summarizes errors.\nEach log entry is a dictionary with keys 'timestamp', 'level', and 'service'.\nThe entries may be unordered. Return a dictionary mapping each service to the\nnumber of entries whose level is 'ERROR', ignoring entries without a service.\nAlso return the timestamp of the most recent error for each service. Timestamps\nare ISO 8601 strings in the same timezone, so they can be compared as strings.\nThe input must not be modified, and empty input should produce an empty mapping.\nUse only the Python standard library. Include type annotations and handle missing\nor None values safely. Return only the implementation, without an explanation.\n", "text": "```python\nfrom typing import Dict, Optional\n\ndef summarize_errors(log: List[Dict[str, Optional[str]]]) -> Dict[str, Dict[str, int]]:\n    result: Dict[str, Dict[str, int]] = {}\n    for entry in log:\n        if entry.get('level') == 'ERROR' and entry.get('service'):\n            service = entry['service']\n            if service not in result:\n                result[service] = {'count': 0, '", "start": 1837517.503182085, "first": 1837534.710259386, "end": 1837562.61428985, "ttft_s": 17.207077301107347, "latency_s": 45.11110776499845, "stats": {"prompt_tokens": 142, "completion_tokens": 96, "prompt_eval_ms": 14501.097, "prompt_tok_s": 9.792, "decode_ms": 27903.836, "decode_tok_s": 3.405, "draft_proposed": 99, "draft_accepted": 61, "draft_acceptance": 0.616, "target_only_fallbacks": 1, "draft_prefill_ms": 2695.928, "draft_ms": 4608.641, "verify_ms": 23288.496, "total_ms": 45105.025, "first_token_ms": 17201.393055000153, "replica": 0, "queue_wait_ms": 0.22619999981543515, "wall_ms": 45106.111}, "usage": {"prompt_tokens": 142, "completion_tokens": 96, "total_tokens": 238}}], "wall_s": 45.11123979697004, "output_tok_s_including_prefill": 4.256145494207764, "post_first_tok_s_generation_window": 6.016241191733156}
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 59.8 throttle 0x0 available_kib 7600800 swap_used_kib 0
+HEALTH rpi58 temp_c 62.6 throttle 0x0 available_kib 6093392 swap_used_kib 0
+HEALTH rpi4-4 temp_c 56.0 throttle 0x0 available_kib 7104384 swap_used_kib 64
+HEALTH rpi5b temp_c 60.4 throttle 0x0 available_kib 6935632 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "16-measured", "elapsed_s": 12.38070119637996, "cpu_busy_ticks": 3308, "cpu_total_ticks": 4961, "rx_bytes": 43971, "tx_bytes": 2085856}
+RESOURCE {"host": "rpi58", "phase": "16-measured", "elapsed_s": 12.355402618646622, "cpu_busy_ticks": 4046, "cpu_total_ticks": 4926, "rx_bytes": 1939223, "tx_bytes": 2120903}
+RESOURCE {"host": "rpi4-4", "phase": "16-measured", "elapsed_s": 12.355935965897515, "cpu_busy_ticks": 3741, "cpu_total_ticks": 4922, "rx_bytes": 63262, "tx_bytes": 1743301}
+RESOURCE {"host": "rpi5b", "phase": "16-measured", "elapsed_s": 12.35543165775016, "cpu_busy_ticks": 3521, "cpu_total_ticks": 4942, "rx_bytes": 3918067, "tx_bytes": 48621}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 57.1 throttle 0x0 available_kib 7605568 swap_used_kib 0
+HEALTH rpi58 temp_c 59.3 throttle 0x0 available_kib 6087568 swap_used_kib 0
+HEALTH rpi4-4 temp_c 56.5 throttle 0x0 available_kib 7120864 swap_used_kib 64
+HEALTH rpi5b temp_c 58.2 throttle 0x0 available_kib 6940704 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "16-measured", "elapsed_s": 12.37940592551604, "cpu_busy_ticks": 1352, "cpu_total_ticks": 4951, "rx_bytes": 41395, "tx_bytes": 727670}
+RESOURCE {"host": "rpi58", "phase": "16-measured", "elapsed_s": 12.406764543615282, "cpu_busy_ticks": 1742, "cpu_total_ticks": 4943, "rx_bytes": 825661, "tx_bytes": 2216520}
+RESOURCE {"host": "rpi4-4", "phase": "16-measured", "elapsed_s": 12.40700761275366, "cpu_busy_ticks": 2552, "cpu_total_ticks": 4943, "rx_bytes": 73259, "tx_bytes": 887359}
+RESOURCE {"host": "rpi5b", "phase": "16-measured", "elapsed_s": 12.39302448858507, "cpu_busy_ticks": 1934, "cpu_total_ticks": 4918, "rx_bytes": 2996036, "tx_bytes": 50393}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 55.4 throttle 0x0 available_kib 7607168 swap_used_kib 0
+HEALTH rpi58 temp_c 58.7 throttle 0x0 available_kib 6096656 swap_used_kib 0
+HEALTH rpi4-4 temp_c 57.6 throttle 0x0 available_kib 7111936 swap_used_kib 64
+HEALTH rpi5b temp_c 60.4 throttle 0x0 available_kib 6933984 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "16-measured", "elapsed_s": 12.442325949203223, "cpu_busy_ticks": 1638, "cpu_total_ticks": 4983, "rx_bytes": 44077, "tx_bytes": 900795}
+RESOURCE {"host": "rpi58", "phase": "16-measured", "elapsed_s": 12.4248212443199, "cpu_busy_ticks": 2073, "cpu_total_ticks": 4959, "rx_bytes": 950763, "tx_bytes": 2209113}
+RESOURCE {"host": "rpi4-4", "phase": "16-measured", "elapsed_s": 12.40325414435938, "cpu_busy_ticks": 2448, "cpu_total_ticks": 4934, "rx_bytes": 73171, "tx_bytes": 949907}
+RESOURCE {"host": "rpi5b", "phase": "16-measured", "elapsed_s": 12.404411958530545, "cpu_busy_ticks": 2049, "cpu_total_ticks": 4941, "rx_bytes": 3102028, "tx_bytes": 53433}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+BATCH 16-measured1 {"requests": [{"prompt": "Complete this Python function. Return only code and do not mutate the input.\n\ndef merge_intervals(intervals):\n    \"\"\"Merge overlapping or touching integer intervals.\n\n    The input may be empty, unsorted, contain duplicates, or contain nested\n    ranges. Return a new list of (start, end) tuples sorted by start.\n    For example, [(5, 7), (1, 3), (2, 6), (9, 10)] becomes\n    [(1, 7), (9, 10)], and [(1, 2), (2, 4)] becomes [(1, 4)].\n    \"\"\"\n", "text": "    # Your code here\n    pass\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n", "start": 1837562.615260699, "first": 1837576.12657382, "end": 1837603.052971037, "ttft_s": 13.51131312083453, "latency_s": 40.437710338039324, "stats": {"prompt_tokens": 133, "completion_tokens": 96, "prompt_eval_ms": 11245.936, "prompt_tok_s": 11.826, "decode_ms": 26926.177, "decode_tok_s": 3.528, "draft_proposed": 86, "draft_accepted": 59, "draft_acceptance": 0.686, "target_only_fallbacks": 0, "draft_prefill_ms": 2256.239, "draft_ms": 3597.644, "verify_ms": 23322.773, "total_ms": 40432.696, "first_token_ms": 13506.49212999997, "replica": 1, "queue_wait_ms": 0.1447200002075988, "wall_ms": 40433.497}, "usage": {"prompt_tokens": 133, "completion_tokens": 96, "total_tokens": 229}}, {"prompt": "Implement a Python function that parses an application log and summarizes errors.\nEach log entry is a dictionary with keys 'timestamp', 'level', and 'service'.\nThe entries may be unordered. Return a dictionary mapping each service to the\nnumber of entries whose level is 'ERROR', ignoring entries without a service.\nAlso return the timestamp of the most recent error for each service. Timestamps\nare ISO 8601 strings in the same timezone, so they can be compared as strings.\nThe input must not be modified, and empty input should produce an empty mapping.\nUse only the Python standard library. Include type annotations and handle missing\nor None values safely. Return only the implementation, without an explanation.\n", "text": "```python\nfrom typing import Dict, Optional\n\ndef summarize_errors(log: List[Dict[str, Optional[str]]]) -> Dict[str, Dict[str, int]]:\n    result: Dict[str, Dict[str, int]] = {}\n    for entry in log:\n        if entry.get('level') == 'ERROR' and entry.get('service'):\n            service = entry['service']\n            if service not in result:\n                result[service] = {'count': 0, '", "start": 1837562.615083438, "first": 1837577.738826793, "end": 1837605.986942857, "ttft_s": 15.12374335480854, "latency_s": 43.37185941892676, "stats": {"prompt_tokens": 142, "completion_tokens": 96, "prompt_eval_ms": 12467.754, "prompt_tok_s": 11.389, "decode_ms": 28251.308, "decode_tok_s": 3.363, "draft_proposed": 99, "draft_accepted": 61, "draft_acceptance": 0.616, "target_only_fallbacks": 1, "draft_prefill_ms": 2644.235, "draft_ms": 4679.408, "verify_ms": 23561.79, "total_ms": 43366.977, "first_token_ms": 15118.974394000361, "replica": 0, "queue_wait_ms": 0.09414699979970464, "wall_ms": 43367.74}, "usage": {"prompt_tokens": 142, "completion_tokens": 96, "total_tokens": 238}}], "wall_s": 43.37185941892676, "output_tok_s_including_prefill": 4.426833494627957, "post_first_tok_s_generation_window": 6.362948822356847}
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+HEALTH rpi5d temp_c 59.3 throttle 0x0 available_kib 7611872 swap_used_kib 0
+HEALTH rpi58 temp_c 63.1 throttle 0x0 available_kib 6105936 swap_used_kib 0
+HEALTH rpi4-4 temp_c 63.1 throttle 0x0 available_kib 7111280 swap_used_kib 64
+HEALTH rpi5b temp_c 66.4 throttle 0x0 available_kib 6943376 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "16-measured", "elapsed_s": 12.591482553398237, "cpu_busy_ticks": 3086, "cpu_total_ticks": 5006, "rx_bytes": 45835, "tx_bytes": 1782299}
+RESOURCE {"host": "rpi58", "phase": "16-measured", "elapsed_s": 12.614910847507417, "cpu_busy_ticks": 3286, "cpu_total_ticks": 5009, "rx_bytes": 1808154, "tx_bytes": 2233443}
+RESOURCE {"host": "rpi4-4", "phase": "16-measured", "elapsed_s": 12.653748866636306, "cpu_busy_ticks": 3170, "cpu_total_ticks": 5050, "rx_bytes": 70238, "tx_bytes": 1541221}
+RESOURCE {"host": "rpi5b", "phase": "16-measured", "elapsed_s": 12.67157648387365, "cpu_busy_ticks": 2885, "cpu_total_ticks": 5060, "rx_bytes": 3988434, "tx_bytes": 51196}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 58.2 throttle 0x0 available_kib 7607632 swap_used_kib 0
+HEALTH rpi58 temp_c 59.8 throttle 0x0 available_kib 6092608 swap_used_kib 0
+HEALTH rpi4-4 temp_c 57.6 throttle 0x0 available_kib 7121456 swap_used_kib 64
+HEALTH rpi5b temp_c 59.3 throttle 0x0 available_kib 6933440 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "16-measured", "elapsed_s": 12.56095893937163, "cpu_busy_ticks": 1810, "cpu_total_ticks": 4970, "rx_bytes": 40625, "tx_bytes": 987984}
+RESOURCE {"host": "rpi58", "phase": "16-measured", "elapsed_s": 12.553730247775093, "cpu_busy_ticks": 2557, "cpu_total_ticks": 4996, "rx_bytes": 1096882, "tx_bytes": 2162789}
+RESOURCE {"host": "rpi4-4", "phase": "16-measured", "elapsed_s": 12.52309204498306, "cpu_busy_ticks": 2863, "cpu_total_ticks": 4979, "rx_bytes": 65342, "tx_bytes": 1061489}
+RESOURCE {"host": "rpi5b", "phase": "16-measured", "elapsed_s": 12.49283067509532, "cpu_busy_ticks": 2207, "cpu_total_ticks": 4985, "rx_bytes": 3006299, "tx_bytes": 47159}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 53.2 throttle 0x0 available_kib 7607856 swap_used_kib 0
+HEALTH rpi58 temp_c 57.1 throttle 0x0 available_kib 6092944 swap_used_kib 0
+HEALTH rpi4-4 temp_c 59.3 throttle 0x0 available_kib 7095488 swap_used_kib 64
+HEALTH rpi5b temp_c 62.6 throttle 0x0 available_kib 6931248 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "16-measured", "elapsed_s": 12.174469962716103, "cpu_busy_ticks": 1537, "cpu_total_ticks": 4849, "rx_bytes": 42185, "tx_bytes": 899749}
+RESOURCE {"host": "rpi58", "phase": "16-measured", "elapsed_s": 12.154370200820267, "cpu_busy_ticks": 2015, "cpu_total_ticks": 4849, "rx_bytes": 887829, "tx_bytes": 2167721}
+RESOURCE {"host": "rpi4-4", "phase": "16-measured", "elapsed_s": 12.169299408327788, "cpu_busy_ticks": 2390, "cpu_total_ticks": 4847, "rx_bytes": 70781, "tx_bytes": 888125}
+RESOURCE {"host": "rpi5b", "phase": "16-measured", "elapsed_s": 12.201592327095568, "cpu_busy_ticks": 1998, "cpu_total_ticks": 4859, "rx_bytes": 2942012, "tx_bytes": 49247}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 53.8 throttle 0x0 available_kib 7610816 swap_used_kib 0
+HEALTH rpi58 temp_c 57.1 throttle 0x0 available_kib 6088592 swap_used_kib 0
+HEALTH rpi4-4 temp_c 54.9 throttle 0x0 available_kib 7114944 swap_used_kib 64
+HEALTH rpi5b temp_c 54.9 throttle 0x0 available_kib 6933616 swap_used_kib 0
+BATCH 16-measured2 {"requests": [{"prompt": "Complete this Python function. Return only code and do not mutate the input.\n\ndef merge_intervals(intervals):\n    \"\"\"Merge overlapping or touching integer intervals.\n\n    The input may be empty, unsorted, contain duplicates, or contain nested\n    ranges. Return a new list of (start, end) tuples sorted by start.\n    For example, [(5, 7), (1, 3), (2, 6), (9, 10)] becomes\n    [(1, 7), (9, 10)], and [(1, 2), (2, 4)] becomes [(1, 4)].\n    \"\"\"\n", "text": "    # Your code here\n    pass\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n", "start": 1837605.987802156, "first": 1837619.415511201, "end": 1837646.138772561, "ttft_s": 13.427709044888616, "latency_s": 40.150970404967666, "stats": {"prompt_tokens": 133, "completion_tokens": 96, "prompt_eval_ms": 11252.007, "prompt_tok_s": 11.82, "decode_ms": 26728.793, "decode_tok_s": 3.554, "draft_proposed": 86, "draft_accepted": 59, "draft_acceptance": 0.686, "target_only_fallbacks": 0, "draft_prefill_ms": 2161.774, "draft_ms": 3528.178, "verify_ms": 23192.359, "total_ms": 40146.803, "first_token_ms": 13423.609345999466, "replica": 1, "queue_wait_ms": 0.1711269997031195, "wall_ms": 40147.533}, "usage": {"prompt_tokens": 133, "completion_tokens": 96, "total_tokens": 229}}, {"prompt": "Implement a Python function that parses an application log and summarizes errors.\nEach log entry is a dictionary with keys 'timestamp', 'level', and 'service'.\nThe entries may be unordered. Return a dictionary mapping each service to the\nnumber of entries whose level is 'ERROR', ignoring entries without a service.\nAlso return the timestamp of the most recent error for each service. Timestamps\nare ISO 8601 strings in the same timezone, so they can be compared as strings.\nThe input must not be modified, and empty input should produce an empty mapping.\nUse only the Python standard library. Include type annotations and handle missing\nor None values safely. Return only the implementation, without an explanation.\n", "text": "```python\nfrom typing import Dict, Optional\n\ndef summarize_errors(log: List[Dict[str, Optional[str]]]) -> Dict[str, Dict[str, int]]:\n    result: Dict[str, Dict[str, int]] = {}\n    for entry in log:\n        if entry.get('level') == 'ERROR' and entry.get('service'):\n            service = entry['service']\n            if service not in result:\n                result[service] = {'count': 0, '", "start": 1837605.987642594, "first": 1837621.261932205, "end": 1837649.271332671, "ttft_s": 15.274289611028507, "latency_s": 43.283690077019855, "stats": {"prompt_tokens": 142, "completion_tokens": 96, "prompt_eval_ms": 12602.789, "prompt_tok_s": 11.267, "decode_ms": 28008.606, "decode_tok_s": 3.392, "draft_proposed": 99, "draft_accepted": 61, "draft_acceptance": 0.616, "target_only_fallbacks": 1, "draft_prefill_ms": 2664.477, "draft_ms": 4628.16, "verify_ms": 23374.024, "total_ms": 43279.405, "first_token_ms": 15270.998852000048, "replica": 0, "queue_wait_ms": 0.06647999998676823, "wall_ms": 43280.152}, "usage": {"prompt_tokens": 142, "completion_tokens": 96, "total_tokens": 238}}], "wall_s": 43.283690077019855, "output_tok_s_including_prefill": 4.435851002036827, "post_first_tok_s_generation_window": 6.363918011457732}
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+RESOURCE {"host": "rpi5d", "phase": "16-measured", "elapsed_s": 12.46128608379513, "cpu_busy_ticks": 1968, "cpu_total_ticks": 4986, "rx_bytes": 44513, "tx_bytes": 1030675}
+RESOURCE {"host": "rpi58", "phase": "16-measured", "elapsed_s": 12.512552650412545, "cpu_busy_ticks": 2107, "cpu_total_ticks": 4988, "rx_bytes": 1082168, "tx_bytes": 2167537}
+RESOURCE {"host": "rpi4-4", "phase": "16-measured", "elapsed_s": 12.533076040446758, "cpu_busy_ticks": 2180, "cpu_total_ticks": 4976, "rx_bytes": 73224, "tx_bytes": 802767}
+RESOURCE {"host": "rpi5b", "phase": "16-measured", "elapsed_s": 12.529987252317369, "cpu_busy_ticks": 1570, "cpu_total_ticks": 4979, "rx_bytes": 2956115, "tx_bytes": 46157}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 56.5 throttle 0x0 available_kib 7611312 swap_used_kib 0
+HEALTH rpi58 temp_c 62.0 throttle 0x0 available_kib 6088848 swap_used_kib 0
+HEALTH rpi4-4 temp_c 60.4 throttle 0x0 available_kib 7116176 swap_used_kib 64
+HEALTH rpi5b temp_c 64.2 throttle 0x0 available_kib 6933312 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "16-measured", "elapsed_s": 12.389047566568479, "cpu_busy_ticks": 2937, "cpu_total_ticks": 4947, "rx_bytes": 42075, "tx_bytes": 1724899}
+RESOURCE {"host": "rpi58", "phase": "16-measured", "elapsed_s": 12.337527750525624, "cpu_busy_ticks": 3647, "cpu_total_ticks": 4895, "rx_bytes": 1804063, "tx_bytes": 2169576}
+RESOURCE {"host": "rpi4-4", "phase": "16-measured", "elapsed_s": 12.312946397578344, "cpu_busy_ticks": 3918, "cpu_total_ticks": 4894, "rx_bytes": 62487, "tx_bytes": 1875363}
+RESOURCE {"host": "rpi5b", "phase": "16-measured", "elapsed_s": 12.28920472273603, "cpu_busy_ticks": 3542, "cpu_total_ticks": 4890, "rx_bytes": 3999802, "tx_bytes": 48053}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 56.5 throttle 0x0 available_kib 7612896 swap_used_kib 0
+HEALTH rpi58 temp_c 60.4 throttle 0x0 available_kib 6090368 swap_used_kib 0
+HEALTH rpi4-4 temp_c 60.4 throttle 0x0 available_kib 7117424 swap_used_kib 64
+HEALTH rpi5b temp_c 62.0 throttle 0x0 available_kib 6938240 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "16-measured", "elapsed_s": 12.337070943089202, "cpu_busy_ticks": 1618, "cpu_total_ticks": 4922, "rx_bytes": 47197, "tx_bytes": 846515}
+RESOURCE {"host": "rpi58", "phase": "16-measured", "elapsed_s": 12.367457508808002, "cpu_busy_ticks": 2111, "cpu_total_ticks": 4926, "rx_bytes": 935345, "tx_bytes": 2187550}
+RESOURCE {"host": "rpi4-4", "phase": "16-measured", "elapsed_s": 12.388653586385772, "cpu_busy_ticks": 2365, "cpu_total_ticks": 4932, "rx_bytes": 75226, "tx_bytes": 892365}
+RESOURCE {"host": "rpi5b", "phase": "16-measured", "elapsed_s": 12.409548204857856, "cpu_busy_ticks": 1816, "cpu_total_ticks": 4927, "rx_bytes": 3073177, "tx_bytes": 50089}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 58.2 throttle 0x0 available_kib 7610384 swap_used_kib 0
+HEALTH rpi58 temp_c 58.2 throttle 0x0 available_kib 6065952 swap_used_kib 0
+HEALTH rpi4-4 temp_c 58.2 throttle 0x0 available_kib 7104944 swap_used_kib 64
+HEALTH rpi5b temp_c 58.7 throttle 0x0 available_kib 6932608 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "16-measured", "elapsed_s": 12.338419595500454, "cpu_busy_ticks": 1493, "cpu_total_ticks": 4920, "rx_bytes": 44127, "tx_bytes": 843978}
+RESOURCE {"host": "rpi58", "phase": "16-measured", "elapsed_s": 12.298122737556696, "cpu_busy_ticks": 2001, "cpu_total_ticks": 4877, "rx_bytes": 842984, "tx_bytes": 2169996}
+RESOURCE {"host": "rpi4-4", "phase": "16-measured", "elapsed_s": 12.272076344583184, "cpu_busy_ticks": 2409, "cpu_total_ticks": 4868, "rx_bytes": 71645, "tx_bytes": 887343}
+RESOURCE {"host": "rpi5b", "phase": "16-measured", "elapsed_s": 12.278221698943526, "cpu_busy_ticks": 1871, "cpu_total_ticks": 4889, "rx_bytes": 2997451, "tx_bytes": 48091}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+BATCH 16-measured3 {"requests": [{"prompt": "Complete this Python function. Return only code and do not mutate the input.\n\ndef merge_intervals(intervals):\n    \"\"\"Merge overlapping or touching integer intervals.\n\n    The input may be empty, unsorted, contain duplicates, or contain nested\n    ranges. Return a new list of (start, end) tuples sorted by start.\n    For example, [(5, 7), (1, 3), (2, 6), (9, 10)] becomes\n    [(1, 7), (9, 10)], and [(1, 2), (2, 4)] becomes [(1, 4)].\n    \"\"\"\n", "text": "    # Your code here\n    pass\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n", "start": 1837649.272365731, "first": 1837663.181438773, "end": 1837689.849776057, "ttft_s": 13.909073041984811, "latency_s": 40.577410326106474, "stats": {"prompt_tokens": 133, "completion_tokens": 96, "prompt_eval_ms": 11508.355, "prompt_tok_s": 11.557, "decode_ms": 26674.302, "decode_tok_s": 3.561, "draft_proposed": 86, "draft_accepted": 59, "draft_acceptance": 0.686, "target_only_fallbacks": 0, "draft_prefill_ms": 2386.12, "draft_ms": 4652.711, "verify_ms": 22010.62, "total_ms": 40572.363, "first_token_ms": 13901.30891699937, "replica": 0, "queue_wait_ms": 0.14894200012349756, "wall_ms": 40573.098}, "usage": {"prompt_tokens": 133, "completion_tokens": 96, "total_tokens": 229}}, {"prompt": "Implement a Python function that parses an application log and summarizes errors.\nEach log entry is a dictionary with keys 'timestamp', 'level', and 'service'.\nThe entries may be unordered. Return a dictionary mapping each service to the\nnumber of entries whose level is 'ERROR', ignoring entries without a service.\nAlso return the timestamp of the most recent error for each service. Timestamps\nare ISO 8601 strings in the same timezone, so they can be compared as strings.\nThe input must not be modified, and empty input should produce an empty mapping.\nUse only the Python standard library. Include type annotations and handle missing\nor None values safely. Return only the implementation, without an explanation.\n", "text": "```python\nfrom typing import Dict, Optional\n\ndef summarize_errors(log: List[Dict[str, Optional[str]]]) -> Dict[str, Dict[str, int]]:\n    result: Dict[str, Dict[str, int]] = {}\n    for entry in log:\n        if entry.get('level') == 'ERROR' and entry.get('service'):\n            service = entry['service']\n            if service not in result:\n                result[service] = {'count': 0, '", "start": 1837649.272173959, "first": 1837663.693170014, "end": 1837692.470744066, "ttft_s": 14.420996055006981, "latency_s": 43.198570106877014, "stats": {"prompt_tokens": 142, "completion_tokens": 96, "prompt_eval_ms": 11816.556, "prompt_tok_s": 12.017, "decode_ms": 28777.23, "decode_tok_s": 3.301, "draft_proposed": 99, "draft_accepted": 61, "draft_acceptance": 0.616, "target_only_fallbacks": 1, "draft_prefill_ms": 2595.845, "draft_ms": 4371.167, "verify_ms": 24401.989, "total_ms": 43193.267, "first_token_ms": 14416.223095000532, "replica": 1, "queue_wait_ms": 0.06607300019823015, "wall_ms": 43193.817}, "usage": {"prompt_tokens": 142, "completion_tokens": 96, "total_tokens": 238}}], "wall_s": 43.198570106877014, "output_tok_s_including_prefill": 4.444591557659787, "post_first_tok_s_generation_window": 6.487009442501221}
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+HEALTH rpi5d temp_c 62.0 throttle 0x0 available_kib 7612880 swap_used_kib 0
+HEALTH rpi58 temp_c 63.1 throttle 0x0 available_kib 6061968 swap_used_kib 0
+HEALTH rpi4-4 temp_c 64.8 throttle 0x0 available_kib 7121664 swap_used_kib 64
+HEALTH rpi5b temp_c 68.1 throttle 0x0 available_kib 6939920 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "16-measured", "elapsed_s": 12.60309184785001, "cpu_busy_ticks": 2945, "cpu_total_ticks": 5041, "rx_bytes": 41309, "tx_bytes": 1564001}
+RESOURCE {"host": "rpi58", "phase": "16-measured", "elapsed_s": 12.648597022052854, "cpu_busy_ticks": 2972, "cpu_total_ticks": 5046, "rx_bytes": 1639056, "tx_bytes": 2164013}
+RESOURCE {"host": "rpi4-4", "phase": "16-measured", "elapsed_s": 12.675991942640394, "cpu_busy_ticks": 3609, "cpu_total_ticks": 5039, "rx_bytes": 68337, "tx_bytes": 1988461}
+RESOURCE {"host": "rpi5b", "phase": "16-measured", "elapsed_s": 12.670545739121735, "cpu_busy_ticks": 3425, "cpu_total_ticks": 5035, "rx_bytes": 4141466, "tx_bytes": 50754}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 55.4 throttle 0x0 available_kib 7613120 swap_used_kib 0
+HEALTH rpi58 temp_c 59.3 throttle 0x0 available_kib 6085824 swap_used_kib 0
+HEALTH rpi4-4 temp_c 59.8 throttle 0x0 available_kib 7118192 swap_used_kib 64
+HEALTH rpi5b temp_c 60.4 throttle 0x0 available_kib 6934624 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "16-measured", "elapsed_s": 12.452497008023784, "cpu_busy_ticks": 1673, "cpu_total_ticks": 4975, "rx_bytes": 43025, "tx_bytes": 1031570}
+RESOURCE {"host": "rpi58", "phase": "16-measured", "elapsed_s": 12.438096218276769, "cpu_busy_ticks": 2434, "cpu_total_ticks": 4918, "rx_bytes": 1083362, "tx_bytes": 2220484}
+RESOURCE {"host": "rpi4-4", "phase": "16-measured", "elapsed_s": 12.453649807954207, "cpu_busy_ticks": 3008, "cpu_total_ticks": 4968, "rx_bytes": 68548, "tx_bytes": 963099}
+RESOURCE {"host": "rpi5b", "phase": "16-measured", "elapsed_s": 12.460100499913096, "cpu_busy_ticks": 2181, "cpu_total_ticks": 4924, "rx_bytes": 3085287, "tx_bytes": 43898}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 56.0 throttle 0x0 available_kib 7613984 swap_used_kib 0
+HEALTH rpi58 temp_c 58.2 throttle 0x0 available_kib 6090464 swap_used_kib 0
+HEALTH rpi4-4 temp_c 59.3 throttle 0x0 available_kib 7118384 swap_used_kib 64
+HEALTH rpi5b temp_c 59.8 throttle 0x0 available_kib 6935760 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "16-measured", "elapsed_s": 12.220087547553703, "cpu_busy_ticks": 1598, "cpu_total_ticks": 4889, "rx_bytes": 47721, "tx_bytes": 846685}
+RESOURCE {"host": "rpi58", "phase": "16-measured", "elapsed_s": 12.19700632384047, "cpu_busy_ticks": 2107, "cpu_total_ticks": 4867, "rx_bytes": 890634, "tx_bytes": 2116264}
+RESOURCE {"host": "rpi4-4", "phase": "16-measured", "elapsed_s": 12.161431938409805, "cpu_busy_ticks": 2378, "cpu_total_ticks": 4842, "rx_bytes": 76794, "tx_bytes": 948957}
+RESOURCE {"host": "rpi5b", "phase": "16-measured", "elapsed_s": 12.163298604544252, "cpu_busy_ticks": 1919, "cpu_total_ticks": 4856, "rx_bytes": 3055289, "tx_bytes": 52607}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 53.8 throttle 0x0 available_kib 7612192 swap_used_kib 0
+HEALTH rpi58 temp_c 54.9 throttle 0x0 available_kib 6081232 swap_used_kib 0
+BATCH 16-measured4 {"requests": [{"prompt": "Complete this Python function. Return only code and do not mutate the input.\n\ndef merge_intervals(intervals):\n    \"\"\"Merge overlapping or touching integer intervals.\n\n    The input may be empty, unsorted, contain duplicates, or contain nested\n    ranges. Return a new list of (start, end) tuples sorted by start.\n    For example, [(5, 7), (1, 3), (2, 6), (9, 10)] becomes\n    [(1, 7), (9, 10)], and [(1, 2), (2, 4)] becomes [(1, 4)].\n    \"\"\"\n", "text": "    # Your code here\n    pass\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n", "start": 1837692.471615745, "first": 1837706.413598192, "end": 1837732.980528575, "ttft_s": 13.94198244693689, "latency_s": 40.50891282991506, "stats": {"prompt_tokens": 133, "completion_tokens": 96, "prompt_eval_ms": 11719.794, "prompt_tok_s": 11.348, "decode_ms": 26566.477, "decode_tok_s": 3.576, "draft_proposed": 86, "draft_accepted": 59, "draft_acceptance": 0.686, "target_only_fallbacks": 0, "draft_prefill_ms": 2210.34, "draft_ms": 4657.477, "verify_ms": 21897.054, "total_ms": 40505.133, "first_token_ms": 13938.56965499981, "replica": 0, "queue_wait_ms": 0.17277500046475325, "wall_ms": 40505.844}, "usage": {"prompt_tokens": 133, "completion_tokens": 96, "total_tokens": 229}}, {"prompt": "Implement a Python function that parses an application log and summarizes errors.\nEach log entry is a dictionary with keys 'timestamp', 'level', and 'service'.\nThe entries may be unordered. Return a dictionary mapping each service to the\nnumber of entries whose level is 'ERROR', ignoring entries without a service.\nAlso return the timestamp of the most recent error for each service. Timestamps\nare ISO 8601 strings in the same timezone, so they can be compared as strings.\nThe input must not be modified, and empty input should produce an empty mapping.\nUse only the Python standard library. Include type annotations and handle missing\nor None values safely. Return only the implementation, without an explanation.\n", "text": "```python\nfrom typing import Dict, Optional\n\ndef summarize_errors(log: List[Dict[str, Optional[str]]]) -> Dict[str, Dict[str, int]]:\n    result: Dict[str, Dict[str, int]] = {}\n    for entry in log:\n        if entry.get('level') == 'ERROR' and entry.get('service'):\n            service = entry['service']\n            if service not in result:\n                result[service] = {'count': 0, '", "start": 1837692.471446093, "first": 1837706.801191533, "end": 1837735.172380171, "ttft_s": 14.329745440045372, "latency_s": 42.70093407807872, "stats": {"prompt_tokens": 142, "completion_tokens": 96, "prompt_eval_ms": 11856.223, "prompt_tok_s": 11.977, "decode_ms": 28370.296, "decode_tok_s": 3.349, "draft_proposed": 99, "draft_accepted": 61, "draft_acceptance": 0.616, "target_only_fallbacks": 1, "draft_prefill_ms": 2466.141, "draft_ms": 4344.191, "verify_ms": 24021.765, "total_ms": 42696.33, "first_token_ms": 14326.229280000007, "replica": 1, "queue_wait_ms": 0.10862799990718486, "wall_ms": 42696.963}, "usage": {"prompt_tokens": 142, "completion_tokens": 96, "total_tokens": 238}}], "wall_s": 42.70093407807872, "output_tok_s_including_prefill": 4.496388759293362, "post_first_tok_s_generation_window": 6.606677575501064}
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+HEALTH rpi4-4 temp_c 59.8 throttle 0x0 available_kib 7116864 swap_used_kib 64
+HEALTH rpi5b temp_c 60.4 throttle 0x0 available_kib 6941504 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "16-measured", "elapsed_s": 12.486763456370682, "cpu_busy_ticks": 1754, "cpu_total_ticks": 4984, "rx_bytes": 39765, "tx_bytes": 754454}
+RESOURCE {"host": "rpi58", "phase": "16-measured", "elapsed_s": 12.529911282472312, "cpu_busy_ticks": 1792, "cpu_total_ticks": 5017, "rx_bytes": 1036650, "tx_bytes": 2214809}
+RESOURCE {"host": "rpi4-4", "phase": "16-measured", "elapsed_s": 12.54913629940711, "cpu_busy_ticks": 2712, "cpu_total_ticks": 4967, "rx_bytes": 76326, "tx_bytes": 1129309}
+RESOURCE {"host": "rpi5b", "phase": "16-measured", "elapsed_s": 12.545292692491785, "cpu_busy_ticks": 2156, "cpu_total_ticks": 5016, "rx_bytes": 3249688, "tx_bytes": 55291}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 56.0 throttle 0x0 available_kib 7610368 swap_used_kib 0
+HEALTH rpi58 temp_c 58.2 throttle 0x0 available_kib 6083264 swap_used_kib 0
+HEALTH rpi4-4 temp_c 65.3 throttle 0x0 available_kib 7110272 swap_used_kib 64
+HEALTH rpi5b temp_c 61.5 throttle 0x0 available_kib 6936704 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "16-measured", "elapsed_s": 12.374368983088061, "cpu_busy_ticks": 2700, "cpu_total_ticks": 4904, "rx_bytes": 42729, "tx_bytes": 1783357}
+RESOURCE {"host": "rpi58", "phase": "16-measured", "elapsed_s": 12.3614782334771, "cpu_busy_ticks": 3439, "cpu_total_ticks": 4901, "rx_bytes": 1623993, "tx_bytes": 2168232}
+RESOURCE {"host": "rpi4-4", "phase": "16-measured", "elapsed_s": 12.350979668088257, "cpu_busy_ticks": 3845, "cpu_total_ticks": 4932, "rx_bytes": 65894, "tx_bytes": 1703673}
+RESOURCE {"host": "rpi5b", "phase": "16-measured", "elapsed_s": 12.3201091485098, "cpu_busy_ticks": 3372, "cpu_total_ticks": 4925, "rx_bytes": 3868718, "tx_bytes": 50860}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 57.1 throttle 0x0 available_kib 7598016 swap_used_kib 0
+HEALTH rpi58 temp_c 57.1 throttle 0x0 available_kib 6076240 swap_used_kib 0
+HEALTH rpi4-4 temp_c 63.1 throttle 0x0 available_kib 7118720 swap_used_kib 64
+HEALTH rpi5b temp_c 64.2 throttle 0x0 available_kib 6939584 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "16-measured", "elapsed_s": 12.412667186697945, "cpu_busy_ticks": 1588, "cpu_total_ticks": 4912, "rx_bytes": 49611, "tx_bytes": 833050}
+RESOURCE {"host": "rpi58", "phase": "16-measured", "elapsed_s": 12.381338903447613, "cpu_busy_ticks": 2180, "cpu_total_ticks": 4922, "rx_bytes": 876529, "tx_bytes": 2211354}
+RESOURCE {"host": "rpi4-4", "phase": "16-measured", "elapsed_s": 12.381547921337187, "cpu_busy_ticks": 2369, "cpu_total_ticks": 4898, "rx_bytes": 80369, "tx_bytes": 895049}
+RESOURCE {"host": "rpi5b", "phase": "16-measured", "elapsed_s": 12.418200762942433, "cpu_busy_ticks": 1923, "cpu_total_ticks": 4937, "rx_bytes": 3094708, "tx_bytes": 56914}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 58.2 throttle 0x0 available_kib 7609776 swap_used_kib 0
+HEALTH rpi58 temp_c 57.6 throttle 0x0 available_kib 6090144 swap_used_kib 0
+HEALTH rpi4-4 temp_c 58.7 throttle 0x0 available_kib 7111312 swap_used_kib 64
+HEALTH rpi5b temp_c 59.3 throttle 0x0 available_kib 6932784 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "16-measured", "elapsed_s": 12.425554376794025, "cpu_busy_ticks": 1560, "cpu_total_ticks": 4959, "rx_bytes": 47789, "tx_bytes": 858525}
+RESOURCE {"host": "rpi58", "phase": "16-measured", "elapsed_s": 12.431956713087857, "cpu_busy_ticks": 2042, "cpu_total_ticks": 4950, "rx_bytes": 902639, "tx_bytes": 2174031}
+RESOURCE {"host": "rpi4-4", "phase": "16-measured", "elapsed_s": 12.417790086241439, "cpu_busy_ticks": 2384, "cpu_total_ticks": 4953, "rx_bytes": 73293, "tx_bytes": 885225}
+RESOURCE {"host": "rpi5b", "phase": "16-measured", "elapsed_s": 12.402009506011382, "cpu_busy_ticks": 1809, "cpu_total_ticks": 4925, "rx_bytes": 2994791, "tx_bytes": 50895}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+BATCH 16-measured5 {"requests": [{"prompt": "Complete this Python function. Return only code and do not mutate the input.\n\ndef merge_intervals(intervals):\n    \"\"\"Merge overlapping or touching integer intervals.\n\n    The input may be empty, unsorted, contain duplicates, or contain nested\n    ranges. Return a new list of (start, end) tuples sorted by start.\n    For example, [(5, 7), (1, 3), (2, 6), (9, 10)] becomes\n    [(1, 7), (9, 10)], and [(1, 2), (2, 4)] becomes [(1, 4)].\n    \"\"\"\n", "text": "    # Your code here\n    pass\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n", "start": 1837735.173507242, "first": 1837749.34370049, "end": 1837776.091975782, "ttft_s": 14.170193247962743, "latency_s": 40.918468540068716, "stats": {"prompt_tokens": 133, "completion_tokens": 96, "prompt_eval_ms": 11732.623, "prompt_tok_s": 11.336, "decode_ms": 26740.733, "decode_tok_s": 3.553, "draft_proposed": 86, "draft_accepted": 59, "draft_acceptance": 0.686, "target_only_fallbacks": 0, "draft_prefill_ms": 2423.601, "draft_ms": 4366.962, "verify_ms": 22352.175, "total_ms": 40904.071, "first_token_ms": 14163.720014999853, "replica": 0, "queue_wait_ms": 0.0837379993754439, "wall_ms": 40907.383}, "usage": {"prompt_tokens": 133, "completion_tokens": 96, "total_tokens": 229}}, {"prompt": "Implement a Python function that parses an application log and summarizes errors.\nEach log entry is a dictionary with keys 'timestamp', 'level', and 'service'.\nThe entries may be unordered. Return a dictionary mapping each service to the\nnumber of entries whose level is 'ERROR', ignoring entries without a service.\nAlso return the timestamp of the most recent error for each service. Timestamps\nare ISO 8601 strings in the same timezone, so they can be compared as strings.\nThe input must not be modified, and empty input should produce an empty mapping.\nUse only the Python standard library. Include type annotations and handle missing\nor None values safely. Return only the implementation, without an explanation.\n", "text": "```python\nfrom typing import Dict, Optional\n\ndef summarize_errors(log: List[Dict[str, Optional[str]]]) -> Dict[str, Dict[str, int]]:\n    result: Dict[str, Dict[str, int]] = {}\n    for entry in log:\n        if entry.get('level') == 'ERROR' and entry.get('service'):\n            service = entry['service']\n            if service not in result:\n                result[service] = {'count': 0, '", "start": 1837735.17329531, "first": 1837749.652808672, "end": 1837778.604577593, "ttft_s": 14.479513362050056, "latency_s": 43.431282283039764, "stats": {"prompt_tokens": 142, "completion_tokens": 96, "prompt_eval_ms": 11809.241, "prompt_tok_s": 12.024, "decode_ms": 28947.461, "decode_tok_s": 3.282, "draft_proposed": 99, "draft_accepted": 61, "draft_acceptance": 0.616, "target_only_fallbacks": 1, "draft_prefill_ms": 2658.775, "draft_ms": 4199.817, "verify_ms": 24743.685, "total_ms": 43419.017, "first_token_ms": 14471.770831999493, "replica": 1, "queue_wait_ms": 0.11745200026780367, "wall_ms": 43419.678}, "usage": {"prompt_tokens": 142, "completion_tokens": 96, "total_tokens": 238}}], "wall_s": 43.431282283039764, "output_tok_s_including_prefill": 4.420776682317239, "post_first_tok_s_generation_window": 6.493311848810109}
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+HEALTH rpi5d temp_c 61.5 throttle 0x0 available_kib 7608176 swap_used_kib 0
+HEALTH rpi58 temp_c 62.0 throttle 0x0 available_kib 6084544 swap_used_kib 0
+HEALTH rpi4-4 temp_c 65.3 throttle 0x0 available_kib 7115984 swap_used_kib 64
+HEALTH rpi5b temp_c 69.7 throttle 0x0 available_kib 6940800 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "16-measured", "elapsed_s": 12.619611964095384, "cpu_busy_ticks": 3065, "cpu_total_ticks": 5039, "rx_bytes": 44631, "tx_bytes": 1742307}
+RESOURCE {"host": "rpi58", "phase": "16-measured", "elapsed_s": 12.655777545413002, "cpu_busy_ticks": 3132, "cpu_total_ticks": 5050, "rx_bytes": 1820201, "tx_bytes": 2221851}
+RESOURCE {"host": "rpi4-4", "phase": "16-measured", "elapsed_s": 12.697953077265993, "cpu_busy_ticks": 3770, "cpu_total_ticks": 5058, "rx_bytes": 73372, "tx_bytes": 1931177}
+RESOURCE {"host": "rpi5b", "phase": "16-measured", "elapsed_s": 12.732380270492285, "cpu_busy_ticks": 3631, "cpu_total_ticks": 5071, "rx_bytes": 4383182, "tx_bytes": 57012}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 56.5 throttle 0x0 available_kib 7608880 swap_used_kib 0
+HEALTH rpi58 temp_c 59.3 throttle 0x0 available_kib 6085728 swap_used_kib 0
+HEALTH rpi4-4 temp_c 62.6 throttle 0x0 available_kib 7119344 swap_used_kib 64
+HEALTH rpi5b temp_c 60.9 throttle 0x0 available_kib 6858320 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "16-measured", "elapsed_s": 12.516112204873934, "cpu_busy_ticks": 1534, "cpu_total_ticks": 5003, "rx_bytes": 46367, "tx_bytes": 845982}
+RESOURCE {"host": "rpi58", "phase": "16-measured", "elapsed_s": 12.508972188457847, "cpu_busy_ticks": 2262, "cpu_total_ticks": 4992, "rx_bytes": 895102, "tx_bytes": 2298753}
+RESOURCE {"host": "rpi4-4", "phase": "16-measured", "elapsed_s": 12.50517644174397, "cpu_busy_ticks": 2753, "cpu_total_ticks": 4932, "rx_bytes": 77468, "tx_bytes": 970043}
+RESOURCE {"host": "rpi5b", "phase": "16-measured", "elapsed_s": 12.476067970041186, "cpu_busy_ticks": 2009, "cpu_total_ticks": 4949, "rx_bytes": 2916047, "tx_bytes": 55941}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 55.4 throttle 0x0 available_kib 7608336 swap_used_kib 0
+HEALTH rpi58 temp_c 58.2 throttle 0x0 available_kib 6082512 swap_used_kib 0
+HEALTH rpi4-4 temp_c 59.8 throttle 0x0 available_kib 7106464 swap_used_kib 64
+HEALTH rpi5b temp_c 61.5 throttle 0x0 available_kib 6895552 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "16-measured", "elapsed_s": 12.283342235721648, "cpu_busy_ticks": 1596, "cpu_total_ticks": 4900, "rx_bytes": 51591, "tx_bytes": 861877}
+RESOURCE {"host": "rpi58", "phase": "16-measured", "elapsed_s": 12.267524920171127, "cpu_busy_ticks": 2117, "cpu_total_ticks": 4876, "rx_bytes": 905157, "tx_bytes": 2170492}
+RESOURCE {"host": "rpi4-4", "phase": "16-measured", "elapsed_s": 12.24305187095888, "cpu_busy_ticks": 2370, "cpu_total_ticks": 4862, "rx_bytes": 79276, "tx_bytes": 949111}
+RESOURCE {"host": "rpi5b", "phase": "16-measured", "elapsed_s": 12.232895389199257, "cpu_busy_ticks": 1930, "cpu_total_ticks": 4864, "rx_bytes": 3056328, "tx_bytes": 54597}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+BATCH 16-measured6 {"requests": [{"prompt": "Complete this Python function. Return only code and do not mutate the input.\n\ndef merge_intervals(intervals):\n    \"\"\"Merge overlapping or touching integer intervals.\n\n    The input may be empty, unsorted, contain duplicates, or contain nested\n    ranges. Return a new list of (start, end) tuples sorted by start.\n    For example, [(5, 7), (1, 3), (2, 6), (9, 10)] becomes\n    [(1, 7), (9, 10)], and [(1, 2), (2, 4)] becomes [(1, 4)].\n    \"\"\"\n", "text": "    # Your code here\n    pass\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n", "start": 1837778.605536483, "first": 1837792.5849077, "end": 1837818.853149174, "ttft_s": 13.97937121707946, "latency_s": 40.24761269101873, "stats": {"prompt_tokens": 133, "completion_tokens": 96, "prompt_eval_ms": 11788.589, "prompt_tok_s": 11.282, "decode_ms": 26262.221, "decode_tok_s": 3.617, "draft_proposed": 86, "draft_accepted": 59, "draft_acceptance": 0.686, "target_only_fallbacks": 0, "draft_prefill_ms": 2177.144, "draft_ms": 4537.554, "verify_ms": 21705.373, "total_ms": 40234.952, "first_token_ms": 13973.925819000215, "replica": 0, "queue_wait_ms": 0.07417399956466397, "wall_ms": 40239.21}, "usage": {"prompt_tokens": 133, "completion_tokens": 96, "total_tokens": 229}}, {"prompt": "Implement a Python function that parses an application log and summarizes errors.\nEach log entry is a dictionary with keys 'timestamp', 'level', and 'service'.\nThe entries may be unordered. Return a dictionary mapping each service to the\nnumber of entries whose level is 'ERROR', ignoring entries without a service.\nAlso return the timestamp of the most recent error for each service. Timestamps\nare ISO 8601 strings in the same timezone, so they can be compared as strings.\nThe input must not be modified, and empty input should produce an empty mapping.\nUse only the Python standard library. Include type annotations and handle missing\nor None values safely. Return only the implementation, without an explanation.\n", "text": "```python\nfrom typing import Dict, Optional\n\ndef summarize_errors(log: List[Dict[str, Optional[str]]]) -> Dict[str, Dict[str, int]]:\n    result: Dict[str, Dict[str, int]] = {}\n    for entry in log:\n        if entry.get('level') == 'ERROR' and entry.get('service'):\n            service = entry['service']\n            if service not in result:\n                result[service] = {'count': 0, '", "start": 1837778.605349611, "first": 1837793.30527297, "end": 1837821.50945057, "ttft_s": 14.699923359090462, "latency_s": 42.904100958956406, "stats": {"prompt_tokens": 142, "completion_tokens": 96, "prompt_eval_ms": 12270.944, "prompt_tok_s": 11.572, "decode_ms": 28201.161, "decode_tok_s": 3.369, "draft_proposed": 99, "draft_accepted": 61, "draft_acceptance": 0.616, "target_only_fallbacks": 1, "draft_prefill_ms": 2419.548, "draft_ms": 4199.749, "verify_ms": 23996.62, "total_ms": 42895.251, "first_token_ms": 14694.28999000047, "replica": 1, "queue_wait_ms": 0.15168099980655825, "wall_ms": 42895.944}, "usage": {"prompt_tokens": 142, "completion_tokens": 96, "total_tokens": 238}}], "wall_s": 42.904100958956406, "output_tok_s_including_prefill": 4.4750966855982846, "post_first_tok_s_generation_window": 6.568816000119961}
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+HEALTH rpi5d temp_c 58.2 throttle 0x0 available_kib 7614912 swap_used_kib 0
+HEALTH rpi58 temp_c 53.8 throttle 0x0 available_kib 6071056 swap_used_kib 0
+HEALTH rpi4-4 temp_c 64.8 throttle 0x0 available_kib 7121184 swap_used_kib 64
+HEALTH rpi5b temp_c 58.7 throttle 0x0 available_kib 6913872 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "16-measured", "elapsed_s": 12.569885046221316, "cpu_busy_ticks": 1882, "cpu_total_ticks": 5015, "rx_bytes": 44485, "tx_bytes": 929601}
+RESOURCE {"host": "rpi58", "phase": "16-measured", "elapsed_s": 12.587582348845899, "cpu_busy_ticks": 2018, "cpu_total_ticks": 5037, "rx_bytes": 975775, "tx_bytes": 2170246}
+RESOURCE {"host": "rpi4-4", "phase": "16-measured", "elapsed_s": 12.59398215613328, "cpu_busy_ticks": 2859, "cpu_total_ticks": 4997, "rx_bytes": 77692, "tx_bytes": 1361067}
+RESOURCE {"host": "rpi5b", "phase": "16-measured", "elapsed_s": 12.605870203580707, "cpu_busy_ticks": 2427, "cpu_total_ticks": 5020, "rx_bytes": 3543010, "tx_bytes": 55531}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 56.0 throttle 0x0 available_kib 7609520 swap_used_kib 0
+HEALTH rpi58 temp_c 58.2 throttle 0x0 available_kib 6083104 swap_used_kib 0
+HEALTH rpi4-4 temp_c 65.9 throttle 0x0 available_kib 7112272 swap_used_kib 64
+HEALTH rpi5b temp_c 59.3 throttle 0x0 available_kib 6921072 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "16-measured", "elapsed_s": 12.411152428714558, "cpu_busy_ticks": 2636, "cpu_total_ticks": 4953, "rx_bytes": 42315, "tx_bytes": 1627236}
+RESOURCE {"host": "rpi58", "phase": "16-measured", "elapsed_s": 12.407919591059908, "cpu_busy_ticks": 3310, "cpu_total_ticks": 4944, "rx_bytes": 1757209, "tx_bytes": 2164213}
+RESOURCE {"host": "rpi4-4", "phase": "16-measured", "elapsed_s": 12.40434192493558, "cpu_busy_ticks": 3540, "cpu_total_ticks": 4950, "rx_bytes": 64986, "tx_bytes": 1398693}
+RESOURCE {"host": "rpi5b", "phase": "16-measured", "elapsed_s": 12.398081677034497, "cpu_busy_ticks": 2898, "cpu_total_ticks": 4883, "rx_bytes": 3545861, "tx_bytes": 49639}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 57.1 throttle 0x0 available_kib 7610528 swap_used_kib 0
+HEALTH rpi58 temp_c 56.5 throttle 0x0 available_kib 6069920 swap_used_kib 0
+HEALTH rpi4-4 temp_c 62.6 throttle 0x0 available_kib 7118848 swap_used_kib 64
+HEALTH rpi5b temp_c 63.7 throttle 0x0 available_kib 6928528 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "16-measured", "elapsed_s": 12.415089081274346, "cpu_busy_ticks": 1558, "cpu_total_ticks": 4940, "rx_bytes": 49387, "tx_bytes": 902381}
+RESOURCE {"host": "rpi58", "phase": "16-measured", "elapsed_s": 12.38616741891019, "cpu_busy_ticks": 2032, "cpu_total_ticks": 4928, "rx_bytes": 887765, "tx_bytes": 2171648}
+RESOURCE {"host": "rpi4-4", "phase": "16-measured", "elapsed_s": 12.354431712068617, "cpu_busy_ticks": 2357, "cpu_total_ticks": 4906, "rx_bytes": 73845, "tx_bytes": 901845}
+RESOURCE {"host": "rpi5b", "phase": "16-measured", "elapsed_s": 12.337066555162892, "cpu_busy_ticks": 2029, "cpu_total_ticks": 4911, "rx_bytes": 3013016, "tx_bytes": 53913}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 59.3 throttle 0x0 available_kib 7612752 swap_used_kib 0
+HEALTH rpi58 temp_c 59.3 throttle 0x0 available_kib 6105392 swap_used_kib 0
+HEALTH rpi4-4 temp_c 60.9 throttle 0x0 available_kib 7118432 swap_used_kib 64
+HEALTH rpi5b temp_c 60.4 throttle 0x0 available_kib 6933200 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "16-measured", "elapsed_s": 12.304541690740734, "cpu_busy_ticks": 1542, "cpu_total_ticks": 4930, "rx_bytes": 48085, "tx_bytes": 844764}
+RESOURCE {"host": "rpi58", "phase": "16-measured", "elapsed_s": 12.29292783048004, "cpu_busy_ticks": 1951, "cpu_total_ticks": 4884, "rx_bytes": 887467, "tx_bytes": 2175188}
+RESOURCE {"host": "rpi4-4", "phase": "16-measured", "elapsed_s": 12.288526540854946, "cpu_busy_ticks": 2384, "cpu_total_ticks": 4877, "rx_bytes": 76376, "tx_bytes": 873917}
+RESOURCE {"host": "rpi5b", "phase": "16-measured", "elapsed_s": 12.30223561800085, "cpu_busy_ticks": 1846, "cpu_total_ticks": 4887, "rx_bytes": 2979679, "tx_bytes": 51984}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+BATCH 16-measured7 {"requests": [{"prompt": "Complete this Python function. Return only code and do not mutate the input.\n\ndef merge_intervals(intervals):\n    \"\"\"Merge overlapping or touching integer intervals.\n\n    The input may be empty, unsorted, contain duplicates, or contain nested\n    ranges. Return a new list of (start, end) tuples sorted by start.\n    For example, [(5, 7), (1, 3), (2, 6), (9, 10)] becomes\n    [(1, 7), (9, 10)], and [(1, 2), (2, 4)] becomes [(1, 4)].\n    \"\"\"\n", "text": "    # Your code here\n    pass\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n", "start": 1837821.51046267, "first": 1837835.005662693, "end": 1837863.117432539, "ttft_s": 13.495200023055077, "latency_s": 41.60696986899711, "stats": {"prompt_tokens": 133, "completion_tokens": 96, "prompt_eval_ms": 11261.886, "prompt_tok_s": 11.81, "decode_ms": 28108.719, "decode_tok_s": 3.38, "draft_proposed": 86, "draft_accepted": 59, "draft_acceptance": 0.686, "target_only_fallbacks": 0, "draft_prefill_ms": 2224.482, "draft_ms": 3609.461, "verify_ms": 24492.85, "total_ms": 41599.749, "first_token_ms": 13490.918941000018, "replica": 1, "queue_wait_ms": 0.12535899986687582, "wall_ms": 41600.413}, "usage": {"prompt_tokens": 133, "completion_tokens": 96, "total_tokens": 229}}, {"prompt": "Implement a Python function that parses an application log and summarizes errors.\nEach log entry is a dictionary with keys 'timestamp', 'level', and 'service'.\nThe entries may be unordered. Return a dictionary mapping each service to the\nnumber of entries whose level is 'ERROR', ignoring entries without a service.\nAlso return the timestamp of the most recent error for each service. Timestamps\nare ISO 8601 strings in the same timezone, so they can be compared as strings.\nThe input must not be modified, and empty input should produce an empty mapping.\nUse only the Python standard library. Include type annotations and handle missing\nor None values safely. Return only the implementation, without an explanation.\n", "text": "```python\nfrom typing import Dict, Optional\n\ndef summarize_errors(log: List[Dict[str, Optional[str]]]) -> Dict[str, Dict[str, int]]:\n    result: Dict[str, Dict[str, int]] = {}\n    for entry in log:\n        if entry.get('level') == 'ERROR' and entry.get('service'):\n            service = entry['service']\n            if service not in result:\n                result[service] = {'count': 0, '", "start": 1837821.510281308, "first": 1837836.762045025, "end": 1837865.523144389, "ttft_s": 15.251763716805726, "latency_s": 44.01286308094859, "stats": {"prompt_tokens": 142, "completion_tokens": 96, "prompt_eval_ms": 12380.787, "prompt_tok_s": 11.469, "decode_ms": 28758.544, "decode_tok_s": 3.303, "draft_proposed": 99, "draft_accepted": 61, "draft_acceptance": 0.616, "target_only_fallbacks": 1, "draft_prefill_ms": 2861.847, "draft_ms": 5442.034, "verify_ms": 23307.019, "total_ms": 44005.752, "first_token_ms": 15247.168236000107, "replica": 0, "queue_wait_ms": 0.1277290002690279, "wall_ms": 44006.533}, "usage": {"prompt_tokens": 142, "completion_tokens": 96, "total_tokens": 238}}], "wall_s": 44.01286308094859, "output_tok_s_including_prefill": 4.362361059012976, "post_first_tok_s_generation_window": 6.225939672614661}
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+HEALTH rpi5d temp_c 63.7 throttle 0x0 available_kib 7611888 swap_used_kib 0
+HEALTH rpi58 temp_c 62.6 throttle 0x0 available_kib 6075776 swap_used_kib 0
+HEALTH rpi4-4 temp_c 66.4 throttle 0x0 available_kib 7110272 swap_used_kib 64
+HEALTH rpi5b temp_c 70.3 throttle 0x0 available_kib 6928640 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "16-measured", "elapsed_s": 12.51292079826817, "cpu_busy_ticks": 3395, "cpu_total_ticks": 4999, "rx_bytes": 48111, "tx_bytes": 1902289}
+RESOURCE {"host": "rpi58", "phase": "16-measured", "elapsed_s": 12.554614044260234, "cpu_busy_ticks": 3526, "cpu_total_ticks": 5001, "rx_bytes": 1990066, "tx_bytes": 2253320}
+RESOURCE {"host": "rpi4-4", "phase": "16-measured", "elapsed_s": 12.592662129551172, "cpu_busy_ticks": 3465, "cpu_total_ticks": 5019, "rx_bytes": 70015, "tx_bytes": 1713533}
+RESOURCE {"host": "rpi5b", "phase": "16-measured", "elapsed_s": 12.605814059032127, "cpu_busy_ticks": 3169, "cpu_total_ticks": 4996, "rx_bytes": 4134830, "tx_bytes": 54652}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 57.6 throttle 0x0 available_kib 7610224 swap_used_kib 0
+HEALTH rpi58 temp_c 59.3 throttle 0x0 available_kib 6082016 swap_used_kib 0
+HEALTH rpi4-4 temp_c 62.0 throttle 0x0 available_kib 7106176 swap_used_kib 64
+HEALTH rpi5b temp_c 61.5 throttle 0x0 available_kib 6934384 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "16-measured", "elapsed_s": 12.55930586066097, "cpu_busy_ticks": 1535, "cpu_total_ticks": 5022, "rx_bytes": 46169, "tx_bytes": 846004}
+RESOURCE {"host": "rpi58", "phase": "16-measured", "elapsed_s": 12.53765771840699, "cpu_busy_ticks": 2273, "cpu_total_ticks": 4999, "rx_bytes": 887797, "tx_bytes": 2179419}
+RESOURCE {"host": "rpi4-4", "phase": "16-measured", "elapsed_s": 12.542315437924117, "cpu_busy_ticks": 2866, "cpu_total_ticks": 4985, "rx_bytes": 73624, "tx_bytes": 1027129}
+RESOURCE {"host": "rpi5b", "phase": "16-measured", "elapsed_s": 12.529013753402978, "cpu_busy_ticks": 2012, "cpu_total_ticks": 4975, "rx_bytes": 2965503, "tx_bytes": 48815}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 57.6 throttle 0x0 available_kib 7608544 swap_used_kib 0
+HEALTH rpi58 temp_c 58.7 throttle 0x0 available_kib 6090896 swap_used_kib 0
+HEALTH rpi4-4 temp_c 59.8 throttle 0x0 available_kib 7114496 swap_used_kib 64
+HEALTH rpi5b temp_c 61.5 throttle 0x0 available_kib 6931776 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "16-measured", "elapsed_s": 12.201005789451301, "cpu_busy_ticks": 1582, "cpu_total_ticks": 4854, "rx_bytes": 52305, "tx_bytes": 861676}
+RESOURCE {"host": "rpi58", "phase": "16-measured", "elapsed_s": 12.190390835283324, "cpu_busy_ticks": 2079, "cpu_total_ticks": 4848, "rx_bytes": 905185, "tx_bytes": 2174057}
+RESOURCE {"host": "rpi4-4", "phase": "16-measured", "elapsed_s": 12.170211080927402, "cpu_busy_ticks": 2339, "cpu_total_ticks": 4821, "rx_bytes": 78005, "tx_bytes": 891099}
+RESOURCE {"host": "rpi5b", "phase": "16-measured", "elapsed_s": 12.178118992364034, "cpu_busy_ticks": 1903, "cpu_total_ticks": 4862, "rx_bytes": 3003903, "tx_bytes": 54206}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+BATCH 16-measured8 {"requests": [{"prompt": "Complete this Python function. Return only code and do not mutate the input.\n\ndef merge_intervals(intervals):\n    \"\"\"Merge overlapping or touching integer intervals.\n\n    The input may be empty, unsorted, contain duplicates, or contain nested\n    ranges. Return a new list of (start, end) tuples sorted by start.\n    For example, [(5, 7), (1, 3), (2, 6), (9, 10)] becomes\n    [(1, 7), (9, 10)], and [(1, 2), (2, 4)] becomes [(1, 4)].\n    \"\"\"\n", "text": "    # Your code here\n    pass\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n", "start": 1837865.523861706, "first": 1837879.622409074, "end": 1837905.53787214, "ttft_s": 14.098547368077561, "latency_s": 40.01401043403894, "stats": {"prompt_tokens": 133, "completion_tokens": 96, "prompt_eval_ms": 11840.01, "prompt_tok_s": 11.233, "decode_ms": 25913.667, "decode_tok_s": 3.666, "draft_proposed": 86, "draft_accepted": 59, "draft_acceptance": 0.686, "target_only_fallbacks": 0, "draft_prefill_ms": 2250.627, "draft_ms": 4249.617, "verify_ms": 21648.975, "total_ms": 40007.822, "first_token_ms": 14094.362154999544, "replica": 0, "queue_wait_ms": 0.10432599992782343, "wall_ms": 40008.441}, "usage": {"prompt_tokens": 133, "completion_tokens": 96, "total_tokens": 229}}, {"prompt": "Implement a Python function that parses an application log and summarizes errors.\nEach log entry is a dictionary with keys 'timestamp', 'level', and 'service'.\nThe entries may be unordered. Return a dictionary mapping each service to the\nnumber of entries whose level is 'ERROR', ignoring entries without a service.\nAlso return the timestamp of the most recent error for each service. Timestamps\nare ISO 8601 strings in the same timezone, so they can be compared as strings.\nThe input must not be modified, and empty input should produce an empty mapping.\nUse only the Python standard library. Include type annotations and handle missing\nor None values safely. Return only the implementation, without an explanation.\n", "text": "```python\nfrom typing import Dict, Optional\n\ndef summarize_errors(log: List[Dict[str, Optional[str]]]) -> Dict[str, Dict[str, int]]:\n    result: Dict[str, Dict[str, int]] = {}\n    for entry in log:\n        if entry.get('level') == 'ERROR' and entry.get('service'):\n            service = entry['service']\n            if service not in result:\n                result[service] = {'count': 0, '", "start": 1837865.524009068, "first": 1837879.938168011, "end": 1837907.941735633, "ttft_s": 14.414158942876384, "latency_s": 42.417726564919576, "stats": {"prompt_tokens": 142, "completion_tokens": 96, "prompt_eval_ms": 11889.768, "prompt_tok_s": 11.943, "decode_ms": 28002.114, "decode_tok_s": 3.393, "draft_proposed": 99, "draft_accepted": 61, "draft_acceptance": 0.616, "target_only_fallbacks": 1, "draft_prefill_ms": 2515.831, "draft_ms": 4350.31, "verify_ms": 23646.244, "total_ms": 42411.91, "first_token_ms": 14409.999509000045, "replica": 1, "queue_wait_ms": 0.09954899996955646, "wall_ms": 42412.546}, "usage": {"prompt_tokens": 142, "completion_tokens": 96, "total_tokens": 238}}], "wall_s": 42.417873926926404, "output_tok_s_including_prefill": 4.526393763411147, "post_first_tok_s_generation_window": 6.70919909077539}
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+HEALTH rpi5d temp_c 60.4 throttle 0x0 available_kib 7612000 swap_used_kib 0
+HEALTH rpi58 temp_c 57.6 throttle 0x0 available_kib 6079904 swap_used_kib 0
+HEALTH rpi4-4 temp_c 65.3 throttle 0x0 available_kib 7117712 swap_used_kib 64
+HEALTH rpi5b temp_c 64.8 throttle 0x0 available_kib 6940416 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "16-measured", "elapsed_s": 12.533870954066515, "cpu_busy_ticks": 2061, "cpu_total_ticks": 5010, "rx_bytes": 44931, "tx_bytes": 1161747}
+RESOURCE {"host": "rpi58", "phase": "16-measured", "elapsed_s": 12.562943239230663, "cpu_busy_ticks": 2105, "cpu_total_ticks": 5011, "rx_bytes": 1221945, "tx_bytes": 2216283}
+RESOURCE {"host": "rpi4-4", "phase": "16-measured", "elapsed_s": 12.59444353217259, "cpu_busy_ticks": 2971, "cpu_total_ticks": 5002, "rx_bytes": 75822, "tx_bytes": 1360499}
+RESOURCE {"host": "rpi5b", "phase": "16-measured", "elapsed_s": 12.604637269861996, "cpu_busy_ticks": 2538, "cpu_total_ticks": 5021, "rx_bytes": 3533640, "tx_bytes": 59839}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 55.4 throttle 0x0 available_kib 7609696 swap_used_kib 0
+HEALTH rpi58 temp_c 58.2 throttle 0x0 available_kib 6084640 swap_used_kib 0
+HEALTH rpi4-4 temp_c 67.0 throttle 0x0 available_kib 7105344 swap_used_kib 64
+HEALTH rpi5b temp_c 60.4 throttle 0x0 available_kib 6934384 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "16-measured", "elapsed_s": 12.42866354668513, "cpu_busy_ticks": 2403, "cpu_total_ticks": 4925, "rx_bytes": 41813, "tx_bytes": 1380367}
+RESOURCE {"host": "rpi58", "phase": "16-measured", "elapsed_s": 12.403265384025872, "cpu_busy_ticks": 3271, "cpu_total_ticks": 4942, "rx_bytes": 1442450, "tx_bytes": 2169684}
+RESOURCE {"host": "rpi4-4", "phase": "16-measured", "elapsed_s": 12.381582231028005, "cpu_busy_ticks": 3631, "cpu_total_ticks": 4924, "rx_bytes": 66128, "tx_bytes": 1530363}
+RESOURCE {"host": "rpi5b", "phase": "16-measured", "elapsed_s": 12.381782644893974, "cpu_busy_ticks": 3000, "cpu_total_ticks": 4920, "rx_bytes": 3741185, "tx_bytes": 47256}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 56.0 throttle 0x0 available_kib 7611424 swap_used_kib 0
+HEALTH rpi58 temp_c 58.2 throttle 0x0 available_kib 6062192 swap_used_kib 0
+HEALTH rpi4-4 temp_c 63.7 throttle 0x0 available_kib 7104352 swap_used_kib 64
+HEALTH rpi5b temp_c 60.9 throttle 0x0 available_kib 6932544 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "16-measured", "elapsed_s": 12.492300142766908, "cpu_busy_ticks": 1696, "cpu_total_ticks": 5003, "rx_bytes": 54313, "tx_bytes": 906114}
+RESOURCE {"host": "rpi58", "phase": "16-measured", "elapsed_s": 12.505692389328033, "cpu_busy_ticks": 2175, "cpu_total_ticks": 4960, "rx_bytes": 950612, "tx_bytes": 2224756}
+RESOURCE {"host": "rpi4-4", "phase": "16-measured", "elapsed_s": 12.527376759797335, "cpu_busy_ticks": 2336, "cpu_total_ticks": 4976, "rx_bytes": 79806, "tx_bytes": 952113}
+RESOURCE {"host": "rpi5b", "phase": "16-measured", "elapsed_s": 12.514565134420991, "cpu_busy_ticks": 1950, "cpu_total_ticks": 4977, "rx_bytes": 2992246, "tx_bytes": 52450}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 57.1 throttle 0x0 available_kib 7610688 swap_used_kib 0
+HEALTH rpi58 temp_c 60.4 throttle 0x0 available_kib 6068160 swap_used_kib 0
+HEALTH rpi4-4 temp_c 63.1 throttle 0x0 available_kib 7113504 swap_used_kib 64
+HEALTH rpi5b temp_c 60.4 throttle 0x0 available_kib 6933984 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "16-measured", "elapsed_s": 12.519840388558805, "cpu_busy_ticks": 1471, "cpu_total_ticks": 4998, "rx_bytes": 47359, "tx_bytes": 787003}
+RESOURCE {"host": "rpi58", "phase": "16-measured", "elapsed_s": 12.533318778499961, "cpu_busy_ticks": 1935, "cpu_total_ticks": 4990, "rx_bytes": 857190, "tx_bytes": 2226736}
+RESOURCE {"host": "rpi4-4", "phase": "16-measured", "elapsed_s": 12.533406418282539, "cpu_busy_ticks": 2414, "cpu_total_ticks": 4978, "rx_bytes": 78689, "tx_bytes": 888271}
+RESOURCE {"host": "rpi5b", "phase": "16-measured", "elapsed_s": 12.538036348065361, "cpu_busy_ticks": 1808, "cpu_total_ticks": 4962, "rx_bytes": 3049864, "tx_bytes": 54270}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+BATCH 16-measured9 {"requests": [{"prompt": "Complete this Python function. Return only code and do not mutate the input.\n\ndef merge_intervals(intervals):\n    \"\"\"Merge overlapping or touching integer intervals.\n\n    The input may be empty, unsorted, contain duplicates, or contain nested\n    ranges. Return a new list of (start, end) tuples sorted by start.\n    For example, [(5, 7), (1, 3), (2, 6), (9, 10)] becomes\n    [(1, 7), (9, 10)], and [(1, 2), (2, 4)] becomes [(1, 4)].\n    \"\"\"\n", "text": "    # Your code here\n    pass\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n", "start": 1837907.942647753, "first": 1837922.407396817, "end": 1837949.55095721, "ttft_s": 14.464749064063653, "latency_s": 41.608309456845745, "stats": {"prompt_tokens": 133, "completion_tokens": 96, "prompt_eval_ms": 12056.328, "prompt_tok_s": 11.032, "decode_ms": 27142.59, "decode_tok_s": 3.5, "draft_proposed": 86, "draft_accepted": 59, "draft_acceptance": 0.686, "target_only_fallbacks": 0, "draft_prefill_ms": 2400.359, "draft_ms": 4998.394, "verify_ms": 22123.942, "total_ms": 41603.0, "first_token_ms": 14460.664180000094, "replica": 0, "queue_wait_ms": 0.10512399967410602, "wall_ms": 41603.485}, "usage": {"prompt_tokens": 133, "completion_tokens": 96, "total_tokens": 229}}, {"prompt": "Implement a Python function that parses an application log and summarizes errors.\nEach log entry is a dictionary with keys 'timestamp', 'level', and 'service'.\nThe entries may be unordered. Return a dictionary mapping each service to the\nnumber of entries whose level is 'ERROR', ignoring entries without a service.\nAlso return the timestamp of the most recent error for each service. Timestamps\nare ISO 8601 strings in the same timezone, so they can be compared as strings.\nThe input must not be modified, and empty input should produce an empty mapping.\nUse only the Python standard library. Include type annotations and handle missing\nor None values safely. Return only the implementation, without an explanation.\n", "text": "```python\nfrom typing import Dict, Optional\n\ndef summarize_errors(log: List[Dict[str, Optional[str]]]) -> Dict[str, Dict[str, int]]:\n    result: Dict[str, Dict[str, int]] = {}\n    for entry in log:\n        if entry.get('level') == 'ERROR' and entry.get('service'):\n            service = entry['service']\n            if service not in result:\n                result[service] = {'count': 0, '", "start": 1837907.942467971, "first": 1837922.209761056, "end": 1837951.560874786, "ttft_s": 14.267293084878474, "latency_s": 43.6184068149887, "stats": {"prompt_tokens": 142, "completion_tokens": 96, "prompt_eval_ms": 11834.167, "prompt_tok_s": 11.999, "decode_ms": 29349.759, "decode_tok_s": 3.237, "draft_proposed": 99, "draft_accepted": 61, "draft_acceptance": 0.616, "target_only_fallbacks": 1, "draft_prefill_ms": 2424.676, "draft_ms": 4405.03, "verify_ms": 24939.698, "total_ms": 43612.764, "first_token_ms": 14262.863122999988, "replica": 1, "queue_wait_ms": 0.15047299984871643, "wall_ms": 43613.458}, "usage": {"prompt_tokens": 142, "completion_tokens": 96, "total_tokens": 238}}], "wall_s": 43.6184068149887, "output_tok_s_including_prefill": 4.401811391561934, "post_first_tok_s_generation_window": 6.473348907543702}
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+HEALTH rpi5d temp_c 60.9 throttle 0x0 available_kib 7611520 swap_used_kib 0
+HEALTH rpi58 temp_c 63.1 throttle 0x0 available_kib 6142416 swap_used_kib 0
+HEALTH rpi4-4 temp_c 68.1 throttle 0x0 available_kib 7109024 swap_used_kib 64
+HEALTH rpi5b temp_c 70.8 throttle 0x0 available_kib 6928576 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "16-measured", "elapsed_s": 12.600836745928973, "cpu_busy_ticks": 3336, "cpu_total_ticks": 5003, "rx_bytes": 45267, "tx_bytes": 1916644}
+RESOURCE {"host": "rpi58", "phase": "16-measured", "elapsed_s": 12.607211031485349, "cpu_busy_ticks": 3458, "cpu_total_ticks": 5024, "rx_bytes": 2046396, "tx_bytes": 2175200}
+RESOURCE {"host": "rpi4-4", "phase": "16-measured", "elapsed_s": 12.578498218674213, "cpu_busy_ticks": 3987, "cpu_total_ticks": 4987, "rx_bytes": 74029, "tx_bytes": 2242533}
+RESOURCE {"host": "rpi5b", "phase": "16-measured", "elapsed_s": 12.567046029958874, "cpu_busy_ticks": 3902, "cpu_total_ticks": 5008, "rx_bytes": 4476638, "tx_bytes": 56021}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 56.5 throttle 0x0 available_kib 7610560 swap_used_kib 0
+HEALTH rpi58 temp_c 57.6 throttle 0x0 available_kib 6119200 swap_used_kib 0
+HEALTH rpi4-4 temp_c 64.2 throttle 0x0 available_kib 7119936 swap_used_kib 64
+HEALTH rpi5b temp_c 65.3 throttle 0x0 available_kib 6936896 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "16-measured", "elapsed_s": 12.448722193017602, "cpu_busy_ticks": 1228, "cpu_total_ticks": 4958, "rx_bytes": 46811, "tx_bytes": 701383}
+RESOURCE {"host": "rpi58", "phase": "16-measured", "elapsed_s": 12.414850116008893, "cpu_busy_ticks": 1980, "cpu_total_ticks": 4921, "rx_bytes": 662998, "tx_bytes": 2174915}
+RESOURCE {"host": "rpi4-4", "phase": "16-measured", "elapsed_s": 12.402847185265273, "cpu_busy_ticks": 2666, "cpu_total_ticks": 4942, "rx_bytes": 73999, "tx_bytes": 711149}
+RESOURCE {"host": "rpi5b", "phase": "16-measured", "elapsed_s": 12.409636956872419, "cpu_busy_ticks": 1759, "cpu_total_ticks": 4931, "rx_bytes": 2822788, "tx_bytes": 51495}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 57.1 throttle 0x0 available_kib 7611632 swap_used_kib 0
+HEALTH rpi58 temp_c 57.6 throttle 0x0 available_kib 6135168 swap_used_kib 0
+HEALTH rpi4-4 temp_c 64.2 throttle 0x0 available_kib 7117120 swap_used_kib 64
+HEALTH rpi5b temp_c 63.7 throttle 0x0 available_kib 6930032 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "16-measured", "elapsed_s": 12.372383231064305, "cpu_busy_ticks": 1658, "cpu_total_ticks": 4949, "rx_bytes": 51641, "tx_bytes": 890423}
+RESOURCE {"host": "rpi58", "phase": "16-measured", "elapsed_s": 12.376083769602701, "cpu_busy_ticks": 2140, "cpu_total_ticks": 4924, "rx_bytes": 934698, "tx_bytes": 2189819}
+RESOURCE {"host": "rpi4-4", "phase": "16-measured", "elapsed_s": 12.412924183532596, "cpu_busy_ticks": 2403, "cpu_total_ticks": 4946, "rx_bytes": 77695, "tx_bytes": 892403}
+RESOURCE {"host": "rpi5b", "phase": "16-measured", "elapsed_s": 12.417567271739244, "cpu_busy_ticks": 1856, "cpu_total_ticks": 4936, "rx_bytes": 3012426, "tx_bytes": 53707}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+BATCH 16-measured10 {"requests": [{"prompt": "Complete this Python function. Return only code and do not mutate the input.\n\ndef merge_intervals(intervals):\n    \"\"\"Merge overlapping or touching integer intervals.\n\n    The input may be empty, unsorted, contain duplicates, or contain nested\n    ranges. Return a new list of (start, end) tuples sorted by start.\n    For example, [(5, 7), (1, 3), (2, 6), (9, 10)] becomes\n    [(1, 7), (9, 10)], and [(1, 2), (2, 4)] becomes [(1, 4)].\n    \"\"\"\n", "text": "    # Your code here\n    pass\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n", "start": 1837951.561804625, "first": 1837965.665990844, "end": 1837991.563302865, "ttft_s": 14.104186218930408, "latency_s": 40.0014982400462, "stats": {"prompt_tokens": 133, "completion_tokens": 96, "prompt_eval_ms": 11795.341, "prompt_tok_s": 11.276, "decode_ms": 25896.567, "decode_tok_s": 3.668, "draft_proposed": 86, "draft_accepted": 59, "draft_acceptance": 0.686, "target_only_fallbacks": 0, "draft_prefill_ms": 2296.839, "draft_ms": 4269.903, "verify_ms": 21616.756, "total_ms": 39995.879, "first_token_ms": 14100.08999100046, "replica": 0, "queue_wait_ms": 0.07097799971234053, "wall_ms": 39996.464}, "usage": {"prompt_tokens": 133, "completion_tokens": 96, "total_tokens": 229}}, {"prompt": "Implement a Python function that parses an application log and summarizes errors.\nEach log entry is a dictionary with keys 'timestamp', 'level', and 'service'.\nThe entries may be unordered. Return a dictionary mapping each service to the\nnumber of entries whose level is 'ERROR', ignoring entries without a service.\nAlso return the timestamp of the most recent error for each service. Timestamps\nare ISO 8601 strings in the same timezone, so they can be compared as strings.\nThe input must not be modified, and empty input should produce an empty mapping.\nUse only the Python standard library. Include type annotations and handle missing\nor None values safely. Return only the implementation, without an explanation.\n", "text": "```python\nfrom typing import Dict, Optional\n\ndef summarize_errors(log: List[Dict[str, Optional[str]]]) -> Dict[str, Dict[str, int]]:\n    result: Dict[str, Dict[str, int]] = {}\n    for entry in log:\n        if entry.get('level') == 'ERROR' and entry.get('service'):\n            service = entry['service']\n            if service not in result:\n                result[service] = {'count': 0, '", "start": 1837951.561614403, "first": 1837965.765532927, "end": 1837993.915028818, "ttft_s": 14.203918523853645, "latency_s": 42.35341441491619, "stats": {"prompt_tokens": 142, "completion_tokens": 96, "prompt_eval_ms": 11761.006, "prompt_tok_s": 12.074, "decode_ms": 28149.881, "decode_tok_s": 3.375, "draft_proposed": 99, "draft_accepted": 61, "draft_acceptance": 0.616, "target_only_fallbacks": 1, "draft_prefill_ms": 2433.372, "draft_ms": 4642.413, "verify_ms": 23496.495, "total_ms": 42347.795, "first_token_ms": 14199.162330000036, "replica": 1, "queue_wait_ms": 0.18726799953583395, "wall_ms": 42348.532}, "usage": {"prompt_tokens": 142, "completion_tokens": 96, "total_tokens": 238}}], "wall_s": 42.35341441491619, "output_tok_s_including_prefill": 4.53328267985829, "post_first_tok_s_generation_window": 6.725892760473742}
+[worker rpi58] stopped
+[worker rpi5d] stopped
+[worker rpi4-4] stopped
+[worker rpi5b] stopped
+[http] 127.0.0.1 - "POST /shutdown HTTP/1.1" 200 -
+SHUTDOWN {"status": "shutting_down"}
+[server] exited cleanly
+WORKER_EXIT rpi58 236710 0
+WORKER_EXIT rpi5d 5928 0
+WORKER_EXIT rpi5b 97086 0
+WORKER_EXIT rpi4-4 28189 0
+PASS chunk 16 measured_batches 10
+HEALTH rpi5d temp_c 52.7 throttle 0x0 available_kib 7645600 swap_used_kib 0
+HEALTH rpi58 temp_c 55.4 throttle 0x0 available_kib 6160464 swap_used_kib 0
+HEALTH rpi4-4 temp_c 57.1 throttle 0x0 available_kib 7296032 swap_used_kib 64
+HEALTH rpi5b temp_c 59.3 throttle 0x0 available_kib 6975936 swap_used_kib 0
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}

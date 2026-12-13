@@ -7,6 +7,7 @@ import json
 import struct
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor, wait
 
 from cpu7b_prefill_pipeline_proto_20261211 import (
     Cluster,
@@ -50,14 +51,7 @@ class SpecCluster(Cluster):
                 raise RuntimeError("invalid rollback acknowledgement")
 
 
-def generate(cluster, draft, prompt, limit):
-    if (not prompt or not 1 <= limit <= 2048 or len(prompt) >= cluster.max_pos
-            or len(prompt) >= DRAFT_CAPACITY
-            or any(t < 0 or t >= min(cluster.vocab, DRAFT_VOCAB) for t in prompt)):
-        raise ValueError("invalid prompt or generation limit")
-    limit = min(limit, cluster.max_pos - len(prompt) + 1)
-    cluster.reset()
-    draft.reset()
+def sequential_prefill(cluster, draft, prompt):
     start = time.monotonic()
     request = 0
     for pos in range(0, len(prompt), 32):
@@ -73,6 +67,23 @@ def generate(cluster, draft, prompt, limit):
     for token in prompt[count:]:
         draft.decode(token)
     draft_prefill = time.monotonic() - start
+    return pending, request, target_prefill, draft_prefill
+
+
+def generate(cluster, draft, prompt, limit, *, prefill_fn=sequential_prefill, draft_width=3,
+             overlap_last_draft=False):
+    if draft_width not in (1, 2, 3):
+        raise ValueError("draft width must be 1, 2, or 3")
+    if (not prompt or not 1 <= limit <= 2048 or len(prompt) >= cluster.max_pos
+            or len(prompt) >= DRAFT_CAPACITY
+            or any(t < 0 or t >= min(cluster.vocab, DRAFT_VOCAB) for t in prompt)):
+        raise ValueError("invalid prompt or generation limit")
+    limit = min(limit, cluster.max_pos - len(prompt) + 1)
+    cluster.reset()
+    draft.reset()
+    prefill_start = time.monotonic()
+    pending, request, target_prefill, draft_prefill = prefill_fn(cluster, draft, prompt)
+    prefill_wall = time.monotonic() - prefill_start
     target_pos = len(prompt)
     output = []
     proposed = accepted_total = 0
@@ -88,7 +99,7 @@ def generate(cluster, draft, prompt, limit):
     while output and len(output) < limit and pending not in STOP_TOKENS:
         remaining = limit - len(output)
         proposal_limit = min(
-            3, remaining - 1, cluster.max_pos - target_pos - 1,
+            draft_width, remaining - 1, cluster.max_pos - target_pos - 1,
             DRAFT_CAPACITY - draft.position - 1,
         )
         if not draft_usable or proposal_limit <= 0:
@@ -117,7 +128,26 @@ def generate(cluster, draft, prompt, limit):
         proposed += len(proposals)
         request += 1
         start = time.monotonic()
-        verified = cluster.batch(request, target_pos, [pending] + proposals)
+        advanced_draft = overlap_last_draft and proposals[-1] not in STOP_TOKENS
+        if advanced_draft:
+            def advance_draft():
+                draft_start = time.monotonic()
+                draft.decode(proposals[-1])
+                return time.monotonic() - draft_start
+
+            with ThreadPoolExecutor(max_workers=2) as executor:
+                target_future = executor.submit(cluster.batch, request, target_pos,
+                                                [pending] + proposals)
+                draft_future = executor.submit(advance_draft)
+                wait((target_future, draft_future))
+                errors = [future.exception() for future in (target_future, draft_future)
+                          if future.exception() is not None]
+                if errors:
+                    raise ExceptionGroup("overlapped verification failed", errors)
+                verified = target_future.result()
+                draft_seconds += draft_future.result()
+        else:
+            verified = cluster.batch(request, target_pos, [pending] + proposals)
         verify_seconds += time.monotonic() - start
         accepted = 0
         while accepted < len(proposals) and verified[accepted] == proposals[accepted]:
@@ -125,7 +155,7 @@ def generate(cluster, draft, prompt, limit):
         accepted_total += accepted
         if accepted == len(proposals):
             target_pos += len(proposals) + 1
-            if proposals[-1] not in STOP_TOKENS:
+            if proposals[-1] not in STOP_TOKENS and not advanced_draft:
                 start = time.monotonic()
                 draft.decode(proposals[-1])
                 draft_seconds += time.monotonic() - start
@@ -149,6 +179,7 @@ def generate(cluster, draft, prompt, limit):
     return output, {
         "target_prefill_seconds": target_prefill,
         "draft_prefill_seconds": draft_prefill,
+        "prefill_wall_seconds": prefill_wall,
         "decode_seconds": time.monotonic() - decode_start,
         "draft_seconds": draft_seconds,
         "verify_seconds": verify_seconds,

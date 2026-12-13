@@ -1,0 +1,587 @@
+BOOT_IDS {"rpi5d": "28f83945-a63f-421d-90b0-fb749dbf3d31", "rpi58": "469de581-f1a2-4601-ae87-75693847594f", "rpi4-4": "844fc6bd-d060-4891-b40c-4f908b99589d", "rpi5b": "a8a4ad0f-50e7-4956-afd7-41d2da92499b"}
+HEALTH rpi5d temp_c 45.5 throttle 0x0 available_kib 7640256 swap_used_kib 0
+HEALTH rpi58 temp_c 49.4 throttle 0x0 available_kib 6118480 swap_used_kib 0
+HEALTH rpi4-4 temp_c 43.9 throttle 0x0 available_kib 7305472 swap_used_kib 64
+HEALTH rpi5b temp_c 48.8 throttle 0x0 available_kib 6962736 swap_used_kib 0
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+CONFIG {"mode": "serial", "draft_hosts": ["rpi4-4", "rpi4-4"], "draft_affinities": [null, null], "target_threads": 4, "draft_threads": 2, "chunk": 16, "prompt_tokens": [133, 142], "completion_tokens": 96, "protocol": "direct SSH; first token streamed, remaining tokens buffered"}
+LINE 264660
+LINE 12141
+LINE 108539
+LINE 33980
+LINE 33991
+LINE 34002
+LINE 34013
+[worker draft0] control connected
+[worker draft0] coordinator hello from prefill-prototype
+[worker draft0] ready layers [0,24)
+[worker rpi5d] control connected
+[worker rpi5d] coordinator hello from prefill-prototype
+[worker rpi58] control connected
+[worker rpi58] coordinator hello from prefill-prototype
+[worker rpi58] accepted upstream rpi5d
+[worker rpi58] ready layers [14,28)
+[worker rpi5d] connected to downstream 192.168.10.3:17972
+[worker rpi5d] ready layers [0,14)
+LINE READY {"max_context": 512}
+LINE 34024
+[worker rpi5b] control connected
+[worker rpi5b] coordinator hello from prefill-prototype
+[worker rpi5b] accepted upstream rpi4-4
+[worker rpi5b] ready layers [14,28)
+[worker rpi4-4] control connected
+[worker rpi4-4] coordinator hello from prefill-prototype
+[worker rpi4-4] connected to downstream 192.168.10.2:18072
+[worker rpi4-4] ready layers [0,14)
+[worker draft1] control connected
+[worker draft1] coordinator hello from prefill-prototype
+[worker draft1] ready layers [0,24)
+LINE READY {"max_context": 512}
+HEALTH rpi5d temp_c 56.5 throttle 0x0 available_kib 7607904 swap_used_kib 0
+HEALTH rpi58 temp_c 58.7 throttle 0x0 available_kib 6087808 swap_used_kib 0
+HEALTH rpi4-4 temp_c 57.1 throttle 0x0 available_kib 7205344 swap_used_kib 64
+HEALTH rpi5b temp_c 62.6 throttle 0x0 available_kib 6910720 swap_used_kib 0
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+LINE CHUNK 262
+LINE CHUNK 73594
+HEALTH rpi5d temp_c 51.0 throttle 0x0 available_kib 7605984 swap_used_kib 0
+HEALTH rpi58 temp_c 54.3 throttle 0x0 available_kib 6086960 swap_used_kib 0
+HEALTH rpi4-4 temp_c 53.8 throttle 0x0 available_kib 7196512 swap_used_kib 64
+HEALTH rpi5b temp_c 57.1 throttle 0x0 available_kib 6939648 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "serial-warmup", "elapsed_s": 12.476214711088687, "cpu_busy_ticks": 1374, "cpu_total_ticks": 4980, "rx_bytes": 46169, "tx_bytes": 887834}
+RESOURCE {"host": "rpi58", "phase": "serial-warmup", "elapsed_s": 12.46685321861878, "cpu_busy_ticks": 2150, "cpu_total_ticks": 4936, "rx_bytes": 934422, "tx_bytes": 2224401}
+RESOURCE {"host": "rpi4-4", "phase": "serial-warmup", "elapsed_s": 12.48706964449957, "cpu_busy_ticks": 2759, "cpu_total_ticks": 4960, "rx_bytes": 73012, "tx_bytes": 840845}
+RESOURCE {"host": "rpi5b", "phase": "serial-warmup", "elapsed_s": 12.48341902019456, "cpu_busy_ticks": 1934, "cpu_total_ticks": 4973, "rx_bytes": 2965838, "tx_bytes": 52607}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 51.0 throttle 0x0 available_kib 7607856 swap_used_kib 0
+HEALTH rpi58 temp_c 55.4 throttle 0x0 available_kib 6088352 swap_used_kib 0
+HEALTH rpi4-4 temp_c 56.0 throttle 0x0 available_kib 7204640 swap_used_kib 64
+HEALTH rpi5b temp_c 56.5 throttle 0x0 available_kib 6941280 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "serial-warmup", "elapsed_s": 12.27469918713905, "cpu_busy_ticks": 1602, "cpu_total_ticks": 4889, "rx_bytes": 50109, "tx_bytes": 875209}
+RESOURCE {"host": "rpi58", "phase": "serial-warmup", "elapsed_s": 12.26462875935249, "cpu_busy_ticks": 2169, "cpu_total_ticks": 4866, "rx_bytes": 921062, "tx_bytes": 2122739}
+RESOURCE {"host": "rpi4-4", "phase": "serial-warmup", "elapsed_s": 12.247339126421139, "cpu_busy_ticks": 2391, "cpu_total_ticks": 4863, "rx_bytes": 74477, "tx_bytes": 927563}
+RESOURCE {"host": "rpi5b", "phase": "serial-warmup", "elapsed_s": 12.239234416745603, "cpu_busy_ticks": 1957, "cpu_total_ticks": 4875, "rx_bytes": 3058398, "tx_bytes": 54718}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+LINE CHUNK 671 4615 2038 1588 198 262 1494 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644
+LINE DONE {"target_prefill_seconds": 11.840046892999453, "draft_prefill_seconds": 2.2736877229999664, "prefill_wall_seconds": 14.113793967000674, "decode_seconds": 26.15760657499959, "draft_seconds": 4.123207445996741, "verify_seconds": 22.020178635002594, "proposed": 86, "accepted": 59, "completion_tokens": 96}
+LINE CHUNK 12669 198 1499 19496 1159 29126 11 12256 271 750 62079 20196 12531 25 1759 58 13448 17303 11 12256 17303 5053 2467 1464 29126 17303 11 29126 17303 11 526 83320 262 1102 25 29126 17303 11 29126 17303 11 526 5053 284 5613 262 369 4343 304 1487 510 286 421 4343 670 492 3294 863 621 364 3682 6 323 4343 670 492 7936 11043 310 2473 284 4343 677 7936 4432 310 421 2473 537 304 1102 510 394 1102 58 7936 60 284 5360 1830 1210 220 15 11 364
+LINE DONE {"target_prefill_seconds": 11.881255094000153, "draft_prefill_seconds": 2.3931512290000683, "prefill_wall_seconds": 14.274455840999508, "decode_seconds": 27.485102247001123, "draft_seconds": 4.646468022998306, "verify_seconds": 22.833185657003924, "proposed": 99, "accepted": 61, "completion_tokens": 96}
+BATCH {"label": "warmup", "requests": [{"start": 1839061.693358272, "first": 1839075.814671766, "end": 1839101.974872596, "ttft_s": 14.121313493931666, "latency_s": 40.281514324015006, "decode_tok_s": 3.631830753613263, "prompt_tokens": 133, "tokens": [262, 671, 4615, 2038, 1588, 198, 262, 1494, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644], "stats": {"target_prefill_seconds": 11.840046892999453, "draft_prefill_seconds": 2.2736877229999664, "prefill_wall_seconds": 14.113793967000674, "decode_seconds": 26.15760657499959, "draft_seconds": 4.123207445996741, "verify_seconds": 22.020178635002594, "proposed": 86, "accepted": 59, "completion_tokens": 96}}, {"start": 1839061.693276172, "first": 1839075.974002177, "end": 1839103.461690803, "ttft_s": 14.28072600485757, "latency_s": 41.76841463102028, "decode_tok_s": 3.4564179221987565, "prompt_tokens": 142, "tokens": [73594, 12669, 198, 1499, 19496, 1159, 29126, 11, 12256, 271, 750, 62079, 20196, 12531, 25, 1759, 58, 13448, 17303, 11, 12256, 17303, 5053, 2467, 1464, 29126, 17303, 11, 29126, 17303, 11, 526, 83320, 262, 1102, 25, 29126, 17303, 11, 29126, 17303, 11, 526, 5053, 284, 5613, 262, 369, 4343, 304, 1487, 510, 286, 421, 4343, 670, 492, 3294, 863, 621, 364, 3682, 6, 323, 4343, 670, 492, 7936, 11043, 310, 2473, 284, 4343, 677, 7936, 4432, 310, 421, 2473, 537, 304, 1102, 510, 394, 1102, 58, 7936, 60, 284, 5360, 1830, 1210, 220, 15, 11, 364], "stats": {"target_prefill_seconds": 11.881255094000153, "draft_prefill_seconds": 2.3931512290000683, "prefill_wall_seconds": 14.274455840999508, "decode_seconds": 27.485102247001123, "draft_seconds": 4.646468022998306, "verify_seconds": 22.833185657003924, "proposed": 99, "accepted": 61, "completion_tokens": 96}}], "wall_s": 41.76841463102028, "output_tok_s_including_prefill": 4.596774900271335}
+HEALTH rpi5d temp_c 58.2 throttle 0x0 available_kib 7610912 swap_used_kib 0
+HEALTH rpi58 temp_c 59.3 throttle 0x0 available_kib 6077680 swap_used_kib 0
+HEALTH rpi4-4 temp_c 59.8 throttle 0x0 available_kib 7205808 swap_used_kib 64
+HEALTH rpi5b temp_c 64.2 throttle 0x0 available_kib 6939248 swap_used_kib 0
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+LINE CHUNK 73594
+LINE CHUNK 262
+HEALTH rpi5d temp_c 57.1 throttle 0x0 available_kib 7604880 swap_used_kib 0
+HEALTH rpi58 temp_c 59.8 throttle 0x0 available_kib 6107568 swap_used_kib 0
+HEALTH rpi4-4 temp_c 60.4 throttle 0x0 available_kib 7208976 swap_used_kib 64
+HEALTH rpi5b temp_c 58.7 throttle 0x0 available_kib 6939888 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "serial-measured", "elapsed_s": 12.590765794273466, "cpu_busy_ticks": 2179, "cpu_total_ticks": 5017, "rx_bytes": 42917, "tx_bytes": 1207933}
+RESOURCE {"host": "rpi58", "phase": "serial-measured", "elapsed_s": 12.593413801398128, "cpu_busy_ticks": 2936, "cpu_total_ticks": 4984, "rx_bytes": 1324512, "tx_bytes": 2221623}
+RESOURCE {"host": "rpi4-4", "phase": "serial-measured", "elapsed_s": 12.594379209913313, "cpu_busy_ticks": 3391, "cpu_total_ticks": 5005, "rx_bytes": 68825, "tx_bytes": 1413223}
+RESOURCE {"host": "rpi5b", "phase": "serial-measured", "elapsed_s": 12.576974658062682, "cpu_busy_ticks": 2739, "cpu_total_ticks": 4978, "rx_bytes": 3615965, "tx_bytes": 52321}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 56.0 throttle 0x0 available_kib 7609088 swap_used_kib 0
+HEALTH rpi58 temp_c 59.3 throttle 0x0 available_kib 6104928 swap_used_kib 0
+HEALTH rpi4-4 temp_c 56.0 throttle 0x0 available_kib 7198336 swap_used_kib 64
+HEALTH rpi5b temp_c 59.3 throttle 0x0 available_kib 6934192 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "serial-measured", "elapsed_s": 12.356095320079476, "cpu_busy_ticks": 1612, "cpu_total_ticks": 4918, "rx_bytes": 50417, "tx_bytes": 890520}
+RESOURCE {"host": "rpi58", "phase": "serial-measured", "elapsed_s": 12.335519141051918, "cpu_busy_ticks": 2220, "cpu_total_ticks": 4919, "rx_bytes": 925461, "tx_bytes": 2197473}
+RESOURCE {"host": "rpi4-4", "phase": "serial-measured", "elapsed_s": 12.307408227119595, "cpu_busy_ticks": 2330, "cpu_total_ticks": 4896, "rx_bytes": 74625, "tx_bytes": 928325}
+RESOURCE {"host": "rpi5b", "phase": "serial-measured", "elapsed_s": 12.294226087396964, "cpu_busy_ticks": 1951, "cpu_total_ticks": 4868, "rx_bytes": 3134969, "tx_bytes": 59422}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 52.7 throttle 0x0 available_kib 7607936 swap_used_kib 0
+HEALTH rpi58 temp_c 56.5 throttle 0x0 available_kib 6080496 swap_used_kib 0
+HEALTH rpi4-4 temp_c 60.4 throttle 0x0 available_kib 7195248 swap_used_kib 64
+HEALTH rpi5b temp_c 60.9 throttle 0x0 available_kib 6941296 swap_used_kib 0
+LINE CHUNK 671 4615 2038 1588 198 262 1494 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644
+LINE DONE {"target_prefill_seconds": 12.032702735001294, "draft_prefill_seconds": 2.2716961200003425, "prefill_wall_seconds": 14.304449039000247, "decode_seconds": 26.846684775999165, "draft_seconds": 4.4260019100020145, "verify_seconds": 22.409622412000317, "proposed": 86, "accepted": 59, "completion_tokens": 96}
+RESOURCE {"host": "rpi5d", "phase": "serial-measured", "elapsed_s": 12.287984345573932, "cpu_busy_ticks": 1424, "cpu_total_ticks": 4917, "rx_bytes": 44575, "tx_bytes": 770812}
+RESOURCE {"host": "rpi58", "phase": "serial-measured", "elapsed_s": 12.298995396122336, "cpu_busy_ticks": 1896, "cpu_total_ticks": 4911, "rx_bytes": 766226, "tx_bytes": 2167571}
+RESOURCE {"host": "rpi4-4", "phase": "serial-measured", "elapsed_s": 12.317817154806107, "cpu_busy_ticks": 2385, "cpu_total_ticks": 4888, "rx_bytes": 71647, "tx_bytes": 882809}
+LINE CHUNK 12669 198 1499 19496 1159 29126 11 12256 271 750 62079 20196 12531 25 1759 58 13448 17303 11 12256 17303 5053 2467 1464 29126 17303 11 29126 17303 11 526 83320 262 1102 25 29126 17303 11 29126 17303 11 526 5053 284 5613 262 369 4343 304 1487 510 286 421 4343 670 492 3294 863 621 364 3682 6 323 4343 670 492 7936 11043 310 2473 284 4343 677 7936 4432 310 421 2473 537 304 1102 510 394 1102 58 7936 60 284 5360 1830 1210 220 15 11 364
+LINE DONE {"target_prefill_seconds": 11.87834462399951, "draft_prefill_seconds": 2.364037986999392, "prefill_wall_seconds": 14.242433868999797, "decode_seconds": 28.53680616499878, "draft_seconds": 4.3724064660018485, "verify_seconds": 24.15835798300577, "proposed": 99, "accepted": 61, "completion_tokens": 96}
+BATCH {"label": "1", "requests": [{"start": 1839103.462604825, "first": 1839117.776869833, "end": 1839144.622740099, "ttft_s": 14.314265008084476, "latency_s": 41.16013527405448, "decode_tok_s": 3.5386119661571636, "prompt_tokens": 133, "tokens": [262, 671, 4615, 2038, 1588, 198, 262, 1494, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644], "stats": {"target_prefill_seconds": 12.032702735001294, "draft_prefill_seconds": 2.2716961200003425, "prefill_wall_seconds": 14.304449039000247, "decode_seconds": 26.846684775999165, "draft_seconds": 4.4260019100020145, "verify_seconds": 22.409622412000317, "proposed": 86, "accepted": 59, "completion_tokens": 96}}, {"start": 1839103.462520545, "first": 1839117.714915054, "end": 1839146.251112487, "ttft_s": 14.252394508803263, "latency_s": 42.788591941818595, "decode_tok_s": 3.3290340709718333, "prompt_tokens": 142, "tokens": [73594, 12669, 198, 1499, 19496, 1159, 29126, 11, 12256, 271, 750, 62079, 20196, 12531, 25, 1759, 58, 13448, 17303, 11, 12256, 17303, 5053, 2467, 1464, 29126, 17303, 11, 29126, 17303, 11, 526, 83320, 262, 1102, 25, 29126, 17303, 11, 29126, 17303, 11, 526, 5053, 284, 5613, 262, 369, 4343, 304, 1487, 510, 286, 421, 4343, 670, 492, 3294, 863, 621, 364, 3682, 6, 323, 4343, 670, 492, 7936, 11043, 310, 2473, 284, 4343, 677, 7936, 4432, 310, 421, 2473, 537, 304, 1102, 510, 394, 1102, 58, 7936, 60, 284, 5360, 1830, 1210, 220, 15, 11, 364], "stats": {"target_prefill_seconds": 11.87834462399951, "draft_prefill_seconds": 2.364037986999392, "prefill_wall_seconds": 14.242433868999797, "decode_seconds": 28.53680616499878, "draft_seconds": 4.3724064660018485, "verify_seconds": 24.15835798300577, "proposed": 99, "accepted": 61, "completion_tokens": 96}}], "wall_s": 42.788591941818595, "output_tok_s_including_prefill": 4.487177335984093}
+RESOURCE {"host": "rpi5b", "phase": "serial-measured", "elapsed_s": 12.327651981031522, "cpu_busy_ticks": 1918, "cpu_total_ticks": 4894, "rx_bytes": 3008115, "tx_bytes": 52381}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 63.7 throttle 0x0 available_kib 7606480 swap_used_kib 0
+HEALTH rpi58 temp_c 63.7 throttle 0x0 available_kib 6099056 swap_used_kib 0
+HEALTH rpi4-4 temp_c 64.2 throttle 0x0 available_kib 7198496 swap_used_kib 64
+HEALTH rpi5b temp_c 68.1 throttle 0x0 available_kib 6934688 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "serial-measured", "elapsed_s": 12.510546172969043, "cpu_busy_ticks": 3421, "cpu_total_ticks": 4991, "rx_bytes": 45603, "tx_bytes": 1959346}
+RESOURCE {"host": "rpi58", "phase": "serial-measured", "elapsed_s": 12.482940479880199, "cpu_busy_ticks": 3851, "cpu_total_ticks": 4970, "rx_bytes": 2046326, "tx_bytes": 2167310}
+RESOURCE {"host": "rpi4-4", "phase": "serial-measured", "elapsed_s": 12.478041181573644, "cpu_busy_ticks": 3884, "cpu_total_ticks": 4969, "rx_bytes": 67653, "tx_bytes": 2105663}
+RESOURCE {"host": "rpi5b", "phase": "serial-measured", "elapsed_s": 12.490539477672428, "cpu_busy_ticks": 3883, "cpu_total_ticks": 4971, "rx_bytes": 4283162, "tx_bytes": 53615}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+LINE CHUNK 262
+LINE CHUNK 73594
+HEALTH rpi5d temp_c 55.4 throttle 0x0 available_kib 7607264 swap_used_kib 0
+HEALTH rpi58 temp_c 57.6 throttle 0x0 available_kib 6089984 swap_used_kib 0
+HEALTH rpi4-4 temp_c 58.7 throttle 0x0 available_kib 7206144 swap_used_kib 64
+HEALTH rpi5b temp_c 62.0 throttle 0x0 available_kib 6942400 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "serial-measured", "elapsed_s": 12.243323108414188, "cpu_busy_ticks": 1391, "cpu_total_ticks": 4887, "rx_bytes": 45585, "tx_bytes": 758229}
+RESOURCE {"host": "rpi58", "phase": "serial-measured", "elapsed_s": 12.27523488434963, "cpu_busy_ticks": 1879, "cpu_total_ticks": 4915, "rx_bytes": 798031, "tx_bytes": 2171032}
+RESOURCE {"host": "rpi4-4", "phase": "serial-measured", "elapsed_s": 12.282942432444543, "cpu_busy_ticks": 2735, "cpu_total_ticks": 4898, "rx_bytes": 70580, "tx_bytes": 810337}
+RESOURCE {"host": "rpi5b", "phase": "serial-measured", "elapsed_s": 12.267392799258232, "cpu_busy_ticks": 1718, "cpu_total_ticks": 4880, "rx_bytes": 2936221, "tx_bytes": 52585}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 56.5 throttle 0x0 available_kib 7607088 swap_used_kib 0
+HEALTH rpi58 temp_c 59.3 throttle 0x0 available_kib 6092144 swap_used_kib 0
+HEALTH rpi4-4 temp_c 59.8 throttle 0x0 available_kib 7203808 swap_used_kib 64
+HEALTH rpi5b temp_c 58.2 throttle 0x0 available_kib 6935120 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "serial-measured", "elapsed_s": 12.385135074378923, "cpu_busy_ticks": 1544, "cpu_total_ticks": 4940, "rx_bytes": 47403, "tx_bytes": 816729}
+RESOURCE {"host": "rpi58", "phase": "serial-measured", "elapsed_s": 12.381689718691632, "cpu_busy_ticks": 2020, "cpu_total_ticks": 4921, "rx_bytes": 921140, "tx_bytes": 2181268}
+RESOURCE {"host": "rpi4-4", "phase": "serial-measured", "elapsed_s": 12.373905808897689, "cpu_busy_ticks": 2300, "cpu_total_ticks": 4906, "rx_bytes": 71818, "tx_bytes": 866811}
+RESOURCE {"host": "rpi5b", "phase": "serial-measured", "elapsed_s": 12.396350420080125, "cpu_busy_ticks": 1836, "cpu_total_ticks": 4952, "rx_bytes": 3000867, "tx_bytes": 51881}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+LINE CHUNK 671 4615 2038 1588 198 262 1494 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644
+LINE DONE {"target_prefill_seconds": 11.657005065999329, "draft_prefill_seconds": 2.4339179020007577, "prefill_wall_seconds": 14.090965187999245, "decode_seconds": 26.473984586998995, "draft_seconds": 4.241397087007499, "verify_seconds": 22.214726857999267, "proposed": 86, "accepted": 59, "completion_tokens": 96}
+LINE CHUNK 12669 198 1499 19496 1159 29126 11 12256 271 750 62079 20196 12531 25 1759 58 13448 17303 11 12256 17303 5053 2467 1464 29126 17303 11 29126 17303 11 526 83320 262 1102 25 29126 17303 11 29126 17303 11 526 5053 284 5613 262 369 4343 304 1487 510 286 421 4343 670 492 3294 863 621 364 3682 6 323 4343 670 492 7936 11043 310 2473 284 4343 677 7936 4432 310 421 2473 537 304 1102 510 394 1102 58 7936 60 284 5360 1830 1210 220 15 11 364
+LINE DONE {"target_prefill_seconds": 11.750109927999802, "draft_prefill_seconds": 2.5916052869997657, "prefill_wall_seconds": 14.341798639999979, "decode_seconds": 28.37286618899998, "draft_seconds": 4.063926900997103, "verify_seconds": 24.304213865003476, "proposed": 99, "accepted": 61, "completion_tokens": 96}
+BATCH {"label": "2", "requests": [{"start": 1839146.25197603, "first": 1839160.352395239, "end": 1839186.828381633, "ttft_s": 14.100419209105894, "latency_s": 40.576405602972955, "decode_tok_s": 3.5884284697609585, "prompt_tokens": 133, "tokens": [262, 671, 4615, 2038, 1588, 198, 262, 1494, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644], "stats": {"target_prefill_seconds": 11.657005065999329, "draft_prefill_seconds": 2.4339179020007577, "prefill_wall_seconds": 14.090965187999245, "decode_seconds": 26.473984586998995, "draft_seconds": 4.241397087007499, "verify_seconds": 22.214726857999267, "proposed": 86, "accepted": 59, "completion_tokens": 96}}, {"start": 1839146.251914059, "first": 1839160.600375202, "end": 1839188.975240997, "ttft_s": 14.348461142973974, "latency_s": 42.72332693799399, "decode_tok_s": 3.3482694123031895, "prompt_tokens": 142, "tokens": [73594, 12669, 198, 1499, 19496, 1159, 29126, 11, 12256, 271, 750, 62079, 20196, 12531, 25, 1759, 58, 13448, 17303, 11, 12256, 17303, 5053, 2467, 1464, 29126, 17303, 11, 29126, 17303, 11, 526, 83320, 262, 1102, 25, 29126, 17303, 11, 29126, 17303, 11, 526, 5053, 284, 5613, 262, 369, 4343, 304, 1487, 510, 286, 421, 4343, 670, 492, 3294, 863, 621, 364, 3682, 6, 323, 4343, 670, 492, 7936, 11043, 310, 2473, 284, 4343, 677, 7936, 4432, 310, 421, 2473, 537, 304, 1102, 510, 394, 1102, 58, 7936, 60, 284, 5360, 1830, 1210, 220, 15, 11, 364], "stats": {"target_prefill_seconds": 11.750109927999802, "draft_prefill_seconds": 2.5916052869997657, "prefill_wall_seconds": 14.341798639999979, "decode_seconds": 28.37286618899998, "draft_seconds": 4.063926900997103, "verify_seconds": 24.304213865003476, "proposed": 99, "accepted": 61, "completion_tokens": 96}}], "wall_s": 42.72332693799399, "output_tok_s_including_prefill": 4.494032037314346}
+HEALTH rpi5d temp_c 59.8 throttle 0x0 available_kib 7608720 swap_used_kib 0
+HEALTH rpi58 temp_c 61.5 throttle 0x0 available_kib 6093216 swap_used_kib 0
+HEALTH rpi4-4 temp_c 64.8 throttle 0x0 available_kib 7181824 swap_used_kib 64
+HEALTH rpi5b temp_c 67.0 throttle 0x0 available_kib 6942976 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "serial-measured", "elapsed_s": 12.540350556140766, "cpu_busy_ticks": 2569, "cpu_total_ticks": 4971, "rx_bytes": 44511, "tx_bytes": 1451273}
+RESOURCE {"host": "rpi58", "phase": "serial-measured", "elapsed_s": 12.55107656517066, "cpu_busy_ticks": 2704, "cpu_total_ticks": 5009, "rx_bytes": 1457317, "tx_bytes": 2223796}
+RESOURCE {"host": "rpi4-4", "phase": "serial-measured", "elapsed_s": 12.559210444800556, "cpu_busy_ticks": 3426, "cpu_total_ticks": 4992, "rx_bytes": 68199, "tx_bytes": 1572677}
+RESOURCE {"host": "rpi5b", "phase": "serial-measured", "elapsed_s": 12.568963123485446, "cpu_busy_ticks": 3063, "cpu_total_ticks": 5004, "rx_bytes": 3972532, "tx_bytes": 52738}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+LINE CHUNK 262
+LINE CHUNK 73594
+HEALTH rpi5d temp_c 57.1 throttle 0x0 available_kib 7604816 swap_used_kib 0
+HEALTH rpi58 temp_c 58.2 throttle 0x0 available_kib 6086464 swap_used_kib 0
+HEALTH rpi4-4 temp_c 63.1 throttle 0x0 available_kib 7200608 swap_used_kib 64
+HEALTH rpi5b temp_c 63.7 throttle 0x0 available_kib 6945792 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "serial-measured", "elapsed_s": 12.484683983027935, "cpu_busy_ticks": 1959, "cpu_total_ticks": 4985, "rx_bytes": 43613, "tx_bytes": 1133888}
+RESOURCE {"host": "rpi58", "phase": "serial-measured", "elapsed_s": 12.473164851311594, "cpu_busy_ticks": 2719, "cpu_total_ticks": 4958, "rx_bytes": 1232125, "tx_bytes": 2183179}
+RESOURCE {"host": "rpi4-4", "phase": "serial-measured", "elapsed_s": 12.483165867161006, "cpu_busy_ticks": 3215, "cpu_total_ticks": 5013, "rx_bytes": 67517, "tx_bytes": 1240515}
+RESOURCE {"host": "rpi5b", "phase": "serial-measured", "elapsed_s": 12.484467781148851, "cpu_busy_ticks": 2393, "cpu_total_ticks": 4927, "rx_bytes": 3271813, "tx_bytes": 49662}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 55.4 throttle 0x0 available_kib 7607328 swap_used_kib 0
+HEALTH rpi58 temp_c 57.6 throttle 0x0 available_kib 6090976 swap_used_kib 0
+HEALTH rpi4-4 temp_c 60.4 throttle 0x0 available_kib 7174576 swap_used_kib 64
+HEALTH rpi5b temp_c 59.3 throttle 0x0 available_kib 6937888 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "serial-measured", "elapsed_s": 12.574913771124557, "cpu_busy_ticks": 1669, "cpu_total_ticks": 4988, "rx_bytes": 50307, "tx_bytes": 862025}
+RESOURCE {"host": "rpi58", "phase": "serial-measured", "elapsed_s": 12.586867016972974, "cpu_busy_ticks": 2234, "cpu_total_ticks": 5019, "rx_bytes": 920774, "tx_bytes": 2227402}
+RESOURCE {"host": "rpi4-4", "phase": "serial-measured", "elapsed_s": 12.59458605479449, "cpu_busy_ticks": 2358, "cpu_total_ticks": 4992, "rx_bytes": 89874, "tx_bytes": 946495}
+RESOURCE {"host": "rpi5b", "phase": "serial-measured", "elapsed_s": 12.582354354904965, "cpu_busy_ticks": 1939, "cpu_total_ticks": 5013, "rx_bytes": 3050990, "tx_bytes": 53835}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+LINE CHUNK 671 4615 2038 1588 198 262 1494 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644
+LINE DONE {"target_prefill_seconds": 11.72215949600104, "draft_prefill_seconds": 2.1762328579989116, "prefill_wall_seconds": 13.898436093999408, "decode_seconds": 26.67548877399895, "draft_seconds": 4.600302311999258, "verify_seconds": 22.05770786299763, "proposed": 86, "accepted": 59, "completion_tokens": 96}
+HEALTH rpi5d temp_c 54.3 throttle 0x0 available_kib 7606016 swap_used_kib 0
+HEALTH rpi58 temp_c 55.4 throttle 0x0 available_kib 6073568 swap_used_kib 0
+HEALTH rpi4-4 temp_c 59.3 throttle 0x0 available_kib 7207504 swap_used_kib 64
+HEALTH rpi5b temp_c 59.8 throttle 0x0 available_kib 6946656 swap_used_kib 0
+LINE CHUNK 12669 198 1499 19496 1159 29126 11 12256 271 750 62079 20196 12531 25 1759 58 13448 17303 11 12256 17303 5053 2467 1464 29126 17303 11 29126 17303 11 526 83320 262 1102 25 29126 17303 11 29126 17303 11 526 5053 284 5613 262 369 4343 304 1487 510 286 421 4343 670 492 3294 863 621 364 3682 6 323 4343 670 492 7936 11043 310 2473 284 4343 677 7936 4432 310 421 2473 537 304 1102 510 394 1102 58 7936 60 284 5360 1830 1210 220 15 11 364
+LINE DONE {"target_prefill_seconds": 11.96017853199919, "draft_prefill_seconds": 2.4571223220009415, "prefill_wall_seconds": 14.417341946000306, "decode_seconds": 29.298387159000413, "draft_seconds": 4.077824964999309, "verify_seconds": 25.211764530999062, "proposed": 99, "accepted": 61, "completion_tokens": 96}
+BATCH {"label": "3", "requests": [{"start": 1839188.976182241, "first": 1839202.883018854, "end": 1839229.547857146, "ttft_s": 13.906836613081396, "latency_s": 40.57167490501888, "decode_tok_s": 3.561321811377571, "prompt_tokens": 133, "tokens": [262, 671, 4615, 2038, 1588, 198, 262, 1494, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644], "stats": {"target_prefill_seconds": 11.72215949600104, "draft_prefill_seconds": 2.1762328579989116, "prefill_wall_seconds": 13.898436093999408, "decode_seconds": 26.67548877399895, "draft_seconds": 4.600302311999258, "verify_seconds": 22.05770786299763, "proposed": 86, "accepted": 59, "completion_tokens": 96}}, {"start": 1839188.97609863, "first": 1839203.401125468, "end": 1839232.688407838, "ttft_s": 14.425026837969199, "latency_s": 43.71230920800008, "decode_tok_s": 3.2424993049767985, "prompt_tokens": 142, "tokens": [73594, 12669, 198, 1499, 19496, 1159, 29126, 11, 12256, 271, 750, 62079, 20196, 12531, 25, 1759, 58, 13448, 17303, 11, 12256, 17303, 5053, 2467, 1464, 29126, 17303, 11, 29126, 17303, 11, 526, 83320, 262, 1102, 25, 29126, 17303, 11, 29126, 17303, 11, 526, 5053, 284, 5613, 262, 369, 4343, 304, 1487, 510, 286, 421, 4343, 670, 492, 3294, 863, 621, 364, 3682, 6, 323, 4343, 670, 492, 7936, 11043, 310, 2473, 284, 4343, 677, 7936, 4432, 310, 421, 2473, 537, 304, 1102, 510, 394, 1102, 58, 7936, 60, 284, 5360, 1830, 1210, 220, 15, 11, 364], "stats": {"target_prefill_seconds": 11.96017853199919, "draft_prefill_seconds": 2.4571223220009415, "prefill_wall_seconds": 14.417341946000306, "decode_seconds": 29.298387159000413, "draft_seconds": 4.077824964999309, "verify_seconds": 25.211764530999062, "proposed": 99, "accepted": 61, "completion_tokens": 96}}], "wall_s": 43.71230920800008, "output_tok_s_including_prefill": 4.392355459566085}
+RESOURCE {"host": "rpi5d", "phase": "serial-measured", "elapsed_s": 12.390231747180223, "cpu_busy_ticks": 1148, "cpu_total_ticks": 4972, "rx_bytes": 42621, "tx_bytes": 639899}
+RESOURCE {"host": "rpi58", "phase": "serial-measured", "elapsed_s": 12.37389106838964, "cpu_busy_ticks": 1507, "cpu_total_ticks": 4930, "rx_bytes": 615075, "tx_bytes": 2164404}
+RESOURCE {"host": "rpi4-4", "phase": "serial-measured", "elapsed_s": 12.341328234411776, "cpu_busy_ticks": 2331, "cpu_total_ticks": 4879, "rx_bytes": 70887, "tx_bytes": 824097}
+RESOURCE {"host": "rpi5b", "phase": "serial-measured", "elapsed_s": 12.326026152586564, "cpu_busy_ticks": 1796, "cpu_total_ticks": 4906, "rx_bytes": 2950268, "tx_bytes": 51627}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 63.1 throttle 0x0 available_kib 7604368 swap_used_kib 0
+HEALTH rpi58 temp_c 63.7 throttle 0x0 available_kib 6097920 swap_used_kib 0
+HEALTH rpi4-4 temp_c 65.3 throttle 0x0 available_kib 7192800 swap_used_kib 64
+HEALTH rpi5b temp_c 69.2 throttle 0x0 available_kib 6938752 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "serial-measured", "elapsed_s": 12.529579092282802, "cpu_busy_ticks": 3374, "cpu_total_ticks": 4970, "rx_bytes": 42761, "tx_bytes": 1956601}
+RESOURCE {"host": "rpi58", "phase": "serial-measured", "elapsed_s": 12.51841513812542, "cpu_busy_ticks": 3848, "cpu_total_ticks": 5002, "rx_bytes": 2044503, "tx_bytes": 2222204}
+RESOURCE {"host": "rpi4-4", "phase": "serial-measured", "elapsed_s": 12.529144134372473, "cpu_busy_ticks": 3981, "cpu_total_ticks": 4996, "rx_bytes": 61501, "tx_bytes": 2100641}
+RESOURCE {"host": "rpi5b", "phase": "serial-measured", "elapsed_s": 12.540637779980898, "cpu_busy_ticks": 3877, "cpu_total_ticks": 4992, "rx_bytes": 4281474, "tx_bytes": 52344}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINE CHUNK 262
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+LINE CHUNK 73594
+HEALTH rpi5d temp_c 55.4 throttle 0x0 available_kib 7608016 swap_used_kib 0
+HEALTH rpi58 temp_c 57.1 throttle 0x0 available_kib 6080000 swap_used_kib 0
+HEALTH rpi4-4 temp_c 63.1 throttle 0x0 available_kib 7196080 swap_used_kib 64
+HEALTH rpi5b temp_c 62.6 throttle 0x0 available_kib 6936288 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "serial-measured", "elapsed_s": 12.324002012843266, "cpu_busy_ticks": 1486, "cpu_total_ticks": 4930, "rx_bytes": 48133, "tx_bytes": 802485}
+RESOURCE {"host": "rpi58", "phase": "serial-measured", "elapsed_s": 12.337116288486868, "cpu_busy_ticks": 1958, "cpu_total_ticks": 4906, "rx_bytes": 843790, "tx_bytes": 2171122}
+RESOURCE {"host": "rpi4-4", "phase": "serial-measured", "elapsed_s": 12.35847364552319, "cpu_busy_ticks": 2586, "cpu_total_ticks": 4912, "rx_bytes": 74184, "tx_bytes": 813589}
+RESOURCE {"host": "rpi5b", "phase": "serial-measured", "elapsed_s": 12.370983341475949, "cpu_busy_ticks": 1749, "cpu_total_ticks": 4905, "rx_bytes": 3045370, "tx_bytes": 51282}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 55.4 throttle 0x0 available_kib 7604816 swap_used_kib 0
+HEALTH rpi58 temp_c 56.5 throttle 0x0 available_kib 6100032 swap_used_kib 0
+HEALTH rpi4-4 temp_c 60.9 throttle 0x0 available_kib 7206032 swap_used_kib 64
+HEALTH rpi5b temp_c 65.3 throttle 0x0 available_kib 6940992 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "serial-measured", "elapsed_s": 12.318011955590919, "cpu_busy_ticks": 1520, "cpu_total_ticks": 4916, "rx_bytes": 49371, "tx_bytes": 830566}
+RESOURCE {"host": "rpi58", "phase": "serial-measured", "elapsed_s": 12.294495852664113, "cpu_busy_ticks": 2086, "cpu_total_ticks": 4889, "rx_bytes": 874802, "tx_bytes": 2178441}
+RESOURCE {"host": "rpi4-4", "phase": "serial-measured", "elapsed_s": 12.268663908122107, "cpu_busy_ticks": 2373, "cpu_total_ticks": 4880, "rx_bytes": 72302, "tx_bytes": 867393}
+RESOURCE {"host": "rpi5b", "phase": "serial-measured", "elapsed_s": 12.250635104021057, "cpu_busy_ticks": 1799, "cpu_total_ticks": 4872, "rx_bytes": 2946209, "tx_bytes": 53248}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+LINE CHUNK 671 4615 2038 1588 198 262 1494 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644
+LINE DONE {"target_prefill_seconds": 11.626346023998849, "draft_prefill_seconds": 2.463230441999258, "prefill_wall_seconds": 14.089614976999655, "decode_seconds": 26.265600407999955, "draft_seconds": 4.360333148995778, "verify_seconds": 21.889585846000045, "proposed": 86, "accepted": 59, "completion_tokens": 96}
+LINE CHUNK 12669 198 1499 19496 1159 29126 11 12256 271 750 62079 20196 12531 25 1759 58 13448 17303 11 12256 17303 5053 2467 1464 29126 17303 11 29126 17303 11 526 83320 262 1102 25 29126 17303 11 29126 17303 11 526 5053 284 5613 262 369 4343 304 1487 510 286 421 4343 670 492 3294 863 621 364 3682 6 323 4343 670 492 7936 11043 310 2473 284 4343 677 7936 4432 310 421 2473 537 304 1102 510 394 1102 58 7936 60 284 5360 1830 1210 220 15 11 364
+LINE DONE {"target_prefill_seconds": 11.784958645001097, "draft_prefill_seconds": 2.619643134999933, "prefill_wall_seconds": 14.404636048000611, "decode_seconds": 28.41680224099946, "draft_seconds": 4.333795618003933, "verify_seconds": 24.076524780002728, "proposed": 99, "accepted": 61, "completion_tokens": 96}
+BATCH {"label": "4", "requests": [{"start": 1839232.689300961, "first": 1839246.781830672, "end": 1839273.044868516, "ttft_s": 14.092529710847884, "latency_s": 40.35556755494326, "decode_tok_s": 3.616898091964613, "prompt_tokens": 133, "tokens": [262, 671, 4615, 2038, 1588, 198, 262, 1494, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644], "stats": {"target_prefill_seconds": 11.626346023998849, "draft_prefill_seconds": 2.463230441999258, "prefill_wall_seconds": 14.089614976999655, "decode_seconds": 26.265600407999955, "draft_seconds": 4.360333148995778, "verify_seconds": 21.889585846000045, "proposed": 86, "accepted": 59, "completion_tokens": 96}}, {"start": 1839232.689216771, "first": 1839247.097070103, "end": 1839275.510616511, "ttft_s": 14.407853332115337, "latency_s": 42.821399740176275, "decode_tok_s": 3.343092554690584, "prompt_tokens": 142, "tokens": [73594, 12669, 198, 1499, 19496, 1159, 29126, 11, 12256, 271, 750, 62079, 20196, 12531, 25, 1759, 58, 13448, 17303, 11, 12256, 17303, 5053, 2467, 1464, 29126, 17303, 11, 29126, 17303, 11, 526, 83320, 262, 1102, 25, 29126, 17303, 11, 29126, 17303, 11, 526, 5053, 284, 5613, 262, 369, 4343, 304, 1487, 510, 286, 421, 4343, 670, 492, 3294, 863, 621, 364, 3682, 6, 323, 4343, 670, 492, 7936, 11043, 310, 2473, 284, 4343, 677, 7936, 4432, 310, 421, 2473, 537, 304, 1102, 510, 394, 1102, 58, 7936, 60, 284, 5360, 1830, 1210, 220, 15, 11, 364], "stats": {"target_prefill_seconds": 11.784958645001097, "draft_prefill_seconds": 2.619643134999933, "prefill_wall_seconds": 14.404636048000611, "decode_seconds": 28.41680224099946, "draft_seconds": 4.333795618003933, "verify_seconds": 24.076524780002728, "proposed": 99, "accepted": 61, "completion_tokens": 96}}], "wall_s": 42.821399740176275, "output_tok_s_including_prefill": 4.483739465897469}
+HEALTH rpi5d temp_c 62.6 throttle 0x0 available_kib 7607776 swap_used_kib 0
+HEALTH rpi58 temp_c 62.6 throttle 0x0 available_kib 6082512 swap_used_kib 0
+HEALTH rpi4-4 temp_c 65.9 throttle 0x0 available_kib 7202976 swap_used_kib 64
+HEALTH rpi5b temp_c 69.7 throttle 0x0 available_kib 6935776 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "serial-measured", "elapsed_s": 12.574904947541654, "cpu_busy_ticks": 2787, "cpu_total_ticks": 5017, "rx_bytes": 43539, "tx_bytes": 1393049}
+RESOURCE {"host": "rpi58", "phase": "serial-measured", "elapsed_s": 12.613123420858756, "cpu_busy_ticks": 2806, "cpu_total_ticks": 5033, "rx_bytes": 1698395, "tx_bytes": 2167968}
+RESOURCE {"host": "rpi4-4", "phase": "serial-measured", "elapsed_s": 12.623394222464412, "cpu_busy_ticks": 3536, "cpu_total_ticks": 5037, "rx_bytes": 69912, "tx_bytes": 1803749}
+RESOURCE {"host": "rpi5b", "phase": "serial-measured", "elapsed_s": 12.638562162406743, "cpu_busy_ticks": 3299, "cpu_total_ticks": 5043, "rx_bytes": 3962634, "tx_bytes": 53418}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+LINE CHUNK 262
+LINE CHUNK 73594
+HEALTH rpi5d temp_c 57.1 throttle 0x0 available_kib 7606880 swap_used_kib 0
+HEALTH rpi58 temp_c 61.5 throttle 0x0 available_kib 6070224 swap_used_kib 0
+HEALTH rpi4-4 temp_c 62.6 throttle 0x0 available_kib 7186864 swap_used_kib 64
+HEALTH rpi5b temp_c 61.5 throttle 0x0 available_kib 6939712 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "serial-measured", "elapsed_s": 12.470412062946707, "cpu_busy_ticks": 1780, "cpu_total_ticks": 4963, "rx_bytes": 45485, "tx_bytes": 1177379}
+RESOURCE {"host": "rpi58", "phase": "serial-measured", "elapsed_s": 12.458694851724431, "cpu_busy_ticks": 2568, "cpu_total_ticks": 4952, "rx_bytes": 1038422, "tx_bytes": 2222218}
+RESOURCE {"host": "rpi4-4", "phase": "serial-measured", "elapsed_s": 12.466022114036605, "cpu_busy_ticks": 3078, "cpu_total_ticks": 4936, "rx_bytes": 68072, "tx_bytes": 1124551}
+RESOURCE {"host": "rpi5b", "phase": "serial-measured", "elapsed_s": 12.452167971991003, "cpu_busy_ticks": 2402, "cpu_total_ticks": 4967, "rx_bytes": 3263874, "tx_bytes": 51027}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 58.7 throttle 0x0 available_kib 7605200 swap_used_kib 0
+HEALTH rpi58 temp_c 60.9 throttle 0x0 available_kib 6095184 swap_used_kib 0
+HEALTH rpi4-4 temp_c 62.0 throttle 0x0 available_kib 7193168 swap_used_kib 64
+HEALTH rpi5b temp_c 60.9 throttle 0x0 available_kib 6933760 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "serial-measured", "elapsed_s": 12.414747606031597, "cpu_busy_ticks": 1623, "cpu_total_ticks": 4967, "rx_bytes": 51141, "tx_bytes": 876245}
+RESOURCE {"host": "rpi58", "phase": "serial-measured", "elapsed_s": 12.390200338326395, "cpu_busy_ticks": 2191, "cpu_total_ticks": 4930, "rx_bytes": 875521, "tx_bytes": 2173879}
+RESOURCE {"host": "rpi4-4", "phase": "serial-measured", "elapsed_s": 12.377377720084041, "cpu_busy_ticks": 2356, "cpu_total_ticks": 4908, "rx_bytes": 73854, "tx_bytes": 928547}
+RESOURCE {"host": "rpi5b", "phase": "serial-measured", "elapsed_s": 12.381681777536869, "cpu_busy_ticks": 1956, "cpu_total_ticks": 4925, "rx_bytes": 3109401, "tx_bytes": 54822}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+LINE CHUNK 671 4615 2038 1588 198 262 1494 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644
+LINE DONE {"target_prefill_seconds": 11.749302805999832, "draft_prefill_seconds": 2.3312420319998637, "prefill_wall_seconds": 14.080586064999807, "decode_seconds": 25.901710566000475, "draft_seconds": 3.8510145339987503, "verify_seconds": 22.036964733993955, "proposed": 86, "accepted": 59, "completion_tokens": 96}
+HEALTH rpi5d temp_c 53.2 throttle 0x0 available_kib 7606976 swap_used_kib 0
+LINE CHUNK 12669 198 1499 19496 1159 29126 11 12256 271 750 62079 20196 12531 25 1759 58 13448 17303 11 12256 17303 5053 2467 1464 29126 17303 11 29126 17303 11 526 83320 262 1102 25 29126 17303 11 29126 17303 11 526 5053 284 5613 262 369 4343 304 1487 510 286 421 4343 670 492 3294 863 621 364 3682 6 323 4343 670 492 7936 11043 310 2473 284 4343 677 7936 4432 310 421 2473 537 304 1102 510 394 1102 58 7936 60 284 5360 1830 1210 220 15 11 364
+LINE DONE {"target_prefill_seconds": 11.902653054001348, "draft_prefill_seconds": 2.469831091000742, "prefill_wall_seconds": 14.372519853000995, "decode_seconds": 27.237953499001378, "draft_seconds": 4.118110636996789, "verify_seconds": 23.113101991000804, "proposed": 99, "accepted": 61, "completion_tokens": 96}
+BATCH {"label": "5", "requests": [{"start": 1839275.511540564, "first": 1839289.596603746, "end": 1839315.497716404, "ttft_s": 14.085063182050362, "latency_s": 39.98617584002204, "decode_tok_s": 3.667711433881145, "prompt_tokens": 133, "tokens": [262, 671, 4615, 2038, 1588, 198, 262, 1494, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644], "stats": {"target_prefill_seconds": 11.749302805999832, "draft_prefill_seconds": 2.3312420319998637, "prefill_wall_seconds": 14.080586064999807, "decode_seconds": 25.901710566000475, "draft_seconds": 3.8510145339987503, "verify_seconds": 22.036964733993955, "proposed": 86, "accepted": 59, "completion_tokens": 96}}, {"start": 1839275.511618495, "first": 1839289.889387921, "end": 1839317.125725522, "ttft_s": 14.377769425977021, "latency_s": 41.61410702695139, "decode_tok_s": 3.4877803871529105, "prompt_tokens": 142, "tokens": [73594, 12669, 198, 1499, 19496, 1159, 29126, 11, 12256, 271, 750, 62079, 20196, 12531, 25, 1759, 58, 13448, 17303, 11, 12256, 17303, 5053, 2467, 1464, 29126, 17303, 11, 29126, 17303, 11, 526, 83320, 262, 1102, 25, 29126, 17303, 11, 29126, 17303, 11, 526, 5053, 284, 5613, 262, 369, 4343, 304, 1487, 510, 286, 421, 4343, 670, 492, 3294, 863, 621, 364, 3682, 6, 323, 4343, 670, 492, 7936, 11043, 310, 2473, 284, 4343, 677, 7936, 4432, 310, 421, 2473, 537, 304, 1102, 510, 394, 1102, 58, 7936, 60, 284, 5360, 1830, 1210, 220, 15, 11, 364], "stats": {"target_prefill_seconds": 11.902653054001348, "draft_prefill_seconds": 2.469831091000742, "prefill_wall_seconds": 14.372519853000995, "decode_seconds": 27.237953499001378, "draft_seconds": 4.118110636996789, "verify_seconds": 23.113101991000804, "proposed": 99, "accepted": 61, "completion_tokens": 96}}], "wall_s": 41.614184957928956, "output_tok_s_including_prefill": 4.613811376916497}
+HEALTH rpi58 temp_c 55.4 throttle 0x0 available_kib 6057120 swap_used_kib 0
+HEALTH rpi4-4 temp_c 63.1 throttle 0x0 available_kib 7192752 swap_used_kib 64
+HEALTH rpi5b temp_c 58.7 throttle 0x0 available_kib 6941664 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "serial-measured", "elapsed_s": 12.422164620365947, "cpu_busy_ticks": 1967, "cpu_total_ticks": 4949, "rx_bytes": 43277, "tx_bytes": 1043623}
+RESOURCE {"host": "rpi58", "phase": "serial-measured", "elapsed_s": 12.466153177898377, "cpu_busy_ticks": 2109, "cpu_total_ticks": 4983, "rx_bytes": 1095703, "tx_bytes": 2216113}
+RESOURCE {"host": "rpi4-4", "phase": "serial-measured", "elapsed_s": 12.482602226547897, "cpu_busy_ticks": 2906, "cpu_total_ticks": 4983, "rx_bytes": 67141, "tx_bytes": 1167821}
+RESOURCE {"host": "rpi5b", "phase": "serial-measured", "elapsed_s": 12.494270672090352, "cpu_busy_ticks": 2331, "cpu_total_ticks": 4963, "rx_bytes": 3305569, "tx_bytes": 51253}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 57.1 throttle 0x0 available_kib 7606176 swap_used_kib 0
+HEALTH rpi58 temp_c 58.2 throttle 0x0 available_kib 6062000 swap_used_kib 0
+HEALTH rpi4-4 temp_c 65.9 throttle 0x0 available_kib 7199584 swap_used_kib 64
+HEALTH rpi5b temp_c 63.1 throttle 0x0 available_kib 6939056 swap_used_kib 0
+LINE CHUNK 262
+LINE CHUNK 73594
+RESOURCE {"host": "rpi5d", "phase": "serial-measured", "elapsed_s": 12.43512497562915, "cpu_busy_ticks": 2629, "cpu_total_ticks": 4934, "rx_bytes": 42657, "tx_bytes": 1554152}
+RESOURCE {"host": "rpi58", "phase": "serial-measured", "elapsed_s": 12.415034323465079, "cpu_busy_ticks": 3389, "cpu_total_ticks": 4968, "rx_bytes": 1683033, "tx_bytes": 2168718}
+RESOURCE {"host": "rpi4-4", "phase": "serial-measured", "elapsed_s": 12.40404640417546, "cpu_busy_ticks": 3773, "cpu_total_ticks": 4948, "rx_bytes": 64552, "tx_bytes": 1701325}
+RESOURCE {"host": "rpi5b", "phase": "serial-measured", "elapsed_s": 12.389050486963242, "cpu_busy_ticks": 3253, "cpu_total_ticks": 4958, "rx_bytes": 3866351, "tx_bytes": 47862}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 58.7 throttle 0x0 available_kib 7607376 swap_used_kib 0
+HEALTH rpi58 temp_c 58.7 throttle 0x0 available_kib 6060912 swap_used_kib 0
+HEALTH rpi4-4 temp_c 60.4 throttle 0x0 available_kib 7192384 swap_used_kib 64
+HEALTH rpi5b temp_c 61.5 throttle 0x0 available_kib 6939056 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "serial-measured", "elapsed_s": 12.390860844869167, "cpu_busy_ticks": 1661, "cpu_total_ticks": 4948, "rx_bytes": 51409, "tx_bytes": 919311}
+RESOURCE {"host": "rpi58", "phase": "serial-measured", "elapsed_s": 12.41432675300166, "cpu_busy_ticks": 2253, "cpu_total_ticks": 4966, "rx_bytes": 905771, "tx_bytes": 2179224}
+RESOURCE {"host": "rpi4-4", "phase": "serial-measured", "elapsed_s": 12.462871128693223, "cpu_busy_ticks": 2371, "cpu_total_ticks": 4962, "rx_bytes": 79352, "tx_bytes": 931185}
+RESOURCE {"host": "rpi5b", "phase": "serial-measured", "elapsed_s": 12.494720642454922, "cpu_busy_ticks": 1956, "cpu_total_ticks": 4968, "rx_bytes": 3057620, "tx_bytes": 56788}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 55.4 throttle 0x0 available_kib 7606032 swap_used_kib 0
+HEALTH rpi58 temp_c 56.5 throttle 0x0 available_kib 6051424 swap_used_kib 0
+HEALTH rpi4-4 temp_c 63.1 throttle 0x0 available_kib 7189216 swap_used_kib 64
+HEALTH rpi5b temp_c 63.1 throttle 0x0 available_kib 6938448 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "serial-measured", "elapsed_s": 12.468524318188429, "cpu_busy_ticks": 1524, "cpu_total_ticks": 4974, "rx_bytes": 46435, "tx_bytes": 829565}
+RESOURCE {"host": "rpi58", "phase": "serial-measured", "elapsed_s": 12.450099206529558, "cpu_busy_ticks": 2026, "cpu_total_ticks": 4962, "rx_bytes": 904600, "tx_bytes": 2171237}
+RESOURCE {"host": "rpi4-4", "phase": "serial-measured", "elapsed_s": 12.404041467932984, "cpu_busy_ticks": 2482, "cpu_total_ticks": 4926, "rx_bytes": 70691, "tx_bytes": 866209}
+LINE CHUNK 671 4615 2038 1588 198 262 1494 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644
+LINE DONE {"target_prefill_seconds": 11.638423768001303, "draft_prefill_seconds": 2.3089916730004916, "prefill_wall_seconds": 13.947458111999367, "decode_seconds": 26.6257902870002, "draft_seconds": 4.609548970001924, "verify_seconds": 22.00529577400266, "proposed": 86, "accepted": 59, "completion_tokens": 96}
+RESOURCE {"host": "rpi5b", "phase": "serial-measured", "elapsed_s": 12.37607843009755, "cpu_busy_ticks": 1862, "cpu_total_ticks": 4920, "rx_bytes": 3106054, "tx_bytes": 54273}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+LINE CHUNK 12669 198 1499 19496 1159 29126 11 12256 271 750 62079 20196 12531 25 1759 58 13448 17303 11 12256 17303 5053 2467 1464 29126 17303 11 29126 17303 11 526 83320 262 1102 25 29126 17303 11 29126 17303 11 526 5053 284 5613 262 369 4343 304 1487 510 286 421 4343 670 492 3294 863 621 364 3682 6 323 4343 670 492 7936 11043 310 2473 284 4343 677 7936 4432 310 421 2473 537 304 1102 510 394 1102 58 7936 60 284 5360 1830 1210 220 15 11 364
+LINE DONE {"target_prefill_seconds": 11.88874624500022, "draft_prefill_seconds": 2.557433256999502, "prefill_wall_seconds": 14.446214931000213, "decode_seconds": 28.690445644000647, "draft_seconds": 4.539002932995572, "verify_seconds": 24.14550346300348, "proposed": 99, "accepted": 61, "completion_tokens": 96}
+BATCH {"label": "6", "requests": [{"start": 1839317.126598176, "first": 1839331.083083232, "end": 1839357.70916122, "ttft_s": 13.956485055852681, "latency_s": 40.58256304380484, "decode_tok_s": 3.567969212406172, "prompt_tokens": 133, "tokens": [262, 671, 4615, 2038, 1588, 198, 262, 1494, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644], "stats": {"target_prefill_seconds": 11.638423768001303, "draft_prefill_seconds": 2.3089916730004916, "prefill_wall_seconds": 13.947458111999367, "decode_seconds": 26.6257902870002, "draft_seconds": 4.609548970001924, "verify_seconds": 22.00529577400266, "proposed": 86, "accepted": 59, "completion_tokens": 96}}, {"start": 1839317.126517676, "first": 1839331.577051836, "end": 1839360.266812836, "ttft_s": 14.450534160016105, "latency_s": 43.14029516000301, "decode_tok_s": 3.311206844912327, "prompt_tokens": 142, "tokens": [73594, 12669, 198, 1499, 19496, 1159, 29126, 11, 12256, 271, 750, 62079, 20196, 12531, 25, 1759, 58, 13448, 17303, 11, 12256, 17303, 5053, 2467, 1464, 29126, 17303, 11, 29126, 17303, 11, 526, 83320, 262, 1102, 25, 29126, 17303, 11, 29126, 17303, 11, 526, 5053, 284, 5613, 262, 369, 4343, 304, 1487, 510, 286, 421, 4343, 670, 492, 3294, 863, 621, 364, 3682, 6, 323, 4343, 670, 492, 7936, 11043, 310, 2473, 284, 4343, 677, 7936, 4432, 310, 421, 2473, 537, 304, 1102, 510, 394, 1102, 58, 7936, 60, 284, 5360, 1830, 1210, 220, 15, 11, 364], "stats": {"target_prefill_seconds": 11.88874624500022, "draft_prefill_seconds": 2.557433256999502, "prefill_wall_seconds": 14.446214931000213, "decode_seconds": 28.690445644000647, "draft_seconds": 4.539002932995572, "verify_seconds": 24.14550346300348, "proposed": 99, "accepted": 61, "completion_tokens": 96}}], "wall_s": 43.14029516000301, "output_tok_s_including_prefill": 4.450595418688986}
+HEALTH rpi5d temp_c 64.2 throttle 0x0 available_kib 7603584 swap_used_kib 0
+HEALTH rpi58 temp_c 64.8 throttle 0x0 available_kib 6057200 swap_used_kib 0
+HEALTH rpi4-4 temp_c 67.0 throttle 0x0 available_kib 7189136 swap_used_kib 64
+HEALTH rpi5b temp_c 69.2 throttle 0x0 available_kib 6934928 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "serial-measured", "elapsed_s": 12.55273473332636, "cpu_busy_ticks": 3268, "cpu_total_ticks": 5012, "rx_bytes": 43485, "tx_bytes": 1683385}
+RESOURCE {"host": "rpi58", "phase": "serial-measured", "elapsed_s": 12.55580260977149, "cpu_busy_ticks": 3230, "cpu_total_ticks": 4985, "rx_bytes": 1968431, "tx_bytes": 2218336}
+RESOURCE {"host": "rpi4-4", "phase": "serial-measured", "elapsed_s": 12.559068182483315, "cpu_busy_ticks": 3889, "cpu_total_ticks": 5006, "rx_bytes": 70318, "tx_bytes": 2092689}
+RESOURCE {"host": "rpi5b", "phase": "serial-measured", "elapsed_s": 12.570775016676635, "cpu_busy_ticks": 3755, "cpu_total_ticks": 5002, "rx_bytes": 4207620, "tx_bytes": 53002}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+LINE CHUNK 262
+LINE CHUNK 73594
+HEALTH rpi5d temp_c 58.2 throttle 0x0 available_kib 7604960 swap_used_kib 0
+HEALTH rpi58 temp_c 59.8 throttle 0x0 available_kib 6127248 swap_used_kib 0
+HEALTH rpi4-4 temp_c 63.1 throttle 0x0 available_kib 7206192 swap_used_kib 64
+HEALTH rpi5b temp_c 62.6 throttle 0x0 available_kib 6887648 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "serial-measured", "elapsed_s": 12.467163261957467, "cpu_busy_ticks": 1285, "cpu_total_ticks": 4961, "rx_bytes": 45341, "tx_bytes": 845714}
+RESOURCE {"host": "rpi58", "phase": "serial-measured", "elapsed_s": 12.470297977793962, "cpu_busy_ticks": 2145, "cpu_total_ticks": 4955, "rx_bytes": 700876, "tx_bytes": 2240893}
+RESOURCE {"host": "rpi4-4", "phase": "serial-measured", "elapsed_s": 12.466775595443323, "cpu_busy_ticks": 2745, "cpu_total_ticks": 4939, "rx_bytes": 68303, "tx_bytes": 840741}
+RESOURCE {"host": "rpi5b", "phase": "serial-measured", "elapsed_s": 12.450259243138134, "cpu_busy_ticks": 1970, "cpu_total_ticks": 4926, "rx_bytes": 3095107, "tx_bytes": 60859}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 56.0 throttle 0x0 available_kib 7604720 swap_used_kib 0
+HEALTH rpi58 temp_c 60.4 throttle 0x0 available_kib 6135072 swap_used_kib 0
+HEALTH rpi4-4 temp_c 63.7 throttle 0x0 available_kib 7202400 swap_used_kib 64
+HEALTH rpi5b temp_c 64.2 throttle 0x0 available_kib 6918560 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "serial-measured", "elapsed_s": 12.470720486482605, "cpu_busy_ticks": 1622, "cpu_total_ticks": 4997, "rx_bytes": 47777, "tx_bytes": 859957}
+RESOURCE {"host": "rpi58", "phase": "serial-measured", "elapsed_s": 12.479956664610654, "cpu_busy_ticks": 2140, "cpu_total_ticks": 4973, "rx_bytes": 918343, "tx_bytes": 2170826}
+RESOURCE {"host": "rpi4-4", "phase": "serial-measured", "elapsed_s": 12.465101909125224, "cpu_busy_ticks": 2320, "cpu_total_ticks": 4941, "rx_bytes": 71801, "tx_bytes": 925653}
+RESOURCE {"host": "rpi5b", "phase": "serial-measured", "elapsed_s": 12.46329324459657, "cpu_busy_ticks": 1966, "cpu_total_ticks": 4963, "rx_bytes": 3051650, "tx_bytes": 50779}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+LINE CHUNK 671 4615 2038 1588 198 262 1494 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644
+LINE DONE {"target_prefill_seconds": 11.894564524998714, "draft_prefill_seconds": 2.2628654500003904, "prefill_wall_seconds": 14.157476996999321, "decode_seconds": 26.55323708600008, "draft_seconds": 4.280203893000362, "verify_seconds": 22.259495001997493, "proposed": 86, "accepted": 59, "completion_tokens": 96}
+LINE CHUNK 12669 198 1499 19496 1159 29126 11 12256 271 750 62079 20196 12531 25 1759 58 13448 17303 11 12256 17303 5053 2467 1464 29126 17303 11 29126 17303 11 526 83320 262 1102 25 29126 17303 11 29126 17303 11 526 5053 284 5613 262 369 4343 304 1487 510 286 421 4343 670 492 3294 863 621 364 3682 6 323 4343 670 492 7936 11043 310 2473 284 4343 677 7936 4432 310 421 2473 537 304 1102 510 394 1102 58 7936 60 284 5360 1830 1210 220 15 11 364
+LINE DONE {"target_prefill_seconds": 11.820171795001443, "draft_prefill_seconds": 2.4313422640007047, "prefill_wall_seconds": 14.251624602999073, "decode_seconds": 28.02796630500052, "draft_seconds": 4.500310787996568, "verify_seconds": 23.522093884999776, "proposed": 99, "accepted": 61, "completion_tokens": 96}
+BATCH {"label": "7", "requests": [{"start": 1839360.267716301, "first": 1839374.432053605, "end": 1839400.985011193, "ttft_s": 14.164337304187939, "latency_s": 40.717294892063364, "decode_tok_s": 3.577718215384284, "prompt_tokens": 133, "tokens": [262, 671, 4615, 2038, 1588, 198, 262, 1494, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644], "stats": {"target_prefill_seconds": 11.894564524998714, "draft_prefill_seconds": 2.2628654500003904, "prefill_wall_seconds": 14.157476996999321, "decode_seconds": 26.55323708600008, "draft_seconds": 4.280203893000362, "verify_seconds": 22.259495001997493, "proposed": 86, "accepted": 59, "completion_tokens": 96}}, {"start": 1839360.267801751, "first": 1839374.525677243, "end": 1839402.554144781, "ttft_s": 14.25787549209781, "latency_s": 42.28634303016588, "decode_tok_s": 3.3894717499732003, "prompt_tokens": 142, "tokens": [73594, 12669, 198, 1499, 19496, 1159, 29126, 11, 12256, 271, 750, 62079, 20196, 12531, 25, 1759, 58, 13448, 17303, 11, 12256, 17303, 5053, 2467, 1464, 29126, 17303, 11, 29126, 17303, 11, 526, 83320, 262, 1102, 25, 29126, 17303, 11, 29126, 17303, 11, 526, 5053, 284, 5613, 262, 369, 4343, 304, 1487, 510, 286, 421, 4343, 670, 492, 3294, 863, 621, 364, 3682, 6, 323, 4343, 670, 492, 7936, 11043, 310, 2473, 284, 4343, 677, 7936, 4432, 310, 421, 2473, 537, 304, 1102, 510, 394, 1102, 58, 7936, 60, 284, 5360, 1830, 1210, 220, 15, 11, 364], "stats": {"target_prefill_seconds": 11.820171795001443, "draft_prefill_seconds": 2.4313422640007047, "prefill_wall_seconds": 14.251624602999073, "decode_seconds": 28.02796630500052, "draft_seconds": 4.500310787996568, "verify_seconds": 23.522093884999776, "proposed": 99, "accepted": 61, "completion_tokens": 96}}], "wall_s": 42.286428480176255, "output_tok_s_including_prefill": 4.540463853314285}
+HEALTH rpi5d temp_c 62.6 throttle 0x0 available_kib 7607504 swap_used_kib 0
+HEALTH rpi58 temp_c 60.4 throttle 0x0 available_kib 6099424 swap_used_kib 0
+HEALTH rpi4-4 temp_c 65.9 throttle 0x0 available_kib 7189792 swap_used_kib 64
+HEALTH rpi5b temp_c 67.0 throttle 0x0 available_kib 6933088 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "serial-measured", "elapsed_s": 12.61734101548791, "cpu_busy_ticks": 2370, "cpu_total_ticks": 5049, "rx_bytes": 44913, "tx_bytes": 1160487}
+RESOURCE {"host": "rpi58", "phase": "serial-measured", "elapsed_s": 12.629786550533026, "cpu_busy_ticks": 2443, "cpu_total_ticks": 5033, "rx_bytes": 1396189, "tx_bytes": 2220826}
+RESOURCE {"host": "rpi4-4", "phase": "serial-measured", "elapsed_s": 12.664576780982316, "cpu_busy_ticks": 3228, "cpu_total_ticks": 5062, "rx_bytes": 71326, "tx_bytes": 1458219}
+RESOURCE {"host": "rpi5b", "phase": "serial-measured", "elapsed_s": 12.688680316321552, "cpu_busy_ticks": 2732, "cpu_total_ticks": 5038, "rx_bytes": 3666076, "tx_bytes": 54213}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+LINE CHUNK 262
+LINE CHUNK 73594
+HEALTH rpi5d temp_c 58.2 throttle 0x0 available_kib 7600624 swap_used_kib 0
+HEALTH rpi58 temp_c 59.8 throttle 0x0 available_kib 6112320 swap_used_kib 0
+HEALTH rpi4-4 temp_c 63.1 throttle 0x0 available_kib 7191376 swap_used_kib 64
+HEALTH rpi5b temp_c 62.6 throttle 0x0 available_kib 6934112 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "serial-measured", "elapsed_s": 12.503397130640224, "cpu_busy_ticks": 2160, "cpu_total_ticks": 4948, "rx_bytes": 44141, "tx_bytes": 1438694}
+RESOURCE {"host": "rpi58", "phase": "serial-measured", "elapsed_s": 12.458665903890505, "cpu_busy_ticks": 3016, "cpu_total_ticks": 4953, "rx_bytes": 1263534, "tx_bytes": 2230749}
+RESOURCE {"host": "rpi4-4", "phase": "serial-measured", "elapsed_s": 12.406881075585261, "cpu_busy_ticks": 3464, "cpu_total_ticks": 4928, "rx_bytes": 66402, "tx_bytes": 1412995}
+RESOURCE {"host": "rpi5b", "phase": "serial-measured", "elapsed_s": 12.37093861354515, "cpu_busy_ticks": 2851, "cpu_total_ticks": 4926, "rx_bytes": 3571068, "tx_bytes": 49822}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 56.0 throttle 0x0 available_kib 7603760 swap_used_kib 0
+HEALTH rpi58 temp_c 58.2 throttle 0x0 available_kib 6104208 swap_used_kib 0
+HEALTH rpi4-4 temp_c 63.7 throttle 0x0 available_kib 7194224 swap_used_kib 64
+HEALTH rpi5b temp_c 64.2 throttle 0x0 available_kib 6929088 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "serial-measured", "elapsed_s": 12.334932855097577, "cpu_busy_ticks": 1647, "cpu_total_ticks": 4922, "rx_bytes": 50417, "tx_bytes": 890566}
+RESOURCE {"host": "rpi58", "phase": "serial-measured", "elapsed_s": 12.333566019544378, "cpu_busy_ticks": 2231, "cpu_total_ticks": 4899, "rx_bytes": 938596, "tx_bytes": 2179034}
+RESOURCE {"host": "rpi4-4", "phase": "serial-measured", "elapsed_s": 12.358393284026533, "cpu_busy_ticks": 2332, "cpu_total_ticks": 4913, "rx_bytes": 76434, "tx_bytes": 873269}
+RESOURCE {"host": "rpi5b", "phase": "serial-measured", "elapsed_s": 12.39217081759125, "cpu_busy_ticks": 1878, "cpu_total_ticks": 4930, "rx_bytes": 3113614, "tx_bytes": 56198}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 58.7 throttle 0x0 available_kib 7605280 swap_used_kib 0
+HEALTH rpi58 temp_c 59.3 throttle 0x0 available_kib 6090128 swap_used_kib 0
+HEALTH rpi4-4 temp_c 60.4 throttle 0x0 available_kib 7202432 swap_used_kib 64
+HEALTH rpi5b temp_c 58.7 throttle 0x0 available_kib 6931648 swap_used_kib 0
+LINE CHUNK 671 4615 2038 1588 198 262 1494 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644
+LINE DONE {"target_prefill_seconds": 11.99171467800079, "draft_prefill_seconds": 2.25004522800009, "prefill_wall_seconds": 14.24180007799987, "decode_seconds": 27.209380370999497, "draft_seconds": 4.803813482001715, "verify_seconds": 22.390850936995776, "proposed": 86, "accepted": 59, "completion_tokens": 96}
+RESOURCE {"host": "rpi5d", "phase": "serial-measured", "elapsed_s": 12.467817163327709, "cpu_busy_ticks": 1407, "cpu_total_ticks": 4964, "rx_bytes": 45901, "tx_bytes": 771436}
+RESOURCE {"host": "rpi58", "phase": "serial-measured", "elapsed_s": 12.472838072339073, "cpu_busy_ticks": 1876, "cpu_total_ticks": 4973, "rx_bytes": 812852, "tx_bytes": 2268392}
+RESOURCE {"host": "rpi4-4", "phase": "serial-measured", "elapsed_s": 12.464717305963859, "cpu_busy_ticks": 2354, "cpu_total_ticks": 4949, "rx_bytes": 70964, "tx_bytes": 866719}
+RESOURCE {"host": "rpi5b", "phase": "serial-measured", "elapsed_s": 12.43906235601753, "cpu_busy_ticks": 1852, "cpu_total_ticks": 4955, "rx_bytes": 2980052, "tx_bytes": 53916}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+LINE CHUNK 12669 198 1499 19496 1159 29126 11 12256 271 750 62079 20196 12531 25 1759 58 13448 17303 11 12256 17303 5053 2467 1464 29126 17303 11 29126 17303 11 526 83320 262 1102 25 29126 17303 11 29126 17303 11 526 5053 284 5613 262 369 4343 304 1487 510 286 421 4343 670 492 3294 863 621 364 3682 6 323 4343 670 492 7936 11043 310 2473 284 4343 677 7936 4432 310 421 2473 537 304 1102 510 394 1102 58 7936 60 284 5360 1830 1210 220 15 11 364
+LINE DONE {"target_prefill_seconds": 11.908853196999189, "draft_prefill_seconds": 2.41066309100097, "prefill_wall_seconds": 14.31960620299833, "decode_seconds": 29.330755389000842, "draft_seconds": 4.505231662004007, "verify_seconds": 24.820304371996826, "proposed": 99, "accepted": 61, "completion_tokens": 96}
+BATCH {"label": "8", "requests": [{"start": 1839402.555057235, "first": 1839416.810952515, "end": 1839444.027664188, "ttft_s": 14.255895280046389, "latency_s": 41.47260695300065, "decode_tok_s": 3.4914429768218316, "prompt_tokens": 133, "tokens": [262, 671, 4615, 2038, 1588, 198, 262, 1494, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644], "stats": {"target_prefill_seconds": 11.99171467800079, "draft_prefill_seconds": 2.25004522800009, "prefill_wall_seconds": 14.24180007799987, "decode_seconds": 27.209380370999497, "draft_seconds": 4.803813482001715, "verify_seconds": 22.390850936995776, "proposed": 86, "accepted": 59, "completion_tokens": 96}}, {"start": 1839402.554965655, "first": 1839416.886781276, "end": 1839446.224170193, "ttft_s": 14.3318156208843, "latency_s": 43.66920453798957, "decode_tok_s": 3.23892101447975, "prompt_tokens": 142, "tokens": [73594, 12669, 198, 1499, 19496, 1159, 29126, 11, 12256, 271, 750, 62079, 20196, 12531, 25, 1759, 58, 13448, 17303, 11, 12256, 17303, 5053, 2467, 1464, 29126, 17303, 11, 29126, 17303, 11, 526, 83320, 262, 1102, 25, 29126, 17303, 11, 29126, 17303, 11, 526, 5053, 284, 5613, 262, 369, 4343, 304, 1487, 510, 286, 421, 4343, 670, 492, 3294, 863, 621, 364, 3682, 6, 323, 4343, 670, 492, 7936, 11043, 310, 2473, 284, 4343, 677, 7936, 4432, 310, 421, 2473, 537, 304, 1102, 510, 394, 1102, 58, 7936, 60, 284, 5360, 1830, 1210, 220, 15, 11, 364], "stats": {"target_prefill_seconds": 11.908853196999189, "draft_prefill_seconds": 2.41066309100097, "prefill_wall_seconds": 14.31960620299833, "decode_seconds": 29.330755389000842, "draft_seconds": 4.505231662004007, "verify_seconds": 24.820304371996826, "proposed": 99, "accepted": 61, "completion_tokens": 96}}], "wall_s": 43.66920453798957, "output_tok_s_including_prefill": 4.39669103276135}
+HEALTH rpi5d temp_c 64.2 throttle 0x0 available_kib 7605440 swap_used_kib 0
+HEALTH rpi58 temp_c 63.7 throttle 0x0 available_kib 6140000 swap_used_kib 0
+HEALTH rpi4-4 temp_c 67.5 throttle 0x0 available_kib 7196240 swap_used_kib 64
+HEALTH rpi5b temp_c 70.3 throttle 0x0 available_kib 6929856 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "serial-measured", "elapsed_s": 12.560882035410032, "cpu_busy_ticks": 3447, "cpu_total_ticks": 5022, "rx_bytes": 45357, "tx_bytes": 1959564}
+RESOURCE {"host": "rpi58", "phase": "serial-measured", "elapsed_s": 12.566866920562461, "cpu_busy_ticks": 3650, "cpu_total_ticks": 4995, "rx_bytes": 2043666, "tx_bytes": 2218307}
+RESOURCE {"host": "rpi4-4", "phase": "serial-measured", "elapsed_s": 12.56948786159046, "cpu_busy_ticks": 3865, "cpu_total_ticks": 5001, "rx_bytes": 70034, "tx_bytes": 2179093}
+RESOURCE {"host": "rpi5b", "phase": "serial-measured", "elapsed_s": 12.580278526991606, "cpu_busy_ticks": 4045, "cpu_total_ticks": 5023, "rx_bytes": 4440049, "tx_bytes": 55897}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+LINE CHUNK 262
+LINE CHUNK 73594
+HEALTH rpi5d temp_c 57.1 throttle 0x0 available_kib 7603552 swap_used_kib 0
+HEALTH rpi58 temp_c 59.3 throttle 0x0 available_kib 6114608 swap_used_kib 0
+HEALTH rpi4-4 temp_c 64.8 throttle 0x0 available_kib 7205216 swap_used_kib 64
+HEALTH rpi5b temp_c 62.6 throttle 0x0 available_kib 6938208 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "serial-measured", "elapsed_s": 12.340326809789985, "cpu_busy_ticks": 1220, "cpu_total_ticks": 4937, "rx_bytes": 43731, "tx_bytes": 626777}
+RESOURCE {"host": "rpi58", "phase": "serial-measured", "elapsed_s": 12.35908500989899, "cpu_busy_ticks": 1850, "cpu_total_ticks": 4926, "rx_bytes": 710339, "tx_bytes": 2198705}
+RESOURCE {"host": "rpi4-4", "phase": "serial-measured", "elapsed_s": 12.389301262330264, "cpu_busy_ticks": 2766, "cpu_total_ticks": 4898, "rx_bytes": 64087, "tx_bytes": 690323}
+RESOURCE {"host": "rpi5b", "phase": "serial-measured", "elapsed_s": 12.394908256363124, "cpu_busy_ticks": 1494, "cpu_total_ticks": 4907, "rx_bytes": 2872567, "tx_bytes": 48604}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 55.4 throttle 0x0 available_kib 7602704 swap_used_kib 0
+HEALTH rpi58 temp_c 57.1 throttle 0x0 available_kib 6135200 swap_used_kib 0
+HEALTH rpi4-4 temp_c 63.7 throttle 0x0 available_kib 7201920 swap_used_kib 64
+HEALTH rpi5b temp_c 62.0 throttle 0x0 available_kib 6937168 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "serial-measured", "elapsed_s": 12.411434706300497, "cpu_busy_ticks": 1592, "cpu_total_ticks": 4959, "rx_bytes": 50211, "tx_bytes": 889256}
+RESOURCE {"host": "rpi58", "phase": "serial-measured", "elapsed_s": 12.374372923281044, "cpu_busy_ticks": 2151, "cpu_total_ticks": 4917, "rx_bytes": 888470, "tx_bytes": 2118712}
+RESOURCE {"host": "rpi4-4", "phase": "serial-measured", "elapsed_s": 12.341259587090462, "cpu_busy_ticks": 2340, "cpu_total_ticks": 4894, "rx_bytes": 75101, "tx_bytes": 928037}
+RESOURCE {"host": "rpi5b", "phase": "serial-measured", "elapsed_s": 12.332259592134506, "cpu_busy_ticks": 1974, "cpu_total_ticks": 4913, "rx_bytes": 3053316, "tx_bytes": 53711}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+LINE CHUNK 671 4615 2038 1588 198 262 1494 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644
+LINE DONE {"target_prefill_seconds": 11.863501633999476, "draft_prefill_seconds": 2.350631125998916, "prefill_wall_seconds": 14.214192272998844, "decode_seconds": 26.074311550000857, "draft_seconds": 4.0465161750089464, "verify_seconds": 22.016085868996015, "proposed": 86, "accepted": 59, "completion_tokens": 96}
+LINE CHUNK 12669 198 1499 19496 1159 29126 11 12256 271 750 62079 20196 12531 25 1759 58 13448 17303 11 12256 17303 5053 2467 1464 29126 17303 11 29126 17303 11 526 83320 262 1102 25 29126 17303 11 29126 17303 11 526 5053 284 5613 262 369 4343 304 1487 510 286 421 4343 670 492 3294 863 621 364 3682 6 323 4343 670 492 7936 11043 310 2473 284 4343 677 7936 4432 310 421 2473 537 304 1102 510 394 1102 58 7936 60 284 5360 1830 1210 220 15 11 364
+LINE DONE {"target_prefill_seconds": 11.726636626000982, "draft_prefill_seconds": 2.534502782000345, "prefill_wall_seconds": 14.261224439000216, "decode_seconds": 27.741875280000386, "draft_seconds": 4.2327373630050715, "verify_seconds": 23.504300839997086, "proposed": 99, "accepted": 61, "completion_tokens": 96}
+BATCH {"label": "9", "requests": [{"start": 1839446.224975668, "first": 1839460.448436126, "end": 1839486.525647606, "ttft_s": 14.223460458219051, "latency_s": 40.30067193810828, "decode_tok_s": 3.6434327256474344, "prompt_tokens": 133, "tokens": [262, 671, 4615, 2038, 1588, 198, 262, 1494, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644], "stats": {"target_prefill_seconds": 11.863501633999476, "draft_prefill_seconds": 2.350631125998916, "prefill_wall_seconds": 14.214192272998844, "decode_seconds": 26.074311550000857, "draft_seconds": 4.0465161750089464, "verify_seconds": 22.016085868996015, "proposed": 86, "accepted": 59, "completion_tokens": 96}}, {"start": 1839446.225054838, "first": 1839460.49590187, "end": 1839488.240639985, "ttft_s": 14.270847032079473, "latency_s": 42.01558514707722, "decode_tok_s": 3.4244260361334407, "prompt_tokens": 142, "tokens": [73594, 12669, 198, 1499, 19496, 1159, 29126, 11, 12256, 271, 750, 62079, 20196, 12531, 25, 1759, 58, 13448, 17303, 11, 12256, 17303, 5053, 2467, 1464, 29126, 17303, 11, 29126, 17303, 11, 526, 83320, 262, 1102, 25, 29126, 17303, 11, 29126, 17303, 11, 526, 5053, 284, 5613, 262, 369, 4343, 304, 1487, 510, 286, 421, 4343, 670, 492, 3294, 863, 621, 364, 3682, 6, 323, 4343, 670, 492, 7936, 11043, 310, 2473, 284, 4343, 677, 7936, 4432, 310, 421, 2473, 537, 304, 1102, 510, 394, 1102, 58, 7936, 60, 284, 5360, 1830, 1210, 220, 15, 11, 364], "stats": {"target_prefill_seconds": 11.726636626000982, "draft_prefill_seconds": 2.534502782000345, "prefill_wall_seconds": 14.261224439000216, "decode_seconds": 27.741875280000386, "draft_seconds": 4.2327373630050715, "verify_seconds": 23.504300839997086, "proposed": 99, "accepted": 61, "completion_tokens": 96}}], "wall_s": 42.01566431717947, "output_tok_s_including_prefill": 4.56972424738015}
+HEALTH rpi5d temp_c 63.1 throttle 0x0 available_kib 7601744 swap_used_kib 0
+HEALTH rpi58 temp_c 62.0 throttle 0x0 available_kib 6147952 swap_used_kib 0
+HEALTH rpi4-4 temp_c 67.5 throttle 0x0 available_kib 7192928 swap_used_kib 64
+HEALTH rpi5b temp_c 68.6 throttle 0x0 available_kib 6934672 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "serial-measured", "elapsed_s": 12.551444538868964, "cpu_busy_ticks": 2660, "cpu_total_ticks": 5019, "rx_bytes": 44949, "tx_bytes": 1507065}
+RESOURCE {"host": "rpi58", "phase": "serial-measured", "elapsed_s": 12.566743100993335, "cpu_busy_ticks": 2753, "cpu_total_ticks": 5017, "rx_bytes": 1578050, "tx_bytes": 2224675}
+RESOURCE {"host": "rpi4-4", "phase": "serial-measured", "elapsed_s": 12.588286511600018, "cpu_busy_ticks": 3420, "cpu_total_ticks": 4994, "rx_bytes": 69744, "tx_bytes": 1632427}
+RESOURCE {"host": "rpi5b", "phase": "serial-measured", "elapsed_s": 12.615851777605712, "cpu_busy_ticks": 3118, "cpu_total_ticks": 5036, "rx_bytes": 3786867, "tx_bytes": 53275}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+LINE CHUNK 262
+LINE CHUNK 73594
+HEALTH rpi5d temp_c 59.3 throttle 0x0 available_kib 7603632 swap_used_kib 0
+HEALTH rpi58 temp_c 59.3 throttle 0x0 available_kib 6133568 swap_used_kib 0
+HEALTH rpi4-4 temp_c 63.1 throttle 0x0 available_kib 7201472 swap_used_kib 64
+HEALTH rpi5b temp_c 62.6 throttle 0x0 available_kib 6941360 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "serial-measured", "elapsed_s": 12.393681234680116, "cpu_busy_ticks": 1973, "cpu_total_ticks": 4946, "rx_bytes": 40571, "tx_bytes": 1088670}
+RESOURCE {"host": "rpi58", "phase": "serial-measured", "elapsed_s": 12.406150548253208, "cpu_busy_ticks": 2744, "cpu_total_ticks": 4971, "rx_bytes": 1186470, "tx_bytes": 2172167}
+RESOURCE {"host": "rpi4-4", "phase": "serial-measured", "elapsed_s": 12.381556770764291, "cpu_busy_ticks": 3235, "cpu_total_ticks": 4936, "rx_bytes": 65903, "tx_bytes": 1298145}
+RESOURCE {"host": "rpi5b", "phase": "serial-measured", "elapsed_s": 12.343441985081881, "cpu_busy_ticks": 2579, "cpu_total_ticks": 4912, "rx_bytes": 3451617, "tx_bytes": 47505}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 60.4 throttle 0x0 available_kib 7603408 swap_used_kib 0
+HEALTH rpi58 temp_c 60.4 throttle 0x0 available_kib 6153312 swap_used_kib 0
+HEALTH rpi4-4 temp_c 62.0 throttle 0x0 available_kib 7185520 swap_used_kib 64
+HEALTH rpi5b temp_c 62.6 throttle 0x0 available_kib 6935568 swap_used_kib 0
+RESOURCE {"host": "rpi5d", "phase": "serial-measured", "elapsed_s": 12.371603484032676, "cpu_busy_ticks": 1584, "cpu_total_ticks": 4909, "rx_bytes": 46457, "tx_bytes": 861834}
+RESOURCE {"host": "rpi58", "phase": "serial-measured", "elapsed_s": 12.361138012027368, "cpu_busy_ticks": 2203, "cpu_total_ticks": 4924, "rx_bytes": 906305, "tx_bytes": 2182821}
+RESOURCE {"host": "rpi4-4", "phase": "serial-measured", "elapsed_s": 12.351155676413327, "cpu_busy_ticks": 2315, "cpu_total_ticks": 4909, "rx_bytes": 70932, "tx_bytes": 929939}
+RESOURCE {"host": "rpi5b", "phase": "serial-measured", "elapsed_s": 12.350028158864006, "cpu_busy_ticks": 1931, "cpu_total_ticks": 4891, "rx_bytes": 3069108, "tx_bytes": 48388}
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 59.3 throttle 0x0 available_kib 7605776 swap_used_kib 0
+HEALTH rpi58 temp_c 58.7 throttle 0x0 available_kib 6160192 swap_used_kib 0
+LINE CHUNK 671 4615 2038 1588 198 262 1494 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644 198 151644
+LINE DONE {"target_prefill_seconds": 11.865547252999022, "draft_prefill_seconds": 2.273780233999787, "prefill_wall_seconds": 14.13936328300042, "decode_seconds": 26.986940187000073, "draft_seconds": 4.626221580996571, "verify_seconds": 22.34872075900057, "proposed": 86, "accepted": 59, "completion_tokens": 96}
+HEALTH rpi4-4 temp_c 60.9 throttle 0x0 available_kib 7206320 swap_used_kib 64
+HEALTH rpi5b temp_c 61.5 throttle 0x0 available_kib 6941680 swap_used_kib 0
+LINE CHUNK 12669 198 1499 19496 1159 29126 11 12256 271 750 62079 20196 12531 25 1759 58 13448 17303 11 12256 17303 5053 2467 1464 29126 17303 11 29126 17303 11 526 83320 262 1102 25 29126 17303 11 29126 17303 11 526 5053 284 5613 262 369 4343 304 1487 510 286 421 4343 670 492 3294 863 621 364 3682 6 323 4343 670 492 7936 11043 310 2473 284 4343 677 7936 4432 310 421 2473 537 304 1102 510 394 1102 58 7936 60 284 5360 1830 1210 220 15 11 364
+LINE DONE {"target_prefill_seconds": 11.91747811300047, "draft_prefill_seconds": 2.4253332919997774, "prefill_wall_seconds": 14.342847128000358, "decode_seconds": 28.265552114999082, "draft_seconds": 4.507643589005966, "verify_seconds": 23.75266106100389, "proposed": 99, "accepted": 61, "completion_tokens": 96}
+BATCH {"label": "10", "requests": [{"start": 1839488.24150671, "first": 1839502.388616188, "end": 1839529.378443219, "ttft_s": 14.14710947801359, "latency_s": 41.13693650905043, "decode_tok_s": 3.5202212381884856, "prompt_tokens": 133, "tokens": [262, 671, 4615, 2038, 1588, 198, 262, 1494, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644, 198, 151644], "stats": {"target_prefill_seconds": 11.865547252999022, "draft_prefill_seconds": 2.273780233999787, "prefill_wall_seconds": 14.13936328300042, "decode_seconds": 26.986940187000073, "draft_seconds": 4.626221580996571, "verify_seconds": 22.34872075900057, "proposed": 86, "accepted": 59, "completion_tokens": 96}}, {"start": 1839488.241436559, "first": 1839502.592014064, "end": 1839530.859218921, "ttft_s": 14.350577505072579, "latency_s": 42.61778236203827, "decode_tok_s": 3.3609815797508644, "prompt_tokens": 142, "tokens": [73594, 12669, 198, 1499, 19496, 1159, 29126, 11, 12256, 271, 750, 62079, 20196, 12531, 25, 1759, 58, 13448, 17303, 11, 12256, 17303, 5053, 2467, 1464, 29126, 17303, 11, 29126, 17303, 11, 526, 83320, 262, 1102, 25, 29126, 17303, 11, 29126, 17303, 11, 526, 5053, 284, 5613, 262, 369, 4343, 304, 1487, 510, 286, 421, 4343, 670, 492, 3294, 863, 621, 364, 3682, 6, 323, 4343, 670, 492, 7936, 11043, 310, 2473, 284, 4343, 677, 7936, 4432, 310, 421, 2473, 537, 304, 1102, 510, 394, 1102, 58, 7936, 60, 284, 5360, 1830, 1210, 220, 15, 11, 364], "stats": {"target_prefill_seconds": 11.91747811300047, "draft_prefill_seconds": 2.4253332919997774, "prefill_wall_seconds": 14.342847128000358, "decode_seconds": 28.265552114999082, "draft_seconds": 4.507643589005966, "verify_seconds": 23.75266106100389, "proposed": 99, "accepted": 61, "completion_tokens": 96}}], "wall_s": 42.61778236203827, "output_tok_s_including_prefill": 4.5051616803746155}
+SUMMARY {"mode": "serial", "batches": 10, "output_tok_s_including_prefill": 4.492392544105296, "decode_tok_s_mean": 3.4624719548467278, "decode_tok_s_by_request": [3.577375614158966, 3.3475682955344896], "ttft_s_mean": 14.235977817873936, "ttft_s_p95": 14.425026837969199, "latency_s_mean": 41.71244888026267, "latency_s_p95": 43.66920453798957, "target_prefill_s_mean": 11.828969937200146, "draft_prefill_s_mean": 2.3992073786500443, "prefill_wall_s_mean": 14.228229488299803}
+[worker rpi4-4] stopped
+[worker rpi5d] stopped
+[worker rpi58] stopped
+[worker rpi5b] stopped
+LINE BYE
+[worker draft0] stopped
+[worker draft1] stopped
+LINE BYE
+WORKER_EXIT rpi58 264660 0
+WORKER_EXIT rpi5d 12141 0
+WORKER_EXIT rpi5b 108539 0
+WORKER_EXIT rpi4-4 33980 0
+WORKER_EXIT rpi4-4 33991 0
+WORKER_EXIT rpi4-4 34002 0
+PASS serial measured_batches 10
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}
+HEALTH rpi5d temp_c 53.2 throttle 0x0 available_kib 7631840 swap_used_kib 0
+HEALTH rpi58 temp_c 56.0 throttle 0x0 available_kib 6092784 swap_used_kib 0
+HEALTH rpi4-4 temp_c 56.5 throttle 0x0 available_kib 7297440 swap_used_kib 64
+HEALTH rpi5b temp_c 57.1 throttle 0x0 available_kib 6974752 swap_used_kib 0
+LINK_HEALTH {"host": "rpi5d", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi58", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi4-4", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0, "throttle": "0x0", "new_kernel_errors": 0}
+LINK_HEALTH {"host": "rpi5b", "ethernet_mbps": 2500, "usb_mbps": 5000, "rx_errors": 0, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 6, "throttle": "0x0", "new_kernel_errors": 0}

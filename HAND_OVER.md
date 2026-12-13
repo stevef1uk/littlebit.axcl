@@ -14,9 +14,8 @@ checking the source, logs, current machine state and the owner's instructions.
 - The worktree is heavily dirty, with valuable untracked source, experiments
   and logs. Inspect `git status`; do not reset, clean, overwrite benchmark
   evidence, or discard another person's changes. Keep existing paged runtimes.
-  The local validation document, `to-do.md`, HTTP experiment sources and logs,
-  and `AGENTS.md` are untracked at handover. A clone containing only this
-  handover commit will not contain those files; preserve the OMEN worktree.
+  Some research sources and logs remain untracked and are not available in a
+  fresh clone; preserve the OMEN worktree and inspect the actual Git status.
 - Ask before privileged commands, service changes, reboots, destructive
   operations, dependency upgrades, large downloads, GPU training/benchmarks,
   compiler jobs, Git pushes or publication. Do not modify the existing Python
@@ -38,8 +37,7 @@ Qwen2.5-Coder-14B-Instruct and copy the necessary model data to rpi4-4. The
 download. No 14B distributed CPU performance has yet been measured.
 
 The separate 7B sustained HTTP comparison has finished. The owner has seen
-the results below, but the main baseline and validation documents have not
-yet been updated with them.
+the results below; the baseline, validation record and to-do now include them.
 
 ## Machines and networking
 
@@ -120,10 +118,10 @@ Evidence and experiment source:
   [experimental coordinator](results/cpu7b_http_overlap_20261213.py), and
   [focused streaming tests](tests/integration/test_cpu7b_http_overlap_20261213.py).
   Three focused tests passed previously.
-- Update [four-pi-baseline.md](docs/four-pi-baseline.md),
-  [VALIDATION.md](docs/cpu-only-fork/VALIDATION.md), and
-  [to-do.md](to-do.md) with the sustained results and caveats when continuing
-  the documentation work. Do not overwrite the raw logs.
+- The [baseline](docs/four-pi-baseline.md),
+  [validation record](docs/cpu-only-fork/VALIDATION.md), and
+  [to-do list](to-do.md) include these results and caveats. Do not overwrite
+  the raw logs.
 
 For comparison, a single Pi CPU-only 7B greedy test averaged **2.337 decode
 tok/s** over three short requests, without a draft. It was not a sustained
