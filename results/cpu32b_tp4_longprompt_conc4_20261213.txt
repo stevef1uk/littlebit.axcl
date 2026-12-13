@@ -1,0 +1,37 @@
+PROMPT[rate_limiter] tokens=559
+PROMPT[ttl_lru] tokens=545
+PROMPT[jsonl_stream] tokens=551
+PROMPT[ring_metrics] tokens=522
+PRE_HEALTH rpi5d avail_mib=7401 swap_kib=32624 temp_c=52.1 throttle=0x0
+PRE_HEALTH rpi58 avail_mib=6079 swap_kib=653648 temp_c=55.4 throttle=0x0
+PRE_HEALTH rpi4-4 avail_mib=7138 swap_kib=53280 temp_c=51.6 throttle=0x0
+PRE_HEALTH rpi5b avail_mib=6763 swap_kib=79872 temp_c=56.5 throttle=0x0
+SERVER_READY {'event': 'ready', 'mode': 'tp', 'world': 4, 'model_config': 'qwen2_5_coder_32b', 'max_slots_per_replica': 4, 'prefill_chunk': 16, 'max_batch_tokens': 16, 'max_queue': 8, 'max_pos': 1024, 'vocab': 152064}
+
+=== SCENARIO 1: 4 SIMULTANEOUS LONG CODING PROMPTS (max_tokens=128, slots=4, max_pos=1024) ===
+  req rate_limiter : ptok=  0 gen=128 ttft= 487.1s tpot= 949.6ms complete= 607.7s
+  req ttl_lru      : ptok=  0 gen=128 ttft= 368.0s tpot=1690.2ms complete= 582.7s
+  req jsonl_stream : ptok=  0 gen=128 ttft= 439.8s tpot=1249.3ms complete= 598.4s
+  req ring_metrics : ptok=  0 gen=128 ttft= 255.1s tpot=2355.3ms complete= 554.3s
+SCENARIO1_SUMMARY wall=607.68s tot_gen=512 agg_tok_s=0.843 ttft_mean=387.5s ttft_max=487.1s tpot_mean=1561.1ms tpot_max=2355.3ms comp_max=607.7s
+HEALTH[SCEN1] rpi5d VmHWM:=5318MiB VmRSS:=5318MiBavail_mib=6853 swap_kib=32624 (delta=+0) temp_c=62.6 throttle=0x0
+HEALTH[SCEN1] rpi58 VmHWM:=5295MiB VmRSS:=5295MiBavail_mib=5570 swap_kib=655696 (delta=+2048) temp_c=60.9 throttle=0x0
+HEALTH[SCEN1] rpi4-4 VmHWM:=5296MiB VmRSS:=5296MiBavail_mib=6519 swap_kib=53280 (delta=+0) temp_c=61.5 throttle=0x0
+HEALTH[SCEN1] rpi5b VmHWM:=5296MiB VmRSS:=5296MiBavail_mib=6231 swap_kib=81920 (delta=+2048) temp_c=63.7 throttle=0x0
+
+=== SCENARIO 2: MIXED 2 LONG (t=0) + 2 SHORT (t=+0.5s) (max_tokens=64, slots=4, max_pos=1024) ===
+  req long_0    : ptok=  0 gen= 64 ttft= 280.8s tpot= 746.7ms complete= 327.8s
+  req long_1    : ptok=  0 gen= 64 ttft= 178.2s tpot=2037.8ms complete= 306.6s
+  req short_p0  : ptok=  0 gen= 64 ttft=  11.7s tpot=3324.6ms complete= 221.1s
+  req short_p1  : ptok=  0 gen= 64 ttft=  23.9s tpot=3350.5ms complete= 235.0s
+SCENARIO2_SUMMARY wall=327.81s tot_gen=256 agg_tok_s=0.781
+HEALTH[SCEN2] rpi5d VmHWM:=5320MiB VmRSS:=5320MiBavail_mib=6859 swap_kib=32608 (delta=-16) temp_c=62.6 throttle=0x0
+HEALTH[SCEN2] rpi58 VmHWM:=5295MiB VmRSS:=5295MiBavail_mib=5591 swap_kib=655696 (delta=+2048) temp_c=59.3 throttle=0x0
+HEALTH[SCEN2] rpi4-4 VmHWM:=5296MiB VmRSS:=5296MiBavail_mib=6580 swap_kib=54192 (delta=+912) temp_c=58.7 throttle=0x0
+HEALTH[SCEN2] rpi5b VmHWM:=5296MiB VmRSS:=5296MiBavail_mib=6234 swap_kib=81920 (delta=+2048) temp_c=63.1 throttle=0x0
+SHUTDOWN_CHECK rpi5d procs=CLEAN
+SHUTDOWN_CHECK rpi58 procs=CLEAN
+SHUTDOWN_CHECK rpi4-4 procs=CLEAN
+SHUTDOWN_CHECK rpi5b procs=CLEAN
+
+ALL 32B TP-4 LONG-PROMPT CONCURRENCY TESTS COMPLETE

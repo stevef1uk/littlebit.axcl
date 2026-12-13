@@ -112,6 +112,33 @@ Measured via the live OpenAI-compatible HTTP service (`server/tp14b_http_server_
 - `rpi4-4` (rank 2): `5,296 MiB` peak RSS, `+4 MiB` swap delta, `59.3°C`, `throttled=0x0`, `procs=CLEAN`
 - `rpi5b` (rank 3): `5,296 MiB` peak RSS, `+21 MiB` swap delta, `62.6°C`, `throttled=0x0`, `procs=CLEAN`
 
+### 32B TP-4 `concurrency=4` Longer Coding Prompts & Prefill/Decode Interference (`max_pos=1024`, `slots=4`, `chunk=16`)
+
+Measured via the live 32B HTTP service ([cpu32b_tp4_longprompt_conc4_20261213.txt](../results/cpu32b_tp4_longprompt_conc4_20261213.txt), [cpu32b_tp4_longprompt_conc4_20261213.py](../results/cpu32b_tp4_longprompt_conc4_20261213.py)):
+
+**Workload 1 — 4 simultaneous longer coding prompts (`522–559` prompt tok each = `2,177` total, `128` gen tok each):**
+
+| Request | Prompt Tokens | Gen Tokens | TTFT | Mean TPOT | Completion |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `ring_metrics` *(1st prefill done)* | `522` | `128` | `255.1 s` | `2,355.3 ms` | `554.3 s` |
+| `ttl_lru` | `545` | `128` | `368.0 s` | `1,690.2 ms` | `582.7 s` |
+| `jsonl_stream` | `551` | `128` | `439.8 s` | `1,249.3 ms` | `598.4 s` |
+| `rate_limiter` *(last prefill done)* | `559` | `128` | `487.1 s` | `949.6 ms` | `607.7 s` |
+| **Summary** | `2,177` | `512` | Mean `387.5 s` / Max `487.1 s` | Mean `1,561.1 ms` / Max `2,355.3 ms` | `607.7 s` (**`0.843 agg tok/s`**) |
+
+**Workload 2 — Mixed load: 2 long (`559`, `545` tok @ `t=0`) + 2 short (`34`, `38` tok @ `t=+0.5s`, `64` gen tok each):**
+
+| Request | Prompt Tokens | Gen Tokens | TTFT | Mean TPOT | Completion |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `short_p0` *(arrived `+0.5s`)* | `34` | `64` | **`11.7 s`** | `3,324.6 ms` | `221.1 s` |
+| `short_p1` *(arrived `+0.5s`)* | `38` | `64` | **`23.9 s`** | `3,350.5 ms` | `235.0 s` |
+| `long_1` | `545` | `64` | `178.2 s` | `2,037.8 ms` | `306.6 s` |
+| `long_0` | `559` | `64` | `280.8 s` | `746.7 ms` | `327.8 s` (**`0.781 agg tok/s`**) |
+
+*Per-node health (end of 15.7-min run):* `rpi5d` `5,320 MiB` RSS (`-16 KiB` swap, `62.6°C`), `rpi58` `5,295 MiB` RSS (`+2 MiB` swap, `59.3°C`), `rpi4-4` `5,296 MiB` RSS (`+0.9 MiB` swap, `58.7°C`), `rpi5b` `5,296 MiB` RSS (`+2 MiB` swap, `63.1°C`); **`throttled=0x0`**, **`procs=CLEAN`** on all four Pis.
+
+*Bottleneck diagnosis:* This is **long-prompt prefill interfering with active decode**, **not** a KV-cache or memory-capacity bottleneck. RAM stayed flat at `5.30–5.32 GiB`/Pi with near-zero swap delta (`≤ +2 MiB`), while interleaving `chunk=16` prefill steps for ~550-token prompts stretched active decode TPOT to `2.36–3.35 s/tok` (dropping back to `747–950 ms/tok` once prefill completed).
+
 ### 7B / 14B / 32B Measured TP-4 Scaling Summary (4× Raspberry Pi 5, 2.5 GbE)
 
 | Model (LittleBit INT4 TP-4) | Active Weights / Pi | Single-Request Decode *(per-req)* | 4-Request Aggregate *(incl. prefill, 128 gen tok)* | Peak RSS / Pi (`4K` FP16 KV, 1 slot) |
