@@ -13,7 +13,7 @@ This branch is a CPU-only distributed inference cluster built on custom LittleBi
 | **7B TP-4** (`Qwen2.5-Coder-7B` INT4) | 4-way Tensor Parallel + Continuous Batching + HTTP | **`44/50 (88.0%)`** *(vs `88.4%` BF16)* | **`5.95–6.33 tok/s`** (`~155–166 ms` TPOT) | **`8.90 tok/s`** (4 reqs) | **`5.66 tok/s`** (4K) / **`5.06 tok/s`** (8K) | `1.1 GiB` (512–8K) |
 | **7B Pipeline** (`Qwen2.5-Coder-7B` INT4) | 2 Replicas × 2-Stage Pipeline (Depth 2) + SRPF + HTTP | *Same 7B INT4 weights* | `1.89 tok/s` (`~403 ms` TPOT) | **`9.67 tok/s`** (8 reqs) · `6.27 tok/s` sustained | 512 baseline | `~1.8 GiB` |
 
-*All cluster runs verified `throttled=0x0`, `51–66°C`, zero swap pressure, and clean 4-node shutdown.*
+*All cluster runs verified `throttled=0x0`, `51–66°C`, and clean 4-node shutdown. 7B and 14B ran without swap pressure; 32B cold start pushed `~580 MiB` of idle background pages to swap on `rpi58` before subsequent runs (`short`, `long`, `4K`) ran cleanly (full reference parity is not claimed on 32B — see [TP-4 baseline results](docs/TP4_BASELINE_RESULTS.md#6-32b-tp-4-bring-up-results-qwen25-coder-32b-instruct-3276b-params)).*
 
 ## Project Status & Operating Limits
 

@@ -147,10 +147,28 @@ Derived by scaling from measured **14B TP-4** (`3.17–3.28 tok/s` = `~309 ms/to
 
 ---
 
-## 7. Go / No-Go Recommendation
+## 7. Go / No-Go Recommendation & Measured Bring-Up Update
 
-**CONDITIONAL GO** for Stages 1–4 (proving 32B TP-4 end-to-end on the 4-Pi cluster):
-- **Why GO:** Architecture is 100% compatible with zero engine rewrites, all dimensions divide cleanly by 4 and 32, the 61 GiB BF16 checkpoint is already on OMEN, and `4.71 GiB` RSS/Pi at 512 context (or `4.93 GiB` at 4K FP16 KV) fits on all four 8 GB Pis with `~0.8–2.5 GiB` headroom.
-- **Conditions / Expectations:**
-  1. Resolve OMEN's `22 GiB` free disk constraint before exporting.
-  2. Treat 32B on 4× 8 GB Pis as a **1-slot (single-user) high-quality coding model at `~1.5–1.7 tok/s` (estimated)** — keep **14B TP-4 (`3.2 tok/s`, 4 slots, `86.0%` HumanEval-50)** and **7B TP-4 (`6.3 tok/s`, `88.0%` HumanEval-50)** as the primary interactive/multi-user services.
+**CONDITIONAL GO** — **Stages 1–4 executed and verified** ([cpu32b_tp4_bench_20261213.txt](../results/cpu32b_tp4_bench_20261213.txt), [cpu32b_omen_reference_20261213.json](../results/cpu32b_omen_reference_20261213.json)):
+
+### Measured 32B TP-4 Bring-Up Results (4× Pi 5, FP16 KV, `slots=1`, `chunk=16`)
+
+| Scenario | Context | Prompt | Decode tok/s | TTFT | Peak RSS / Pi | Parity vs OMEN 32B Ref |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **`32b_p0_512_f16`** *(cold)* | `512` | `34` tok | `1.379` | `16.25 s` | `4,812.5 MiB` | `30/32` (not full parity; diverges at tok 15) |
+| **`32b_short_512_f16`** | `512` | `21` tok | `1.313` | `5.86 s` | `4,812.3 MiB` | **`EXACT 32/32`** |
+| **`32b_long_512_f16`** | `512` | `177` tok | `1.504` | `34.37 s` | `4,817.1 MiB` | `23/32` (not full parity; diverges at tok 23) |
+| **`32b_p0_4096_f16`** *(warm)* | `4096` | `34` tok | `1.469` | `9.24 s` | `5,036.1 MiB` | `30/32` (identical to `32b_p0_512_f16`) |
+
+### Measured 7B / 14B / 32B TP-4 Comparison (4× Pi 5, 2.5 GbE)
+
+| Model (LittleBit INT4 TP-4) | Active Weights / Pi | Single-User Decode (Short) | Peak RSS / Pi (`4K` FP16 KV, 1 slot) |
+| :--- | :---: | :---: | :---: |
+| **`Qwen2.5-Coder-7B`** | `1.08 GiB` | `5.95–6.33 tok/s` | `1,126 MiB` |
+| **`Qwen2.5-Coder-14B`** | `2.07 GiB` | `3.17–3.28 tok/s` | `2,294 MiB` |
+| **`Qwen2.5-Coder-32B`** | `4.66 GiB` | `1.31–1.50 tok/s` | `5,036 MiB` |
+
+### Startup Memory & Parity Caveats (Measured)
+- **Not swap-free on cold start:** On the initial cold `32b_p0_512_f16` run, `rpi58` (tightest RAM node) pushed `+580 MiB` of idle background pages to swap (`swap_kib` rose to `720 MiB`). Subsequent runs (`short`, `long`, and `4096` context at `5,036.1 MiB` RSS) ran cleanly with no active swap thrashing and `throttled=0x0` (`54.9–62.6°C`) across all four Pis.
+- **Partial reference parity:** Only `short` (`32/32`) matched the OMEN single-node reference bit-for-bit; `p0` (`30/32` at both `512` and `4096`) and `long` (`23/32`) diverged at specific tokens and are under numerical diagnostic in `results/cpu32b_parity_diagnostic_20261213.txt`. Full reference parity is **not** claimed for 32B TP-4.
+- **Role in cluster:** Treat 32B TP-4 as a **1-slot (single-user) model at `1.31–1.50 tok/s`**, keeping **14B TP-4 (`3.17–3.28 tok/s`, 4 slots, `86.0%` HumanEval-50)** and **7B TP-4 (`5.95–6.33 tok/s`, `88.0%` HumanEval-50)** as the primary interactive/multi-user defaults.

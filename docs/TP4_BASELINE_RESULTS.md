@@ -77,7 +77,15 @@ Raw log: [cpu32b_tp4_bench_20261213.txt](../results/cpu32b_tp4_bench_20261213.tx
 | **`32b_long_512_f16`** | `512` | `177` tok | **`5.15`** | `34.37 s` | **`1.504`** | **`658.4 ms`** | **`4,817.1 MiB`** | `61.5°C` | `23/32` (identical 3 imports, then branches to `def p95(data):`) |
 | **`32b_p0_4096_f16`** *(warm)* | **`4096`** | `34` tok | `3.68` | `9.24 s` | **`1.469`** | **`662.2 ms`** | **`5,036.1 MiB`** | `62.6°C` | `30/32` (identical 32/32 to `32b_p0_512_f16`) |
 
-*Memory note:* On the cold first run, `rpi58` (tightest RAM node) pushed `~580 MiB` of idle background pages to swap; all subsequent runs including `4K` (`5,036 MiB` RSS) ran with zero swap thrashing and `throttled=0x0` on all 4 Pis.
+*Memory & parity caveats:* On the initial cold `32b_p0_512_f16` run, `rpi58` (tightest RAM node) pushed `+580 MiB` of idle background pages to swap (`swap_kib` rose to `720 MiB`); subsequent runs (`short`, `long`, and `4K` at `5,036.1 MiB` RSS) ran cleanly with no active swap thrashing and `throttled=0x0` on all 4 Pis. All startup conditions are **not** swap-free, and full reference parity is **not** claimed for 32B (`short` `32/32`, `p0` `30/32`, `long` `23/32`).
+
+### 7B / 14B / 32B Measured TP-4 Scaling Summary (4× Raspberry Pi 5, 2.5 GbE)
+
+| Model (LittleBit INT4 TP-4) | Active Weights / Pi | Single-User Decode (Short) | Peak RSS / Pi (`4K` FP16 KV, 1 slot) |
+| :--- | :---: | :---: | :---: |
+| **`Qwen2.5-Coder-7B`** | `1.08 GiB` | **`5.95–6.33 tok/s`** | `1,126 MiB` |
+| **`Qwen2.5-Coder-14B`** | `2.07 GiB` | **`3.17–3.28 tok/s`** | `2,294 MiB` |
+| **`Qwen2.5-Coder-32B`** | `4.66 GiB` | **`1.31–1.50 tok/s`** | `5,036 MiB` |
 
 ## 7. Cross-Platform ARM64 Portability Check — Apple M2 Pro (CPU-Only NEON)
 
