@@ -1,0 +1,66 @@
+diff --git a/runtime/qwen14b_hybrid_cpu.py b/runtime/qwen14b_hybrid_cpu.py
+index f214b15..952c572 100644
+--- a/runtime/qwen14b_hybrid_cpu.py
++++ b/runtime/qwen14b_hybrid_cpu.py
+@@ -135,7 +135,7 @@ def cache_output(outputs, prefix, length):
+ 
+ 
+ class HybridLLM:
+-    def __init__(self, threads=2):
++    def __init__(self, threads=2, allocate_host_kv=True):
+         self.tokenizer = AutoTokenizer.from_pretrained(
+             MODEL / "tokenizer", local_files_only=True
+         )
+@@ -155,8 +155,14 @@ class HybridLLM:
+             for layer in range(RESIDENT_LAYERS, LAYERS)
+         ]
+         self.head = CPUHeadINT4(threads=threads)
+-        self.k = np.zeros((RESIDENT_LAYERS, 1, KV_LEN, KV_DIM), dtype=BF16)
+-        self.v = np.zeros_like(self.k)
++        if allocate_host_kv:
++            self.k = np.zeros(
++                (RESIDENT_LAYERS, 1, KV_LEN, KV_DIM), dtype=BF16
++            )
++            self.v = np.zeros_like(self.k)
++        else:
++            self.k = None
++            self.v = None
+         self.position = 0
+ 
+     def load_npu(self):
+diff --git a/runtime/qwen14b_hybrid_persistent_kv.py b/runtime/qwen14b_hybrid_persistent_kv.py
+index 132c1f1..70ec2ac 100644
+--- a/runtime/qwen14b_hybrid_persistent_kv.py
++++ b/runtime/qwen14b_hybrid_persistent_kv.py
+@@ -165,6 +165,9 @@ class PersistentKVSession:
+ 
+ 
+ class PersistentHybrid(HybridLLM):
++    def __init__(self, threads=2):
++        super().__init__(threads=threads, allocate_host_kv=False)
++
+     def load_npu(self, target=RESIDENT_LAYERS):
+         for layer in range(target):
+             self.npu[layer] = PersistentKVSession(load_model(
+@@ -172,7 +175,9 @@ class PersistentHybrid(HybridLLM):
+             ))
+ 
+     def reset(self):
+-        super().reset()
++        for layer in self.cpu:
++            layer.reset()
++        self.position = 0
+ 
+     def prefill(self, ids):
+         count = len(ids)
+@@ -208,8 +213,8 @@ class PersistentHybrid(HybridLLM):
+         mask[:, :, -1] = 0
+         for layer in range(RESIDENT_LAYERS):
+             hidden = self.npu[layer].decode({
+-                "K_cache": self.k[layer],
+-                "V_cache": self.v[layer],
++                "K_cache": None,
++                "V_cache": None,
+                 "indices": indices,
+                 "input": np.ascontiguousarray(hidden),
+                 "mask": mask,

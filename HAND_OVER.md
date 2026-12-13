@@ -191,6 +191,13 @@ was not a new content checksum verification. The complete CPU export is
 exports are incomplete and preserved. Four-Pi residency remains unverified.
 See [to-do.md](to-do.md) for prior 32B tests and constraints.
 
+The separate 14B AX8850 persistent-KV runtime has an M59C host-cache
+optimization recorded in the [M59C report](experiments/m59c/M59C_REPORT.md).
+The two current runtime source hashes match the [M59D record](experiments/m59d/M59D_REPORT.md),
+which reports earlier physical parity and cleanup checks. This is separate
+from the unvalidated 14B distributed CPU preparation; no new AXCL test was
+run during this repository cleanup.
+
 The owner asked about OpenNN. Its public project offers a Qwen3 example, but
 Qwen2.5-Coder INT4 and this four-Pi deployment were not established as
 supported; no OpenNN comparison was run. Current OpenNN is AGPL-3.0 or

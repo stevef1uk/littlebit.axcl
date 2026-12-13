@@ -1,0 +1,26 @@
+{
+  "status": "incomplete_deployment",
+  "runtime_expected_path": "models/qwen_coder_14b_s4_ctx1024",
+  "local_complete_binary_source": "compiled/qwen_coder_14b_s4_ctx1024",
+  "local_expected_path_exists": false,
+  "local_compiled_binary_inventory": {
+    "embedding_count": 1,
+    "embedding_bytes": 1557135360,
+    "layer_count": 48,
+    "layer_bytes": 7569669888,
+    "post_count": 1,
+    "post_bytes": 854134784,
+    "total_files": 50,
+    "total_bytes": 9980940032
+  },
+  "remote_expected_path": "/home/stevef/dev/littlebit.axcl/models/qwen_coder_14b_s4_ctx1024",
+  "remote_tokenizer_files": 8,
+  "remote_missing_binary_assets": [
+    "model.embed_tokens.weight.bfloat16.bin",
+    "qwen2_p128_l0_together.axmodel through qwen2_p128_l47_together.axmodel",
+    "qwen2_post.axmodel"
+  ],
+  "path_or_config_problem": false,
+  "minimum_action": "Transfer the 50 existing compiled binary artifacts into the remote expected model directory and verify hashes/sizes.",
+  "runtime_files_modified": false
+}

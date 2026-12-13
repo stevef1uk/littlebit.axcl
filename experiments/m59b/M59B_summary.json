@@ -1,0 +1,47 @@
+{
+  "experiment": "M59B host K/V ownership and lifetime audit",
+  "source_baseline": "experiments/m59a_baseline/run_20261205_1237",
+  "read_only": true,
+  "host_kv": {
+    "owner": "HybridLLM",
+    "shape_each": [42, 1, 1023, 1024],
+    "dtype": "bfloat16",
+    "k_bytes": 87994368,
+    "v_bytes": 87994368,
+    "combined_bytes": 175988736,
+    "combined_mib": 167.8359375,
+    "persistent_path_used_for_device_io": false,
+    "conventional_path_required_for_cache_staging": true
+  },
+  "cpu_tail_kv": {
+    "layers": [42, 43, 44, 45, 46, 47],
+    "shape_each": [8, 1023, 128],
+    "dtype": "float32",
+    "k_bytes": 25141248,
+    "v_bytes": 25141248,
+    "combined_bytes": 50282496,
+    "combined_mib": 47.953125,
+    "distinct_from_host_kv": true
+  },
+  "persistent_device_kv_after_load": {
+    "k_bytes": 87994368,
+    "v_bytes": 87994368,
+    "combined_bytes": 175988736
+  },
+  "memory_reconciliation": {
+    "persistent_pid": 8767,
+    "post_cleanup_rss_bytes": 2156904448,
+    "post_cleanup_rss_mib": 2056.984375,
+    "post_cleanup_vmhwm_bytes": 2156904448,
+    "post_cleanup_vmhwm_mib": 2056.984375,
+    "active_stage_peak_rss_bytes": 2114813952,
+    "active_stage_peak_rss_mib": 2016.84375,
+    "active_stage_sampled_vmhwm_bytes": 2114650112,
+    "active_stage_sampled_vmhwm_mib": 2016.6875,
+    "explanation": "The post-cleanup sample was higher than the last active stage, so the earlier 2016.8 MiB figure was not the process-wide peak."
+  },
+  "finding": "Host K/V arrays are redundant for PersistentHybrid but required by conventional HybridLLM.",
+  "proposed_change": "Add a persistent-runtime-only constructor path that does not allocate host K/V, avoid base reset for those fields, and remove unused decode placeholders.",
+  "implementation_performed": false,
+  "validation_performed": false
+}

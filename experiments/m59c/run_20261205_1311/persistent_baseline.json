@@ -1,0 +1,2747 @@
+{
+  "experiment": "M59A persistent runtime baseline",
+  "mode": "persistent",
+  "configuration": {
+    "model": "/home/stevef/dev/littlebit.axcl/models/qwen_coder_14b_s4_ctx1024",
+    "context_length": 1023,
+    "prefill_capacity": 128,
+    "resident_npu_layers": 42,
+    "cpu_tail_layers": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ],
+    "hidden": 5120,
+    "kv_dim": 1024,
+    "cache_dtype": "<class 'ml_dtypes.bfloat16'>",
+    "threads": 2,
+    "prompt": "Write a Python function add_numbers(a, b) that returns their sum. Output only code.",
+    "comparison_lengths": [
+      8,
+      20,
+      39
+    ],
+    "comparison_decode_steps": 3
+  },
+  "environment": {
+    "cwd": "/home/stevef/dev/littlebit.axcl",
+    "python_executable": "/home/stevef/dev/lcm-lora-sdv1-5/.venv/bin/python",
+    "environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PATH": "/usr/local/bin:/usr/bin:/bin:/usr/games",
+      "PYTHONPATH": "/home/stevef/dev/littlebit.axcl"
+    }
+  },
+  "stages": [
+    {
+      "stage": "before_model_construction",
+      "timestamp": 1796472674.6343145,
+      "process_memory_bytes": {
+        "VmHWM": 338690048,
+        "VmRSS": 338690048,
+        "Private_Clean": 80642048,
+        "Private_Dirty": 250478592
+      },
+      "system_memory": {
+        "cmm_mib": 18,
+        "ram_used_mib": 766.515625,
+        "ram_available_mib": 7296.5,
+        "swap_used_mib": 131.8125,
+        "cpu_temperatures_c": {
+          "thermal_zone0": 51.8
+        },
+        "npu_temperature_c": 46.0,
+        "throttling": "throttled=0x0"
+      }
+    },
+    {
+      "stage": "after_persistent_hybrid_construction",
+      "timestamp": 1796472676.901086,
+      "process_memory_bytes": {
+        "VmHWM": 488407040,
+        "VmRSS": 488407040,
+        "Private_Clean": 82886656,
+        "Private_Dirty": 397901824
+      },
+      "system_memory": {
+        "cmm_mib": 18,
+        "ram_used_mib": 908.640625,
+        "ram_available_mib": 7154.375,
+        "swap_used_mib": 131.8125,
+        "cpu_temperatures_c": {
+          "thermal_zone0": 52.35
+        },
+        "npu_temperature_c": 47.0,
+        "throttling": "throttled=0x0"
+      },
+      "cache_allocations": {
+        "host_k": {
+          "present": false,
+          "owner": "HybridLLM.host",
+          "shape": null,
+          "dtype": null,
+          "nbytes": 0
+        },
+        "host_v": {
+          "present": false,
+          "owner": "HybridLLM.host",
+          "shape": null,
+          "dtype": null,
+          "nbytes": 0
+        },
+        "cpu_tail": [
+          {
+            "layer": 42,
+            "k_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_42",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            },
+            "v_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_42",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            }
+          },
+          {
+            "layer": 43,
+            "k_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_43",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            },
+            "v_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_43",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            }
+          },
+          {
+            "layer": 44,
+            "k_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_44",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            },
+            "v_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_44",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            }
+          },
+          {
+            "layer": 45,
+            "k_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_45",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            },
+            "v_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_45",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            }
+          },
+          {
+            "layer": 46,
+            "k_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_46",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            },
+            "v_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_46",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            }
+          },
+          {
+            "layer": 47,
+            "k_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_47",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            },
+            "v_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_47",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            }
+          }
+        ],
+        "cpu_tail_k_bytes": 25141248,
+        "cpu_tail_v_bytes": 25141248,
+        "device_npu_buffers": [],
+        "device_k_bytes": 0,
+        "device_v_bytes": 0
+      },
+      "position": 0,
+      "resident_npu_layers": 0
+    },
+    {
+      "stage": "after_load_npu",
+      "timestamp": 1796472789.0614147,
+      "process_memory_bytes": {
+        "VmHWM": 646299648,
+        "VmRSS": 458293248,
+        "Private_Clean": 72843264,
+        "Private_Dirty": 378044416
+      },
+      "system_memory": {
+        "cmm_mib": 6658,
+        "ram_used_mib": 882.125,
+        "ram_available_mib": 7180.890625,
+        "swap_used_mib": 156.8125,
+        "cpu_temperatures_c": {
+          "thermal_zone0": 49.6
+        },
+        "npu_temperature_c": 46.0,
+        "throttling": "throttled=0x0"
+      },
+      "cache_allocations": {
+        "host_k": {
+          "present": false,
+          "owner": "HybridLLM.host",
+          "shape": null,
+          "dtype": null,
+          "nbytes": 0
+        },
+        "host_v": {
+          "present": false,
+          "owner": "HybridLLM.host",
+          "shape": null,
+          "dtype": null,
+          "nbytes": 0
+        },
+        "cpu_tail": [
+          {
+            "layer": 42,
+            "k_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_42",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            },
+            "v_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_42",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            }
+          },
+          {
+            "layer": 43,
+            "k_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_43",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            },
+            "v_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_43",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            }
+          },
+          {
+            "layer": 44,
+            "k_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_44",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            },
+            "v_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_44",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            }
+          },
+          {
+            "layer": 45,
+            "k_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_45",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            },
+            "v_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_45",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            }
+          },
+          {
+            "layer": 46,
+            "k_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_46",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            },
+            "v_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_46",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            }
+          },
+          {
+            "layer": 47,
+            "k_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_47",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            },
+            "v_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_47",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            }
+          }
+        ],
+        "cpu_tail_k_bytes": 25141248,
+        "cpu_tail_v_bytes": 25141248,
+        "device_npu_buffers": [
+          {
+            "layer": 0,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 1,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 2,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 3,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 4,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 5,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 6,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 7,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 8,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 9,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 10,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 11,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 12,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 13,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 14,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 15,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 16,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 17,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 18,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 19,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 20,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 21,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 22,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 23,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 24,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 25,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 26,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 27,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 28,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 29,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 30,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 31,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 32,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 33,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 34,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 35,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 36,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 37,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 38,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 39,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 40,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 41,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          }
+        ],
+        "device_k_bytes": 87994368,
+        "device_v_bytes": 87994368
+      },
+      "position": 0,
+      "resident_npu_layers": 42
+    },
+    {
+      "stage": "after_prefill",
+      "timestamp": 1796472798.4773703,
+      "process_memory_bytes": {
+        "VmHWM": 1967685632,
+        "VmRSS": 1967685632,
+        "Private_Clean": 1570013184,
+        "Private_Dirty": 390365184
+      },
+      "system_memory": {
+        "cmm_mib": 6658,
+        "ram_used_mib": 922.34375,
+        "ram_available_mib": 7140.671875,
+        "swap_used_mib": 155.8125,
+        "cpu_temperatures_c": {
+          "thermal_zone0": 56.75
+        },
+        "npu_temperature_c": 46.0,
+        "throttling": "throttled=0x0"
+      },
+      "cache_allocations": {
+        "host_k": {
+          "present": false,
+          "owner": "HybridLLM.host",
+          "shape": null,
+          "dtype": null,
+          "nbytes": 0
+        },
+        "host_v": {
+          "present": false,
+          "owner": "HybridLLM.host",
+          "shape": null,
+          "dtype": null,
+          "nbytes": 0
+        },
+        "cpu_tail": [
+          {
+            "layer": 42,
+            "k_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_42",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            },
+            "v_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_42",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            }
+          },
+          {
+            "layer": 43,
+            "k_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_43",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            },
+            "v_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_43",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            }
+          },
+          {
+            "layer": 44,
+            "k_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_44",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            },
+            "v_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_44",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            }
+          },
+          {
+            "layer": 45,
+            "k_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_45",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            },
+            "v_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_45",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            }
+          },
+          {
+            "layer": 46,
+            "k_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_46",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            },
+            "v_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_46",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            }
+          },
+          {
+            "layer": 47,
+            "k_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_47",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            },
+            "v_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_47",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            }
+          }
+        ],
+        "cpu_tail_k_bytes": 25141248,
+        "cpu_tail_v_bytes": 25141248,
+        "device_npu_buffers": [
+          {
+            "layer": 0,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 1,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 2,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 3,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 4,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 5,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 6,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 7,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 8,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 9,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 10,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 11,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 12,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 13,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 14,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 15,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 16,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 17,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 18,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 19,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 20,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 21,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 22,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 23,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 24,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 25,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 26,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 27,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 28,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 29,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 30,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 31,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 32,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 33,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 34,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 35,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 36,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 37,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 38,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 39,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 40,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 41,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          }
+        ],
+        "device_k_bytes": 87994368,
+        "device_v_bytes": 87994368
+      },
+      "position": 39,
+      "resident_npu_layers": 42
+    },
+    {
+      "stage": "after_representative_decode",
+      "timestamp": 1796472800.126755,
+      "process_memory_bytes": {
+        "VmHWM": 1978007552,
+        "VmRSS": 1978007552,
+        "Private_Clean": 1580089344,
+        "Private_Dirty": 390610944
+      },
+      "system_memory": {
+        "cmm_mib": 6658,
+        "ram_used_mib": 872.0,
+        "ram_available_mib": 7191.015625,
+        "swap_used_mib": 156.8125,
+        "cpu_temperatures_c": {
+          "thermal_zone0": 55.65
+        },
+        "npu_temperature_c": 46.0,
+        "throttling": "throttled=0x0"
+      },
+      "cache_allocations": {
+        "host_k": {
+          "present": false,
+          "owner": "HybridLLM.host",
+          "shape": null,
+          "dtype": null,
+          "nbytes": 0
+        },
+        "host_v": {
+          "present": false,
+          "owner": "HybridLLM.host",
+          "shape": null,
+          "dtype": null,
+          "nbytes": 0
+        },
+        "cpu_tail": [
+          {
+            "layer": 42,
+            "k_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_42",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            },
+            "v_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_42",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            }
+          },
+          {
+            "layer": 43,
+            "k_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_43",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            },
+            "v_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_43",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            }
+          },
+          {
+            "layer": 44,
+            "k_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_44",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            },
+            "v_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_44",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            }
+          },
+          {
+            "layer": 45,
+            "k_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_45",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            },
+            "v_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_45",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            }
+          },
+          {
+            "layer": 46,
+            "k_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_46",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            },
+            "v_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_46",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            }
+          },
+          {
+            "layer": 47,
+            "k_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_47",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            },
+            "v_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_47",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            }
+          }
+        ],
+        "cpu_tail_k_bytes": 25141248,
+        "cpu_tail_v_bytes": 25141248,
+        "device_npu_buffers": [
+          {
+            "layer": 0,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 1,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 2,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 3,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 4,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 5,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 6,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 7,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 8,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 9,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 10,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 11,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 12,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 13,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 14,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 15,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 16,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 17,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 18,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 19,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 20,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 21,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 22,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 23,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 24,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 25,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 26,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 27,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 28,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 29,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 30,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 31,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 32,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 33,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 34,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 35,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 36,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 37,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 38,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 39,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 40,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 41,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          }
+        ],
+        "device_k_bytes": 87994368,
+        "device_v_bytes": 87994368
+      },
+      "position": 40,
+      "resident_npu_layers": 42
+    },
+    {
+      "stage": "before_maximum_context_decode",
+      "timestamp": 1796472801.0743227,
+      "process_memory_bytes": {
+        "VmHWM": 1977073664,
+        "VmRSS": 1965031424,
+        "Private_Clean": 1567195136,
+        "Private_Dirty": 390610944
+      },
+      "system_memory": {
+        "cmm_mib": 6658,
+        "ram_used_mib": 907.21875,
+        "ram_available_mib": 7155.796875,
+        "swap_used_mib": 157.8125,
+        "cpu_temperatures_c": {
+          "thermal_zone0": 54.55
+        },
+        "npu_temperature_c": 46.0,
+        "throttling": "throttled=0x0"
+      },
+      "cache_allocations": {
+        "host_k": {
+          "present": false,
+          "owner": "HybridLLM.host",
+          "shape": null,
+          "dtype": null,
+          "nbytes": 0
+        },
+        "host_v": {
+          "present": false,
+          "owner": "HybridLLM.host",
+          "shape": null,
+          "dtype": null,
+          "nbytes": 0
+        },
+        "cpu_tail": [
+          {
+            "layer": 42,
+            "k_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_42",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            },
+            "v_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_42",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            }
+          },
+          {
+            "layer": 43,
+            "k_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_43",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            },
+            "v_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_43",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            }
+          },
+          {
+            "layer": 44,
+            "k_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_44",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            },
+            "v_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_44",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            }
+          },
+          {
+            "layer": 45,
+            "k_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_45",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            },
+            "v_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_45",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            }
+          },
+          {
+            "layer": 46,
+            "k_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_46",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            },
+            "v_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_46",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            }
+          },
+          {
+            "layer": 47,
+            "k_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_47",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            },
+            "v_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_47",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            }
+          }
+        ],
+        "cpu_tail_k_bytes": 25141248,
+        "cpu_tail_v_bytes": 25141248,
+        "device_npu_buffers": [
+          {
+            "layer": 0,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 1,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 2,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 3,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 4,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 5,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 6,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 7,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 8,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 9,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 10,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 11,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 12,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 13,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 14,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 15,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 16,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 17,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 18,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 19,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 20,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 21,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 22,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 23,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 24,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 25,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 26,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 27,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 28,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 29,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 30,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 31,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 32,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 33,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 34,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 35,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 36,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 37,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 38,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 39,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 40,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 41,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          }
+        ],
+        "device_k_bytes": 87994368,
+        "device_v_bytes": 87994368
+      },
+      "position": 0,
+      "resident_npu_layers": 42
+    },
+    {
+      "stage": "after_maximum_context_decode",
+      "timestamp": 1796473314.2923474,
+      "process_memory_bytes": {
+        "VmHWM": 1977073664,
+        "VmRSS": 1971929088,
+        "Private_Clean": 1573126144,
+        "Private_Dirty": 391593984
+      },
+      "system_memory": {
+        "cmm_mib": 6658,
+        "ram_used_mib": 805.71875,
+        "ram_available_mib": 7257.296875,
+        "swap_used_mib": 157.8125,
+        "cpu_temperatures_c": {
+          "thermal_zone0": 62.25
+        },
+        "npu_temperature_c": 53.0,
+        "throttling": "throttled=0x0"
+      },
+      "cache_allocations": {
+        "host_k": {
+          "present": false,
+          "owner": "HybridLLM.host",
+          "shape": null,
+          "dtype": null,
+          "nbytes": 0
+        },
+        "host_v": {
+          "present": false,
+          "owner": "HybridLLM.host",
+          "shape": null,
+          "dtype": null,
+          "nbytes": 0
+        },
+        "cpu_tail": [
+          {
+            "layer": 42,
+            "k_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_42",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            },
+            "v_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_42",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            }
+          },
+          {
+            "layer": 43,
+            "k_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_43",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            },
+            "v_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_43",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            }
+          },
+          {
+            "layer": 44,
+            "k_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_44",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            },
+            "v_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_44",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            }
+          },
+          {
+            "layer": 45,
+            "k_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_45",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            },
+            "v_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_45",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            }
+          },
+          {
+            "layer": 46,
+            "k_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_46",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            },
+            "v_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_46",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            }
+          },
+          {
+            "layer": 47,
+            "k_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_47",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            },
+            "v_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_47",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            }
+          }
+        ],
+        "cpu_tail_k_bytes": 25141248,
+        "cpu_tail_v_bytes": 25141248,
+        "device_npu_buffers": [
+          {
+            "layer": 0,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 1,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 2,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 3,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 4,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 5,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 6,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 7,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 8,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 9,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 10,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 11,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 12,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 13,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 14,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 15,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 16,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 17,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 18,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 19,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 20,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 21,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 22,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 23,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 24,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 25,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 26,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 27,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 28,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 29,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 30,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 31,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 32,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 33,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 34,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 35,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 36,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 37,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 38,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 39,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 40,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 41,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          }
+        ],
+        "device_k_bytes": 87994368,
+        "device_v_bytes": 87994368
+      },
+      "position": 1023,
+      "resident_npu_layers": 42
+    },
+    {
+      "stage": "after_reset",
+      "timestamp": 1796473315.2436638,
+      "process_memory_bytes": {
+        "VmHWM": 1977073664,
+        "VmRSS": 1971929088,
+        "Private_Clean": 1573126144,
+        "Private_Dirty": 391593984
+      },
+      "system_memory": {
+        "cmm_mib": 6658,
+        "ram_used_mib": 829.296875,
+        "ram_available_mib": 7233.71875,
+        "swap_used_mib": 157.8125,
+        "cpu_temperatures_c": {
+          "thermal_zone0": 59.5
+        },
+        "npu_temperature_c": 52.0,
+        "throttling": "throttled=0x0"
+      },
+      "cache_allocations": {
+        "host_k": {
+          "present": false,
+          "owner": "HybridLLM.host",
+          "shape": null,
+          "dtype": null,
+          "nbytes": 0
+        },
+        "host_v": {
+          "present": false,
+          "owner": "HybridLLM.host",
+          "shape": null,
+          "dtype": null,
+          "nbytes": 0
+        },
+        "cpu_tail": [
+          {
+            "layer": 42,
+            "k_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_42",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            },
+            "v_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_42",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            }
+          },
+          {
+            "layer": 43,
+            "k_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_43",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            },
+            "v_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_43",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            }
+          },
+          {
+            "layer": 44,
+            "k_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_44",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            },
+            "v_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_44",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            }
+          },
+          {
+            "layer": 45,
+            "k_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_45",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            },
+            "v_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_45",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            }
+          },
+          {
+            "layer": 46,
+            "k_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_46",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            },
+            "v_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_46",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            }
+          },
+          {
+            "layer": 47,
+            "k_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_47",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            },
+            "v_cache": {
+              "present": true,
+              "owner": "CPUTransformerINT4.layer_47",
+              "shape": [
+                8,
+                1023,
+                128
+              ],
+              "dtype": "float32",
+              "nbytes": 4190208
+            }
+          }
+        ],
+        "cpu_tail_k_bytes": 25141248,
+        "cpu_tail_v_bytes": 25141248,
+        "device_npu_buffers": [
+          {
+            "layer": 0,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 1,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 2,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 3,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 4,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 5,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 6,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 7,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 8,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 9,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 10,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 11,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 12,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 13,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 14,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 15,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 16,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 17,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 18,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 19,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 20,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 21,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 22,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 23,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 24,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 25,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 26,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 27,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 28,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 29,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 30,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 31,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 32,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 33,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 34,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 35,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 36,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 37,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 38,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 39,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 40,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          },
+          {
+            "layer": 41,
+            "K_cache_bytes": 2095104,
+            "V_cache_bytes": 2095104
+          }
+        ],
+        "device_k_bytes": 87994368,
+        "device_v_bytes": 87994368
+      },
+      "position": 0,
+      "resident_npu_layers": 42
+    },
+    {
+      "stage": "after_cleanup",
+      "timestamp": 1796473335.5610774,
+      "process_memory": {
+        "VmHWM": 2006106112,
+        "VmRSS": 2006106112,
+        "Private_Clean": 1573732352,
+        "Private_Dirty": 425033728
+      },
+      "system_memory": {
+        "cmm_mib": 18,
+        "ram_used_mib": 842.78125,
+        "ram_available_mib": 7220.234375,
+        "swap_used_mib": 152.8125,
+        "cpu_temperatures_c": {
+          "thermal_zone0": 64.45
+        },
+        "npu_temperature_c": 51.0,
+        "throttling": "throttled=0x0"
+      }
+    }
+  ],
+  "comparison": {
+    "path": "experiments/m59c/run_20261205_1311/persistent_comparison.npz",
+    "prompt_lengths": [
+      8,
+      20,
+      39
+    ],
+    "decode_steps": 3,
+    "token_ids": [
+      [
+        17847,
+        13,
+        2585
+      ],
+      [
+        32964,
+        429,
+        4990
+      ],
+      [
+        73594,
+        12669,
+        198
+      ]
+    ]
+  }
+}

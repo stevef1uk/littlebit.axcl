@@ -135,7 +135,7 @@ def cache_output(outputs, prefix, length):
 
 
 class HybridLLM:
-    def __init__(self, threads=2):
+    def __init__(self, threads=2, allocate_host_kv=True):
         self.tokenizer = AutoTokenizer.from_pretrained(
             MODEL / "tokenizer", local_files_only=True
         )
@@ -155,8 +155,14 @@ class HybridLLM:
             for layer in range(RESIDENT_LAYERS, LAYERS)
         ]
         self.head = CPUHeadINT4(threads=threads)
-        self.k = np.zeros((RESIDENT_LAYERS, 1, KV_LEN, KV_DIM), dtype=BF16)
-        self.v = np.zeros_like(self.k)
+        if allocate_host_kv:
+            self.k = np.zeros(
+                (RESIDENT_LAYERS, 1, KV_LEN, KV_DIM), dtype=BF16
+            )
+            self.v = np.zeros_like(self.k)
+        else:
+            self.k = None
+            self.v = None
         self.position = 0
 
     def load_npu(self):

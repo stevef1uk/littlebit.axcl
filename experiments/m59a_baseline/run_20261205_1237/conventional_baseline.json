@@ -1,0 +1,41 @@
+{
+  "experiment": "M59A correctness comparison",
+  "mode": "conventional",
+  "configuration": {
+    "model": "/home/stevef/dev/littlebit.axcl/models/qwen_coder_14b_s4_ctx1024",
+    "context_length": 1023,
+    "prompt": "Write a Python function add_numbers(a, b) that returns their sum. Output only code.",
+    "prompt_lengths": [
+      8,
+      20,
+      39
+    ],
+    "decode_steps": 3
+  },
+  "comparison": {
+    "path": "experiments/m59a_baseline/run_20261205_1237/conventional_comparison.npz",
+    "prompt_lengths": [
+      8,
+      20,
+      39
+    ],
+    "decode_steps": 3,
+    "token_ids": [
+      [
+        17847,
+        13,
+        2585
+      ],
+      [
+        32964,
+        429,
+        4990
+      ],
+      [
+        73594,
+        12669,
+        198
+      ]
+    ]
+  }
+}

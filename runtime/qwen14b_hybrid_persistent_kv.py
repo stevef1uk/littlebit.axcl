@@ -165,6 +165,9 @@ class PersistentKVSession:
 
 
 class PersistentHybrid(HybridLLM):
+    def __init__(self, threads=2):
+        super().__init__(threads=threads, allocate_host_kv=False)
+
     def load_npu(self, target=RESIDENT_LAYERS):
         for layer in range(target):
             self.npu[layer] = PersistentKVSession(load_model(
@@ -172,7 +175,9 @@ class PersistentHybrid(HybridLLM):
             ))
 
     def reset(self):
-        super().reset()
+        for layer in self.cpu:
+            layer.reset()
+        self.position = 0
 
     def prefill(self, ids):
         count = len(ids)
@@ -208,8 +213,8 @@ class PersistentHybrid(HybridLLM):
         mask[:, :, -1] = 0
         for layer in range(RESIDENT_LAYERS):
             hidden = self.npu[layer].decode({
-                "K_cache": self.k[layer],
-                "V_cache": self.v[layer],
+                "K_cache": None,
+                "V_cache": None,
                 "indices": indices,
                 "input": np.ascontiguousarray(hidden),
                 "mask": mask,

@@ -1,0 +1,72 @@
+{
+  "experiment": "M59C persistent-only host K/V allocation removal",
+  "status": "PASS",
+  "baseline": "experiments/m59a_baseline/run_20261205_1237",
+  "run": "experiments/m59c/run_20261205_1311",
+  "source_changes": [
+    "runtime/qwen14b_hybrid_cpu.py",
+    "runtime/qwen14b_hybrid_persistent_kv.py"
+  ],
+  "checks": {
+    "git_diff_check_exit_code": 0,
+    "local_ast_exit_code": 0,
+    "remote_ast_exit_code": 0,
+    "persistent_capture_exit_code": 0,
+    "conventional_capture_exit_code": 0,
+    "reset_repro_exit_code": 0
+  },
+  "host_kv": {
+    "m59a_combined_bytes": 175988736,
+    "m59a_combined_mib": 167.8359375,
+    "m59c_persistent_k_bytes": 0,
+    "m59c_persistent_v_bytes": 0,
+    "m59c_persistent_host_k_present": false,
+    "m59c_persistent_host_v_present": false
+  },
+  "cpu_tail_kv": {
+    "k_bytes": 25141248,
+    "v_bytes": 25141248,
+    "combined_bytes": 50282496,
+    "combined_mib": 47.953125,
+    "unchanged": true
+  },
+  "memory_mib": {
+    "construction_rss_m59a": 553.453125,
+    "construction_rss_m59c": 465.78125,
+    "construction_delta": -87.671875,
+    "post_load_rss_m59a": 517.9375,
+    "post_load_rss_m59c": 437.0625,
+    "post_load_delta": -80.875,
+    "prefill_rss_m59a": 2016.84375,
+    "prefill_rss_m59c": 1876.53125,
+    "prefill_delta": -140.3125,
+    "max_context_rss_m59a": 2013.53125,
+    "max_context_rss_m59c": 1880.578125,
+    "max_context_delta": -132.953125,
+    "cleanup_rss_m59a": 2056.984375,
+    "cleanup_rss_m59c": 1913.171875,
+    "cleanup_delta": -143.8125
+  },
+  "cmm_mib": {
+    "m59a_baseline": 18,
+    "m59c_baseline": 18,
+    "m59a_peak": 6658,
+    "m59c_peak": 6658,
+    "m59a_post_cleanup": 18,
+    "m59c_post_cleanup": 18
+  },
+  "correctness": {
+    "persistent_vs_conventional_logits_max_abs": 0.0,
+    "persistent_vs_conventional_logits_mean_abs": 0.0,
+    "persistent_vs_conventional_logits_bit_identical": true,
+    "persistent_vs_conventional_token_ids_identical": true,
+    "m59c_conventional_vs_m59a_conventional_bit_identical": true,
+    "m59c_conventional_vs_m59a_conventional_token_ids_identical": true,
+    "reset_reproducibility": true,
+    "reset_positions": [56, 56],
+    "maximum_context_completed": true,
+    "maximum_context_position": 1023,
+    "cache_bound_error": null
+  },
+  "implementation_performed": true
+}

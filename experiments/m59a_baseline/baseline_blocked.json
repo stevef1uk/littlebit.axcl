@@ -1,0 +1,17 @@
+{
+  "experiment": "M59A persistent runtime baseline",
+  "status": "blocked",
+  "stage_reached": "before_model_construction",
+  "error_type": "FileNotFoundError",
+  "missing_path": "/home/stevef/dev/littlebit.axcl/models/qwen_coder_14b_s4_ctx1024/model.embed_tokens.weight.bfloat16.bin",
+  "reason": "The target 14B model assets are incomplete; construction failed before NPU loading.",
+  "lifecycle_measurements": "unavailable",
+  "correctness_measurements": "unavailable",
+  "post_failure_cmm_mib": 18,
+  "post_failure_cmm_capacity_mib": 7040,
+  "post_failure_npu_processes": 0,
+  "evidence": [
+    "experiments/m59a_baseline/remote_persistent_capture.log",
+    "experiments/m59a_baseline/provenance.json"
+  ]
+}

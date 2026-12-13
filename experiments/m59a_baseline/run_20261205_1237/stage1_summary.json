@@ -1,0 +1,181 @@
+{
+  "experiment": "M59A Stage 1 baseline",
+  "run_id": "run_20261205_1237",
+  "persistent_command_exit_code": 0,
+  "conventional_command_exit_code": 0,
+  "configuration": {
+    "model": "/home/stevef/dev/littlebit.axcl/models/qwen_coder_14b_s4_ctx1024",
+    "context_length": 1023,
+    "prefill_capacity": 128,
+    "resident_npu_layers": 42,
+    "cpu_tail_layers": [42, 43, 44, 45, 46, 47],
+    "prompt": "Write a Python function add_numbers(a, b) that returns their sum. Output only code.",
+    "prompt_token_count": 39,
+    "comparison_lengths": [8, 20, 39],
+    "comparison_decode_steps": 3,
+    "threads": 2,
+    "environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1"
+    }
+  },
+  "lifecycle": [
+    {
+      "stage": "before_model_construction",
+      "vmrss_bytes": 341737472,
+      "vmhwm_bytes": 341737472,
+      "private_clean_bytes": 82395136,
+      "private_dirty_bytes": 250396672,
+      "cmm_mib": 18,
+      "host_k_bytes": null,
+      "host_v_bytes": null,
+      "cpu_tail_k_bytes": null,
+      "cpu_tail_v_bytes": null,
+      "position": null
+    },
+    {
+      "stage": "after_persistent_hybrid_construction",
+      "vmrss_bytes": 580337664,
+      "vmhwm_bytes": 580337664,
+      "private_clean_bytes": 84639744,
+      "private_dirty_bytes": 486670336,
+      "cmm_mib": 18,
+      "host_k_bytes": 87994368,
+      "host_v_bytes": 87994368,
+      "cpu_tail_k_bytes": 25141248,
+      "cpu_tail_v_bytes": 25141248,
+      "position": 0
+    },
+    {
+      "stage": "after_load_npu",
+      "vmrss_bytes": 543096832,
+      "vmhwm_bytes": 737345536,
+      "private_clean_bytes": 48644096,
+      "private_dirty_bytes": 486277120,
+      "cmm_mib": 6658,
+      "host_k_bytes": 87994368,
+      "host_v_bytes": 87994368,
+      "cpu_tail_k_bytes": 25141248,
+      "cpu_tail_v_bytes": 25141248,
+      "position": 0
+    },
+    {
+      "stage": "after_prefill",
+      "vmrss_bytes": 2114813952,
+      "vmhwm_bytes": 2114813952,
+      "private_clean_bytes": 1558577152,
+      "private_dirty_bytes": 548913152,
+      "cmm_mib": 6658,
+      "host_k_bytes": 87994368,
+      "host_v_bytes": 87994368,
+      "cpu_tail_k_bytes": 25141248,
+      "cpu_tail_v_bytes": 25141248,
+      "position": 39
+    },
+    {
+      "stage": "after_representative_decode",
+      "vmrss_bytes": 2110095360,
+      "vmhwm_bytes": 2114650112,
+      "private_clean_bytes": 1553711104,
+      "private_dirty_bytes": 549093376,
+      "cmm_mib": 6658,
+      "host_k_bytes": 87994368,
+      "host_v_bytes": 87994368,
+      "cpu_tail_k_bytes": 25141248,
+      "cpu_tail_v_bytes": 25141248,
+      "position": 40
+    },
+    {
+      "stage": "before_maximum_context_decode",
+      "vmrss_bytes": 2110095360,
+      "vmhwm_bytes": 2114650112,
+      "private_clean_bytes": 1553711104,
+      "private_dirty_bytes": 549093376,
+      "cmm_mib": 6658,
+      "host_k_bytes": 87994368,
+      "host_v_bytes": 87994368,
+      "cpu_tail_k_bytes": 25141248,
+      "cpu_tail_v_bytes": 25141248,
+      "position": 0
+    },
+    {
+      "stage": "after_maximum_context_decode",
+      "vmrss_bytes": 2111340544,
+      "vmhwm_bytes": 2114650112,
+      "private_clean_bytes": 1553989632,
+      "private_dirty_bytes": 550060032,
+      "cmm_mib": 6658,
+      "host_k_bytes": 87994368,
+      "host_v_bytes": 87994368,
+      "cpu_tail_k_bytes": 25141248,
+      "cpu_tail_v_bytes": 25141248,
+      "position": 1023
+    },
+    {
+      "stage": "after_reset",
+      "vmrss_bytes": 2111340544,
+      "vmhwm_bytes": 2114650112,
+      "private_clean_bytes": 1553989632,
+      "private_dirty_bytes": 550060032,
+      "cmm_mib": 6658,
+      "host_k_bytes": 87994368,
+      "host_v_bytes": 87994368,
+      "cpu_tail_k_bytes": 25141248,
+      "cpu_tail_v_bytes": 25141248,
+      "position": 0
+    },
+    {
+      "stage": "after_cleanup",
+      "vmrss_bytes": 2156904448,
+      "vmhwm_bytes": 2156904448,
+      "private_clean_bytes": 1554759680,
+      "private_dirty_bytes": 594722816,
+      "cmm_mib": 18,
+      "host_k_bytes": null,
+      "host_v_bytes": null,
+      "cpu_tail_k_bytes": null,
+      "cpu_tail_v_bytes": null,
+      "position": null
+    }
+  ],
+  "cmm": {
+    "baseline_mib": 18,
+    "peak_mib": 6658,
+    "post_cleanup_mib": 18
+  },
+  "host_kv": {
+    "host_k_bytes_each": 87994368,
+    "host_kv_bytes_combined": 175988736,
+    "host_kv_mib_combined": 167.8359375,
+    "cpu_tail_k_bytes": 25141248,
+    "cpu_tail_v_bytes": 25141248,
+    "cpu_tail_kv_bytes_combined": 50282496,
+    "cpu_tail_kv_mib_combined": 47.953125
+  },
+  "correctness": {
+    "logit_shape": [3, 4, 152064],
+    "logits_max_abs_difference": 0.0,
+    "logits_mean_abs_difference": 0.0,
+    "logits_bit_identical": true,
+    "greedy_token_ids_identical": true,
+    "persistent_token_ids": [[17847, 13, 2585], [32964, 429, 4990], [73594, 12669, 198]],
+    "conventional_token_ids": [[17847, 13, 2585], [32964, 429, 4990], [73594, 12669, 198]],
+    "reset_reached_position_zero": true,
+    "reset_reproducibility_direct_assertion": false,
+    "reset_reproducibility_note": "The harness reset from maximum context to position zero and then performed the comparison. It did not repeat an identical post-reset generation as a standalone assertion."
+  },
+  "maximum_context": {
+    "completed": true,
+    "final_position": 1023,
+    "cache_bound_error": null,
+    "elapsed_seconds": 517.75794506073
+  },
+  "artifacts": {
+    "persistent_json": "persistent_baseline.json",
+    "persistent_npz": "persistent_comparison.npz",
+    "persistent_log": "persistent_capture.log",
+    "conventional_json": "conventional_baseline.json",
+    "conventional_npz": "conventional_comparison.npz",
+    "conventional_log": "conventional_capture.log"
+  }
+}
