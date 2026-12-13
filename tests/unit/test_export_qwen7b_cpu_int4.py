@@ -10,14 +10,17 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
 from export_qwen7b_cpu_int4 import (  # noqa: E402
     MODEL_CONFIG,
+    MODEL_CONFIG_14B,
+    MODEL_CONFIG_32B,
     SafetensorsSource,
+    build_jobs,
     copy_bf16_tensor,
     quantize_tensor,
     write_f32_vector,
 )
 
 
-def write_safetensors(directory, tensors):
+def write_safetensors(directory, tensors, model_config=MODEL_CONFIG):
     weight_map = {}
     header = {}
     payload = bytearray()
@@ -38,7 +41,7 @@ def write_safetensors(directory, tensors):
         stream.write(encoded_header)
         stream.write(payload)
 
-    config = {**MODEL_CONFIG, "tie_word_embeddings": False}
+    config = {**model_config, "tie_word_embeddings": False}
     (directory / "config.json").write_text(json.dumps(config))
     (directory / "model.safetensors.index.json").write_text(
         json.dumps({"weight_map": weight_map})
@@ -46,6 +49,63 @@ def write_safetensors(directory, tensors):
 
 
 class ExporterTests(unittest.TestCase):
+    def test_14b_requires_matching_config_and_validates_geometry(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            checkpoint = Path(temporary)
+            write_safetensors(checkpoint, {}, MODEL_CONFIG_14B)
+            with self.assertRaisesRegex(ValueError, "hidden_size"):
+                SafetensorsSource(checkpoint)
+            with self.assertRaisesRegex(ValueError, "intermediate_size"):
+                SafetensorsSource(checkpoint, MODEL_CONFIG_32B)
+            self.assertEqual(
+                SafetensorsSource(checkpoint, MODEL_CONFIG_14B).model_config,
+                MODEL_CONFIG_14B,
+            )
+
+        class Source:
+            model_config = MODEL_CONFIG_14B
+
+            def locate(self, name, shape):
+                pass
+
+        source = Source()
+        jobs = build_jobs(source, (47, 48), False, True)
+        shapes = {name: shape for _, name, shape, _ in jobs}
+        self.assertEqual(shapes["model.layers.47.self_attn.k_proj.weight"], (1024, 5120))
+        self.assertEqual(shapes["model.layers.47.mlp.down_proj.weight"], (5120, 13824))
+        self.assertEqual(shapes["lm_head.weight"], (152064, 5120))
+        with self.assertRaisesRegex(ValueError, "layer range"):
+            build_jobs(source, (47, 49), False, False)
+        with self.assertRaisesRegex(ValueError, "ending at 48"):
+            build_jobs(source, (0, 47), False, True)
+
+    def test_32b_source_requires_explicit_matching_config(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            checkpoint = Path(temporary)
+            write_safetensors(checkpoint, {}, MODEL_CONFIG_32B)
+            with self.assertRaisesRegex(ValueError, "hidden_size"):
+                SafetensorsSource(checkpoint)
+            source = SafetensorsSource(checkpoint, MODEL_CONFIG_32B)
+            self.assertEqual(source.model_config, MODEL_CONFIG_32B)
+
+    def test_32b_jobs_use_real_geometry_and_validate_boundaries(self):
+        class Source:
+            model_config = MODEL_CONFIG_32B
+
+            def locate(self, name, shape):
+                pass
+
+        source = Source()
+        jobs = build_jobs(source, (63, 64), False, True)
+        shapes = {name: shape for _, name, shape, _ in jobs}
+        self.assertEqual(shapes["model.layers.63.self_attn.k_proj.weight"], (1024, 5120))
+        self.assertEqual(shapes["model.layers.63.mlp.down_proj.weight"], (5120, 27648))
+        self.assertEqual(shapes["lm_head.weight"], (152064, 5120))
+        with self.assertRaisesRegex(ValueError, "layer range"):
+            build_jobs(source, (63, 65), False, False)
+        with self.assertRaisesRegex(ValueError, "ending at 64"):
+            build_jobs(source, (0, 63), False, True)
+
     def test_int4_layout_and_bf16_conversions(self):
         source_weights = np.linspace(-2.0, 2.0, 64, dtype=np.float32).reshape(2, 32)
         weight_bf16 = (source_weights.view(np.uint32) >> 16).astype("<u2")

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export selected Qwen2.5-Coder-7B BF16 safetensors to CPU INT4 shards."""
+"""Export selected Qwen2.5-Coder BF16 safetensors to CPU INT4 shards."""
 
 import argparse
 import json
@@ -20,7 +20,39 @@ MODEL_CONFIG = {
     "num_key_value_heads": 4,
     "vocab_size": 152064,
 }
-KV_DIM = 4 * 128
+MODEL_CONFIG_14B = {
+    "model_type": "qwen2",
+    "hidden_size": 5120,
+    "intermediate_size": 13824,
+    "num_hidden_layers": 48,
+    "num_attention_heads": 40,
+    "num_key_value_heads": 8,
+    "vocab_size": 152064,
+    "hidden_act": "silu",
+    "rope_theta": 1000000.0,
+    "rms_norm_eps": 1e-6,
+    "use_sliding_window": False,
+    "tie_word_embeddings": False,
+}
+MODEL_CONFIG_32B = {
+    "model_type": "qwen2",
+    "hidden_size": 5120,
+    "intermediate_size": 27648,
+    "num_hidden_layers": 64,
+    "num_attention_heads": 40,
+    "num_key_value_heads": 8,
+    "vocab_size": 152064,
+    "hidden_act": "silu",
+    "rope_theta": 1000000.0,
+    "rms_norm_eps": 1e-6,
+    "use_sliding_window": False,
+    "tie_word_embeddings": False,
+}
+MODELS = {
+    "7b": ("Qwen2.5-Coder-7B-Instruct", MODEL_CONFIG),
+    "14b": ("Qwen2.5-Coder-14B-Instruct", MODEL_CONFIG_14B),
+    "32b": ("Qwen2.5-Coder-32B-Instruct", MODEL_CONFIG_32B),
+}
 BLOCK = 32
 BLOCK_BYTES = 20
 ROWS_PER_CHUNK = 128
@@ -28,17 +60,18 @@ COPY_BYTES = 8 * 1024 * 1024
 
 
 class SafetensorsSource:
-    def __init__(self, source):
+    def __init__(self, source, model_config=MODEL_CONFIG):
         self.source = Path(source).resolve()
+        self.model_config = model_config
         with (self.source / "config.json").open() as stream:
             config = json.load(stream)
-        for key, expected in MODEL_CONFIG.items():
+        for key, expected in model_config.items():
             if config.get(key) != expected:
                 raise ValueError(
                     f"config.json {key}={config.get(key)!r}; expected {expected!r}"
                 )
         if config.get("tie_word_embeddings", False):
-            raise ValueError("expected an untied 7B LM head")
+            raise ValueError("expected an untied LM head")
 
         with (self.source / "model.safetensors.index.json").open() as stream:
             self.weight_map = json.load(stream)["weight_map"]
@@ -196,28 +229,32 @@ def parse_layer_range(value):
         start, end = (int(part) for part in value.split(":", 1))
     except (ValueError, TypeError) as exc:
         raise argparse.ArgumentTypeError("expected BEGIN:END") from exc
-    if start < 0 or end <= start or end > MODEL_CONFIG["num_hidden_layers"]:
-        raise argparse.ArgumentTypeError("layer range must be within [0, 28)")
+    if start < 0 or end <= start:
+        raise argparse.ArgumentTypeError("expected a non-empty, non-negative layer range")
     return start, end
 
 
 def build_jobs(source, layer_range, include_embed, include_head):
     start, end = layer_range
+    config = source.model_config
+    if start < 0 or end <= start or end > config["num_hidden_layers"]:
+        raise ValueError(f"layer range must be within [0, {config['num_hidden_layers']})")
     if include_embed and start != 0:
         raise ValueError("--embed requires a layer range starting at 0")
-    if include_head and end != MODEL_CONFIG["num_hidden_layers"]:
-        raise ValueError("--head requires a layer range ending at 28")
+    if include_head and end != config["num_hidden_layers"]:
+        raise ValueError(f"--head requires a layer range ending at {config['num_hidden_layers']}")
 
-    h = MODEL_CONFIG["hidden_size"]
-    inter = MODEL_CONFIG["intermediate_size"]
+    h = config["hidden_size"]
+    inter = config["intermediate_size"]
+    kv_dim = config["num_key_value_heads"] * (h // config["num_attention_heads"])
     jobs = []
     for layer in range(start, end):
         prefix = f"model.layers.{layer}."
         output = Path(f"layer_{layer}")
         projections = (
             ("self_attn.q_proj.weight", "q_proj.bin", (h, h)),
-            ("self_attn.k_proj.weight", "k_proj.bin", (KV_DIM, h)),
-            ("self_attn.v_proj.weight", "v_proj.bin", (KV_DIM, h)),
+            ("self_attn.k_proj.weight", "k_proj.bin", (kv_dim, h)),
+            ("self_attn.v_proj.weight", "v_proj.bin", (kv_dim, h)),
             ("self_attn.o_proj.weight", "o_proj.bin", (h, h)),
             ("mlp.gate_proj.weight", "gate_proj.bin", (inter, h)),
             ("mlp.up_proj.weight", "up_proj.bin", (inter, h)),
@@ -230,8 +267,8 @@ def build_jobs(source, layer_range, include_embed, include_head):
             ("input_layernorm.weight", "input_layernorm_weight.bin", h),
             ("post_attention_layernorm.weight", "post_attention_layernorm_weight.bin", h),
             ("self_attn.q_proj.bias", "self_attn_q_proj_bias.bin", h),
-            ("self_attn.k_proj.bias", "self_attn_k_proj_bias.bin", KV_DIM),
-            ("self_attn.v_proj.bias", "self_attn_v_proj_bias.bin", KV_DIM),
+            ("self_attn.k_proj.bias", "self_attn_k_proj_bias.bin", kv_dim),
+            ("self_attn.v_proj.bias", "self_attn_v_proj_bias.bin", kv_dim),
         )
         for name, file_name, length in vectors:
             jobs.append(("f32", prefix + name, (length,), output / file_name))
@@ -241,7 +278,7 @@ def build_jobs(source, layer_range, include_embed, include_head):
             (
                 "bf16",
                 "model.embed_tokens.weight",
-                (MODEL_CONFIG["vocab_size"], h),
+                (config["vocab_size"], h),
                 Path("embed_tokens_bf16.bin"),
             )
         )
@@ -250,7 +287,7 @@ def build_jobs(source, layer_range, include_embed, include_head):
             (
                 "int4",
                 "lm_head.weight",
-                (MODEL_CONFIG["vocab_size"], h),
+                (config["vocab_size"], h),
                 Path("lm_head_int4.bin"),
             )
         )
@@ -272,6 +309,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", required=True, help="HF checkpoint directory")
     parser.add_argument("--dest", required=True, help="new CPU-shard directory")
+    parser.add_argument("--model-config", choices=MODELS, default="7b")
     parser.add_argument("--layers", required=True, type=parse_layer_range)
     parser.add_argument("--embed", action="store_true")
     parser.add_argument("--head", action="store_true")
@@ -280,7 +318,8 @@ def main():
 
     if sys.byteorder != "little":
         raise RuntimeError("export requires a little-endian host")
-    source = SafetensorsSource(args.source)
+    model_id, model_config = MODELS[args.model_config]
+    source = SafetensorsSource(args.source, model_config)
     destination = Path(args.dest).resolve()
     if destination == source.source or source.source in destination.parents:
         raise ValueError("destination must not be inside the source checkpoint")
@@ -316,9 +355,9 @@ def main():
     manifest = {
         "format": "littlebit-cpu",
         "format_version": 1,
-        "model_id": "Qwen2.5-Coder-7B-Instruct",
+        "model_id": model_id,
         "source": str(source.source),
-        "model_config": MODEL_CONFIG,
+        "model_config": model_config,
         "layer_range": list(args.layers),
         "owns_embeddings": args.embed,
         "owns_head": args.head,

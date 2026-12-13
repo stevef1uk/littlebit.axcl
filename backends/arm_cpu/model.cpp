@@ -139,12 +139,48 @@ ModelConfig qwen2_5_coder_7b(int max_pos) {
   return c;
 }
 
+ModelConfig qwen2_5_coder_14b(int max_pos) {
+  ModelConfig c;
+  c.hidden = 5120;
+  c.inter = 13824;
+  c.layers = 48;
+  c.q_heads = 40;
+  c.kv_heads = 8;
+  c.head_dim = 128;
+  c.vocab = 152064;
+  c.max_pos = max_pos;
+  c.rope_theta = 1e6f;
+  c.rms_eps = 1e-6f;
+  return c;
+}
+
+ModelConfig qwen2_5_coder_32b(int max_pos) {
+  ModelConfig c;
+  c.hidden = 5120;
+  c.inter = 27648;
+  c.layers = 64;
+  c.q_heads = 40;
+  c.kv_heads = 8;
+  c.head_dim = 128;
+  c.vocab = 152064;
+  c.max_pos = max_pos;
+  c.rope_theta = 1e6f;
+  c.rms_eps = 1e-6f;
+  return c;
+}
+
 ModelConfig model_config_from_name(const std::string& name, int max_pos) {
   if (name == "qwen2_5_coder_0_5b") {
     return qwen2_5_coder_0_5b(max_pos);
   }
   if (name == "qwen2_5_coder_7b") {
     return qwen2_5_coder_7b(max_pos);
+  }
+  if (name == "qwen2_5_coder_14b") {
+    return qwen2_5_coder_14b(max_pos);
+  }
+  if (name == "qwen2_5_coder_32b") {
+    return qwen2_5_coder_32b(max_pos);
   }
   throw std::invalid_argument("unsupported model config: " + name);
 }

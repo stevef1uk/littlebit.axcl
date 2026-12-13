@@ -21,6 +21,18 @@ int main() {
   assert(target.layers == 28 && target.q_heads == 28 && target.kv_heads == 4);
   assert(target.head_dim == 128 && target.vocab == 152064);
   assert(target.max_pos == 256);
+  const ModelConfig medium = model_config_from_name("qwen2_5_coder_14b", 512);
+  if (medium.hidden != 5120 || medium.inter != 13824 || medium.layers != 48 ||
+      medium.q_heads != 40 || medium.kv_heads != 8 || medium.head_dim != 128 ||
+      medium.vocab != 152064 || medium.max_pos != 512) {
+    throw std::runtime_error("incorrect 14B model configuration");
+  }
+  const ModelConfig large = model_config_from_name("qwen2_5_coder_32b", 512);
+  if (large.hidden != 5120 || large.inter != 27648 || large.layers != 64 ||
+      large.q_heads != 40 || large.kv_heads != 8 || large.head_dim != 128 ||
+      large.vocab != 152064 || large.max_pos != 512) {
+    throw std::runtime_error("incorrect 32B model configuration");
+  }
   bool rejected = false;
   try {
     (void)model_config_from_name("unknown", 256);

@@ -6,7 +6,7 @@ checking the source, logs, current machine state and the owner's instructions.
 ## Project and guardrails
 
 - OMEN's authoritative workspace is `~/dev/littlebit.axcl`. The current branch
-  is `distributed_cpu`, at `c64a921` before uncommitted changes.
+  is `distributed_cpu`; the earlier four-Pi baseline commit was `c64a921`.
 - Read [AGENTS.md](AGENTS.md) and [docs/DESIGN.md](docs/DESIGN.md). The tracked
   `docs/HANDOVER.md` and `docs/NEXT_TASK.md` are deleted in the current
   worktree; their HEAD versions are historical. Do not restore them without
@@ -150,7 +150,7 @@ on OMEN, but that directory is currently absent. Searches found no other full
 exist elsewhere. The historical AX8850 deployment and partial CPU tail are
 not a full CPU 14B bundle.
 
-Preliminary uncommitted changes add 14B geometry and dispatch to
+Preliminary work-in-progress changes add 14B geometry and dispatch to
 [model.h](backends/arm_cpu/model.h) and
 [model.cpp](backends/arm_cpu/model.cpp), and 14B support to the
 [CPU INT4 exporter](tools/export_qwen7b_cpu_int4.py). Four focused Python
