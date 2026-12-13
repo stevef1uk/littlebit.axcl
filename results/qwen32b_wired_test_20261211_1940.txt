@@ -1,0 +1,103 @@
+CMM_IDLE_MIB 18
+HEALTH omen cpu_c=38.375 available_kib=26029964 swap_free_kib=4461792 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77604024320
+HEALTH rpi5b cpu_c=49.9 throttle=0x0 available_kib=6291264 swap_free_kib=8384416 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=49.4 throttle=0x0 available_kib=5734208 swap_free_kib=8231312 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=45.0 throttle=0x0 available_kib=7568176 swap_free_kib=2046064 memory_full_avg10=None oom_kill=0
+LINE 80962
+LINE 1556490
+LINE 530713
+[worker test32b-omen] control connected
+[worker test32b-omen] coordinator hello from prefill-prototype
+[worker test32b-rpi5b] control connected
+[worker test32b-rpi5b] coordinator hello from prefill-prototype
+[worker test32b-rpi58] control connected
+[worker test32b-rpi58] coordinator hello from prefill-prototype
+[worker test32b-rpi5d] control connected
+[worker test32b-rpi5d] coordinator hello from prefill-prototype
+[worker test32b-rpi5d] accepted upstream test32b-rpi58
+[worker test32b-rpi5d] ready layers [46,64)
+[worker test32b-rpi58] connected to downstream 192.168.10.6:19332
+[worker test32b-rpi58] accepted upstream test32b-rpi5b
+[worker test32b-rpi58] ready layers [32,46)
+[worker test32b-omen] connected to downstream 192.168.10.2:19312
+[worker test32b-rpi5b] connected to downstream 192.168.10.3:19322
+[worker test32b-omen] ready layers [0,16)[worker test32b-rpi5b] accepted upstream test32b-omen
+
+[worker test32b-rpi5b] ready layers [16,32)
+PROMPT {"text": "<|im_start|>user\nWrite a Python function add(a, b).<|im_end|>\n<|im_start|>assistant\n", "tokens": [151644, 872, 198, 7985, 264, 13027, 729, 912, 2877, 11, 293, 568, 151645, 198, 151644, 77091, 198]}
+HEALTH omen cpu_c=52.375 available_kib=25973400 swap_free_kib=4462304 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77603921920
+HEALTH rpi5b cpu_c=48.8 throttle=0x0 available_kib=6196016 swap_free_kib=8384416 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=48.8 throttle=0x0 available_kib=5596480 swap_free_kib=8231312 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=44.4 throttle=0x0 available_kib=7550512 swap_free_kib=2046064 memory_full_avg10=None oom_kill=0
+HEALTH omen cpu_c=40.75 available_kib=25825956 swap_free_kib=4463072 memory_full_avg10=0.08 oom_kill=10 disk_free_bytes=77603819520
+HEALTH rpi5b cpu_c=49.4 throttle=0x0 available_kib=6268816 swap_free_kib=8236960 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=51.0 throttle=0x0 available_kib=5690336 swap_free_kib=8198544 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=46.6 throttle=0x0 available_kib=7487456 swap_free_kib=2046064 memory_full_avg10=None oom_kill=0
+HEALTH omen cpu_c=48.625 available_kib=25839148 swap_free_kib=4463328 memory_full_avg10=0.03 oom_kill=10 disk_free_bytes=77603749888
+HEALTH rpi5b cpu_c=48.3 throttle=0x0 available_kib=6330720 swap_free_kib=8229792 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=48.3 throttle=0x0 available_kib=5683520 swap_free_kib=8197520 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=46.1 throttle=0x0 available_kib=7555024 swap_free_kib=2015440 memory_full_avg10=None oom_kill=0
+HEALTH omen cpu_c=46.375 available_kib=25947900 swap_free_kib=4463584 memory_full_avg10=0.01 oom_kill=10 disk_free_bytes=77603708928
+HEALTH rpi5b cpu_c=51.0 throttle=0x0 available_kib=6365104 swap_free_kib=8201120 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=51.6 throttle=0x0 available_kib=5766320 swap_free_kib=8098192 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=51.0 throttle=0x0 available_kib=7552944 swap_free_kib=2013696 memory_full_avg10=None oom_kill=0
+HEALTH omen cpu_c=47.375 available_kib=26091020 swap_free_kib=4464352 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77603639296
+HEALTH rpi5b cpu_c=51.0 throttle=0x0 available_kib=6385040 swap_free_kib=8193952 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=49.9 throttle=0x0 available_kib=5768000 swap_free_kib=8087952 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=48.8 throttle=0x0 available_kib=7568624 swap_free_kib=2013696 memory_full_avg10=None oom_kill=0
+HEALTH omen cpu_c=52.125 available_kib=25988740 swap_free_kib=4465632 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77603512320
+HEALTH rpi5b cpu_c=54.9 throttle=0x0 available_kib=6390736 swap_free_kib=8193952 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=53.8 throttle=0x0 available_kib=5757568 swap_free_kib=8087952 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=49.4 throttle=0x0 available_kib=7585856 swap_free_kib=2013744 memory_full_avg10=None oom_kill=0
+HEALTH omen cpu_c=46.5 available_kib=25978592 swap_free_kib=4466400 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77603409920
+HEALTH rpi5b cpu_c=52.7 throttle=0x0 available_kib=6404592 swap_free_kib=8189856 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=50.5 throttle=0x0 available_kib=5766432 swap_free_kib=8090000 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=50.5 throttle=0x0 available_kib=7590704 swap_free_kib=2013760 memory_full_avg10=None oom_kill=0
+HEALTH omen cpu_c=45.375 available_kib=25981456 swap_free_kib=4466400 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77603319808
+HEALTH rpi5b cpu_c=51.0 throttle=0x0 available_kib=6401840 swap_free_kib=8189856 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=51.0 throttle=0x0 available_kib=5765552 swap_free_kib=8092048 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=49.4 throttle=0x0 available_kib=7590896 swap_free_kib=2013776 memory_full_avg10=None oom_kill=0
+RESULT {"chunk": 4, "tokens": [95456, 0, 21193, 374, 264, 4285, 13027, 729, 6941, 1565, 718, 63, 429, 4990, 1378, 5977], "text": "Certainly! Below is a simple Python function named `add` that takes two arguments", "stats": {"prompt_tokens": 17, "completion_tokens": 16, "prefill_seconds": 38.19041363312863, "decode_seconds": 29.99507340998389, "decode_tok_s": 0.5000821233198661}}
+HEALTH omen cpu_c=48.75 available_kib=25908948 swap_free_kib=4469016 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77603217408
+HEALTH rpi5b cpu_c=53.8 throttle=0x0 available_kib=6394400 swap_free_kib=8193952 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=52.7 throttle=0x0 available_kib=5754240 swap_free_kib=8095120 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=52.1 throttle=0x0 available_kib=7591200 swap_free_kib=2015504 memory_full_avg10=None oom_kill=0
+HEALTH omen cpu_c=43.625 available_kib=25950824 swap_free_kib=4472096 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77603217408
+HEALTH rpi5b cpu_c=52.7 throttle=0x0 available_kib=6396816 swap_free_kib=8193952 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=50.5 throttle=0x0 available_kib=5755392 swap_free_kib=8095120 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=51.6 throttle=0x0 available_kib=7591152 swap_free_kib=2015504 memory_full_avg10=None oom_kill=0
+HEALTH omen cpu_c=65.125 available_kib=25840664 swap_free_kib=4474920 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77603049472
+HEALTH rpi5b cpu_c=57.1 throttle=0x0 available_kib=6399168 swap_free_kib=8193952 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=50.5 throttle=0x0 available_kib=5753456 swap_free_kib=8095120 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=49.4 throttle=0x0 available_kib=7589136 swap_free_kib=2015504 memory_full_avg10=None oom_kill=0
+HEALTH omen cpu_c=46.25 available_kib=25853964 swap_free_kib=4475176 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77602791424
+HEALTH rpi5b cpu_c=54.9 throttle=0x0 available_kib=6401680 swap_free_kib=8186784 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=52.1 throttle=0x0 available_kib=5780016 swap_free_kib=8096144 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=53.2 throttle=0x0 available_kib=7587712 swap_free_kib=2015552 memory_full_avg10=None oom_kill=0
+HEALTH omen cpu_c=44.875 available_kib=25841404 swap_free_kib=4475432 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77602697216
+HEALTH rpi5b cpu_c=54.3 throttle=0x0 available_kib=6394256 swap_free_kib=8187808 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=50.5 throttle=0x0 available_kib=5756368 swap_free_kib=8096144 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=50.5 throttle=0x0 available_kib=7589984 swap_free_kib=2015568 memory_full_avg10=None oom_kill=0
+HEALTH omen cpu_c=48.0 available_kib=25819180 swap_free_kib=4475688 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77602623488
+HEALTH rpi5b cpu_c=57.1 throttle=0x0 available_kib=6395840 swap_free_kib=8187808 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=54.3 throttle=0x0 available_kib=5751696 swap_free_kib=8097168 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=49.9 throttle=0x0 available_kib=7587760 swap_free_kib=2015584 memory_full_avg10=None oom_kill=0
+HEALTH omen cpu_c=44.25 available_kib=25845468 swap_free_kib=4475688 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77602623488
+HEALTH rpi5b cpu_c=54.9 throttle=0x0 available_kib=6390944 swap_free_kib=8189856 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=52.1 throttle=0x0 available_kib=5765520 swap_free_kib=8098192 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=52.7 throttle=0x0 available_kib=7589760 swap_free_kib=2015616 memory_full_avg10=None oom_kill=0
+RESULT {"chunk": 1, "tokens": [95456, 0, 21193, 374, 264, 4285, 13027, 729, 6941, 1565, 718, 63, 429, 4990, 1378, 5977], "text": "Certainly! Below is a simple Python function named `add` that takes two arguments", "stats": {"prompt_tokens": 17, "completion_tokens": 16, "prefill_seconds": 33.8908151560463, "decode_seconds": 29.81741014914587, "decode_tok_s": 0.5030617992968004}}
+PASS matching 32B tokens for chunked and single-token prefill
+[worker test32b-omen] stopped
+[worker test32b-rpi5d] stopped
+[worker test32b-rpi5b] stopped
+[worker test32b-rpi58] stopped
+WORKER_EXIT omen 0
+WORKER_EXIT rpi5d 80962 0
+WORKER_EXIT rpi58 1556490 0
+WORKER_EXIT rpi5b 530713 0
+HEALTH omen cpu_c=43.75 available_kib=25890640 swap_free_kib=4475688 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77602623488
+HEALTH rpi5b cpu_c=54.3 throttle=0x0 available_kib=6403344 swap_free_kib=8190880 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=50.5 throttle=0x0 available_kib=5769696 swap_free_kib=8098192 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=48.8 throttle=0x0 available_kib=7611632 swap_free_kib=2015824 memory_full_avg10=None oom_kill=0
+CMM_IDLE_MIB 18

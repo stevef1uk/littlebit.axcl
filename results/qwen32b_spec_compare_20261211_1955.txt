@@ -1,0 +1,337 @@
+CMM_IDLE_MIB 18
+HEALTH omen cpu_c=39.25 available_kib=25698868 swap_free_kib=4505588 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77600354304
+HEALTH rpi5b cpu_c=47.7 throttle=0x0 available_kib=6406624 swap_free_kib=8193952 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=47.7 throttle=0x0 available_kib=5756448 swap_free_kib=8105360 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=46.1 throttle=0x0 available_kib=7625584 swap_free_kib=2015936 memory_full_avg10=None oom_kill=0
+HEALTH rpi8c cpu_c=47.2 throttle=0x50000 available_kib=7629904 swap_free_kib=10481632 memory_full_avg10=None oom_kill=0
+LINE 81626
+LINE 1564034
+LINE 533225
+[worker test32b-spec-omen] control connected
+[worker test32b-spec-omen] coordinator hello from prefill-prototype
+[worker test32b-spec-rpi5b] control connected
+[worker test32b-spec-rpi5b] coordinator hello from prefill-prototype
+[worker test32b-spec-rpi58] control connected
+[worker test32b-spec-rpi58] coordinator hello from prefill-prototype
+[worker test32b-spec-rpi5d] control connected
+[worker test32b-spec-rpi5d] coordinator hello from prefill-prototype
+[worker test32b-spec-rpi5d] accepted upstream test32b-spec-rpi58
+[worker test32b-spec-rpi5d] ready layers [46,64)
+[worker test32b-spec-rpi58] connected to downstream 192.168.10.6:19332
+[worker test32b-spec-rpi58] accepted upstream test32b-spec-rpi5b
+[worker test32b-spec-rpi58] ready layers [32,46)
+[worker test32b-spec-omen] connected to downstream 192.168.10.2:19312
+[worker test32b-spec-omen] ready layers [0,16)
+[worker test32b-spec-rpi5b] connected to downstream 192.168.10.3:19322
+[worker test32b-spec-rpi5b] accepted upstream test32b-spec-omen
+[worker test32b-spec-rpi5b] ready layers [16,32)
+LINE 19972
+LINE [INFO] Available providers:  ['AXCLRTExecutionProvider']
+LINE 
+LINE Loading transformer layers...
+LINE [INFO] Using provider: AXCLRTExecutionProvider
+LINE [INFO] SOC Name: AX650N
+LINE [INFO] VNPU type: VNPUType.DISABLED
+HEALTH omen cpu_c=33.125 available_kib=25752020 swap_free_kib=4505588 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77600313344
+LINE [INFO] Compiler version: 4.2 751f68f9
+LINE Layer 1/24 loaded
+LINE [INFO] Using provider: AXCLRTExecutionProvider
+LINE [INFO] SOC Name: AX650N
+LINE [INFO] VNPU type: VNPUType.DISABLED
+LINE [INFO] Compiler version: 4.2 751f68f9
+LINE Layer 2/24 loaded
+LINE [INFO] Using provider: AXCLRTExecutionProvider
+LINE [INFO] SOC Name: AX650N
+LINE [INFO] VNPU type: VNPUType.DISABLED
+HEALTH rpi5b cpu_c=47.7 throttle=0x0 available_kib=6370720 swap_free_kib=8192928 memory_full_avg10=None oom_kill=0
+LINE [INFO] Compiler version: 4.2 751f68f9
+LINE Layer 3/24 loaded
+LINE [INFO] Using provider: AXCLRTExecutionProvider
+LINE [INFO] SOC Name: AX650N
+LINE [INFO] VNPU type: VNPUType.DISABLED
+LINE [INFO] Compiler version: 4.2 751f68f9
+LINE Layer 4/24 loaded
+LINE [INFO] Using provider: AXCLRTExecutionProvider
+LINE [INFO] SOC Name: AX650N
+LINE [INFO] VNPU type: VNPUType.DISABLED
+HEALTH rpi58 cpu_c=47.7 throttle=0x0 available_kib=5727968 swap_free_kib=8105360 memory_full_avg10=None oom_kill=0
+LINE [INFO] Compiler version: 4.2 751f68f9
+LINE Layer 5/24 loaded
+LINE [INFO] Using provider: AXCLRTExecutionProvider
+LINE [INFO] SOC Name: AX650N
+LINE [INFO] VNPU type: VNPUType.DISABLED
+HEALTH rpi5d cpu_c=44.4 throttle=0x0 available_kib=7590992 swap_free_kib=2015952 memory_full_avg10=None oom_kill=0
+LINE [INFO] Compiler version: 4.2 751f68f9
+LINE Layer 6/24 loaded
+LINE [INFO] Using provider: AXCLRTExecutionProvider
+LINE [INFO] SOC Name: AX650N
+LINE [INFO] VNPU type: VNPUType.DISABLED
+LINE [INFO] Compiler version: 4.2 751f68f9
+LINE Layer 7/24 loaded
+LINE [INFO] Using provider: AXCLRTExecutionProvider
+LINE [INFO] SOC Name: AX650N
+LINE [INFO] VNPU type: VNPUType.DISABLED
+HEALTH rpi8c cpu_c=51.0 throttle=0x50000 available_kib=7213968 swap_free_kib=10481632 memory_full_avg10=None oom_kill=0
+LINE [INFO] Compiler version: 4.2 751f68f9
+LINE Layer 8/24 loaded
+LINE [INFO] Using provider: AXCLRTExecutionProvider
+LINE [INFO] SOC Name: AX650N
+LINE [INFO] VNPU type: VNPUType.DISABLED
+LINE [INFO] Compiler version: 4.2 751f68f9
+LINE Layer 9/24 loaded
+LINE [INFO] Using provider: AXCLRTExecutionProvider
+LINE [INFO] SOC Name: AX650N
+LINE [INFO] VNPU type: VNPUType.DISABLED
+LINE [INFO] Compiler version: 4.2 751f68f9
+LINE Layer 10/24 loaded
+LINE [INFO] Using provider: AXCLRTExecutionProvider
+LINE [INFO] SOC Name: AX650N
+LINE [INFO] VNPU type: VNPUType.DISABLED
+LINE [INFO] Compiler version: 4.2 751f68f9
+LINE Layer 11/24 loaded
+LINE [INFO] Using provider: AXCLRTExecutionProvider
+LINE [INFO] SOC Name: AX650N
+LINE [INFO] VNPU type: VNPUType.DISABLED
+LINE [INFO] Compiler version: 4.2 751f68f9
+LINE Layer 12/24 loaded
+LINE [INFO] Using provider: AXCLRTExecutionProvider
+LINE [INFO] SOC Name: AX650N
+LINE [INFO] VNPU type: VNPUType.DISABLED
+LINE [INFO] Compiler version: 4.2 751f68f9
+LINE Layer 13/24 loaded
+LINE [INFO] Using provider: AXCLRTExecutionProvider
+LINE [INFO] SOC Name: AX650N
+LINE [INFO] VNPU type: VNPUType.DISABLED
+NPU_HEALTH temp_c 46 cmm_mib 146
+LINE [INFO] Compiler version: 4.2 751f68f9
+LINE Layer 14/24 loaded
+LINE [INFO] Using provider: AXCLRTExecutionProvider
+LINE [INFO] SOC Name: AX650N
+LINE [INFO] VNPU type: VNPUType.DISABLED
+LINE [INFO] Compiler version: 4.2 751f68f9
+LINE Layer 15/24 loaded
+LINE [INFO] Using provider: AXCLRTExecutionProvider
+LINE [INFO] SOC Name: AX650N
+LINE [INFO] VNPU type: VNPUType.DISABLED
+LINE [INFO] Compiler version: 4.2 751f68f9
+LINE Layer 16/24 loaded
+LINE [INFO] Using provider: AXCLRTExecutionProvider
+LINE [INFO] SOC Name: AX650N
+LINE [INFO] VNPU type: VNPUType.DISABLED
+LINE [INFO] Compiler version: 4.2 751f68f9
+LINE Layer 17/24 loaded
+LINE [INFO] Using provider: AXCLRTExecutionProvider
+LINE [INFO] SOC Name: AX650N
+LINE [INFO] VNPU type: VNPUType.DISABLED
+LINE [INFO] Compiler version: 4.2 751f68f9
+LINE Layer 18/24 loaded
+LINE [INFO] Using provider: AXCLRTExecutionProvider
+LINE [INFO] SOC Name: AX650N
+LINE [INFO] VNPU type: VNPUType.DISABLED
+LINE [INFO] Compiler version: 4.2 751f68f9
+LINE Layer 19/24 loaded
+LINE [INFO] Using provider: AXCLRTExecutionProvider
+LINE [INFO] SOC Name: AX650N
+LINE [INFO] VNPU type: VNPUType.DISABLED
+LINE [INFO] Compiler version: 4.2 751f68f9
+LINE Layer 20/24 loaded
+LINE [INFO] Using provider: AXCLRTExecutionProvider
+LINE [INFO] SOC Name: AX650N
+LINE [INFO] VNPU type: VNPUType.DISABLED
+LINE [INFO] Compiler version: 4.2 751f68f9
+LINE Layer 21/24 loaded
+LINE [INFO] Using provider: AXCLRTExecutionProvider
+LINE [INFO] SOC Name: AX650N
+LINE [INFO] VNPU type: VNPUType.DISABLED
+LINE [INFO] Compiler version: 4.2 751f68f9
+LINE Layer 22/24 loaded
+LINE [INFO] Using provider: AXCLRTExecutionProvider
+LINE [INFO] SOC Name: AX650N
+LINE [INFO] VNPU type: VNPUType.DISABLED
+LINE [INFO] Compiler version: 4.2 751f68f9
+LINE Layer 23/24 loaded
+LINE [INFO] Using provider: AXCLRTExecutionProvider
+LINE [INFO] SOC Name: AX650N
+LINE [INFO] VNPU type: VNPUType.DISABLED
+LINE [INFO] Compiler version: 4.2 751f68f9
+LINE Layer 24/24 loaded
+LINE 
+LINE Loading output projection...
+LINE [INFO] Using provider: AXCLRTExecutionProvider
+LINE [INFO] SOC Name: AX650N
+LINE [INFO] VNPU type: VNPUType.DISABLED
+LINE [INFO] Compiler version: 4.2 751f68f9
+LINE 
+LINE Model loaded in 7.17 seconds
+LINE DRAFT_READY
+HEALTH omen cpu_c=52.125 available_kib=25732764 swap_free_kib=4505588 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77600309248
+HEALTH rpi5b cpu_c=49.4 throttle=0x0 available_kib=6381008 swap_free_kib=8192928 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=48.3 throttle=0x0 available_kib=5740992 swap_free_kib=8105360 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=43.9 throttle=0x0 available_kib=7587136 swap_free_kib=2015952 memory_full_avg10=None oom_kill=0
+HEALTH rpi8c cpu_c=49.4 throttle=0x50000 available_kib=7221152 swap_free_kib=10481632 memory_full_avg10=None oom_kill=0
+NPU_HEALTH temp_c 46 cmm_mib 399
+HEALTH omen cpu_c=38.25 available_kib=25718556 swap_free_kib=4505588 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77600309248
+HEALTH rpi5b cpu_c=52.7 throttle=0x0 available_kib=6373488 swap_free_kib=8189856 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=56.5 throttle=0x0 available_kib=5732544 swap_free_kib=8105360 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=44.4 throttle=0x0 available_kib=7586896 swap_free_kib=2015952 memory_full_avg10=None oom_kill=0
+HEALTH rpi8c cpu_c=48.3 throttle=0x50000 available_kib=7233440 swap_free_kib=10481632 memory_full_avg10=None oom_kill=0
+NPU_HEALTH temp_c 46 cmm_mib 399
+HEALTH omen cpu_c=42.875 available_kib=25730252 swap_free_kib=4505588 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77600305152
+HEALTH rpi5b cpu_c=51.6 throttle=0x0 available_kib=6375952 swap_free_kib=8189856 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=50.5 throttle=0x0 available_kib=5742752 swap_free_kib=8105360 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=52.7 throttle=0x0 available_kib=7588576 swap_free_kib=2015952 memory_full_avg10=None oom_kill=0
+HEALTH rpi8c cpu_c=47.7 throttle=0x50000 available_kib=7243232 swap_free_kib=10481632 memory_full_avg10=None oom_kill=0
+NPU_HEALTH temp_c 46 cmm_mib 399
+HEALTH omen cpu_c=48.625 available_kib=25730084 swap_free_kib=4505844 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77600251904
+HEALTH rpi5b cpu_c=52.7 throttle=0x0 available_kib=6384064 swap_free_kib=8189856 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=52.1 throttle=0x0 available_kib=5729248 swap_free_kib=8105360 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=52.1 throttle=0x0 available_kib=7587152 swap_free_kib=2015952 memory_full_avg10=None oom_kill=0
+HEALTH rpi8c cpu_c=48.3 throttle=0x50000 available_kib=7241376 swap_free_kib=10481632 memory_full_avg10=None oom_kill=0
+NPU_HEALTH temp_c 46 cmm_mib 399
+HEALTH omen cpu_c=45.625 available_kib=25883692 swap_free_kib=4505844 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77600251904
+HEALTH rpi5b cpu_c=57.1 throttle=0x0 available_kib=6381088 swap_free_kib=8189856 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=53.2 throttle=0x0 available_kib=5725936 swap_free_kib=8105360 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=47.7 throttle=0x0 available_kib=7588352 swap_free_kib=2015952 memory_full_avg10=None oom_kill=0
+HEALTH rpi8c cpu_c=47.2 throttle=0x50000 available_kib=7242064 swap_free_kib=10481632 memory_full_avg10=None oom_kill=0
+NPU_HEALTH temp_c 46 cmm_mib 399
+COMPARE {"mode": "greedy", "tokens": [95456, 0, 21193, 374, 264, 4285, 13027, 729, 6941, 1565, 718, 63, 429, 4990, 1378, 5977], "stats": {"prompt_tokens": 17, "completion_tokens": 16, "prefill_seconds": 18.255911900894716, "decode_seconds": 29.951506268931553, "decode_tok_s": 0.5008095374341616, "request_seconds": 48.210052869981155}}
+LINE DRAFT_OK {"token": null, "position": 0}
+HEALTH omen cpu_c=52.75 available_kib=25870456 swap_free_kib=4506100 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77600247808
+HEALTH rpi5b cpu_c=52.1 throttle=0x0 available_kib=6378816 swap_free_kib=8189856 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=49.9 throttle=0x0 available_kib=5799008 swap_free_kib=8106384 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=47.2 throttle=0x0 available_kib=7590032 swap_free_kib=2015952 memory_full_avg10=None oom_kill=0
+HEALTH rpi8c cpu_c=47.7 throttle=0x50000 available_kib=7245440 swap_free_kib=10481632 memory_full_avg10=None oom_kill=0
+NPU_HEALTH temp_c 46 cmm_mib 399
+HEALTH omen cpu_c=38.0 available_kib=25902560 swap_free_kib=4506100 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77600247808
+HEALTH rpi5b cpu_c=54.3 throttle=0x0 available_kib=6382080 swap_free_kib=8189856 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=54.3 throttle=0x0 available_kib=5799776 swap_free_kib=8106384 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=50.5 throttle=0x0 available_kib=7587488 swap_free_kib=2015968 memory_full_avg10=None oom_kill=0
+HEALTH rpi8c cpu_c=47.7 throttle=0x50000 available_kib=7244512 swap_free_kib=10481632 memory_full_avg10=None oom_kill=0
+NPU_HEALTH temp_c 46 cmm_mib 399
+LINE DRAFT_OK {"token": 8420, "position": 17}
+LINE DRAFT_OK {"token": 0, "position": 18}
+LINE DRAFT_OK {"token": 21193, "position": 19}
+LINE DRAFT_OK {"token": 374, "position": 20}
+LINE DRAFT_OK {"token": 264, "position": 21}
+LINE DRAFT_OK {"token": 13027, "position": 22}
+LINE DRAFT_OK {"token": 729, "position": 23}
+LINE DRAFT_OK {"token": 429, "position": 24}
+HEALTH omen cpu_c=49.75 available_kib=25886396 swap_free_kib=4506100 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77600243712
+HEALTH rpi5b cpu_c=52.7 throttle=0x0 available_kib=6384464 swap_free_kib=8189856 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=49.9 throttle=0x0 available_kib=5774432 swap_free_kib=8106384 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=49.4 throttle=0x0 available_kib=7585920 swap_free_kib=2015984 memory_full_avg10=None oom_kill=0
+HEALTH rpi8c cpu_c=47.2 throttle=0x50000 available_kib=7243184 swap_free_kib=10481632 memory_full_avg10=None oom_kill=0
+NPU_HEALTH temp_c 45 cmm_mib 399
+LINE DRAFT_OK {"token": null, "position": 22}
+LINE DRAFT_OK {"token": 13027, "position": 23}
+LINE DRAFT_OK {"token": 729, "position": 24}
+LINE DRAFT_OK {"token": 311, "position": 25}
+LINE DRAFT_OK {"token": null, "position": 25}
+LINE DRAFT_OK {"token": 1565, "position": 26}
+LINE DRAFT_OK {"token": 718, "position": 27}
+LINE DRAFT_OK {"token": 63, "position": 28}
+HEALTH omen cpu_c=52.75 available_kib=25912636 swap_free_kib=4506100 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77600243712
+HEALTH rpi5b cpu_c=57.1 throttle=0x0 available_kib=6382528 swap_free_kib=8189856 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=49.4 throttle=0x0 available_kib=5784336 swap_free_kib=8106384 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=47.2 throttle=0x0 available_kib=7586256 swap_free_kib=2015984 memory_full_avg10=None oom_kill=0
+HEALTH rpi8c cpu_c=46.1 throttle=0x50000 available_kib=7241744 swap_free_kib=10481632 memory_full_avg10=None oom_kill=0
+NPU_HEALTH temp_c 45 cmm_mib 399
+LINE DRAFT_OK {"token": 429, "position": 29}
+LINE DRAFT_OK {"token": 4990, "position": 30}
+LINE DRAFT_OK {"token": 1378, "position": 31}
+LINE DRAFT_OK {"token": 5977, "position": 32}
+COMPARE {"mode": "speculative", "tokens": [95456, 0, 21193, 374, 264, 4285, 13027, 729, 6941, 1565, 718, 63, 429, 4990, 1378, 5977], "stats": {"target_prefill_seconds": 17.7478032479994, "draft_prefill_seconds": 0.1866434880066663, "prefill_wall_seconds": 17.93445203616284, "decode_seconds": 21.27898032986559, "draft_seconds": 1.8878659235779196, "verify_seconds": 19.37436651508324, "proposed": 14, "accepted": 10, "completion_tokens": 16, "decode_tok_s": 0.7049209956243588, "request_seconds": 39.23259555618279}}
+LINE DRAFT_OK {"token": null, "position": 0}
+HEALTH omen cpu_c=53.875 available_kib=25904804 swap_free_kib=4506100 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77600235520
+HEALTH rpi5b cpu_c=50.5 throttle=0x0 available_kib=6384864 swap_free_kib=8189856 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=49.9 throttle=0x0 available_kib=5779552 swap_free_kib=8106384 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=46.6 throttle=0x0 available_kib=7584144 swap_free_kib=2015984 memory_full_avg10=None oom_kill=0
+HEALTH rpi8c cpu_c=46.1 throttle=0x50000 available_kib=7244496 swap_free_kib=10481632 memory_full_avg10=None oom_kill=0
+NPU_HEALTH temp_c 45 cmm_mib 399
+HEALTH omen cpu_c=39.0 available_kib=25906288 swap_free_kib=4506100 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77600243712
+HEALTH rpi5b cpu_c=54.3 throttle=0x0 available_kib=6384304 swap_free_kib=8189856 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=57.6 throttle=0x0 available_kib=5806256 swap_free_kib=8106384 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=46.6 throttle=0x0 available_kib=7582976 swap_free_kib=2015984 memory_full_avg10=None oom_kill=0
+HEALTH rpi8c cpu_c=47.7 throttle=0x50000 available_kib=7245184 swap_free_kib=10481632 memory_full_avg10=None oom_kill=0
+NPU_HEALTH temp_c 45 cmm_mib 399
+LINE DRAFT_OK {"token": 8420, "position": 17}
+LINE DRAFT_OK {"token": 0, "position": 18}
+LINE DRAFT_OK {"token": 21193, "position": 19}
+LINE DRAFT_OK {"token": 374, "position": 20}
+LINE DRAFT_OK {"token": 264, "position": 21}
+LINE DRAFT_OK {"token": 13027, "position": 22}
+LINE DRAFT_OK {"token": 729, "position": 23}
+LINE DRAFT_OK {"token": 429, "position": 24}
+HEALTH omen cpu_c=47.125 available_kib=25910840 swap_free_kib=4506356 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77600239616
+HEALTH rpi5b cpu_c=52.7 throttle=0x0 available_kib=6381376 swap_free_kib=8189856 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=49.4 throttle=0x0 available_kib=5784240 swap_free_kib=8106384 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=49.9 throttle=0x0 available_kib=7584624 swap_free_kib=2015984 memory_full_avg10=None oom_kill=0
+HEALTH rpi8c cpu_c=47.2 throttle=0x50000 available_kib=7244432 swap_free_kib=10481632 memory_full_avg10=None oom_kill=0
+NPU_HEALTH temp_c 45 cmm_mib 399
+LINE DRAFT_OK {"token": null, "position": 22}
+LINE DRAFT_OK {"token": 13027, "position": 23}
+LINE DRAFT_OK {"token": 729, "position": 24}
+LINE DRAFT_OK {"token": 311, "position": 25}
+LINE DRAFT_OK {"token": null, "position": 25}
+LINE DRAFT_OK {"token": 1565, "position": 26}
+LINE DRAFT_OK {"token": 718, "position": 27}
+LINE DRAFT_OK {"token": 63, "position": 28}
+HEALTH omen cpu_c=50.125 available_kib=25875620 swap_free_kib=4506612 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77600174080
+HEALTH rpi5b cpu_c=52.7 throttle=0x0 available_kib=6377856 swap_free_kib=8189856 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=49.9 throttle=0x0 available_kib=5777856 swap_free_kib=8106384 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=49.9 throttle=0x0 available_kib=7537408 swap_free_kib=2015376 memory_full_avg10=None oom_kill=0
+HEALTH rpi8c cpu_c=47.2 throttle=0x50000 available_kib=7245040 swap_free_kib=10481632 memory_full_avg10=None oom_kill=0
+NPU_HEALTH temp_c 45 cmm_mib 399
+LINE DRAFT_OK {"token": 429, "position": 29}
+LINE DRAFT_OK {"token": 4990, "position": 30}
+LINE DRAFT_OK {"token": 1378, "position": 31}
+LINE DRAFT_OK {"token": 5977, "position": 32}
+COMPARE {"mode": "speculative", "tokens": [95456, 0, 21193, 374, 264, 4285, 13027, 729, 6941, 1565, 718, 63, 429, 4990, 1378, 5977], "stats": {"target_prefill_seconds": 17.801489534787834, "draft_prefill_seconds": 0.1848790340591222, "prefill_wall_seconds": 17.986372279003263, "decode_seconds": 21.744581839069724, "draft_seconds": 1.8655369651969522, "verify_seconds": 19.863139565102756, "proposed": 14, "accepted": 10, "completion_tokens": 16, "decode_tok_s": 0.6898270158062386, "request_seconds": 39.74373278603889}}
+HEALTH omen cpu_c=53.5 available_kib=25898976 swap_free_kib=4506612 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77600174080
+HEALTH rpi5b cpu_c=53.2 throttle=0x0 available_kib=6370960 swap_free_kib=8189856 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=51.0 throttle=0x0 available_kib=5780848 swap_free_kib=8106384 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=48.3 throttle=0x0 available_kib=7572640 swap_free_kib=2015376 memory_full_avg10=None oom_kill=0
+HEALTH rpi8c cpu_c=46.1 throttle=0x50000 available_kib=7244576 swap_free_kib=10481632 memory_full_avg10=None oom_kill=0
+NPU_HEALTH temp_c 45 cmm_mib 399
+HEALTH omen cpu_c=41.75 available_kib=25913576 swap_free_kib=4506612 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77600169984
+HEALTH rpi5b cpu_c=56.5 throttle=0x0 available_kib=6383936 swap_free_kib=8189856 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=58.2 throttle=0x0 available_kib=5786272 swap_free_kib=8106384 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=46.1 throttle=0x0 available_kib=7580896 swap_free_kib=2015376 memory_full_avg10=None oom_kill=0
+HEALTH rpi8c cpu_c=46.6 throttle=0x50000 available_kib=7242688 swap_free_kib=10481632 memory_full_avg10=None oom_kill=0
+NPU_HEALTH temp_c 45 cmm_mib 399
+HEALTH omen cpu_c=43.625 available_kib=25893200 swap_free_kib=4506612 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77600169984
+HEALTH rpi5b cpu_c=55.4 throttle=0x0 available_kib=6384576 swap_free_kib=8189856 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=50.5 throttle=0x0 available_kib=5825648 swap_free_kib=8106384 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=48.8 throttle=0x0 available_kib=7580688 swap_free_kib=2015376 memory_full_avg10=None oom_kill=0
+HEALTH rpi8c cpu_c=47.2 throttle=0x50000 available_kib=7240992 swap_free_kib=10481632 memory_full_avg10=None oom_kill=0
+NPU_HEALTH temp_c 45 cmm_mib 399
+HEALTH omen cpu_c=43.125 available_kib=25916944 swap_free_kib=4506612 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77600165888
+HEALTH rpi5b cpu_c=53.8 throttle=0x0 available_kib=6384512 swap_free_kib=8189856 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=50.5 throttle=0x0 available_kib=5819632 swap_free_kib=8106384 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=49.9 throttle=0x0 available_kib=7581776 swap_free_kib=2015392 memory_full_avg10=None oom_kill=0
+HEALTH rpi8c cpu_c=46.6 throttle=0x50000 available_kib=7241296 swap_free_kib=10481632 memory_full_avg10=None oom_kill=0
+NPU_HEALTH temp_c 45 cmm_mib 399
+HEALTH omen cpu_c=42.625 available_kib=25925964 swap_free_kib=4506612 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77600165888
+HEALTH rpi5b cpu_c=54.3 throttle=0x0 available_kib=6383376 swap_free_kib=8189856 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=51.0 throttle=0x0 available_kib=5846320 swap_free_kib=8106384 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=51.6 throttle=0x0 available_kib=7582880 swap_free_kib=2015392 memory_full_avg10=None oom_kill=0
+HEALTH rpi8c cpu_c=45.5 throttle=0x50000 available_kib=7243792 swap_free_kib=10481632 memory_full_avg10=None oom_kill=0
+NPU_HEALTH temp_c 45 cmm_mib 399
+COMPARE {"mode": "greedy", "tokens": [95456, 0, 21193, 374, 264, 4285, 13027, 729, 6941, 1565, 718, 63, 429, 4990, 1378, 5977], "stats": {"prompt_tokens": 17, "completion_tokens": 16, "prefill_seconds": 17.85985678783618, "decode_seconds": 29.69031651993282, "decode_tok_s": 0.5052152269892318, "request_seconds": 47.55315037514083}}
+PASS all greedy and speculative token streams match
+LINE AXCL_FINALIZED
+LINE DRAFT_BYE
+[worker test32b-spec-omen] stopped
+[worker test32b-spec-rpi58] stopped
+[worker test32b-spec-rpi5b] stopped
+[worker test32b-spec-rpi5d] stopped
+WORKER_EXIT omen 0
+WORKER_EXIT rpi5d 81626 0
+WORKER_EXIT rpi58 1564034 0
+WORKER_EXIT rpi5b 533225 0
+HEALTH omen cpu_c=40.25 available_kib=25942052 swap_free_kib=4506612 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77600165888
+HEALTH rpi5b cpu_c=53.8 throttle=0x0 available_kib=6411536 swap_free_kib=8189856 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=51.0 throttle=0x0 available_kib=5850192 swap_free_kib=8106384 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=48.8 throttle=0x0 available_kib=7613488 swap_free_kib=2015408 memory_full_avg10=None oom_kill=0
+HEALTH rpi8c cpu_c=48.3 throttle=0x50000 available_kib=7603520 swap_free_kib=10481632 memory_full_avg10=None oom_kill=0
+CMM_IDLE_MIB 18

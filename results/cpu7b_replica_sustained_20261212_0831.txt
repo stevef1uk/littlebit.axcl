@@ -1,0 +1,606 @@
+CMM_IDLE_MIB 18
+HEALTH rpi5d temp_c 44.4 throttle 0x0 available_kib 7521696 swap_used_kib 89120
+HEALTH rpi58 temp_c 47.2 throttle 0x0 available_kib 5776480 swap_used_kib 274016
+HEALTH rpi8c temp_c 47.7 throttle 0x0 available_kib 7253280 swap_used_kib 0
+HEALTH rpi5b temp_c 46.6 throttle 0x0 available_kib 6419184 swap_used_kib 224256
+LINE 2307332
+LINE 160906
+LINE 779206
+LINE 3208
+LINE 3219
+[worker rpi5d] control connected
+[worker rpi5d] coordinator hello from coordinator
+[worker rpi58] control connected
+[worker rpi58] coordinator hello from coordinator
+[worker rpi58] accepted upstream rpi5d
+[worker rpi58] ready layers [14,28)
+[worker rpi5d] connected to downstream 192.168.10.3:17972
+[worker rpi5d] ready layers [0,14)
+[coordinator] cluster: 2 workers, 28 layers, vocab 152064
+[worker rpi8c] control connected
+[worker rpi8c] coordinator hello from coordinator
+[worker rpi5b] control connected
+[worker rpi5b] coordinator hello from coordinator
+[worker rpi5b] accepted upstream rpi8c
+[worker rpi5b] ready layers [14,28)
+[coordinator] cluster: 2 workers, 28 layers, vocab 152064
+[worker rpi8c] connected to downstream 192.168.1.63:18072
+[worker rpi8c] ready layers [0,14)
+[server] listening on http://127.0.0.1:18082
+[http] 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+READY {"status": "ok", "model": "qwen2.5-coder-7b-replicas", "worker": {"backend": "distributed", "kernel": "remote", "mode": "speculative", "name": "coordinator", "version": "0.1.0-distributed-cpu-phase1", "max_context": 512, "vocab": 152064, "layers": 28, "threads": 4, "replicas": 2}}
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+HEALTH rpi5d temp_c 56.5 throttle 0x0 available_kib 7457280 swap_used_kib 89120
+HEALTH rpi58 temp_c 46.1 throttle 0x0 available_kib 5740416 swap_used_kib 274016
+HEALTH rpi8c temp_c 47.2 throttle 0x0 available_kib 7019728 swap_used_kib 0
+HEALTH rpi5b temp_c 47.2 throttle 0x0 available_kib 6387072 swap_used_kib 224256
+HEALTH rpi5d temp_c 46.6 throttle 0x0 available_kib 7468208 swap_used_kib 89120
+HEALTH rpi58 temp_c 57.6 throttle 0x0 available_kib 5739232 swap_used_kib 274016
+HEALTH rpi8c temp_c 47.2 throttle 0x0 available_kib 7041104 swap_used_kib 0
+HEALTH rpi5b temp_c 46.1 throttle 0x0 available_kib 6385424 swap_used_kib 224256
+HEALTH rpi5d temp_c 50.5 throttle 0x0 available_kib 7476848 swap_used_kib 89120
+HEALTH rpi58 temp_c 53.2 throttle 0x0 available_kib 5739312 swap_used_kib 274016
+HEALTH rpi8c temp_c 51.0 throttle 0x0 available_kib 7051424 swap_used_kib 0
+HEALTH rpi5b temp_c 45.5 throttle 0x0 available_kib 6384704 swap_used_kib 224256
+HEALTH rpi5d temp_c 48.8 throttle 0x0 available_kib 7469712 swap_used_kib 89120
+HEALTH rpi58 temp_c 53.2 throttle 0x0 available_kib 5740688 swap_used_kib 274016
+HEALTH rpi8c temp_c 49.9 throttle 0x0 available_kib 7053472 swap_used_kib 0
+HEALTH rpi5b temp_c 47.2 throttle 0x0 available_kib 6390496 swap_used_kib 224256
+HEALTH rpi5d temp_c 52.7 throttle 0x0 available_kib 7474608 swap_used_kib 89120
+HEALTH rpi58 temp_c 56.0 throttle 0x0 available_kib 5744912 swap_used_kib 274016
+HEALTH rpi8c temp_c 51.0 throttle 0x0 available_kib 7051824 swap_used_kib 0
+HEALTH rpi5b temp_c 47.7 throttle 0x0 available_kib 6393952 swap_used_kib 224256
+WARMUP {"prompt": "Complete this Python function. Return only code and do not mutate the input.\n\ndef merge_intervals(intervals):\n    \"\"\"Merge overlapping or touching integer intervals.\n\n    The input may be empty, unsorted, contain duplicates, or contain nested\n    ranges. Return a new list of (start, end) tuples sorted by start.\n    For example, [(5, 7), (1, 3), (2, 6), (9, 10)] becomes\n    [(1, 7), (9, 10)], and [(1, 2), (2, 4)] becomes [(1, 4)].\n    \"\"\"\n", "text": "    # Your code here\n    pass\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n", "start": 1786181.715515596, "first": 1786204.652646926, "end": 1786231.236456426, "ttft_s": 22.93713132990524, "latency_s": 49.520940829999745, "stats": {"prompt_tokens": 133, "completion_tokens": 96, "prompt_eval_ms": 19920.806, "prompt_tok_s": 6.676, "decode_ms": 26584.482, "decode_tok_s": 3.574, "draft_proposed": 86, "draft_accepted": 59, "draft_acceptance": 0.686, "target_only_fallbacks": 0, "draft_prefill_ms": 2982.317, "draft_ms": 3526.016, "verify_ms": 22880.2, "total_ms": 49499.019, "first_token_ms": 22914.381525999943, "replica": 0, "queue_wait_ms": 0.2407599999969534, "wall_ms": 49499.901}, "usage": {"prompt_tokens": 133, "completion_tokens": 96, "total_tokens": 229}}
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+HEALTH rpi5d temp_c 47.2 throttle 0x0 available_kib 7478560 swap_used_kib 89120
+HEALTH rpi58 temp_c 50.5 throttle 0x0 available_kib 5747264 swap_used_kib 274016
+HEALTH rpi8c temp_c 69.2 throttle 0x0 available_kib 7051312 swap_used_kib 0
+HEALTH rpi5b temp_c 46.6 throttle 0x0 available_kib 6394416 swap_used_kib 224256
+HEALTH rpi5d temp_c 47.2 throttle 0x0 available_kib 7475008 swap_used_kib 89120
+HEALTH rpi58 temp_c 49.9 throttle 0x0 available_kib 5728096 swap_used_kib 274016
+HEALTH rpi8c temp_c 58.2 throttle 0x0 available_kib 7054144 swap_used_kib 0
+HEALTH rpi5b temp_c 61.5 throttle 0x0 available_kib 6388832 swap_used_kib 224256
+HEALTH rpi5d temp_c 45.0 throttle 0x0 available_kib 7476368 swap_used_kib 89120
+HEALTH rpi58 temp_c 49.4 throttle 0x0 available_kib 5738448 swap_used_kib 274016
+HEALTH rpi8c temp_c 59.8 throttle 0x0 available_kib 7049008 swap_used_kib 0
+HEALTH rpi5b temp_c 55.4 throttle 0x0 available_kib 6394336 swap_used_kib 224256
+HEALTH rpi5d temp_c 45.0 throttle 0x0 available_kib 7478144 swap_used_kib 89104
+HEALTH rpi58 temp_c 49.9 throttle 0x0 available_kib 5746432 swap_used_kib 274016
+HEALTH rpi8c temp_c 65.9 throttle 0x0 available_kib 7048992 swap_used_kib 0
+HEALTH rpi5b temp_c 59.3 throttle 0x0 available_kib 6388848 swap_used_kib 224256
+HEALTH rpi5d temp_c 46.1 throttle 0x0 available_kib 7478576 swap_used_kib 89104
+HEALTH rpi58 temp_c 48.3 throttle 0x0 available_kib 5736368 swap_used_kib 274016
+HEALTH rpi8c temp_c 63.1 throttle 0x0 available_kib 7048720 swap_used_kib 0
+HEALTH rpi5b temp_c 58.2 throttle 0x0 available_kib 6392080 swap_used_kib 224256
+WARMUP {"prompt": "Implement a Python function that parses an application log and summarizes errors.\nEach log entry is a dictionary with keys 'timestamp', 'level', and 'service'.\nThe entries may be unordered. Return a dictionary mapping each service to the\nnumber of entries whose level is 'ERROR', ignoring entries without a service.\nAlso return the timestamp of the most recent error for each service. Timestamps\nare ISO 8601 strings in the same timezone, so they can be compared as strings.\nThe input must not be modified, and empty input should produce an empty mapping.\nUse only the Python standard library. Include type annotations and handle missing\nor None values safely. Return only the implementation, without an explanation.\n", "text": "```python\nfrom typing import Dict, Optional\n\ndef summarize_errors(log: List[Dict[str, Optional[str]]]) -> Dict[str, Dict[str, int]]:\n    result: Dict[str, Dict[str, int]] = {}\n    for entry in log:\n        if entry.get('level') == 'ERROR' and entry.get('service'):\n            service = entry['service']\n            if service not in result:\n                result[service] = {'count': 0, '", "start": 1786231.236580717, "first": 1786256.75706133, "end": 1786286.404488902, "ttft_s": 25.520480612991378, "latency_s": 55.16790818516165, "stats": {"prompt_tokens": 142, "completion_tokens": 96, "prompt_eval_ms": 22287.593, "prompt_tok_s": 6.371, "decode_ms": 29642.987, "decode_tok_s": 3.205, "draft_proposed": 99, "draft_accepted": 61, "draft_acceptance": 0.616, "target_only_fallbacks": 1, "draft_prefill_ms": 3206.518, "draft_ms": 4208.022, "verify_ms": 25353.488, "total_ms": 55148.326, "first_token_ms": 25505.511833999662, "replica": 1, "queue_wait_ms": 0.20140800006629433, "wall_ms": 55149.188}, "usage": {"prompt_tokens": 142, "completion_tokens": 96, "total_tokens": 238}}
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+HEALTH rpi5d temp_c 53.2 throttle 0x0 available_kib 7477712 swap_used_kib 89104
+HEALTH rpi58 temp_c 48.3 throttle 0x0 available_kib 5750624 swap_used_kib 274016
+HEALTH rpi8c temp_c 70.8 throttle 0x0 available_kib 7046752 swap_used_kib 0
+HEALTH rpi5b temp_c 53.2 throttle 0x0 available_kib 6389552 swap_used_kib 224256
+HEALTH rpi5d temp_c 50.5 throttle 0x0 available_kib 7473408 swap_used_kib 89104
+HEALTH rpi58 temp_c 55.4 throttle 0x0 available_kib 5750736 swap_used_kib 274016
+HEALTH rpi8c temp_c 69.2 throttle 0x0 available_kib 7046976 swap_used_kib 0
+HEALTH rpi5b temp_c 58.7 throttle 0x0 available_kib 6381472 swap_used_kib 224256
+HEALTH rpi5d temp_c 47.2 throttle 0x0 available_kib 7474912 swap_used_kib 89104
+HEALTH rpi58 temp_c 52.1 throttle 0x0 available_kib 5736272 swap_used_kib 274016
+HEALTH rpi8c temp_c 65.3 throttle 0x0 available_kib 7049328 swap_used_kib 0
+HEALTH rpi5b temp_c 59.3 throttle 0x0 available_kib 6394736 swap_used_kib 224256
+HEALTH rpi5d temp_c 52.7 throttle 0x0 available_kib 7473168 swap_used_kib 89104
+HEALTH rpi58 temp_c 54.9 throttle 0x0 available_kib 5732064 swap_used_kib 274016
+HEALTH rpi8c temp_c 67.0 throttle 0x0 available_kib 7047296 swap_used_kib 0
+HEALTH rpi5b temp_c 60.4 throttle 0x0 available_kib 6386480 swap_used_kib 224256
+HEALTH rpi5d temp_c 55.4 throttle 0x0 available_kib 7478752 swap_used_kib 89104
+HEALTH rpi58 temp_c 57.1 throttle 0x0 available_kib 5746640 swap_used_kib 274016
+HEALTH rpi8c temp_c 69.2 throttle 0x0 available_kib 7049936 swap_used_kib 0
+HEALTH rpi5b temp_c 62.0 throttle 0x0 available_kib 6383120 swap_used_kib 224256
+HEALTH rpi5d temp_c 49.4 throttle 0x0 available_kib 7475632 swap_used_kib 89104
+HEALTH rpi58 temp_c 52.7 throttle 0x0 available_kib 5744080 swap_used_kib 274016
+HEALTH rpi8c temp_c 65.9 throttle 0x0 available_kib 7047488 swap_used_kib 0
+HEALTH rpi5b temp_c 57.6 throttle 0x0 available_kib 6391296 swap_used_kib 224256
+BATCH 0 {"requests": [{"prompt": "Complete this Python function. Return only code and do not mutate the input.\n\ndef merge_intervals(intervals):\n    \"\"\"Merge overlapping or touching integer intervals.\n\n    The input may be empty, unsorted, contain duplicates, or contain nested\n    ranges. Return a new list of (start, end) tuples sorted by start.\n    For example, [(5, 7), (1, 3), (2, 6), (9, 10)] becomes\n    [(1, 7), (9, 10)], and [(1, 2), (2, 4)] becomes [(1, 4)].\n    \"\"\"\n", "text": "    # Your code here\n    pass\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n", "start": 1786286.405384098, "first": 1786309.232616218, "end": 1786336.599270853, "ttft_s": 22.827232120092958, "latency_s": 50.19388675503433, "stats": {"prompt_tokens": 133, "completion_tokens": 96, "prompt_eval_ms": 19745.169, "prompt_tok_s": 6.736, "decode_ms": 27365.254, "decode_tok_s": 3.472, "draft_proposed": 86, "draft_accepted": 59, "draft_acceptance": 0.686, "target_only_fallbacks": 0, "draft_prefill_ms": 2996.654, "draft_ms": 4338.834, "verify_ms": 22812.892, "total_ms": 50119.808, "first_token_ms": 22754.83239500045, "replica": 0, "queue_wait_ms": 0.13831500018568477, "wall_ms": 50121.167}, "usage": {"prompt_tokens": 133, "completion_tokens": 96, "total_tokens": 229}}, {"prompt": "Implement a Python function that parses an application log and summarizes errors.\nEach log entry is a dictionary with keys 'timestamp', 'level', and 'service'.\nThe entries may be unordered. Return a dictionary mapping each service to the\nnumber of entries whose level is 'ERROR', ignoring entries without a service.\nAlso return the timestamp of the most recent error for each service. Timestamps\nare ISO 8601 strings in the same timezone, so they can be compared as strings.\nThe input must not be modified, and empty input should produce an empty mapping.\nUse only the Python standard library. Include type annotations and handle missing\nor None values safely. Return only the implementation, without an explanation.\n", "text": "```python\nfrom typing import Dict, Optional\n\ndef summarize_errors(log: List[Dict[str, Optional[str]]]) -> Dict[str, Dict[str, int]]:\n    result: Dict[str, Dict[str, int]] = {}\n    for entry in log:\n        if entry.get('level') == 'ERROR' and entry.get('service'):\n            service = entry['service']\n            if service not in result:\n                result[service] = {'count': 0, '", "start": 1786286.405181616, "first": 1786312.01756091, "end": 1786342.515480644, "ttft_s": 25.612379293888807, "latency_s": 56.11029902799055, "stats": {"prompt_tokens": 142, "completion_tokens": 96, "prompt_eval_ms": 22115.463, "prompt_tok_s": 6.421, "decode_ms": 30496.003, "decode_tok_s": 3.115, "draft_proposed": 99, "draft_accepted": 61, "draft_acceptance": 0.616, "target_only_fallbacks": 1, "draft_prefill_ms": 3413.395, "draft_ms": 4260.219, "verify_ms": 26154.34, "total_ms": 56037.51, "first_token_ms": 25541.69811599968, "replica": 1, "queue_wait_ms": 0.11055499999201857, "wall_ms": 56037.926}, "usage": {"prompt_tokens": 142, "completion_tokens": 96, "total_tokens": 238}}], "wall_s": 56.11029902799055, "output_tok_s_including_prefill": 3.4218317015958344, "post_first_tok_s_generation_window": 5.708643269640124}
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+HEALTH rpi5d temp_c 58.7 throttle 0x0 available_kib 7474848 swap_used_kib 89104
+HEALTH rpi58 temp_c 50.5 throttle 0x0 available_kib 5734976 swap_used_kib 274016
+HEALTH rpi8c temp_c 76.8 throttle 0x0 available_kib 7047760 swap_used_kib 0
+HEALTH rpi5b temp_c 53.2 throttle 0x0 available_kib 6387792 swap_used_kib 224256
+HEALTH rpi5d temp_c 49.9 throttle 0x0 available_kib 7472144 swap_used_kib 89104
+HEALTH rpi58 temp_c 60.4 throttle 0x0 available_kib 5735280 swap_used_kib 274016
+HEALTH rpi8c temp_c 60.9 throttle 0x0 available_kib 7046160 swap_used_kib 0
+HEALTH rpi5b temp_c 65.9 throttle 0x0 available_kib 6386144 swap_used_kib 224256
+HEALTH rpi5d temp_c 50.5 throttle 0x0 available_kib 7476288 swap_used_kib 89104
+HEALTH rpi58 temp_c 53.2 throttle 0x0 available_kib 5728368 swap_used_kib 274016
+HEALTH rpi8c temp_c 69.2 throttle 0x0 available_kib 7050144 swap_used_kib 0
+HEALTH rpi5b temp_c 62.6 throttle 0x0 available_kib 6391456 swap_used_kib 224256
+HEALTH rpi5d temp_c 54.3 throttle 0x0 available_kib 7476576 swap_used_kib 89104
+HEALTH rpi58 temp_c 58.2 throttle 0x0 available_kib 5733376 swap_used_kib 274016
+HEALTH rpi8c temp_c 67.5 throttle 0x0 available_kib 7049776 swap_used_kib 0
+HEALTH rpi5b temp_c 59.8 throttle 0x0 available_kib 6391840 swap_used_kib 224256
+HEALTH rpi5d temp_c 52.7 throttle 0x0 available_kib 7476544 swap_used_kib 89104
+HEALTH rpi58 temp_c 57.1 throttle 0x0 available_kib 5688880 swap_used_kib 274016
+HEALTH rpi8c temp_c 65.9 throttle 0x0 available_kib 7049504 swap_used_kib 0
+HEALTH rpi5b temp_c 62.6 throttle 0x0 available_kib 6390544 swap_used_kib 224256
+BATCH 1 {"requests": [{"prompt": "Complete this Python function. Return only code and do not mutate the input.\n\ndef merge_intervals(intervals):\n    \"\"\"Merge overlapping or touching integer intervals.\n\n    The input may be empty, unsorted, contain duplicates, or contain nested\n    ranges. Return a new list of (start, end) tuples sorted by start.\n    For example, [(5, 7), (1, 3), (2, 6), (9, 10)] becomes\n    [(1, 7), (9, 10)], and [(1, 2), (2, 4)] becomes [(1, 4)].\n    \"\"\"\n", "text": "    # Your code here\n    pass\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n", "start": 1786342.51636312, "first": 1786366.630784513, "end": 1786396.50607746, "ttft_s": 24.114421393023804, "latency_s": 53.98971434007399, "stats": {"prompt_tokens": 133, "completion_tokens": 96, "prompt_eval_ms": 20849.77, "prompt_tok_s": 6.379, "decode_ms": 29868.848, "decode_tok_s": 3.181, "draft_proposed": 86, "draft_accepted": 59, "draft_acceptance": 0.686, "target_only_fallbacks": 0, "draft_prefill_ms": 3187.819, "draft_ms": 4010.604, "verify_ms": 25721.278, "total_ms": 53917.516, "first_token_ms": 24048.87458400026, "replica": 1, "queue_wait_ms": 0.10916700011875946, "wall_ms": 53918.125}, "usage": {"prompt_tokens": 133, "completion_tokens": 96, "total_tokens": 229}}, {"prompt": "Implement a Python function that parses an application log and summarizes errors.\nEach log entry is a dictionary with keys 'timestamp', 'level', and 'service'.\nThe entries may be unordered. Return a dictionary mapping each service to the\nnumber of entries whose level is 'ERROR', ignoring entries without a service.\nAlso return the timestamp of the most recent error for each service. Timestamps\nare ISO 8601 strings in the same timezone, so they can be compared as strings.\nThe input must not be modified, and empty input should produce an empty mapping.\nUse only the Python standard library. Include type annotations and handle missing\nor None values safely. Return only the implementation, without an explanation.\n", "text": "```python\nfrom typing import Dict, Optional\n\ndef summarize_errors(log: List[Dict[str, Optional[str]]]) -> Dict[str, Dict[str, int]]:\n    result: Dict[str, Dict[str, int]] = {}\n    for entry in log:\n        if entry.get('level') == 'ERROR' and entry.get('service'):\n            service = entry['service']\n            if service not in result:\n                result[service] = {'count': 0, '", "start": 1786342.516586822, "first": 1786367.501465699, "end": 1786397.675471324, "ttft_s": 24.984878876945004, "latency_s": 55.15888450201601, "stats": {"prompt_tokens": 142, "completion_tokens": 96, "prompt_eval_ms": 21259.983, "prompt_tok_s": 6.679, "decode_ms": 30170.694, "decode_tok_s": 3.149, "draft_proposed": 99, "draft_accepted": 61, "draft_acceptance": 0.616, "target_only_fallbacks": 1, "draft_prefill_ms": 3642.419, "draft_ms": 5520.08, "verify_ms": 24505.984, "total_ms": 55092.701, "first_token_ms": 24922.270611000386, "replica": 0, "queue_wait_ms": 0.07918499977677129, "wall_ms": 55093.478}, "usage": {"prompt_tokens": 142, "completion_tokens": 96, "total_tokens": 238}}], "wall_s": 55.159108204068616, "output_tok_s_including_prefill": 3.4808394524739215, "post_first_tok_s_generation_window": 6.120209914065019}
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+HEALTH rpi5d temp_c 60.4 throttle 0x0 available_kib 7472768 swap_used_kib 89104
+HEALTH rpi58 temp_c 56.5 throttle 0x0 available_kib 5684880 swap_used_kib 274016
+HEALTH rpi8c temp_c 73.6 throttle 0x0 available_kib 7047904 swap_used_kib 0
+HEALTH rpi5b temp_c 54.9 throttle 0x0 available_kib 6393584 swap_used_kib 224256
+HEALTH rpi5d temp_c 53.2 throttle 0x0 available_kib 7478624 swap_used_kib 89104
+HEALTH rpi58 temp_c 61.5 throttle 0x0 available_kib 5688320 swap_used_kib 274016
+HEALTH rpi8c temp_c 68.6 throttle 0x0 available_kib 7044320 swap_used_kib 0
+HEALTH rpi5b temp_c 63.1 throttle 0x0 available_kib 6385424 swap_used_kib 224256
+HEALTH rpi5d temp_c 48.8 throttle 0x0 available_kib 7479536 swap_used_kib 89104
+HEALTH rpi58 temp_c 55.4 throttle 0x0 available_kib 5689824 swap_used_kib 274016
+HEALTH rpi8c temp_c 67.5 throttle 0x0 available_kib 7045312 swap_used_kib 0
+HEALTH rpi5b temp_c 61.5 throttle 0x0 available_kib 6397168 swap_used_kib 224256
+HEALTH rpi5d temp_c 55.4 throttle 0x0 available_kib 7478224 swap_used_kib 89104
+HEALTH rpi58 temp_c 59.3 throttle 0x0 available_kib 5677312 swap_used_kib 274016
+HEALTH rpi8c temp_c 67.0 throttle 0x0 available_kib 7047616 swap_used_kib 0
+HEALTH rpi5b temp_c 58.2 throttle 0x0 available_kib 6394864 swap_used_kib 224256
+HEALTH rpi5d temp_c 57.1 throttle 0x0 available_kib 7478160 swap_used_kib 89104
+HEALTH rpi58 temp_c 58.7 throttle 0x0 available_kib 5686288 swap_used_kib 274016
+HEALTH rpi8c temp_c 67.0 throttle 0x0 available_kib 7046336 swap_used_kib 0
+HEALTH rpi5b temp_c 59.8 throttle 0x0 available_kib 6392496 swap_used_kib 224256
+HEALTH rpi5d temp_c 60.4 throttle 0x0 available_kib 7476704 swap_used_kib 89104
+HEALTH rpi58 temp_c 53.2 throttle 0x0 available_kib 5679440 swap_used_kib 274016
+HEALTH rpi8c temp_c 67.0 throttle 0x0 available_kib 7045792 swap_used_kib 0
+HEALTH rpi5b temp_c 58.7 throttle 0x0 available_kib 6389984 swap_used_kib 224256
+HEALTH rpi5d temp_c 54.9 throttle 0x0 available_kib 7471952 swap_used_kib 89104
+HEALTH rpi58 temp_c 60.4 throttle 0x0 available_kib 5685568 swap_used_kib 274016
+HEALTH rpi8c temp_c 57.1 throttle 0x0 available_kib 7047520 swap_used_kib 0
+HEALTH rpi5b temp_c 53.2 throttle 0x0 available_kib 6390352 swap_used_kib 224256
+HEALTH rpi5d temp_c 49.9 throttle 0x0 available_kib 7472992 swap_used_kib 89104
+HEALTH rpi58 temp_c 56.5 throttle 0x0 available_kib 5686720 swap_used_kib 274016
+HEALTH rpi8c temp_c 61.5 throttle 0x0 available_kib 7050416 swap_used_kib 0
+HEALTH rpi5b temp_c 53.8 throttle 0x0 available_kib 6389440 swap_used_kib 224256
+HEALTH rpi5d temp_c 57.6 throttle 0x0 available_kib 7479728 swap_used_kib 89104
+HEALTH rpi58 temp_c 59.3 throttle 0x0 available_kib 5681920 swap_used_kib 274016
+HEALTH rpi8c temp_c 57.1 throttle 0x0 available_kib 7049776 swap_used_kib 0
+HEALTH rpi5b temp_c 52.1 throttle 0x0 available_kib 6388528 swap_used_kib 224256
+HEALTH rpi5d temp_c 56.5 throttle 0x0 available_kib 7472704 swap_used_kib 89104
+HEALTH rpi58 temp_c 58.7 throttle 0x0 available_kib 5749824 swap_used_kib 274016
+HEALTH rpi8c temp_c 54.3 throttle 0x0 available_kib 7048736 swap_used_kib 0
+HEALTH rpi5b temp_c 50.5 throttle 0x0 available_kib 6390304 swap_used_kib 224256
+BATCH 2 {"requests": [{"prompt": "Complete this Python function. Return only code and do not mutate the input.\n\ndef merge_intervals(intervals):\n    \"\"\"Merge overlapping or touching integer intervals.\n\n    The input may be empty, unsorted, contain duplicates, or contain nested\n    ranges. Return a new list of (start, end) tuples sorted by start.\n    For example, [(5, 7), (1, 3), (2, 6), (9, 10)] becomes\n    [(1, 7), (9, 10)], and [(1, 2), (2, 4)] becomes [(1, 4)].\n    \"\"\"\n", "text": "    # Your code here\n    pass\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n", "start": 1786397.676499961, "first": 1786420.817765196, "end": 1786448.134035886, "ttft_s": 23.141265235142782, "latency_s": 50.45753592508845, "stats": {"prompt_tokens": 133, "completion_tokens": 96, "prompt_eval_ms": 19934.893, "prompt_tok_s": 6.672, "decode_ms": 27306.531, "decode_tok_s": 3.479, "draft_proposed": 86, "draft_accepted": 59, "draft_acceptance": 0.686, "target_only_fallbacks": 0, "draft_prefill_ms": 3124.632, "draft_ms": 4432.32, "verify_ms": 22659.633, "total_ms": 50377.549, "first_token_ms": 23073.328900999513, "replica": 0, "queue_wait_ms": 0.08877800064510666, "wall_ms": 50379.739}, "usage": {"prompt_tokens": 133, "completion_tokens": 96, "total_tokens": 229}}, {"prompt": "Implement a Python function that parses an application log and summarizes errors.\nEach log entry is a dictionary with keys 'timestamp', 'level', and 'service'.\nThe entries may be unordered. Return a dictionary mapping each service to the\nnumber of entries whose level is 'ERROR', ignoring entries without a service.\nAlso return the timestamp of the most recent error for each service. Timestamps\nare ISO 8601 strings in the same timezone, so they can be compared as strings.\nThe input must not be modified, and empty input should produce an empty mapping.\nUse only the Python standard library. Include type annotations and handle missing\nor None values safely. Return only the implementation, without an explanation.\n", "text": "```python\nfrom typing import Dict, Optional\n\ndef summarize_errors(log: List[Dict[str, Optional[str]]]) -> Dict[str, Dict[str, int]]:\n    result: Dict[str, Dict[str, int]] = {}\n    for entry in log:\n        if entry.get('level') == 'ERROR' and entry.get('service'):\n            service = entry['service']\n            if service not in result:\n                result[service] = {'count': 0, '", "start": 1786397.676835594, "first": 1786423.256666555, "end": 1786453.872278113, "ttft_s": 25.579830961069092, "latency_s": 56.195442518917844, "stats": {"prompt_tokens": 142, "completion_tokens": 96, "prompt_eval_ms": 22068.982, "prompt_tok_s": 6.434, "decode_ms": 30610.02, "decode_tok_s": 3.104, "draft_proposed": 99, "draft_accepted": 61, "draft_acceptance": 0.616, "target_only_fallbacks": 1, "draft_prefill_ms": 3432.418, "draft_ms": 4555.176, "verify_ms": 25962.227, "total_ms": 56123.061, "first_token_ms": 25513.230161000138, "replica": 1, "queue_wait_ms": 0.11820400050055468, "wall_ms": 56123.69}, "usage": {"prompt_tokens": 142, "completion_tokens": 96, "total_tokens": 238}}, {"prompt": "Complete this Python function. Return only code and do not mutate the input.\n\ndef merge_intervals(intervals):\n    \"\"\"Merge overlapping or touching integer intervals.\n\n    The input may be empty, unsorted, contain duplicates, or contain nested\n    ranges. Return a new list of (start, end) tuples sorted by start.\n    For example, [(5, 7), (1, 3), (2, 6), (9, 10)] becomes\n    [(1, 7), (9, 10)], and [(1, 2), (2, 4)] becomes [(1, 4)].\n    \"\"\"\n", "text": "    # Your code here\n    pass\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n", "start": 1786397.676658432, "first": 1786470.808379762, "end": 1786497.09582809, "ttft_s": 73.13172133010812, "latency_s": 99.41916965809651, "stats": {"prompt_tokens": 133, "completion_tokens": 96, "prompt_eval_ms": 19715.373, "prompt_tok_s": 6.746, "decode_ms": 26280.139, "decode_tok_s": 3.615, "draft_proposed": 86, "draft_accepted": 59, "draft_acceptance": 0.686, "target_only_fallbacks": 0, "draft_prefill_ms": 2948.075, "draft_ms": 3508.741, "verify_ms": 22579.616, "total_ms": 48958.72, "first_token_ms": 22679.12582900044, "replica": 0, "queue_wait_ms": 50379.61994499983, "wall_ms": 99338.949}, "usage": {"prompt_tokens": 133, "completion_tokens": 96, "total_tokens": 229}}], "wall_s": 99.41932812915184, "output_tok_s_including_prefill": 2.8968210248400617, "post_first_tok_s_generation_window": 3.7363298068543918}
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+HEALTH rpi5d temp_c 63.1 throttle 0x0 available_kib 7474656 swap_used_kib 89104
+HEALTH rpi58 temp_c 53.2 throttle 0x0 available_kib 5762048 swap_used_kib 274016
+HEALTH rpi8c temp_c 69.7 throttle 0x0 available_kib 7048176 swap_used_kib 0
+HEALTH rpi5b temp_c 52.1 throttle 0x0 available_kib 6386240 swap_used_kib 224256
+HEALTH rpi5d temp_c 54.9 throttle 0x0 available_kib 7476080 swap_used_kib 89104
+HEALTH rpi58 temp_c 63.1 throttle 0x0 available_kib 5763952 swap_used_kib 274016
+HEALTH rpi8c temp_c 63.1 throttle 0x0 available_kib 7043984 swap_used_kib 0
+HEALTH rpi5b temp_c 64.2 throttle 0x0 available_kib 6387088 swap_used_kib 224256
+HEALTH rpi5d temp_c 52.7 throttle 0x0 available_kib 7475040 swap_used_kib 89104
+HEALTH rpi58 temp_c 56.5 throttle 0x0 available_kib 5767840 swap_used_kib 274016
+HEALTH rpi8c temp_c 65.3 throttle 0x0 available_kib 7048720 swap_used_kib 0
+HEALTH rpi5b temp_c 57.1 throttle 0x0 available_kib 6393056 swap_used_kib 224256
+HEALTH rpi5d temp_c 53.8 throttle 0x0 available_kib 7475456 swap_used_kib 89104
+HEALTH rpi58 temp_c 57.1 throttle 0x0 available_kib 5752752 swap_used_kib 274016
+HEALTH rpi8c temp_c 66.4 throttle 0x0 available_kib 7044160 swap_used_kib 0
+HEALTH rpi5b temp_c 62.6 throttle 0x0 available_kib 6387136 swap_used_kib 224256
+HEALTH rpi5d temp_c 57.1 throttle 0x0 available_kib 7477248 swap_used_kib 89104
+HEALTH rpi58 temp_c 60.4 throttle 0x0 available_kib 5749888 swap_used_kib 274016
+HEALTH rpi8c temp_c 68.6 throttle 0x0 available_kib 7046768 swap_used_kib 0
+HEALTH rpi5b temp_c 59.3 throttle 0x0 available_kib 6386368 swap_used_kib 224256
+HEALTH rpi5d temp_c 50.5 throttle 0x0 available_kib 7478208 swap_used_kib 89104
+HEALTH rpi58 temp_c 53.8 throttle 0x0 available_kib 5757328 swap_used_kib 274016
+HEALTH rpi8c temp_c 66.4 throttle 0x0 available_kib 7046048 swap_used_kib 0
+HEALTH rpi5b temp_c 59.8 throttle 0x0 available_kib 6387392 swap_used_kib 224256
+BATCH 3 {"requests": [{"prompt": "Complete this Python function. Return only code and do not mutate the input.\n\ndef merge_intervals(intervals):\n    \"\"\"Merge overlapping or touching integer intervals.\n\n    The input may be empty, unsorted, contain duplicates, or contain nested\n    ranges. Return a new list of (start, end) tuples sorted by start.\n    For example, [(5, 7), (1, 3), (2, 6), (9, 10)] becomes\n    [(1, 7), (9, 10)], and [(1, 2), (2, 4)] becomes [(1, 4)].\n    \"\"\"\n", "text": "    # Your code here\n    pass\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n", "start": 1786497.096850108, "first": 1786520.026825158, "end": 1786547.183837183, "ttft_s": 22.929975050035864, "latency_s": 50.08698707516305, "stats": {"prompt_tokens": 133, "completion_tokens": 96, "prompt_eval_ms": 19771.351, "prompt_tok_s": 6.727, "decode_ms": 27154.031, "decode_tok_s": 3.499, "draft_proposed": 86, "draft_accepted": 59, "draft_acceptance": 0.686, "target_only_fallbacks": 0, "draft_prefill_ms": 3069.86, "draft_ms": 4256.839, "verify_ms": 22685.923, "total_ms": 50006.26, "first_token_ms": 22852.438214999893, "replica": 0, "queue_wait_ms": 0.03147899951727595, "wall_ms": 50006.923}, "usage": {"prompt_tokens": 133, "completion_tokens": 96, "total_tokens": 229}}, {"prompt": "Implement a Python function that parses an application log and summarizes errors.\nEach log entry is a dictionary with keys 'timestamp', 'level', and 'service'.\nThe entries may be unordered. Return a dictionary mapping each service to the\nnumber of entries whose level is 'ERROR', ignoring entries without a service.\nAlso return the timestamp of the most recent error for each service. Timestamps\nare ISO 8601 strings in the same timezone, so they can be compared as strings.\nThe input must not be modified, and empty input should produce an empty mapping.\nUse only the Python standard library. Include type annotations and handle missing\nor None values safely. Return only the implementation, without an explanation.\n", "text": "```python\nfrom typing import Dict, Optional\n\ndef summarize_errors(log: List[Dict[str, Optional[str]]]) -> Dict[str, Dict[str, int]]:\n    result: Dict[str, Dict[str, int]] = {}\n    for entry in log:\n        if entry.get('level') == 'ERROR' and entry.get('service'):\n            service = entry['service']\n            if service not in result:\n                result[service] = {'count': 0, '", "start": 1786497.096677117, "first": 1786522.571871983, "end": 1786552.819087789, "ttft_s": 25.475194865837693, "latency_s": 55.722410671878606, "stats": {"prompt_tokens": 142, "completion_tokens": 96, "prompt_eval_ms": 22061.553, "prompt_tok_s": 6.437, "decode_ms": 30241.584, "decode_tok_s": 3.141, "draft_proposed": 99, "draft_accepted": 61, "draft_acceptance": 0.616, "target_only_fallbacks": 1, "draft_prefill_ms": 3329.684, "draft_ms": 4290.535, "verify_ms": 25850.128, "total_ms": 55643.813, "first_token_ms": 25402.687567999237, "replica": 1, "queue_wait_ms": 0.12897000033262884, "wall_ms": 55644.659}, "usage": {"prompt_tokens": 142, "completion_tokens": 96, "total_tokens": 238}}], "wall_s": 55.722410671878606, "output_tok_s_including_prefill": 3.44565135795348, "post_first_tok_s_generation_window": 5.794049716483063}
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+HEALTH rpi5d temp_c 64.2 throttle 0x0 available_kib 7472944 swap_used_kib 89104
+HEALTH rpi58 temp_c 51.0 throttle 0x0 available_kib 5765936 swap_used_kib 274016
+HEALTH rpi8c temp_c 78.5 throttle 0x0 available_kib 7045856 swap_used_kib 0
+HEALTH rpi5b temp_c 52.7 throttle 0x0 available_kib 6387152 swap_used_kib 224256
+HEALTH rpi5d temp_c 51.0 throttle 0x0 available_kib 7473184 swap_used_kib 89104
+HEALTH rpi58 temp_c 62.6 throttle 0x0 available_kib 5792464 swap_used_kib 274016
+HEALTH rpi8c temp_c 57.6 throttle 0x0 available_kib 7042608 swap_used_kib 0
+HEALTH rpi5b temp_c 68.1 throttle 0x0 available_kib 6387568 swap_used_kib 224256
+HEALTH rpi5d temp_c 56.0 throttle 0x0 available_kib 7476272 swap_used_kib 89104
+HEALTH rpi58 temp_c 57.1 throttle 0x0 available_kib 5801696 swap_used_kib 274016
+HEALTH rpi8c temp_c 67.0 throttle 0x0 available_kib 7048000 swap_used_kib 0
+HEALTH rpi5b temp_c 59.8 throttle 0x0 available_kib 6388592 swap_used_kib 224256
+HEALTH rpi5d temp_c 56.0 throttle 0x0 available_kib 7474320 swap_used_kib 89104
+HEALTH rpi58 temp_c 59.8 throttle 0x0 available_kib 5819024 swap_used_kib 274016
+HEALTH rpi8c temp_c 69.7 throttle 0x0 available_kib 7048320 swap_used_kib 0
+HEALTH rpi5b temp_c 61.5 throttle 0x0 available_kib 6387488 swap_used_kib 224256
+HEALTH rpi5d temp_c 56.0 throttle 0x0 available_kib 7477232 swap_used_kib 89104
+HEALTH rpi58 temp_c 58.2 throttle 0x0 available_kib 5803360 swap_used_kib 274016
+HEALTH rpi8c temp_c 67.5 throttle 0x0 available_kib 7047664 swap_used_kib 0
+HEALTH rpi5b temp_c 57.6 throttle 0x0 available_kib 6391504 swap_used_kib 224256
+HEALTH rpi5d temp_c 63.1 throttle 0x0 available_kib 7477184 swap_used_kib 89104
+HEALTH rpi58 temp_c 52.7 throttle 0x0 available_kib 5783216 swap_used_kib 274016
+HEALTH rpi8c temp_c 77.9 throttle 0x0 available_kib 7047472 swap_used_kib 0
+HEALTH rpi5b temp_c 54.3 throttle 0x0 available_kib 6387488 swap_used_kib 224256
+HEALTH rpi5d temp_c 53.8 throttle 0x0 available_kib 7473776 swap_used_kib 89104
+HEALTH rpi58 temp_c 62.6 throttle 0x0 available_kib 5786304 swap_used_kib 274016
+HEALTH rpi8c temp_c 64.8 throttle 0x0 available_kib 7044816 swap_used_kib 0
+HEALTH rpi5b temp_c 66.4 throttle 0x0 available_kib 6385744 swap_used_kib 224256
+HEALTH rpi5d temp_c 54.3 throttle 0x0 available_kib 7479072 swap_used_kib 89104
+HEALTH rpi58 temp_c 60.9 throttle 0x0 available_kib 5790256 swap_used_kib 274016
+HEALTH rpi8c temp_c 70.3 throttle 0x0 available_kib 7045760 swap_used_kib 0
+HEALTH rpi5b temp_c 62.0 throttle 0x0 available_kib 6394576 swap_used_kib 224256
+HEALTH rpi5d temp_c 54.3 throttle 0x0 available_kib 7478592 swap_used_kib 89104
+HEALTH rpi58 temp_c 57.1 throttle 0x0 available_kib 5784480 swap_used_kib 274016
+HEALTH rpi8c temp_c 69.7 throttle 0x0 available_kib 7046400 swap_used_kib 0
+HEALTH rpi5b temp_c 63.7 throttle 0x0 available_kib 6390432 swap_used_kib 224256
+HEALTH rpi5d temp_c 58.7 throttle 0x0 available_kib 7473776 swap_used_kib 89104
+HEALTH rpi58 temp_c 59.3 throttle 0x0 available_kib 5792256 swap_used_kib 274016
+HEALTH rpi8c temp_c 70.8 throttle 0x0 available_kib 7047536 swap_used_kib 0
+HEALTH rpi5b temp_c 60.9 throttle 0x0 available_kib 6390512 swap_used_kib 224256
+HEALTH rpi5d temp_c 51.0 throttle 0x0 available_kib 7477680 swap_used_kib 89104
+HEALTH rpi58 temp_c 53.8 throttle 0x0 available_kib 5791680 swap_used_kib 274016
+HEALTH rpi8c temp_c 68.1 throttle 0x0 available_kib 7047472 swap_used_kib 0
+HEALTH rpi5b temp_c 63.1 throttle 0x0 available_kib 6387744 swap_used_kib 224256
+BATCH 4 {"requests": [{"prompt": "Complete this Python function. Return only code and do not mutate the input.\n\ndef merge_intervals(intervals):\n    \"\"\"Merge overlapping or touching integer intervals.\n\n    The input may be empty, unsorted, contain duplicates, or contain nested\n    ranges. Return a new list of (start, end) tuples sorted by start.\n    For example, [(5, 7), (1, 3), (2, 6), (9, 10)] becomes\n    [(1, 7), (9, 10)], and [(1, 2), (2, 4)] becomes [(1, 4)].\n    \"\"\"\n", "text": "    # Your code here\n    pass\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n", "start": 1786552.820338238, "first": 1786577.093136069, "end": 1786606.889121954, "ttft_s": 24.272797830868512, "latency_s": 54.06878371606581, "stats": {"prompt_tokens": 133, "completion_tokens": 96, "prompt_eval_ms": 20821.873, "prompt_tok_s": 6.388, "decode_ms": 29792.356, "decode_tok_s": 3.189, "draft_proposed": 86, "draft_accepted": 59, "draft_acceptance": 0.686, "target_only_fallbacks": 0, "draft_prefill_ms": 3417.099, "draft_ms": 3991.688, "verify_ms": 25661.037, "total_ms": 54044.48, "first_token_ms": 24252.66149500021, "replica": 1, "queue_wait_ms": 0.13413899978331756, "wall_ms": 54045.297}, "usage": {"prompt_tokens": 133, "completion_tokens": 96, "total_tokens": 229}}, {"prompt": "Implement a Python function that parses an application log and summarizes errors.\nEach log entry is a dictionary with keys 'timestamp', 'level', and 'service'.\nThe entries may be unordered. Return a dictionary mapping each service to the\nnumber of entries whose level is 'ERROR', ignoring entries without a service.\nAlso return the timestamp of the most recent error for each service. Timestamps\nare ISO 8601 strings in the same timezone, so they can be compared as strings.\nThe input must not be modified, and empty input should produce an empty mapping.\nUse only the Python standard library. Include type annotations and handle missing\nor None values safely. Return only the implementation, without an explanation.\n", "text": "```python\nfrom typing import Dict, Optional\n\ndef summarize_errors(log: List[Dict[str, Optional[str]]]) -> Dict[str, Dict[str, int]]:\n    result: Dict[str, Dict[str, int]] = {}\n    for entry in log:\n        if entry.get('level') == 'ERROR' and entry.get('service'):\n            service = entry['service']\n            if service not in result:\n                result[service] = {'count': 0, '", "start": 1786552.82061243, "first": 1786632.37884369, "end": 1786663.610732804, "ttft_s": 79.55823125992902, "latency_s": 110.79012037394568, "stats": {"prompt_tokens": 142, "completion_tokens": 96, "prompt_eval_ms": 22073.89, "prompt_tok_s": 6.433, "decode_ms": 31227.835, "decode_tok_s": 3.042, "draft_proposed": 99, "draft_accepted": 61, "draft_acceptance": 0.616, "target_only_fallbacks": 1, "draft_prefill_ms": 3404.24, "draft_ms": 4184.275, "verify_ms": 26952.38, "total_ms": 56716.924, "first_token_ms": 25492.97741800001, "replica": 1, "queue_wait_ms": 54039.11998100011, "wall_ms": 110756.865}, "usage": {"prompt_tokens": 142, "completion_tokens": 96, "total_tokens": 238}}, {"prompt": "Complete this Python function. Return only code and do not mutate the input.\n\ndef merge_intervals(intervals):\n    \"\"\"Merge overlapping or touching integer intervals.\n\n    The input may be empty, unsorted, contain duplicates, or contain nested\n    ranges. Return a new list of (start, end) tuples sorted by start.\n    For example, [(5, 7), (1, 3), (2, 6), (9, 10)] becomes\n    [(1, 7), (9, 10)], and [(1, 2), (2, 4)] becomes [(1, 4)].\n    \"\"\"\n", "text": "    # Your code here\n    pass\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n", "start": 1786552.820462959, "first": 1786629.954768356, "end": 1786657.599425693, "ttft_s": 77.13430539704859, "latency_s": 104.77896273415536, "stats": {"prompt_tokens": 133, "completion_tokens": 96, "prompt_eval_ms": 19706.658, "prompt_tok_s": 6.749, "decode_ms": 27639.39, "decode_tok_s": 3.437, "draft_proposed": 86, "draft_accepted": 59, "draft_acceptance": 0.686, "target_only_fallbacks": 0, "draft_prefill_ms": 3022.038, "draft_ms": 4638.934, "verify_ms": 22809.501, "total_ms": 50382.505, "first_token_ms": 22743.744726999466, "replica": 0, "queue_wait_ms": 54364.55373899935, "wall_ms": 104747.58}, "usage": {"prompt_tokens": 133, "completion_tokens": 96, "total_tokens": 229}}, {"prompt": "Implement a Python function that parses an application log and summarizes errors.\nEach log entry is a dictionary with keys 'timestamp', 'level', and 'service'.\nThe entries may be unordered. Return a dictionary mapping each service to the\nnumber of entries whose level is 'ERROR', ignoring entries without a service.\nAlso return the timestamp of the most recent error for each service. Timestamps\nare ISO 8601 strings in the same timezone, so they can be compared as strings.\nThe input must not be modified, and empty input should produce an empty mapping.\nUse only the Python standard library. Include type annotations and handle missing\nor None values safely. Return only the implementation, without an explanation.\n", "text": "```python\nfrom typing import Dict, Optional\n\ndef summarize_errors(log: List[Dict[str, Optional[str]]]) -> Dict[str, Dict[str, int]]:\n    result: Dict[str, Dict[str, int]] = {}\n    for entry in log:\n        if entry.get('level') == 'ERROR' and entry.get('service'):\n            service = entry['service']\n            if service not in result:\n                result[service] = {'count': 0, '", "start": 1786552.820154917, "first": 1786577.509265281, "end": 1786607.210612688, "ttft_s": 24.689110364066437, "latency_s": 54.39045777102001, "stats": {"prompt_tokens": 142, "completion_tokens": 96, "prompt_eval_ms": 21221.023, "prompt_tok_s": 6.691, "decode_ms": 29695.832, "decode_tok_s": 3.199, "draft_proposed": 99, "draft_accepted": 61, "draft_acceptance": 0.616, "target_only_fallbacks": 1, "draft_prefill_ms": 3430.713, "draft_ms": 5387.518, "verify_ms": 24131.154, "total_ms": 54360.269, "first_token_ms": 24664.66695300005, "replica": 0, "queue_wait_ms": 0.09890100045595318, "wall_ms": 54364.612}, "usage": {"prompt_tokens": 142, "completion_tokens": 96, "total_tokens": 238}}], "wall_s": 110.79057788709179, "output_tok_s_including_prefill": 3.4659987096677094, "post_first_tok_s_generation_window": 4.392170082616275}
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+HEALTH rpi5d temp_c 63.7 throttle 0x0 available_kib 7473232 swap_used_kib 89104
+HEALTH rpi58 temp_c 51.6 throttle 0x0 available_kib 5789200 swap_used_kib 274016
+HEALTH rpi8c temp_c 78.5 throttle 0x0 available_kib 7045552 swap_used_kib 0
+HEALTH rpi5b temp_c 54.9 throttle 0x0 available_kib 6387984 swap_used_kib 224256
+HEALTH rpi5d temp_c 52.7 throttle 0x0 available_kib 7477312 swap_used_kib 89104
+HEALTH rpi58 temp_c 63.7 throttle 0x0 available_kib 5794304 swap_used_kib 274016
+HEALTH rpi8c temp_c 58.2 throttle 0x0 available_kib 7044496 swap_used_kib 0
+HEALTH rpi5b temp_c 68.1 throttle 0x0 available_kib 6383328 swap_used_kib 224256
+HEALTH rpi5d temp_c 56.5 throttle 0x0 available_kib 7476016 swap_used_kib 89104
+HEALTH rpi58 temp_c 59.3 throttle 0x0 available_kib 5723904 swap_used_kib 274016
+HEALTH rpi8c temp_c 70.8 throttle 0x0 available_kib 7043728 swap_used_kib 0
+HEALTH rpi5b temp_c 60.9 throttle 0x0 available_kib 6389024 swap_used_kib 224256
+HEALTH rpi5d temp_c 59.3 throttle 0x0 available_kib 7476112 swap_used_kib 89104
+HEALTH rpi58 temp_c 58.7 throttle 0x0 available_kib 5702896 swap_used_kib 274016
+HEALTH rpi8c temp_c 69.7 throttle 0x0 available_kib 7046288 swap_used_kib 0
+HEALTH rpi5b temp_c 64.2 throttle 0x0 available_kib 6388224 swap_used_kib 224256
+HEALTH rpi5d temp_c 54.3 throttle 0x0 available_kib 7475728 swap_used_kib 89104
+HEALTH rpi58 temp_c 56.0 throttle 0x0 available_kib 5707568 swap_used_kib 274016
+HEALTH rpi8c temp_c 67.0 throttle 0x0 available_kib 7048352 swap_used_kib 0
+HEALTH rpi5b temp_c 61.5 throttle 0x0 available_kib 6389328 swap_used_kib 224256
+BATCH 5 {"requests": [{"prompt": "Complete this Python function. Return only code and do not mutate the input.\n\ndef merge_intervals(intervals):\n    \"\"\"Merge overlapping or touching integer intervals.\n\n    The input may be empty, unsorted, contain duplicates, or contain nested\n    ranges. Return a new list of (start, end) tuples sorted by start.\n    For example, [(5, 7), (1, 3), (2, 6), (9, 10)] becomes\n    [(1, 7), (9, 10)], and [(1, 2), (2, 4)] becomes [(1, 4)].\n    \"\"\"\n", "text": "    # Your code here\n    pass\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n", "start": 1786663.611366609, "first": 1786687.705100333, "end": 1786718.583816818, "ttft_s": 24.093733723973855, "latency_s": 54.972450208850205, "stats": {"prompt_tokens": 133, "completion_tokens": 96, "prompt_eval_ms": 20776.033, "prompt_tok_s": 6.402, "decode_ms": 30872.329, "decode_tok_s": 3.077, "draft_proposed": 86, "draft_accepted": 59, "draft_acceptance": 0.686, "target_only_fallbacks": 0, "draft_prefill_ms": 3239.652, "draft_ms": 4093.296, "verify_ms": 26659.241, "total_ms": 54897.499, "first_token_ms": 24025.146628000584, "replica": 1, "queue_wait_ms": 0.10975500026688678, "wall_ms": 54898.159}, "usage": {"prompt_tokens": 133, "completion_tokens": 96, "total_tokens": 229}}, {"prompt": "Implement a Python function that parses an application log and summarizes errors.\nEach log entry is a dictionary with keys 'timestamp', 'level', and 'service'.\nThe entries may be unordered. Return a dictionary mapping each service to the\nnumber of entries whose level is 'ERROR', ignoring entries without a service.\nAlso return the timestamp of the most recent error for each service. Timestamps\nare ISO 8601 strings in the same timezone, so they can be compared as strings.\nThe input must not be modified, and empty input should produce an empty mapping.\nUse only the Python standard library. Include type annotations and handle missing\nor None values safely. Return only the implementation, without an explanation.\n", "text": "```python\nfrom typing import Dict, Optional\n\ndef summarize_errors(log: List[Dict[str, Optional[str]]]) -> Dict[str, Dict[str, int]]:\n    result: Dict[str, Dict[str, int]] = {}\n    for entry in log:\n        if entry.get('level') == 'ERROR' and entry.get('service'):\n            service = entry['service']\n            if service not in result:\n                result[service] = {'count': 0, '", "start": 1786663.611228888, "first": 1786688.5234867, "end": 1786719.332721314, "ttft_s": 24.91225781198591, "latency_s": 55.72149242600426, "stats": {"prompt_tokens": 142, "completion_tokens": 96, "prompt_eval_ms": 21123.082, "prompt_tok_s": 6.723, "decode_ms": 30802.415, "decode_tok_s": 3.084, "draft_proposed": 99, "draft_accepted": 61, "draft_acceptance": 0.616, "target_only_fallbacks": 1, "draft_prefill_ms": 3713.895, "draft_ms": 6083.855, "verify_ms": 24587.647, "total_ms": 55648.524, "first_token_ms": 24846.3336979994, "replica": 0, "queue_wait_ms": 0.11921800069103483, "wall_ms": 55649.003}, "usage": {"prompt_tokens": 142, "completion_tokens": 96, "total_tokens": 238}}], "wall_s": 55.72149242600426, "output_tok_s_including_prefill": 3.4457081395471905, "post_first_tok_s_generation_window": 6.007407263261745}
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+HEALTH rpi5d temp_c 64.8 throttle 0x0 available_kib 7476672 swap_used_kib 89104
+HEALTH rpi58 temp_c 53.2 throttle 0x0 available_kib 5708512 swap_used_kib 274016
+HEALTH rpi8c temp_c 75.2 throttle 0x0 available_kib 7046608 swap_used_kib 0
+HEALTH rpi5b temp_c 55.4 throttle 0x0 available_kib 6392640 swap_used_kib 224256
+HEALTH rpi5d temp_c 54.3 throttle 0x0 available_kib 7475280 swap_used_kib 89104
+HEALTH rpi58 temp_c 60.9 throttle 0x0 available_kib 5695040 swap_used_kib 274016
+HEALTH rpi8c temp_c 64.2 throttle 0x0 available_kib 7045232 swap_used_kib 0
+HEALTH rpi5b temp_c 67.0 throttle 0x0 available_kib 6387808 swap_used_kib 224256
+HEALTH rpi5d temp_c 52.1 throttle 0x0 available_kib 7474896 swap_used_kib 89104
+HEALTH rpi58 temp_c 56.0 throttle 0x0 available_kib 5722048 swap_used_kib 274016
+HEALTH rpi8c temp_c 71.4 throttle 0x0 available_kib 7047776 swap_used_kib 0
+HEALTH rpi5b temp_c 62.0 throttle 0x0 available_kib 6386848 swap_used_kib 224256
+HEALTH rpi5d temp_c 55.4 throttle 0x0 available_kib 7469664 swap_used_kib 89104
+HEALTH rpi58 temp_c 56.5 throttle 0x0 available_kib 5707488 swap_used_kib 274016
+HEALTH rpi8c temp_c 67.5 throttle 0x0 available_kib 7048640 swap_used_kib 0
+HEALTH rpi5b temp_c 60.4 throttle 0x0 available_kib 6385472 swap_used_kib 224256
+HEALTH rpi5d temp_c 58.7 throttle 0x0 available_kib 7500592 swap_used_kib 89104
+HEALTH rpi58 temp_c 58.7 throttle 0x0 available_kib 5700080 swap_used_kib 274016
+HEALTH rpi8c temp_c 68.1 throttle 0x0 available_kib 7049552 swap_used_kib 0
+HEALTH rpi5b temp_c 58.7 throttle 0x0 available_kib 6383968 swap_used_kib 224256
+BATCH 6 {"requests": [{"prompt": "Complete this Python function. Return only code and do not mutate the input.\n\ndef merge_intervals(intervals):\n    \"\"\"Merge overlapping or touching integer intervals.\n\n    The input may be empty, unsorted, contain duplicates, or contain nested\n    ranges. Return a new list of (start, end) tuples sorted by start.\n    For example, [(5, 7), (1, 3), (2, 6), (9, 10)] becomes\n    [(1, 7), (9, 10)], and [(1, 2), (2, 4)] becomes [(1, 4)].\n    \"\"\"\n", "text": "    # Your code here\n    pass\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n", "start": 1786719.33353558, "first": 1786743.399186721, "end": 1786773.483375005, "ttft_s": 24.065651141107082, "latency_s": 54.14983942499384, "stats": {"prompt_tokens": 133, "completion_tokens": 96, "prompt_eval_ms": 20790.658, "prompt_tok_s": 6.397, "decode_ms": 30082.506, "decode_tok_s": 3.158, "draft_proposed": 86, "draft_accepted": 59, "draft_acceptance": 0.686, "target_only_fallbacks": 0, "draft_prefill_ms": 3194.742, "draft_ms": 4003.984, "verify_ms": 25951.546, "total_ms": 54079.895, "first_token_ms": 24000.275385999885, "replica": 1, "queue_wait_ms": 0.07314600043173414, "wall_ms": 54080.338}, "usage": {"prompt_tokens": 133, "completion_tokens": 96, "total_tokens": 229}}, {"prompt": "Implement a Python function that parses an application log and summarizes errors.\nEach log entry is a dictionary with keys 'timestamp', 'level', and 'service'.\nThe entries may be unordered. Return a dictionary mapping each service to the\nnumber of entries whose level is 'ERROR', ignoring entries without a service.\nAlso return the timestamp of the most recent error for each service. Timestamps\nare ISO 8601 strings in the same timezone, so they can be compared as strings.\nThe input must not be modified, and empty input should produce an empty mapping.\nUse only the Python standard library. Include type annotations and handle missing\nor None values safely. Return only the implementation, without an explanation.\n", "text": "```python\nfrom typing import Dict, Optional\n\ndef summarize_errors(log: List[Dict[str, Optional[str]]]) -> Dict[str, Dict[str, int]]:\n    result: Dict[str, Dict[str, int]] = {}\n    for entry in log:\n        if entry.get('level') == 'ERROR' and entry.get('service'):\n            service = entry['service']\n            if service not in result:\n                result[service] = {'count': 0, '", "start": 1786719.333678881, "first": 1786744.183601272, "end": 1786773.983280609, "ttft_s": 24.849922391120344, "latency_s": 54.649601727956906, "stats": {"prompt_tokens": 142, "completion_tokens": 96, "prompt_eval_ms": 21084.186, "prompt_tok_s": 6.735, "decode_ms": 29796.896, "decode_tok_s": 3.188, "draft_proposed": 99, "draft_accepted": 61, "draft_acceptance": 0.616, "target_only_fallbacks": 1, "draft_prefill_ms": 3684.183, "draft_ms": 5469.236, "verify_ms": 24177.045, "total_ms": 54576.929, "first_token_ms": 24780.022767000446, "replica": 0, "queue_wait_ms": 0.384969999686291, "wall_ms": 54577.625}, "usage": {"prompt_tokens": 142, "completion_tokens": 96, "total_tokens": 238}}], "wall_s": 54.64974502893165, "output_tok_s_including_prefill": 3.513282631023346, "post_first_tok_s_generation_window": 6.212379568833276}
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+HEALTH rpi5d temp_c 60.9 throttle 0x0 available_kib 7507104 swap_used_kib 89104
+HEALTH rpi58 temp_c 55.4 throttle 0x0 available_kib 5697600 swap_used_kib 274016
+HEALTH rpi8c temp_c 70.8 throttle 0x0 available_kib 7048832 swap_used_kib 0
+HEALTH rpi5b temp_c 57.6 throttle 0x0 available_kib 6383952 swap_used_kib 224256
+HEALTH rpi5d temp_c 59.8 throttle 0x0 available_kib 7502736 swap_used_kib 89104
+HEALTH rpi58 temp_c 58.7 throttle 0x0 available_kib 5766448 swap_used_kib 274016
+HEALTH rpi8c temp_c 73.6 throttle 0x0 available_kib 7048656 swap_used_kib 0
+HEALTH rpi5b temp_c 62.6 throttle 0x0 available_kib 6383440 swap_used_kib 224256
+HEALTH rpi5d temp_c 52.1 throttle 0x0 available_kib 7504400 swap_used_kib 89104
+HEALTH rpi58 temp_c 60.9 throttle 0x0 available_kib 5746992 swap_used_kib 274016
+HEALTH rpi8c temp_c 65.9 throttle 0x0 available_kib 7049072 swap_used_kib 0
+HEALTH rpi5b temp_c 61.5 throttle 0x0 available_kib 6390512 swap_used_kib 224256
+HEALTH rpi5d temp_c 54.9 throttle 0x0 available_kib 7508800 swap_used_kib 89104
+HEALTH rpi58 temp_c 56.0 throttle 0x0 available_kib 5752512 swap_used_kib 274016
+HEALTH rpi8c temp_c 67.0 throttle 0x0 available_kib 7049680 swap_used_kib 0
+HEALTH rpi5b temp_c 60.9 throttle 0x0 available_kib 6385264 swap_used_kib 224256
+HEALTH rpi5d temp_c 57.6 throttle 0x0 available_kib 7509056 swap_used_kib 89104
+HEALTH rpi58 temp_c 57.6 throttle 0x0 available_kib 5752992 swap_used_kib 274016
+HEALTH rpi8c temp_c 68.1 throttle 0x0 available_kib 7046688 swap_used_kib 0
+HEALTH rpi5b temp_c 61.5 throttle 0x0 available_kib 6390064 swap_used_kib 224256
+HEALTH rpi5d temp_c 55.4 throttle 0x0 available_kib 7507680 swap_used_kib 89104
+HEALTH rpi58 temp_c 57.1 throttle 0x0 available_kib 5735696 swap_used_kib 274016
+HEALTH rpi8c temp_c 66.4 throttle 0x0 available_kib 7047296 swap_used_kib 0
+HEALTH rpi5b temp_c 60.9 throttle 0x0 available_kib 6388336 swap_used_kib 224256
+BATCH 7 {"requests": [{"prompt": "Complete this Python function. Return only code and do not mutate the input.\n\ndef merge_intervals(intervals):\n    \"\"\"Merge overlapping or touching integer intervals.\n\n    The input may be empty, unsorted, contain duplicates, or contain nested\n    ranges. Return a new list of (start, end) tuples sorted by start.\n    For example, [(5, 7), (1, 3), (2, 6), (9, 10)] becomes\n    [(1, 7), (9, 10)], and [(1, 2), (2, 4)] becomes [(1, 4)].\n    \"\"\"\n", "text": "    # Your code here\n    pass\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n", "start": 1786773.984111604, "first": 1786798.569592811, "end": 1786828.199075301, "ttft_s": 24.58548120688647, "latency_s": 54.21496369689703, "stats": {"prompt_tokens": 133, "completion_tokens": 96, "prompt_eval_ms": 20874.951, "prompt_tok_s": 6.371, "decode_ms": 29807.997, "decode_tok_s": 3.187, "draft_proposed": 86, "draft_accepted": 59, "draft_acceptance": 0.686, "target_only_fallbacks": 0, "draft_prefill_ms": 3440.507, "draft_ms": 3720.229, "verify_ms": 25960.183, "total_ms": 54138.918, "first_token_ms": 24330.87501099999, "replica": 1, "queue_wait_ms": 0.07270200057973852, "wall_ms": 54139.483}, "usage": {"prompt_tokens": 133, "completion_tokens": 96, "total_tokens": 229}}, {"prompt": "Implement a Python function that parses an application log and summarizes errors.\nEach log entry is a dictionary with keys 'timestamp', 'level', and 'service'.\nThe entries may be unordered. Return a dictionary mapping each service to the\nnumber of entries whose level is 'ERROR', ignoring entries without a service.\nAlso return the timestamp of the most recent error for each service. Timestamps\nare ISO 8601 strings in the same timezone, so they can be compared as strings.\nThe input must not be modified, and empty input should produce an empty mapping.\nUse only the Python standard library. Include type annotations and handle missing\nor None values safely. Return only the implementation, without an explanation.\n", "text": "```python\nfrom typing import Dict, Optional\n\ndef summarize_errors(log: List[Dict[str, Optional[str]]]) -> Dict[str, Dict[str, int]]:\n    result: Dict[str, Dict[str, int]] = {}\n    for entry in log:\n        if entry.get('level') == 'ERROR' and entry.get('service'):\n            service = entry['service']\n            if service not in result:\n                result[service] = {'count': 0, '", "start": 1786773.984295326, "first": 1786798.928768863, "end": 1786828.400867682, "ttft_s": 24.94447353691794, "latency_s": 54.4165723558981, "stats": {"prompt_tokens": 142, "completion_tokens": 96, "prompt_eval_ms": 21149.275, "prompt_tok_s": 6.714, "decode_ms": 29513.072, "decode_tok_s": 3.219, "draft_proposed": 99, "draft_accepted": 61, "draft_acceptance": 0.616, "target_only_fallbacks": 1, "draft_prefill_ms": 3659.863, "draft_ms": 5486.952, "verify_ms": 23889.574, "total_ms": 54340.584, "first_token_ms": 24830.414616999406, "replica": 0, "queue_wait_ms": 0.054647000069962814, "wall_ms": 54341.146}, "usage": {"prompt_tokens": 142, "completion_tokens": 96, "total_tokens": 238}}], "wall_s": 54.41675607790239, "output_tok_s_including_prefill": 3.528324983671115, "post_first_tok_s_generation_window": 6.369154547417753}
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+HEALTH rpi5d temp_c 65.3 throttle 0x0 available_kib 7509328 swap_used_kib 89104
+HEALTH rpi58 temp_c 52.7 throttle 0x0 available_kib 5735104 swap_used_kib 274016
+HEALTH rpi8c temp_c 78.5 throttle 0x0 available_kib 7046176 swap_used_kib 0
+HEALTH rpi5b temp_c 53.8 throttle 0x0 available_kib 6386352 swap_used_kib 224256
+HEALTH rpi5d temp_c 53.2 throttle 0x0 available_kib 7506752 swap_used_kib 89104
+HEALTH rpi58 temp_c 63.1 throttle 0x0 available_kib 5736320 swap_used_kib 274016
+HEALTH rpi8c temp_c 59.3 throttle 0x0 available_kib 7048976 swap_used_kib 0
+HEALTH rpi5b temp_c 69.2 throttle 0x0 available_kib 6385088 swap_used_kib 224256
+HEALTH rpi5d temp_c 55.4 throttle 0x0 available_kib 7506624 swap_used_kib 89104
+HEALTH rpi58 temp_c 58.2 throttle 0x0 available_kib 5779280 swap_used_kib 274016
+HEALTH rpi8c temp_c 68.1 throttle 0x0 available_kib 7048240 swap_used_kib 0
+HEALTH rpi5b temp_c 65.9 throttle 0x0 available_kib 6387536 swap_used_kib 224256
+HEALTH rpi5d temp_c 57.1 throttle 0x0 available_kib 7506848 swap_used_kib 89104
+HEALTH rpi58 temp_c 60.4 throttle 0x0 available_kib 5797952 swap_used_kib 274016
+HEALTH rpi8c temp_c 69.7 throttle 0x0 available_kib 7048368 swap_used_kib 0
+HEALTH rpi5b temp_c 62.6 throttle 0x0 available_kib 6381920 swap_used_kib 224256
+HEALTH rpi5d temp_c 58.2 throttle 0x0 available_kib 7505600 swap_used_kib 89104
+HEALTH rpi58 temp_c 59.8 throttle 0x0 available_kib 5795680 swap_used_kib 274016
+HEALTH rpi8c temp_c 69.2 throttle 0x0 available_kib 7049584 swap_used_kib 0
+HEALTH rpi5b temp_c 64.8 throttle 0x0 available_kib 6385856 swap_used_kib 224256
+BATCH 8 {"requests": [{"prompt": "Complete this Python function. Return only code and do not mutate the input.\n\ndef merge_intervals(intervals):\n    \"\"\"Merge overlapping or touching integer intervals.\n\n    The input may be empty, unsorted, contain duplicates, or contain nested\n    ranges. Return a new list of (start, end) tuples sorted by start.\n    For example, [(5, 7), (1, 3), (2, 6), (9, 10)] becomes\n    [(1, 7), (9, 10)], and [(1, 2), (2, 4)] becomes [(1, 4)].\n    \"\"\"\n", "text": "    # Your code here\n    pass\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n", "start": 1786828.401827139, "first": 1786852.331479528, "end": 1786881.607163564, "ttft_s": 23.929652388906106, "latency_s": 53.20533642498776, "stats": {"prompt_tokens": 133, "completion_tokens": 96, "prompt_eval_ms": 20795.716, "prompt_tok_s": 6.396, "decode_ms": 29271.014, "decode_tok_s": 3.246, "draft_proposed": 86, "draft_accepted": 59, "draft_acceptance": 0.686, "target_only_fallbacks": 0, "draft_prefill_ms": 3104.614, "draft_ms": 3850.317, "verify_ms": 25296.861, "total_ms": 53184.905, "first_token_ms": 23914.123491999817, "replica": 1, "queue_wait_ms": 0.05335100013326155, "wall_ms": 53185.415}, "usage": {"prompt_tokens": 133, "completion_tokens": 96, "total_tokens": 229}}, {"prompt": "Implement a Python function that parses an application log and summarizes errors.\nEach log entry is a dictionary with keys 'timestamp', 'level', and 'service'.\nThe entries may be unordered. Return a dictionary mapping each service to the\nnumber of entries whose level is 'ERROR', ignoring entries without a service.\nAlso return the timestamp of the most recent error for each service. Timestamps\nare ISO 8601 strings in the same timezone, so they can be compared as strings.\nThe input must not be modified, and empty input should produce an empty mapping.\nUse only the Python standard library. Include type annotations and handle missing\nor None values safely. Return only the implementation, without an explanation.\n", "text": "```python\nfrom typing import Dict, Optional\n\ndef summarize_errors(log: List[Dict[str, Optional[str]]]) -> Dict[str, Dict[str, int]]:\n    result: Dict[str, Dict[str, int]] = {}\n    for entry in log:\n        if entry.get('level') == 'ERROR' and entry.get('service'):\n            service = entry['service']\n            if service not in result:\n                result[service] = {'count': 0, '", "start": 1786828.401658338, "first": 1786853.26461717, "end": 1786882.754130399, "ttft_s": 24.862958831945434, "latency_s": 54.352472061058506, "stats": {"prompt_tokens": 142, "completion_tokens": 96, "prompt_eval_ms": 21047.329, "prompt_tok_s": 6.747, "decode_ms": 29487.237, "decode_tok_s": 3.222, "draft_proposed": 99, "draft_accepted": 61, "draft_acceptance": 0.616, "target_only_fallbacks": 1, "draft_prefill_ms": 3776.148, "draft_ms": 4945.444, "verify_ms": 24399.954, "total_ms": 54327.765, "first_token_ms": 24840.70000199972, "replica": 0, "queue_wait_ms": 0.04540600002655992, "wall_ms": 54328.36}, "usage": {"prompt_tokens": 142, "completion_tokens": 96, "total_tokens": 238}}], "wall_s": 54.352472061058506, "output_tok_s_including_prefill": 3.5324980211444834, "post_first_tok_s_generation_window": 6.245346626926949}
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+HEALTH rpi5d temp_c 64.8 throttle 0x0 available_kib 7506944 swap_used_kib 89104
+HEALTH rpi58 temp_c 53.8 throttle 0x0 available_kib 5792432 swap_used_kib 274016
+HEALTH rpi8c temp_c 76.3 throttle 0x0 available_kib 7045456 swap_used_kib 0
+HEALTH rpi5b temp_c 56.0 throttle 0x0 available_kib 6391264 swap_used_kib 224256
+HEALTH rpi5d temp_c 54.9 throttle 0x0 available_kib 7509184 swap_used_kib 89104
+HEALTH rpi58 temp_c 62.0 throttle 0x0 available_kib 5816272 swap_used_kib 274016
+HEALTH rpi8c temp_c 66.4 throttle 0x0 available_kib 7044272 swap_used_kib 0
+HEALTH rpi5b temp_c 67.5 throttle 0x0 available_kib 6382160 swap_used_kib 224256
+HEALTH rpi5d temp_c 54.9 throttle 0x0 available_kib 7510016 swap_used_kib 89104
+HEALTH rpi58 temp_c 58.2 throttle 0x0 available_kib 5808800 swap_used_kib 274016
+HEALTH rpi8c temp_c 68.6 throttle 0x0 available_kib 7043616 swap_used_kib 0
+HEALTH rpi5b temp_c 59.8 throttle 0x0 available_kib 6398224 swap_used_kib 224256
+HEALTH rpi5d temp_c 55.4 throttle 0x0 available_kib 7506016 swap_used_kib 89104
+HEALTH rpi58 temp_c 57.6 throttle 0x0 available_kib 5791952 swap_used_kib 274016
+HEALTH rpi8c temp_c 69.7 throttle 0x0 available_kib 7047200 swap_used_kib 0
+HEALTH rpi5b temp_c 63.7 throttle 0x0 available_kib 6392608 swap_used_kib 224256
+HEALTH rpi5d temp_c 59.3 throttle 0x0 available_kib 7509200 swap_used_kib 89104
+HEALTH rpi58 temp_c 57.1 throttle 0x0 available_kib 5798656 swap_used_kib 274016
+HEALTH rpi8c temp_c 69.2 throttle 0x0 available_kib 7048000 swap_used_kib 0
+HEALTH rpi5b temp_c 60.4 throttle 0x0 available_kib 6388272 swap_used_kib 224256
+HEALTH rpi5d temp_c 53.2 throttle 0x0 available_kib 7508528 swap_used_kib 89104
+HEALTH rpi58 temp_c 53.8 throttle 0x0 available_kib 5791792 swap_used_kib 274016
+HEALTH rpi8c temp_c 67.5 throttle 0x0 available_kib 7045616 swap_used_kib 0
+HEALTH rpi5b temp_c 65.3 throttle 0x0 available_kib 6391728 swap_used_kib 224256
+BATCH 9 {"requests": [{"prompt": "Complete this Python function. Return only code and do not mutate the input.\n\ndef merge_intervals(intervals):\n    \"\"\"Merge overlapping or touching integer intervals.\n\n    The input may be empty, unsorted, contain duplicates, or contain nested\n    ranges. Return a new list of (start, end) tuples sorted by start.\n    For example, [(5, 7), (1, 3), (2, 6), (9, 10)] becomes\n    [(1, 7), (9, 10)], and [(1, 2), (2, 4)] becomes [(1, 4)].\n    \"\"\"\n", "text": "    # Your code here\n    pass\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n", "start": 1786882.755042526, "first": 1786905.589931136, "end": 1786933.333920912, "ttft_s": 22.834888610057533, "latency_s": 50.578878385946155, "stats": {"prompt_tokens": 133, "completion_tokens": 96, "prompt_eval_ms": 19757.5, "prompt_tok_s": 6.732, "decode_ms": 27740.6, "decode_tok_s": 3.425, "draft_proposed": 86, "draft_accepted": 59, "draft_acceptance": 0.686, "target_only_fallbacks": 0, "draft_prefill_ms": 3038.203, "draft_ms": 4702.307, "verify_ms": 22822.753, "total_ms": 50555.299, "first_token_ms": 22814.61679699987, "replica": 0, "queue_wait_ms": 0.04701799934991868, "wall_ms": 50555.989}, "usage": {"prompt_tokens": 133, "completion_tokens": 96, "total_tokens": 229}}, {"prompt": "Implement a Python function that parses an application log and summarizes errors.\nEach log entry is a dictionary with keys 'timestamp', 'level', and 'service'.\nThe entries may be unordered. Return a dictionary mapping each service to the\nnumber of entries whose level is 'ERROR', ignoring entries without a service.\nAlso return the timestamp of the most recent error for each service. Timestamps\nare ISO 8601 strings in the same timezone, so they can be compared as strings.\nThe input must not be modified, and empty input should produce an empty mapping.\nUse only the Python standard library. Include type annotations and handle missing\nor None values safely. Return only the implementation, without an explanation.\n", "text": "```python\nfrom typing import Dict, Optional\n\ndef summarize_errors(log: List[Dict[str, Optional[str]]]) -> Dict[str, Dict[str, int]]:\n    result: Dict[str, Dict[str, int]] = {}\n    for entry in log:\n        if entry.get('level') == 'ERROR' and entry.get('service'):\n            service = entry['service']\n            if service not in result:\n                result[service] = {'count': 0, '", "start": 1786882.754834934, "first": 1786908.337587528, "end": 1786939.623088847, "ttft_s": 25.582752594025806, "latency_s": 56.86825391300954, "stats": {"prompt_tokens": 142, "completion_tokens": 96, "prompt_eval_ms": 22147.917, "prompt_tok_s": 6.411, "decode_ms": 31281.4, "decode_tok_s": 3.037, "draft_proposed": 99, "draft_accepted": 61, "draft_acceptance": 0.616, "target_only_fallbacks": 1, "draft_prefill_ms": 3407.262, "draft_ms": 4353.947, "verify_ms": 26839.98, "total_ms": 56847.423, "first_token_ms": 25566.219084000295, "replica": 1, "queue_wait_ms": 0.053590999414154794, "wall_ms": 56848.054}, "usage": {"prompt_tokens": 142, "completion_tokens": 96, "total_tokens": 238}}], "wall_s": 56.86825391300954, "output_tok_s_including_prefill": 3.376224638331596, "post_first_tok_s_generation_window": 5.582790806950336}
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+HEALTH rpi5d temp_c 64.8 throttle 0x0 available_kib 7507296 swap_used_kib 89104
+HEALTH rpi58 temp_c 52.1 throttle 0x0 available_kib 5788000 swap_used_kib 274016
+HEALTH rpi8c temp_c 77.4 throttle 0x0 available_kib 7046448 swap_used_kib 0
+HEALTH rpi5b temp_c 55.4 throttle 0x0 available_kib 6388336 swap_used_kib 224256
+HEALTH rpi5d temp_c 52.1 throttle 0x0 available_kib 7508160 swap_used_kib 89104
+HEALTH rpi58 temp_c 62.0 throttle 0x0 available_kib 5788944 swap_used_kib 274016
+HEALTH rpi8c temp_c 60.9 throttle 0x0 available_kib 7045824 swap_used_kib 0
+HEALTH rpi5b temp_c 68.6 throttle 0x0 available_kib 6383920 swap_used_kib 224256
+HEALTH rpi5d temp_c 57.6 throttle 0x0 available_kib 7508608 swap_used_kib 89104
+HEALTH rpi58 temp_c 60.4 throttle 0x0 available_kib 5782304 swap_used_kib 274016
+HEALTH rpi8c temp_c 70.3 throttle 0x0 available_kib 7046848 swap_used_kib 0
+HEALTH rpi5b temp_c 62.6 throttle 0x0 available_kib 6392480 swap_used_kib 224256
+HEALTH rpi5d temp_c 58.7 throttle 0x0 available_kib 7507984 swap_used_kib 89104
+HEALTH rpi58 temp_c 59.3 throttle 0x0 available_kib 5780704 swap_used_kib 274016
+HEALTH rpi8c temp_c 69.7 throttle 0x0 available_kib 7044560 swap_used_kib 0
+HEALTH rpi5b temp_c 60.9 throttle 0x0 available_kib 6389184 swap_used_kib 224256
+HEALTH rpi5d temp_c 56.0 throttle 0x0 available_kib 7508560 swap_used_kib 89104
+HEALTH rpi58 temp_c 56.5 throttle 0x0 available_kib 5795408 swap_used_kib 274016
+HEALTH rpi8c temp_c 70.3 throttle 0x0 available_kib 7044736 swap_used_kib 0
+HEALTH rpi5b temp_c 63.1 throttle 0x0 available_kib 6387872 swap_used_kib 224256
+BATCH 10 {"requests": [{"prompt": "Complete this Python function. Return only code and do not mutate the input.\n\ndef merge_intervals(intervals):\n    \"\"\"Merge overlapping or touching integer intervals.\n\n    The input may be empty, unsorted, contain duplicates, or contain nested\n    ranges. Return a new list of (start, end) tuples sorted by start.\n    For example, [(5, 7), (1, 3), (2, 6), (9, 10)] becomes\n    [(1, 7), (9, 10)], and [(1, 2), (2, 4)] becomes [(1, 4)].\n    \"\"\"\n", "text": "    # Your code here\n    pass\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n", "start": 1786939.624056794, "first": 1786962.406765899, "end": 1786990.222176763, "ttft_s": 22.782709104940295, "latency_s": 50.59811996901408, "stats": {"prompt_tokens": 133, "completion_tokens": 96, "prompt_eval_ms": 19700.393, "prompt_tok_s": 6.751, "decode_ms": 27806.685, "decode_tok_s": 3.416, "draft_proposed": 86, "draft_accepted": 59, "draft_acceptance": 0.686, "target_only_fallbacks": 0, "draft_prefill_ms": 3003.72, "draft_ms": 4960.927, "verify_ms": 22629.419, "total_ms": 50523.921, "first_token_ms": 22718.27214699988, "replica": 0, "queue_wait_ms": 0.05077700006950181, "wall_ms": 50524.995}, "usage": {"prompt_tokens": 133, "completion_tokens": 96, "total_tokens": 229}}, {"prompt": "Implement a Python function that parses an application log and summarizes errors.\nEach log entry is a dictionary with keys 'timestamp', 'level', and 'service'.\nThe entries may be unordered. Return a dictionary mapping each service to the\nnumber of entries whose level is 'ERROR', ignoring entries without a service.\nAlso return the timestamp of the most recent error for each service. Timestamps\nare ISO 8601 strings in the same timezone, so they can be compared as strings.\nThe input must not be modified, and empty input should produce an empty mapping.\nUse only the Python standard library. Include type annotations and handle missing\nor None values safely. Return only the implementation, without an explanation.\n", "text": "```python\nfrom typing import Dict, Optional\n\ndef summarize_errors(log: List[Dict[str, Optional[str]]]) -> Dict[str, Dict[str, int]]:\n    result: Dict[str, Dict[str, int]] = {}\n    for entry in log:\n        if entry.get('level') == 'ERROR' and entry.get('service'):\n            service = entry['service']\n            if service not in result:\n                result[service] = {'count': 0, '", "start": 1786939.623875493, "first": 1786965.15213499, "end": 1786996.934905275, "ttft_s": 25.528259497135878, "latency_s": 57.31102978205308, "stats": {"prompt_tokens": 142, "completion_tokens": 96, "prompt_eval_ms": 22136.091, "prompt_tok_s": 6.415, "decode_ms": 31779.628, "decode_tok_s": 2.989, "draft_proposed": 99, "draft_accepted": 61, "draft_acceptance": 0.616, "target_only_fallbacks": 1, "draft_prefill_ms": 3314.326, "draft_ms": 4598.304, "verify_ms": 27011.769, "total_ms": 57243.278, "first_token_ms": 25463.854009999523, "replica": 1, "queue_wait_ms": 0.07629500032635406, "wall_ms": 57243.872}, "usage": {"prompt_tokens": 142, "completion_tokens": 96, "total_tokens": 238}}], "wall_s": 57.31102978205308, "output_tok_s_including_prefill": 3.350140465633802, "post_first_tok_s_generation_window": 5.502758139687584}
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+HEALTH rpi5d temp_c 59.3 throttle 0x0 available_kib 7504032 swap_used_kib 89104
+HEALTH rpi58 temp_c 52.1 throttle 0x0 available_kib 5785056 swap_used_kib 274016
+HEALTH rpi8c temp_c 71.4 throttle 0x0 available_kib 7045616 swap_used_kib 0
+HEALTH rpi5b temp_c 58.7 throttle 0x0 available_kib 6390544 swap_used_kib 224256
+HEALTH rpi5d temp_c 57.1 throttle 0x0 available_kib 7506816 swap_used_kib 89104
+HEALTH rpi58 temp_c 59.8 throttle 0x0 available_kib 5764112 swap_used_kib 274016
+HEALTH rpi8c temp_c 77.4 throttle 0x0 available_kib 7044528 swap_used_kib 0
+HEALTH rpi5b temp_c 55.4 throttle 0x0 available_kib 6387648 swap_used_kib 224256
+HEALTH rpi5d temp_c 51.6 throttle 0x0 available_kib 7509120 swap_used_kib 89104
+HEALTH rpi58 temp_c 56.0 throttle 0x0 available_kib 5777392 swap_used_kib 274016
+HEALTH rpi8c temp_c 63.7 throttle 0x0 available_kib 7048448 swap_used_kib 0
+HEALTH rpi5b temp_c 69.7 throttle 0x0 available_kib 6382912 swap_used_kib 224256
+HEALTH rpi5d temp_c 56.5 throttle 0x0 available_kib 7510768 swap_used_kib 89104
+HEALTH rpi58 temp_c 57.1 throttle 0x0 available_kib 5769136 swap_used_kib 274016
+HEALTH rpi8c temp_c 69.7 throttle 0x0 available_kib 7048752 swap_used_kib 0
+HEALTH rpi5b temp_c 60.4 throttle 0x0 available_kib 6388576 swap_used_kib 224256
+HEALTH rpi5d temp_c 57.6 throttle 0x0 available_kib 7511264 swap_used_kib 89104
+HEALTH rpi58 temp_c 58.7 throttle 0x0 available_kib 5768224 swap_used_kib 274016
+HEALTH rpi8c temp_c 69.2 throttle 0x0 available_kib 7043456 swap_used_kib 0
+HEALTH rpi5b temp_c 58.7 throttle 0x0 available_kib 6386448 swap_used_kib 224256
+HEALTH rpi5d temp_c 53.8 throttle 0x0 available_kib 7512240 swap_used_kib 89104
+HEALTH rpi58 temp_c 54.9 throttle 0x0 available_kib 5776848 swap_used_kib 274016
+HEALTH rpi8c temp_c 69.7 throttle 0x0 available_kib 7045520 swap_used_kib 0
+HEALTH rpi5b temp_c 62.0 throttle 0x0 available_kib 6383312 swap_used_kib 224256
+BATCH 11 {"requests": [{"prompt": "Complete this Python function. Return only code and do not mutate the input.\n\ndef merge_intervals(intervals):\n    \"\"\"Merge overlapping or touching integer intervals.\n\n    The input may be empty, unsorted, contain duplicates, or contain nested\n    ranges. Return a new list of (start, end) tuples sorted by start.\n    For example, [(5, 7), (1, 3), (2, 6), (9, 10)] becomes\n    [(1, 7), (9, 10)], and [(1, 2), (2, 4)] becomes [(1, 4)].\n    \"\"\"\n", "text": "    # Your code here\n    pass\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n", "start": 1786996.935865662, "first": 1787020.088256591, "end": 1787047.417183934, "ttft_s": 23.152390928938985, "latency_s": 50.48131827195175, "stats": {"prompt_tokens": 133, "completion_tokens": 96, "prompt_eval_ms": 19907.63, "prompt_tok_s": 6.681, "decode_ms": 27324.502, "decode_tok_s": 3.477, "draft_proposed": 86, "draft_accepted": 59, "draft_acceptance": 0.686, "target_only_fallbacks": 0, "draft_prefill_ms": 3057.774, "draft_ms": 4551.194, "verify_ms": 22565.709, "total_ms": 50300.71, "first_token_ms": 22976.4714060002, "replica": 0, "queue_wait_ms": 0.10188699980062665, "wall_ms": 50301.739}, "usage": {"prompt_tokens": 133, "completion_tokens": 96, "total_tokens": 229}}, {"prompt": "Implement a Python function that parses an application log and summarizes errors.\nEach log entry is a dictionary with keys 'timestamp', 'level', and 'service'.\nThe entries may be unordered. Return a dictionary mapping each service to the\nnumber of entries whose level is 'ERROR', ignoring entries without a service.\nAlso return the timestamp of the most recent error for each service. Timestamps\nare ISO 8601 strings in the same timezone, so they can be compared as strings.\nThe input must not be modified, and empty input should produce an empty mapping.\nUse only the Python standard library. Include type annotations and handle missing\nor None values safely. Return only the implementation, without an explanation.\n", "text": "```python\nfrom typing import Dict, Optional\n\ndef summarize_errors(log: List[Dict[str, Optional[str]]]) -> Dict[str, Dict[str, int]]:\n    result: Dict[str, Dict[str, int]] = {}\n    for entry in log:\n        if entry.get('level') == 'ERROR' and entry.get('service'):\n            service = entry['service']\n            if service not in result:\n                result[service] = {'count': 0, '", "start": 1786996.935673211, "first": 1787022.727412822, "end": 1787053.444883404, "ttft_s": 25.79173961095512, "latency_s": 56.509210193064064, "stats": {"prompt_tokens": 142, "completion_tokens": 96, "prompt_eval_ms": 22184.303, "prompt_tok_s": 6.401, "decode_ms": 30719.916, "decode_tok_s": 3.092, "draft_proposed": 99, "draft_accepted": 61, "draft_acceptance": 0.616, "target_only_fallbacks": 1, "draft_prefill_ms": 3416.115, "draft_ms": 4371.085, "verify_ms": 26257.38, "total_ms": 56331.127, "first_token_ms": 25613.336979999985, "replica": 1, "queue_wait_ms": 0.07177600036811782, "wall_ms": 56331.794}, "usage": {"prompt_tokens": 142, "completion_tokens": 96, "total_tokens": 238}}], "wall_s": 56.509210193064064, "output_tok_s_including_prefill": 3.3976762255927984, "post_first_tok_s_generation_window": 5.696019596488977}
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+HEALTH rpi5d temp_c 63.7 throttle 0x0 available_kib 7511488 swap_used_kib 89104
+HEALTH rpi58 temp_c 52.1 throttle 0x0 available_kib 5769488 swap_used_kib 274016
+HEALTH rpi8c temp_c 76.8 throttle 0x0 available_kib 7046128 swap_used_kib 0
+HEALTH rpi5b temp_c 56.5 throttle 0x0 available_kib 6387776 swap_used_kib 224256
+HEALTH rpi5d temp_c 54.9 throttle 0x0 available_kib 7508256 swap_used_kib 89104
+HEALTH rpi58 temp_c 62.0 throttle 0x0 available_kib 5765008 swap_used_kib 274016
+HEALTH rpi8c temp_c 64.2 throttle 0x0 available_kib 7044816 swap_used_kib 0
+HEALTH rpi5b temp_c 67.0 throttle 0x0 available_kib 6383328 swap_used_kib 224256
+HEALTH rpi5d temp_c 57.1 throttle 0x0 available_kib 7512320 swap_used_kib 89104
+HEALTH rpi58 temp_c 57.1 throttle 0x0 available_kib 5756240 swap_used_kib 274016
+HEALTH rpi8c temp_c 69.2 throttle 0x0 available_kib 7044976 swap_used_kib 0
+HEALTH rpi5b temp_c 59.3 throttle 0x0 available_kib 6387600 swap_used_kib 224256
+HEALTH rpi5d temp_c 57.1 throttle 0x0 available_kib 7509392 swap_used_kib 89104
+HEALTH rpi58 temp_c 56.5 throttle 0x0 available_kib 5752464 swap_used_kib 274016
+HEALTH rpi8c temp_c 68.1 throttle 0x0 available_kib 7044096 swap_used_kib 0
+HEALTH rpi5b temp_c 63.7 throttle 0x0 available_kib 6388160 swap_used_kib 224256
+HEALTH rpi5d temp_c 57.6 throttle 0x0 available_kib 7507632 swap_used_kib 89104
+HEALTH rpi58 temp_c 58.2 throttle 0x0 available_kib 5772368 swap_used_kib 274016
+HEALTH rpi8c temp_c 68.1 throttle 0x0 available_kib 7045040 swap_used_kib 0
+HEALTH rpi5b temp_c 63.7 throttle 0x0 available_kib 6388800 swap_used_kib 224256
+HEALTH rpi5d temp_c 53.8 throttle 0x0 available_kib 7509296 swap_used_kib 89104
+HEALTH rpi58 temp_c 52.1 throttle 0x0 available_kib 5781344 swap_used_kib 274016
+HEALTH rpi8c temp_c 65.9 throttle 0x0 available_kib 7044080 swap_used_kib 0
+HEALTH rpi5b temp_c 62.0 throttle 0x0 available_kib 6384672 swap_used_kib 224256
+BATCH 12 {"requests": [{"prompt": "Complete this Python function. Return only code and do not mutate the input.\n\ndef merge_intervals(intervals):\n    \"\"\"Merge overlapping or touching integer intervals.\n\n    The input may be empty, unsorted, contain duplicates, or contain nested\n    ranges. Return a new list of (start, end) tuples sorted by start.\n    For example, [(5, 7), (1, 3), (2, 6), (9, 10)] becomes\n    [(1, 7), (9, 10)], and [(1, 2), (2, 4)] becomes [(1, 4)].\n    \"\"\"\n", "text": "    # Your code here\n    pass\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n", "start": 1787053.445839471, "first": 1787076.459643502, "end": 1787104.025769075, "ttft_s": 23.013804031070322, "latency_s": 50.57992960396223, "stats": {"prompt_tokens": 133, "completion_tokens": 96, "prompt_eval_ms": 19843.145, "prompt_tok_s": 6.703, "decode_ms": 27562.186, "decode_tok_s": 3.447, "draft_proposed": 86, "draft_accepted": 59, "draft_acceptance": 0.686, "target_only_fallbacks": 0, "draft_prefill_ms": 3089.346, "draft_ms": 4442.837, "verify_ms": 22917.457, "total_ms": 50507.252, "first_token_ms": 22945.982973000355, "replica": 0, "queue_wait_ms": 0.10370199925091583, "wall_ms": 50508.439}, "usage": {"prompt_tokens": 133, "completion_tokens": 96, "total_tokens": 229}}, {"prompt": "Implement a Python function that parses an application log and summarizes errors.\nEach log entry is a dictionary with keys 'timestamp', 'level', and 'service'.\nThe entries may be unordered. Return a dictionary mapping each service to the\nnumber of entries whose level is 'ERROR', ignoring entries without a service.\nAlso return the timestamp of the most recent error for each service. Timestamps\nare ISO 8601 strings in the same timezone, so they can be compared as strings.\nThe input must not be modified, and empty input should produce an empty mapping.\nUse only the Python standard library. Include type annotations and handle missing\nor None values safely. Return only the implementation, without an explanation.\n", "text": "```python\nfrom typing import Dict, Optional\n\ndef summarize_errors(log: List[Dict[str, Optional[str]]]) -> Dict[str, Dict[str, int]]:\n    result: Dict[str, Dict[str, int]] = {}\n    for entry in log:\n        if entry.get('level') == 'ERROR' and entry.get('service'):\n            service = entry['service']\n            if service not in result:\n                result[service] = {'count': 0, '", "start": 1787053.44565664, "first": 1787079.025537016, "end": 1787109.630025034, "ttft_s": 25.57988037611358, "latency_s": 56.18436839408241, "stats": {"prompt_tokens": 142, "completion_tokens": 96, "prompt_eval_ms": 22264.575, "prompt_tok_s": 6.378, "decode_ms": 30515.137, "decode_tok_s": 3.113, "draft_proposed": 99, "draft_accepted": 61, "draft_acceptance": 0.616, "target_only_fallbacks": 1, "draft_prefill_ms": 3227.563, "draft_ms": 4364.289, "verify_ms": 26072.522, "total_ms": 56025.019, "first_token_ms": 25512.914537000142, "replica": 1, "queue_wait_ms": 0.12596000033227028, "wall_ms": 56025.449}, "usage": {"prompt_tokens": 142, "completion_tokens": 96, "total_tokens": 238}}], "wall_s": 56.18436839408241, "output_tok_s_including_prefill": 3.4173206087019445, "post_first_tok_s_generation_window": 5.728001645576905}
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+HEALTH rpi5d temp_c 64.8 throttle 0x0 available_kib 7509168 swap_used_kib 89104
+HEALTH rpi58 temp_c 51.6 throttle 0x0 available_kib 5770320 swap_used_kib 274016
+HEALTH rpi8c temp_c 78.5 throttle 0x0 available_kib 7045648 swap_used_kib 0
+HEALTH rpi5b temp_c 55.4 throttle 0x0 available_kib 6388416 swap_used_kib 224256
+HEALTH rpi5d temp_c 53.2 throttle 0x0 available_kib 7505168 swap_used_kib 89104
+HEALTH rpi58 temp_c 63.7 throttle 0x0 available_kib 5758944 swap_used_kib 274016
+HEALTH rpi8c temp_c 58.7 throttle 0x0 available_kib 7049760 swap_used_kib 0
+HEALTH rpi5b temp_c 70.8 throttle 0x0 available_kib 6382144 swap_used_kib 224256
+HEALTH rpi5d temp_c 56.5 throttle 0x0 available_kib 7510144 swap_used_kib 89104
+HEALTH rpi58 temp_c 59.8 throttle 0x0 available_kib 5703536 swap_used_kib 274016
+HEALTH rpi8c temp_c 70.8 throttle 0x0 available_kib 7051152 swap_used_kib 0
+HEALTH rpi5b temp_c 59.8 throttle 0x0 available_kib 6385232 swap_used_kib 224256
+HEALTH rpi5d temp_c 56.0 throttle 0x0 available_kib 7507888 swap_used_kib 89104
+HEALTH rpi58 temp_c 56.0 throttle 0x0 available_kib 5700304 swap_used_kib 274016
+HEALTH rpi8c temp_c 67.5 throttle 0x0 available_kib 7051248 swap_used_kib 0
+HEALTH rpi5b temp_c 60.9 throttle 0x0 available_kib 6391136 swap_used_kib 224256
+HEALTH rpi5d temp_c 58.2 throttle 0x0 available_kib 7506176 swap_used_kib 89104
+HEALTH rpi58 temp_c 58.2 throttle 0x0 available_kib 5713312 swap_used_kib 274016
+HEALTH rpi8c temp_c 70.3 throttle 0x0 available_kib 7050832 swap_used_kib 0
+HEALTH rpi5b temp_c 59.8 throttle 0x0 available_kib 6387904 swap_used_kib 224256
+BATCH 13 {"requests": [{"prompt": "Complete this Python function. Return only code and do not mutate the input.\n\ndef merge_intervals(intervals):\n    \"\"\"Merge overlapping or touching integer intervals.\n\n    The input may be empty, unsorted, contain duplicates, or contain nested\n    ranges. Return a new list of (start, end) tuples sorted by start.\n    For example, [(5, 7), (1, 3), (2, 6), (9, 10)] becomes\n    [(1, 7), (9, 10)], and [(1, 2), (2, 4)] becomes [(1, 4)].\n    \"\"\"\n", "text": "    # Your code here\n    pass\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n", "start": 1787109.63081686, "first": 1787133.846033272, "end": 1787163.532520393, "ttft_s": 24.215216412208974, "latency_s": 53.90170353301801, "stats": {"prompt_tokens": 133, "completion_tokens": 96, "prompt_eval_ms": 20929.061, "prompt_tok_s": 6.355, "decode_ms": 29680.762, "decode_tok_s": 3.201, "draft_proposed": 86, "draft_accepted": 59, "draft_acceptance": 0.686, "target_only_fallbacks": 0, "draft_prefill_ms": 3209.044, "draft_ms": 3627.359, "verify_ms": 25922.198, "total_ms": 53830.937, "first_token_ms": 24150.221947999853, "replica": 1, "queue_wait_ms": 0.07801699939591344, "wall_ms": 53831.543}, "usage": {"prompt_tokens": 133, "completion_tokens": 96, "total_tokens": 229}}, {"prompt": "Implement a Python function that parses an application log and summarizes errors.\nEach log entry is a dictionary with keys 'timestamp', 'level', and 'service'.\nThe entries may be unordered. Return a dictionary mapping each service to the\nnumber of entries whose level is 'ERROR', ignoring entries without a service.\nAlso return the timestamp of the most recent error for each service. Timestamps\nare ISO 8601 strings in the same timezone, so they can be compared as strings.\nThe input must not be modified, and empty input should produce an empty mapping.\nUse only the Python standard library. Include type annotations and handle missing\nor None values safely. Return only the implementation, without an explanation.\n", "text": "```python\nfrom typing import Dict, Optional\n\ndef summarize_errors(log: List[Dict[str, Optional[str]]]) -> Dict[str, Dict[str, int]]:\n    result: Dict[str, Dict[str, int]] = {}\n    for entry in log:\n        if entry.get('level') == 'ERROR' and entry.get('service'):\n            service = entry['service']\n            if service not in result:\n                result[service] = {'count': 0, '", "start": 1787109.630997661, "first": 1787134.718976108, "end": 1787164.252066472, "ttft_s": 25.08797844685614, "latency_s": 54.6210688110441, "stats": {"prompt_tokens": 142, "completion_tokens": 96, "prompt_eval_ms": 21218.598, "prompt_tok_s": 6.692, "decode_ms": 29530.352, "decode_tok_s": 3.217, "draft_proposed": 99, "draft_accepted": 61, "draft_acceptance": 0.616, "target_only_fallbacks": 1, "draft_prefill_ms": 3793.174, "draft_ms": 5288.854, "verify_ms": 24107.48, "total_ms": 54553.979, "first_token_ms": 25023.820573000194, "replica": 0, "queue_wait_ms": 0.15275699934136355, "wall_ms": 54554.646}, "usage": {"prompt_tokens": 142, "completion_tokens": 96, "total_tokens": 238}}], "wall_s": 54.62124961218797, "output_tok_s_including_prefill": 3.515115479107565, "post_first_tok_s_generation_window": 6.248759867832127}
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+HEALTH rpi5d temp_c 64.8 throttle 0x0 available_kib 7509552 swap_used_kib 89104
+HEALTH rpi58 temp_c 52.7 throttle 0x0 available_kib 5711408 swap_used_kib 274016
+HEALTH rpi8c temp_c 75.7 throttle 0x0 available_kib 7048928 swap_used_kib 0
+HEALTH rpi5b temp_c 56.0 throttle 0x0 available_kib 6385808 swap_used_kib 224256
+HEALTH rpi5d temp_c 54.3 throttle 0x0 available_kib 7511344 swap_used_kib 89104
+HEALTH rpi58 temp_c 62.6 throttle 0x0 available_kib 5709344 swap_used_kib 274016
+HEALTH rpi8c temp_c 64.2 throttle 0x0 available_kib 7045056 swap_used_kib 0
+HEALTH rpi5b temp_c 69.2 throttle 0x0 available_kib 6385264 swap_used_kib 224256
+HEALTH rpi5d temp_c 54.9 throttle 0x0 available_kib 7510896 swap_used_kib 89104
+HEALTH rpi58 temp_c 58.2 throttle 0x0 available_kib 5716160 swap_used_kib 274016
+HEALTH rpi8c temp_c 70.8 throttle 0x0 available_kib 7045440 swap_used_kib 0
+HEALTH rpi5b temp_c 64.2 throttle 0x0 available_kib 6392816 swap_used_kib 224256
+HEALTH rpi5d temp_c 57.1 throttle 0x0 available_kib 7512624 swap_used_kib 89104
+HEALTH rpi58 temp_c 57.1 throttle 0x0 available_kib 5722848 swap_used_kib 274016
+HEALTH rpi8c temp_c 70.3 throttle 0x0 available_kib 7045936 swap_used_kib 0
+HEALTH rpi5b temp_c 64.8 throttle 0x0 available_kib 6389856 swap_used_kib 224256
+HEALTH rpi5d temp_c 57.1 throttle 0x0 available_kib 7513136 swap_used_kib 89104
+HEALTH rpi58 temp_c 56.0 throttle 0x0 available_kib 5701728 swap_used_kib 274016
+HEALTH rpi8c temp_c 69.7 throttle 0x0 available_kib 7046256 swap_used_kib 0
+HEALTH rpi5b temp_c 64.8 throttle 0x0 available_kib 6386944 swap_used_kib 224256
+HEALTH rpi5d temp_c 52.1 throttle 0x0 available_kib 7511664 swap_used_kib 89104
+HEALTH rpi58 temp_c 53.8 throttle 0x0 available_kib 5768864 swap_used_kib 274016
+BATCH 14 {"requests": [{"prompt": "Complete this Python function. Return only code and do not mutate the input.\n\ndef merge_intervals(intervals):\n    \"\"\"Merge overlapping or touching integer intervals.\n\n    The input may be empty, unsorted, contain duplicates, or contain nested\n    ranges. Return a new list of (start, end) tuples sorted by start.\n    For example, [(5, 7), (1, 3), (2, 6), (9, 10)] becomes\n    [(1, 7), (9, 10)], and [(1, 2), (2, 4)] becomes [(1, 4)].\n    \"\"\"\n", "text": "    # Your code here\n    pass\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n", "start": 1787164.253194361, "first": 1787187.212606838, "end": 1787214.789785393, "ttft_s": 22.959412476979196, "latency_s": 50.536591032054275, "stats": {"prompt_tokens": 133, "completion_tokens": 96, "prompt_eval_ms": 19841.176, "prompt_tok_s": 6.703, "decode_ms": 27571.335, "decode_tok_s": 3.446, "draft_proposed": 86, "draft_accepted": 59, "draft_acceptance": 0.686, "target_only_fallbacks": 0, "draft_prefill_ms": 3083.997, "draft_ms": 4286.069, "verify_ms": 22973.107, "total_ms": 50512.634, "first_token_ms": 22941.476041999522, "replica": 0, "queue_wait_ms": 0.06264700004976476, "wall_ms": 50513.36}, "usage": {"prompt_tokens": 133, "completion_tokens": 96, "total_tokens": 229}}, {"prompt": "Implement a Python function that parses an application log and summarizes errors.\nEach log entry is a dictionary with keys 'timestamp', 'level', and 'service'.\nThe entries may be unordered. Return a dictionary mapping each service to the\nnumber of entries whose level is 'ERROR', ignoring entries without a service.\nAlso return the timestamp of the most recent error for each service. Timestamps\nare ISO 8601 strings in the same timezone, so they can be compared as strings.\nThe input must not be modified, and empty input should produce an empty mapping.\nUse only the Python standard library. Include type annotations and handle missing\nor None values safely. Return only the implementation, without an explanation.\n", "text": "```python\nfrom typing import Dict, Optional\n\ndef summarize_errors(log: List[Dict[str, Optional[str]]]) -> Dict[str, Dict[str, int]]:\n    result: Dict[str, Dict[str, int]] = {}\n    for entry in log:\n        if entry.get('level') == 'ERROR' and entry.get('service'):\n            service = entry['service']\n            if service not in result:\n                result[service] = {'count': 0, '", "start": 1787164.252988499, "first": 1787189.720520001, "end": 1787220.373212591, "ttft_s": 25.467531502014026, "latency_s": 56.120224092155695, "stats": {"prompt_tokens": 142, "completion_tokens": 96, "prompt_eval_ms": 22065.177, "prompt_tok_s": 6.435, "decode_ms": 30648.293, "decode_tok_s": 3.1, "draft_proposed": 99, "draft_accepted": 61, "draft_acceptance": 0.616, "target_only_fallbacks": 1, "draft_prefill_ms": 3376.65, "draft_ms": 4418.482, "verify_ms": 26125.762, "total_ms": 56102.219, "first_token_ms": 25457.427219999772, "replica": 1, "queue_wait_ms": 0.12129399965488119, "wall_ms": 56102.867}, "usage": {"prompt_tokens": 142, "completion_tokens": 96, "total_tokens": 238}}], "wall_s": 56.120224092155695, "output_tok_s_including_prefill": 3.4212265383102265, "post_first_tok_s_generation_window": 5.729690266058845}
+SUSTAINED_COMPLETE elapsed_s 933.96896254085 batches 15
+HEALTH rpi8c temp_c 64.8 throttle 0x0 available_kib 7044144 swap_used_kib 0
+SIGNAL rpi5b 779206 0 
+INJECTED_WORKER_EXIT rpi5b 255
+[http] 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+HEALTH_AFTER_WORKER_EXIT [200, {"status": "ok", "model": "qwen2.5-coder-7b-replicas", "worker": {"backend": "distributed", "kernel": "remote", "mode": "speculative", "name": "coordinator", "version": "0.1.0-distributed-cpu-phase1", "max_context": 512, "vocab": 152064, "layers": 28, "threads": 4, "replicas": 2}}]
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+HEALTH rpi5b temp_c 60.4 throttle 0x0 available_kib 6417248 swap_used_kib 224256
+FAILURE_REQUEST_ERROR 0 RuntimeError server error: {'message': 'cluster reset failed', 'type': 'server_error'}
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+HEALTH rpi5d temp_c 65.3 throttle 0x0 available_kib 7512432 swap_used_kib 89104
+HEALTH rpi58 temp_c 52.7 throttle 0x0 available_kib 5774128 swap_used_kib 274016
+HEALTH rpi8c temp_c 55.4 throttle 0x0 available_kib 7045696 swap_used_kib 0
+HEALTH rpi5b temp_c 55.4 throttle 0x0 available_kib 6425008 swap_used_kib 224256
+HEALTH rpi5d temp_c 52.7 throttle 0x0 available_kib 7507744 swap_used_kib 89104
+HEALTH rpi58 temp_c 62.6 throttle 0x0 available_kib 5778496 swap_used_kib 274016
+HEALTH rpi8c temp_c 52.7 throttle 0x0 available_kib 7047840 swap_used_kib 0
+HEALTH rpi5b temp_c 53.8 throttle 0x0 available_kib 6428448 swap_used_kib 224256
+HEALTH rpi5d temp_c 55.4 throttle 0x0 available_kib 7506896 swap_used_kib 89104
+HEALTH rpi58 temp_c 56.0 throttle 0x0 available_kib 5776896 swap_used_kib 274016
+HEALTH rpi8c temp_c 56.5 throttle 0x0 available_kib 7045664 swap_used_kib 0
+HEALTH rpi5b temp_c 53.2 throttle 0x0 available_kib 6423712 swap_used_kib 224256
+HEALTH rpi5d temp_c 54.9 throttle 0x0 available_kib 7511344 swap_used_kib 89104
+HEALTH rpi58 temp_c 56.5 throttle 0x0 available_kib 5770720 swap_used_kib 274016
+HEALTH rpi8c temp_c 54.9 throttle 0x0 available_kib 7046112 swap_used_kib 0
+HEALTH rpi5b temp_c 53.8 throttle 0x0 available_kib 6426992 swap_used_kib 224256
+HEALTH rpi5d temp_c 54.9 throttle 0x0 available_kib 7508288 swap_used_kib 89104
+HEALTH rpi58 temp_c 56.5 throttle 0x0 available_kib 5770944 swap_used_kib 274016
+HEALTH rpi8c temp_c 53.8 throttle 0x0 available_kib 7047280 swap_used_kib 0
+HEALTH rpi5b temp_c 52.1 throttle 0x0 available_kib 6428224 swap_used_kib 224256
+FAILURE_REQUEST_OK 1 {"prompt": "Implement a Python function that parses an application log and summarizes errors.\nEach log entry is a dictionary with keys 'timestamp', 'level', and 'service'.\nThe entries may be unordered. Return a dictionary mapping each service to the\nnumber of entries whose level is 'ERROR', ignoring entries without a service.\nAlso return the timestamp of the most recent error for each service. Timestamps\nare ISO 8601 strings in the same timezone, so they can be compared as strings.\nThe input must not be modified, and empty input should produce an empty mapping.\nUse only the Python standard library. Include type annotations and handle missing\nor None values safely. Return only the implementation, without an explanation.\n", "text": "```python\nfrom typing import Dict, Optional\n\ndef summarize_errors(log: List[Dict[str, Optional[str]]]) -> Dict[str, Dict[str, int]]:\n    result: Dict[str, Dict[str, int]] = {}\n    for entry in log:\n        if entry.get('level') == 'ERROR' and entry.get('service'):\n            service = entry['service']\n            if service not in result:\n                result[service] = {'count': 0, '", "start": 1787220.82805906, "first": 1787245.276727273, "end": 1787273.340413615, "ttft_s": 24.448668212862685, "latency_s": 52.512354555074126, "stats": {"prompt_tokens": 142, "completion_tokens": 96, "prompt_eval_ms": 21158.199, "prompt_tok_s": 6.711, "decode_ms": 28064.13, "decode_tok_s": 3.385, "draft_proposed": 99, "draft_accepted": 61, "draft_acceptance": 0.616, "target_only_fallbacks": 1, "draft_prefill_ms": 3205.012, "draft_ms": 4154.295, "verify_ms": 23782.692, "total_ms": 52439.729, "first_token_ms": 24378.41799600028, "replica": 0, "queue_wait_ms": 0.06716600000800099, "wall_ms": 52440.307}, "usage": {"prompt_tokens": 142, "completion_tokens": 96, "total_tokens": 238}}
+[http] 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+HEALTH_AFTER_REQUESTS [200, {"status": "ok", "model": "qwen2.5-coder-7b-replicas", "worker": {"backend": "distributed", "kernel": "remote", "mode": "speculative", "name": "coordinator", "version": "0.1.0-distributed-cpu-phase1", "max_context": 512, "vocab": 152064, "layers": 28, "threads": 4, "replicas": 2}}]
+[worker rpi58] stopped
+[worker rpi5d] stopped
+[worker rpi8c] stopped
+[http] 127.0.0.1 - "POST /shutdown HTTP/1.1" 200 -
+SHUTDOWN {"status": "shutting_down"}
+[server] exited cleanly
+WORKER_EXIT rpi58 2307332 0
+WORKER_EXIT rpi5d 160906 0
+WORKER_EXIT rpi5b 779206 255
+WORKER_EXIT rpi8c 3208 0
+LINE 2326784
+LINE 164612
+LINE 786772
+LINE 5914
+LINE 5925
+[worker rpi5d] control connected
+[worker rpi5d] coordinator hello from coordinator
+[worker rpi58] control connected
+[worker rpi58] coordinator hello from coordinator
+[worker rpi58] accepted upstream rpi5d
+[worker rpi58] ready layers [14,28)
+[worker rpi5d] connected to downstream 192.168.10.3:17972
+[worker rpi5d] ready layers [0,14)
+[coordinator] cluster: 2 workers, 28 layers, vocab 152064
+[worker rpi8c] control connected
+[worker rpi8c] coordinator hello from coordinator
+[worker rpi5b] control connected
+[worker rpi5b] coordinator hello from coordinator
+[worker rpi5b] accepted upstream rpi8c
+[worker rpi5b] ready layers [14,28)
+[coordinator] cluster: 2 workers, 28 layers, vocab 152064
+[worker rpi8c] connected to downstream 192.168.1.63:18072
+[worker rpi8c] ready layers [0,14)
+[server] listening on http://127.0.0.1:18082
+[http] 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+READY {"status": "ok", "model": "qwen2.5-coder-7b-replicas", "worker": {"backend": "distributed", "kernel": "remote", "mode": "speculative", "name": "coordinator", "version": "0.1.0-distributed-cpu-phase1", "max_context": 512, "vocab": 152064, "layers": 28, "threads": 4, "replicas": 2}}
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+HEALTH rpi5d temp_c 63.7 throttle 0x0 available_kib 7503728 swap_used_kib 89104
+HEALTH rpi58 temp_c 52.7 throttle 0x0 available_kib 5771792 swap_used_kib 274016
+HEALTH rpi8c temp_c 68.1 throttle 0x0 available_kib 7033456 swap_used_kib 0
+HEALTH rpi5b temp_c 52.1 throttle 0x0 available_kib 6374224 swap_used_kib 224256
+HEALTH rpi5d temp_c 56.5 throttle 0x0 available_kib 7509456 swap_used_kib 89104
+HEALTH rpi58 temp_c 61.5 throttle 0x0 available_kib 5762128 swap_used_kib 274016
+HEALTH rpi8c temp_c 59.8 throttle 0x0 available_kib 7039008 swap_used_kib 0
+HEALTH rpi5b temp_c 63.7 throttle 0x0 available_kib 6381264 swap_used_kib 224256
+HEALTH rpi5d temp_c 51.0 throttle 0x0 available_kib 7510384 swap_used_kib 89104
+HEALTH rpi58 temp_c 56.5 throttle 0x0 available_kib 5762960 swap_used_kib 274016
+HEALTH rpi8c temp_c 65.9 throttle 0x0 available_kib 7042288 swap_used_kib 0
+HEALTH rpi5b temp_c 58.2 throttle 0x0 available_kib 6390912 swap_used_kib 224256
+HEALTH rpi5d temp_c 56.0 throttle 0x0 available_kib 7509744 swap_used_kib 89104
+HEALTH rpi58 temp_c 60.4 throttle 0x0 available_kib 5775696 swap_used_kib 274016
+HEALTH rpi8c temp_c 68.1 throttle 0x0 available_kib 7047200 swap_used_kib 0
+HEALTH rpi5b temp_c 61.5 throttle 0x0 available_kib 6386208 swap_used_kib 224256
+HEALTH rpi5d temp_c 57.1 throttle 0x0 available_kib 7513248 swap_used_kib 89104
+HEALTH rpi58 temp_c 59.3 throttle 0x0 available_kib 5755760 swap_used_kib 274016
+HEALTH rpi8c temp_c 68.6 throttle 0x0 available_kib 7047104 swap_used_kib 0
+HEALTH rpi5b temp_c 60.4 throttle 0x0 available_kib 6385648 swap_used_kib 224256
+BATCH recovery {"requests": [{"prompt": "Complete this Python function. Return only code and do not mutate the input.\n\ndef merge_intervals(intervals):\n    \"\"\"Merge overlapping or touching integer intervals.\n\n    The input may be empty, unsorted, contain duplicates, or contain nested\n    ranges. Return a new list of (start, end) tuples sorted by start.\n    For example, [(5, 7), (1, 3), (2, 6), (9, 10)] becomes\n    [(1, 7), (9, 10)], and [(1, 2), (2, 4)] becomes [(1, 4)].\n    \"\"\"\n", "text": "    # Your code here\n    pass\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n", "start": 1787276.096880542, "first": 1787300.342401312, "end": 1787330.437450252, "ttft_s": 24.245520769851282, "latency_s": 54.340569709893316, "stats": {"prompt_tokens": 133, "completion_tokens": 96, "prompt_eval_ms": 20922.465, "prompt_tok_s": 6.357, "decode_ms": 30090.754, "decode_tok_s": 3.157, "draft_proposed": 86, "draft_accepted": 59, "draft_acceptance": 0.686, "target_only_fallbacks": 0, "draft_prefill_ms": 3286.709, "draft_ms": 3900.107, "verify_ms": 26055.308, "total_ms": 54315.274, "first_token_ms": 24225.11962399949, "replica": 1, "queue_wait_ms": 0.18775599983200664, "wall_ms": 54316.262}, "usage": {"prompt_tokens": 133, "completion_tokens": 96, "total_tokens": 229}}, {"prompt": "Implement a Python function that parses an application log and summarizes errors.\nEach log entry is a dictionary with keys 'timestamp', 'level', and 'service'.\nThe entries may be unordered. Return a dictionary mapping each service to the\nnumber of entries whose level is 'ERROR', ignoring entries without a service.\nAlso return the timestamp of the most recent error for each service. Timestamps\nare ISO 8601 strings in the same timezone, so they can be compared as strings.\nThe input must not be modified, and empty input should produce an empty mapping.\nUse only the Python standard library. Include type annotations and handle missing\nor None values safely. Return only the implementation, without an explanation.\n", "text": "```python\nfrom typing import Dict, Optional\n\ndef summarize_errors(log: List[Dict[str, Optional[str]]]) -> Dict[str, Dict[str, int]]:\n    result: Dict[str, Dict[str, int]] = {}\n    for entry in log:\n        if entry.get('level') == 'ERROR' and entry.get('service'):\n            service = entry['service']\n            if service not in result:\n                result[service] = {'count': 0, '", "start": 1787276.096693391, "first": 1787300.984364189, "end": 1787330.926052972, "ttft_s": 24.88767079799436, "latency_s": 54.829359580995515, "stats": {"prompt_tokens": 142, "completion_tokens": 96, "prompt_eval_ms": 21049.849, "prompt_tok_s": 6.746, "decode_ms": 30038.787, "decode_tok_s": 3.163, "draft_proposed": 99, "draft_accepted": 61, "draft_acceptance": 0.616, "target_only_fallbacks": 1, "draft_prefill_ms": 3704.092, "draft_ms": 5650.988, "verify_ms": 24254.422, "total_ms": 54804.416, "first_token_ms": 24769.690351999998, "replica": 0, "queue_wait_ms": 0.22125600025901804, "wall_ms": 54805.196}, "usage": {"prompt_tokens": 142, "completion_tokens": 96, "total_tokens": 238}}], "wall_s": 54.829359580995515, "output_tok_s_including_prefill": 3.5017735291321803, "post_first_tok_s_generation_window": 6.212469397447241}
+[worker rpi58] stopped
+[worker rpi5d] stopped
+[worker rpi8c] stopped
+[worker rpi5b] stopped
+SHUTDOWN {"status": "shutting_down"}
+[http] 127.0.0.1 - "POST /shutdown HTTP/1.1" 200 -
+HEALTH rpi5d temp_c 56.5 throttle 0x0 available_kib 7539856 swap_used_kib 89104
+HEALTH rpi58 temp_c 55.4 throttle 0x0 available_kib 5802960 swap_used_kib 274016
+[server] exited cleanly
+HEALTH rpi8c temp_c 64.2 throttle 0x0 available_kib 7107584 swap_used_kib 0
+WORKER_EXIT rpi58 2326784 0
+WORKER_EXIT rpi5d 164612 0
+WORKER_EXIT rpi5b 786772 0
+WORKER_EXIT rpi8c 5914 0
+PASS sustained load and manual restart recovery
+HEALTH rpi5b temp_c 57.1 throttle 0x0 available_kib 6419120 swap_used_kib 224256
+HEALTH rpi5d temp_c 53.8 throttle 0x0 available_kib 7539696 swap_used_kib 89104
+HEALTH rpi58 temp_c 53.8 throttle 0x0 available_kib 5768192 swap_used_kib 274016
+HEALTH rpi8c temp_c 59.8 throttle 0x0 available_kib 7217216 swap_used_kib 0
+HEALTH rpi5b temp_c 56.0 throttle 0x0 available_kib 6419936 swap_used_kib 224256
+CMM_IDLE_MIB 18

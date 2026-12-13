@@ -1,0 +1,90 @@
+CMM_IDLE_MIB 18
+HEALTH rpi5d temp_c 43.9 throttle 0x0 available_kib 7559328 swap_used_kib 89120
+HEALTH rpi58 temp_c 48.8 throttle 0x0 available_kib 5824928 swap_used_kib 272992
+HEALTH rpi8c temp_c 48.8 throttle 0x0 available_kib 7231184 swap_used_kib 0
+HEALTH rpi5b temp_c 47.7 throttle 0x0 available_kib 6417824 swap_used_kib 222208
+LINE 2289805
+LINE 158628
+LINE 773293
+LINE 2811
+LINE 2822
+[worker rpi5d] control connected
+[worker rpi5d] coordinator hello from coordinator
+[worker rpi58] control connected
+[worker rpi58] coordinator hello from coordinator
+[worker rpi58] accepted upstream rpi5d
+[worker rpi58] ready layers [14,28)
+[worker rpi5d] connected to downstream 192.168.10.3:17972
+[worker rpi5d] ready layers [0,14)
+[coordinator] cluster: 2 workers, 28 layers, vocab 152064
+[worker rpi8c] control connected
+[worker rpi8c] coordinator hello from coordinator
+[worker rpi5b] control connected
+[worker rpi5b] coordinator hello from coordinator
+[worker rpi5b] accepted upstream rpi8c
+[worker rpi5b] ready layers [14,28)
+[worker rpi8c] connected to downstream 192.168.1.63:18072
+[worker rpi8c] ready layers [0,14)
+[coordinator] cluster: 2 workers, 28 layers, vocab 152064
+[server] listening on http://127.0.0.1:18082
+[http] 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+READY {"status": "ok", "model": "qwen2.5-coder-7b-replicas", "worker": {"backend": "distributed", "kernel": "remote", "mode": "speculative", "name": "coordinator", "version": "0.1.0-distributed-cpu-phase1", "max_context": 128, "vocab": 152064, "layers": 28, "threads": 4, "replicas": 2}}
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+HEALTH rpi5d temp_c 48.8 throttle 0x0 available_kib 7529632 swap_used_kib 89120
+HEALTH rpi58 temp_c 54.3 throttle 0x0 available_kib 5804720 swap_used_kib 272992
+HEALTH rpi8c temp_c 50.5 throttle 0x0 available_kib 7022896 swap_used_kib 0
+HEALTH rpi5b temp_c 48.8 throttle 0x0 available_kib 6412528 swap_used_kib 222208
+WARMUP {"prompt": "Write Python code: def add(a, b):", "text": " return a + b\n\ndef subtract(a, b): return a - b\n\ndef multiply(a, b): return a", "start": 1785124.927068474, "first": 1785127.660847864, "end": 1785132.099492908, "ttft_s": 2.733779390109703, "latency_s": 7.172424433985725, "stats": {"prompt_tokens": 10, "completion_tokens": 24, "prompt_eval_ms": 1786.023, "prompt_tok_s": 5.599, "decode_ms": 4439.446, "decode_tok_s": 5.181, "draft_proposed": 17, "draft_accepted": 17, "draft_acceptance": 1.0, "target_only_fallbacks": 0, "draft_prefill_ms": 919.528, "draft_ms": 711.599, "verify_ms": 3725.729, "total_ms": 7152.302, "first_token_ms": 2712.9966890001924, "replica": 0, "queue_wait_ms": 0.24476600037814933, "wall_ms": 7152.789}, "usage": {"prompt_tokens": 10, "completion_tokens": 24, "total_tokens": 34}}
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+HEALTH rpi5d temp_c 42.8 throttle 0x0 available_kib 7529584 swap_used_kib 89120
+HEALTH rpi58 temp_c 49.9 throttle 0x0 available_kib 5755488 swap_used_kib 272992
+HEALTH rpi8c temp_c 56.0 throttle 0x0 available_kib 6920544 swap_used_kib 0
+HEALTH rpi5b temp_c 57.6 throttle 0x0 available_kib 6355136 swap_used_kib 224256
+WARMUP {"prompt": "Write Python code: def square(x):", "text": " return x * x\n\ndef cube(x): return x * x * x\n\ndef power(x, n): return x", "start": 1785132.099574868, "first": 1785139.304640358, "end": 1785145.526114792, "ttft_s": 7.205065489979461, "latency_s": 13.426539923995733, "stats": {"prompt_tokens": 8, "completion_tokens": 24, "prompt_eval_ms": 6999.498, "prompt_tok_s": 1.143, "decode_ms": 6215.582, "decode_tok_s": 3.7, "draft_proposed": 23, "draft_accepted": 15, "draft_acceptance": 0.652, "target_only_fallbacks": 0, "draft_prefill_ms": 183.031, "draft_ms": 846.055, "verify_ms": 5344.063, "total_ms": 13407.412, "first_token_ms": 7191.9566209999175, "replica": 1, "queue_wait_ms": 0.18522800019127317, "wall_ms": 13408.252}, "usage": {"prompt_tokens": 8, "completion_tokens": 24, "total_tokens": 32}}
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+HEALTH rpi5d temp_c 46.6 throttle 0x0 available_kib 7533312 swap_used_kib 89120
+HEALTH rpi58 temp_c 53.2 throttle 0x0 available_kib 5753552 swap_used_kib 274016
+HEALTH rpi8c temp_c 54.3 throttle 0x0 available_kib 6992480 swap_used_kib 0
+BATCH 1 {"requests": [{"prompt": "Write Python code: def add(a, b):", "text": " return a + b\n\ndef subtract(a, b): return a - b\n\ndef multiply(a, b): return a", "start": 1785145.526580765, "first": 1785147.384277766, "end": 1785151.728455787, "ttft_s": 1.8576970011927187, "latency_s": 6.201875022146851, "stats": {"prompt_tokens": 10, "completion_tokens": 24, "prompt_eval_ms": 1617.602, "prompt_tok_s": 6.182, "decode_ms": 4341.364, "decode_tok_s": 5.298, "draft_proposed": 17, "draft_accepted": 17, "draft_acceptance": 1.0, "target_only_fallbacks": 0, "draft_prefill_ms": 213.88, "draft_ms": 710.015, "verify_ms": 3629.027, "total_ms": 6181.492, "first_token_ms": 1839.9571790000664, "replica": 0, "queue_wait_ms": 0.07520500003010966, "wall_ms": 6182.112}, "usage": {"prompt_tokens": 10, "completion_tokens": 24, "total_tokens": 34}}], "wall_s": 6.201875022146851, "generation_window_s": 4.344178020954132, "output_tokens": 24, "post_first_tokens": 23, "output_tok_s_including_prefill": 3.8697974264712163, "post_first_tok_s_generation_window": 5.29444232926449}
+HEALTH rpi5b temp_c 48.8 throttle 0x0 available_kib 6372832 swap_used_kib 224256
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+BATCH 2 {"requests": [{"prompt": "Write Python code: def add(a, b):", "text": " return a + b\n\ndef subtract(a, b): return a - b\n\ndef multiply(a, b): return a", "start": 1785151.729201612, "first": 1785153.877940757, "end": 1785158.703773538, "ttft_s": 2.148739144904539, "latency_s": 6.974571926053613, "stats": {"prompt_tokens": 10, "completion_tokens": 24, "prompt_eval_ms": 1849.532, "prompt_tok_s": 5.407, "decode_ms": 4831.195, "decode_tok_s": 4.761, "draft_proposed": 17, "draft_accepted": 17, "draft_acceptance": 1.0, "target_only_fallbacks": 0, "draft_prefill_ms": 213.999, "draft_ms": 864.527, "verify_ms": 3966.535, "total_ms": 6903.168, "first_token_ms": 2072.0947690001594, "replica": 1, "queue_wait_ms": 0.14043100009075715, "wall_ms": 6903.738}, "usage": {"prompt_tokens": 10, "completion_tokens": 24, "total_tokens": 34}}, {"prompt": "Write Python code: def square(x):", "text": " return x * x\n\ndef cube(x): return x * x * x\n\ndef power(x, n): return x", "start": 1785151.729060461, "first": 1785153.184854228, "end": 1785159.103520458, "ttft_s": 1.4557937670033425, "latency_s": 7.374459997052327, "stats": {"prompt_tokens": 8, "completion_tokens": 24, "prompt_eval_ms": 1209.048, "prompt_tok_s": 6.617, "decode_ms": 5916.655, "decode_tok_s": 3.887, "draft_proposed": 23, "draft_accepted": 15, "draft_acceptance": 0.652, "target_only_fallbacks": 0, "draft_prefill_ms": 171.697, "draft_ms": 986.232, "verify_ms": 4897.907, "total_ms": 7303.032, "first_token_ms": 1386.5013750000799, "replica": 0, "queue_wait_ms": 0.2906009999605885, "wall_ms": 7304.083}, "usage": {"prompt_tokens": 8, "completion_tokens": 24, "total_tokens": 32}}], "wall_s": 7.374459997052327, "generation_window_s": 5.918666230048984, "output_tokens": 48, "post_first_tokens": 46, "output_tok_s_including_prefill": 6.5089511664835475, "post_first_tok_s_generation_window": 7.772021298727516}
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+HEALTH rpi5d temp_c 48.8 throttle 0x0 available_kib 7537328 swap_used_kib 89120
+HEALTH rpi58 temp_c 53.8 throttle 0x0 available_kib 5751984 swap_used_kib 274016
+HEALTH rpi8c temp_c 64.2 throttle 0x0 available_kib 7055488 swap_used_kib 0
+HEALTH rpi5b temp_c 52.7 throttle 0x0 available_kib 6395040 swap_used_kib 224256
+HEALTH rpi5d temp_c 45.5 throttle 0x0 available_kib 7535328 swap_used_kib 89120
+HEALTH rpi58 temp_c 52.1 throttle 0x0 available_kib 5743552 swap_used_kib 274016
+HEALTH rpi8c temp_c 64.8 throttle 0x0 available_kib 7070496 swap_used_kib 0
+HEALTH rpi5b temp_c 55.4 throttle 0x0 available_kib 6408848 swap_used_kib 224256
+BATCH 3 {"requests": [{"prompt": "Write Python code: def add(a, b):", "text": " return a + b\n\ndef subtract(a, b): return a - b\n\ndef multiply(a, b): return a", "start": 1785159.104591495, "first": 1785160.960792987, "end": 1785165.830387054, "ttft_s": 1.856201492017135, "latency_s": 6.725795559119433, "stats": {"prompt_tokens": 10, "completion_tokens": 24, "prompt_eval_ms": 1544.31, "prompt_tok_s": 6.475, "decode_ms": 4867.133, "decode_tok_s": 4.726, "draft_proposed": 17, "draft_accepted": 17, "draft_acceptance": 1.0, "target_only_fallbacks": 0, "draft_prefill_ms": 237.982, "draft_ms": 1085.788, "verify_ms": 3781.186, "total_ms": 6658.426, "first_token_ms": 1791.4362689998597, "replica": 0, "queue_wait_ms": 0.14100399994276813, "wall_ms": 6658.978}, "usage": {"prompt_tokens": 10, "completion_tokens": 24, "total_tokens": 34}}, {"prompt": "Write Python code: def square(x):", "text": " return x * x\n\ndef cube(x): return x * x * x\n\ndef power(x, n): return x", "start": 1785159.104460294, "first": 1785160.564440318, "end": 1785167.457863039, "ttft_s": 1.4599800240248442, "latency_s": 8.353402745211497, "stats": {"prompt_tokens": 8, "completion_tokens": 24, "prompt_eval_ms": 1217.535, "prompt_tok_s": 6.571, "decode_ms": 6892.32, "decode_tok_s": 3.337, "draft_proposed": 23, "draft_accepted": 15, "draft_acceptance": 0.652, "target_only_fallbacks": 0, "draft_prefill_ms": 170.721, "draft_ms": 923.222, "verify_ms": 5938.057, "total_ms": 8289.507, "first_token_ms": 1397.3363560003236, "replica": 1, "queue_wait_ms": 0.11687400001392234, "wall_ms": 8290.101}, "usage": {"prompt_tokens": 8, "completion_tokens": 24, "total_tokens": 32}}, {"prompt": "Write Python code: def add(a, b):", "text": " return a + b\n\ndef subtract(a, b): return a - b\n\ndef multiply(a, b): return a", "start": 1785159.104287333, "first": 1785169.352925157, "end": 1785174.016389753, "ttft_s": 10.248637823853642, "latency_s": 14.912102419883013, "stats": {"prompt_tokens": 10, "completion_tokens": 24, "prompt_eval_ms": 1681.982, "prompt_tok_s": 5.945, "decode_ms": 4655.985, "decode_tok_s": 4.94, "draft_proposed": 17, "draft_accepted": 17, "draft_acceptance": 1.0, "target_only_fallbacks": 0, "draft_prefill_ms": 210.162, "draft_ms": 699.837, "verify_ms": 3956.022, "total_ms": 6552.631, "first_token_ms": 1896.7532480000955, "replica": 1, "queue_wait_ms": 8290.006423999785, "wall_ms": 14843.048}, "usage": {"prompt_tokens": 10, "completion_tokens": 24, "total_tokens": 34}}], "wall_s": 14.912102419883013, "generation_window_s": 13.451949435053393, "output_tokens": 72, "post_first_tokens": 69, "output_tok_s_including_prefill": 4.8282930181594645, "post_first_tok_s_generation_window": 5.129368076585111}
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+HEALTH rpi5d temp_c 51.6 throttle 0x0 available_kib 7532512 swap_used_kib 89120
+HEALTH rpi58 temp_c 57.1 throttle 0x0 available_kib 5759024 swap_used_kib 274016
+HEALTH rpi8c temp_c 65.9 throttle 0x0 available_kib 7076848 swap_used_kib 0
+HEALTH rpi5b temp_c 54.3 throttle 0x0 available_kib 6408320 swap_used_kib 224256
+BATCH 4 {"requests": [{"prompt": "Write Python code: def add(a, b):", "text": " return a + b\n\ndef subtract(a, b): return a - b\n\ndef multiply(a, b): return a", "start": 1785174.017650442, "first": 1785176.123264976, "end": 1785181.530414813, "ttft_s": 2.105614534113556, "latency_s": 7.51276437100023, "stats": {"prompt_tokens": 10, "completion_tokens": 24, "prompt_eval_ms": 1765.004, "prompt_tok_s": 5.666, "decode_ms": 5448.452, "decode_tok_s": 4.221, "draft_proposed": 17, "draft_accepted": 17, "draft_acceptance": 1.0, "target_only_fallbacks": 0, "draft_prefill_ms": 217.06, "draft_ms": 956.996, "verify_ms": 4491.306, "total_ms": 7442.82, "first_token_ms": 1994.470898000145, "replica": 1, "queue_wait_ms": 0.17380200006300583, "wall_ms": 7443.494}, "usage": {"prompt_tokens": 10, "completion_tokens": 24, "total_tokens": 34}}, {"prompt": "Write Python code: def square(x):", "text": " return x * x\n\ndef cube(x): return x * x * x\n\ndef power(x, n): return x", "start": 1785174.017928034, "first": 1785183.785875787, "end": 1785189.802276231, "ttft_s": 9.767947752960026, "latency_s": 15.78434819704853, "stats": {"prompt_tokens": 8, "completion_tokens": 24, "prompt_eval_ms": 1165.977, "prompt_tok_s": 6.861, "decode_ms": 6016.698, "decode_tok_s": 3.823, "draft_proposed": 23, "draft_accepted": 15, "draft_acceptance": 0.652, "target_only_fallbacks": 0, "draft_prefill_ms": 225.775, "draft_ms": 1178.197, "verify_ms": 4804.512, "total_ms": 7420.582, "first_token_ms": 1407.0491710003807, "replica": 0, "queue_wait_ms": 8293.840225000167, "wall_ms": 15715.13}, "usage": {"prompt_tokens": 8, "completion_tokens": 24, "total_tokens": 32}}, {"prompt": "Write Python code: def add(a, b):", "text": " return a + b\n\ndef subtract(a, b): return a - b\n\ndef multiply(a, b): return a", "start": 1785174.017789593, "first": 1785183.674394231, "end": 1785188.674448764, "ttft_s": 9.656604638090357, "latency_s": 14.656659170985222, "stats": {"prompt_tokens": 10, "completion_tokens": 24, "prompt_eval_ms": 1891.398, "prompt_tok_s": 5.287, "decode_ms": 4998.638, "decode_tok_s": 4.601, "draft_proposed": 17, "draft_accepted": 17, "draft_acceptance": 1.0, "target_only_fallbacks": 0, "draft_prefill_ms": 246.909, "draft_ms": 926.865, "verify_ms": 4071.617, "total_ms": 7141.874, "first_token_ms": 2145.64781900026, "replica": 1, "queue_wait_ms": 7443.375093999748, "wall_ms": 14585.884}, "usage": {"prompt_tokens": 10, "completion_tokens": 24, "total_tokens": 34}}, {"prompt": "Write Python code: def square(x):", "text": " return x * x\n\ndef cube(x): return x * x * x\n\ndef power(x, n): return x", "start": 1785174.017491441, "first": 1785175.436655707, "end": 1785182.387619992, "ttft_s": 1.4191642659716308, "latency_s": 8.370128551032394, "stats": {"prompt_tokens": 8, "completion_tokens": 24, "prompt_eval_ms": 1168.223, "prompt_tok_s": 6.848, "decode_ms": 6940.377, "decode_tok_s": 3.314, "draft_proposed": 23, "draft_accepted": 15, "draft_acceptance": 0.652, "target_only_fallbacks": 0, "draft_prefill_ms": 170.518, "draft_ms": 1491.651, "verify_ms": 5412.316, "total_ms": 8291.429, "first_token_ms": 1351.188923999871, "replica": 0, "queue_wait_ms": 0.18922800018117414, "wall_ms": 8293.997}, "usage": {"prompt_tokens": 8, "completion_tokens": 24, "total_tokens": 32}}], "wall_s": 15.78478479012847, "generation_window_s": 14.365620524156839, "output_tokens": 96, "post_first_tokens": 92, "output_tok_s_including_prefill": 6.081806073151959, "post_first_tok_s_generation_window": 6.404178632262719}
+[worker rpi58] stopped
+[worker rpi5d] stopped
+[worker rpi5b] stopped
+[worker rpi8c] stopped
+SHUTDOWN {"status": "shutting_down"}
+[http] 127.0.0.1 - "POST /shutdown HTTP/1.1" 200 -
+[server] exited cleanly
+WORKER_EXIT rpi58 2289805 0
+WORKER_EXIT rpi5d 158628 0
+WORKER_EXIT rpi5b 773293 0
+WORKER_EXIT rpi8c 2811 0
+PASS two replicas concurrency 1,2,3,4
+HEALTH rpi5d temp_c 48.3 throttle 0x0 available_kib 7544928 swap_used_kib 89120
+HEALTH rpi58 temp_c 52.1 throttle 0x0 available_kib 5762208 swap_used_kib 274016
+HEALTH rpi8c temp_c 61.5 throttle 0x0 available_kib 7216912 swap_used_kib 0
+HEALTH rpi5b temp_c 51.6 throttle 0x0 available_kib 6429648 swap_used_kib 224256
+CMM_IDLE_MIB 18

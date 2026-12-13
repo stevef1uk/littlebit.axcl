@@ -1,0 +1,26 @@
+OMEN REFERENCE_STEP repeat=0 pos=0 batch=4 ms=139.922
+REFERENCE_STEP repeat=0 pos=4 batch=1 ms=31.3881
+REFERENCE_STEP repeat=0 pos=5 batch=1 ms=31.3259
+REFERENCE_STEP repeat=0 pos=6 batch=1 ms=30.9516
+REFERENCE_STEP repeat=1 pos=0 batch=4 ms=122.583
+REFERENCE_STEP repeat=1 pos=4 batch=1 ms=31.923
+REFERENCE_STEP repeat=1 pos=5 batch=1 ms=31.7324
+REFERENCE_STEP repeat=1 pos=6 batch=1 ms=31.8216
+
+PI REFERENCE_STEP repeat=0 pos=0 batch=4 ms=129.561
+REFERENCE_STEP repeat=0 pos=4 batch=1 ms=30.6721
+REFERENCE_STEP repeat=0 pos=5 batch=1 ms=28.0789
+REFERENCE_STEP repeat=0 pos=6 batch=1 ms=27.4633
+REFERENCE_STEP repeat=1 pos=0 batch=4 ms=39.4843
+REFERENCE_STEP repeat=1 pos=4 batch=1 ms=27.0427
+REFERENCE_STEP repeat=1 pos=5 batch=1 ms=26.3672
+REFERENCE_STEP repeat=1 pos=6 batch=1 ms=29.6905
+
+COMPARE 4 max_abs 0.018158912658691406 relative_rms 0.0006251736194826663 allclose False
+COMPARE 1 max_abs 0.041907310485839844 relative_rms 0.0030116343405097723 allclose False
+COMPARE 1 max_abs 6.67572021484375e-06 relative_rms 3.721703478731797e-07 allclose True
+COMPARE 1 max_abs 1.0967254638671875e-05 relative_rms 4.787420380125695e-07 allclose True
+COMPARE 4 max_abs 0.018158912658691406 relative_rms 0.0006251736194826663 allclose False
+COMPARE 1 max_abs 0.041907310485839844 relative_rms 0.0030116343405097723 allclose False
+COMPARE 1 max_abs 6.67572021484375e-06 relative_rms 3.721703478731797e-07 allclose True
+COMPARE 1 max_abs 1.0967254638671875e-05 relative_rms 4.787420380125695e-07 allclose True

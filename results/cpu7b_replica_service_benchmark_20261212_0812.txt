@@ -1,0 +1,69 @@
+CMM_IDLE_MIB 18
+HEALTH rpi5d temp_c 44.4 throttle 0x0 available_kib 7567856 swap_used_kib 89120
+HEALTH rpi58 temp_c 48.3 throttle 0x0 available_kib 5821600 swap_used_kib 272992
+HEALTH rpi8c temp_c 48.8 throttle 0x0 available_kib 7254320 swap_used_kib 0
+HEALTH rpi5b temp_c 49.9 throttle 0x0 available_kib 6432480 swap_used_kib 222208
+LINE 2289410
+LINE 158487
+LINE 773140
+LINE 2669
+LINE 2680
+[worker rpi5d] control connected
+[worker rpi5d] coordinator hello from coordinator
+[worker rpi58] control connected
+[worker rpi58] coordinator hello from coordinator
+[worker rpi58] accepted upstream rpi5d
+[worker rpi58] ready layers [14,28)
+[coordinator] cluster: 2 workers, 28 layers, vocab 152064
+[worker rpi5d] connected to downstream 192.168.10.3:17972
+[worker rpi5d] ready layers [0,14)
+channel 1: open failed: connect failed: Connection refused
+SERVER_CLEANUP 2680 0 
+[worker rpi58] connection closed: connection closed
+[worker rpi58] stopped
+[worker rpi5d] connection closed: connection closed
+[worker rpi5d] stopped
+CLEANUP rpi58 2289410 kill_rc 1 bash: line 1: kill: (2289410) - No such process
+CLEANUP rpi5b 773140 kill_rc 0 
+CLEANUP rpi8c 2669 kill_rc 0 
+HEALTH rpi5d temp_c 42.8 throttle 0x0 available_kib 7539200 swap_used_kib 89120
+HEALTH rpi58 temp_c 48.8 throttle 0x0 available_kib 5815440 swap_used_kib 272992
+HEALTH rpi8c temp_c 49.9 throttle 0x0 available_kib 7128832 swap_used_kib 0
+HEALTH rpi5b temp_c 48.3 throttle 0x0 available_kib 6402192 swap_used_kib 222208
+CMM_IDLE_MIB 18
+Traceback (most recent call last):
+  File "/home/stevef/dev/littlebit.axcl/results/cpu7b_replica_service_benchmark_20261211_2335.py", line 201, in <module>
+    main()
+  File "/home/stevef/dev/littlebit.axcl/results/cpu7b_replica_service_benchmark_20261211_2335.py", line 148, in main
+    with urlopen(BASE + "/health", timeout=3) as response:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stevef/.pyenv/versions/3.12.2/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stevef/.pyenv/versions/3.12.2/lib/python3.12/urllib/request.py", line 515, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stevef/.pyenv/versions/3.12.2/lib/python3.12/urllib/request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stevef/.pyenv/versions/3.12.2/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/home/stevef/.pyenv/versions/3.12.2/lib/python3.12/urllib/request.py", line 1373, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stevef/.pyenv/versions/3.12.2/lib/python3.12/urllib/request.py", line 1348, in do_open
+    r = h.getresponse()
+        ^^^^^^^^^^^^^^^
+  File "/home/stevef/.pyenv/versions/3.12.2/lib/python3.12/http/client.py", line 1423, in getresponse
+    response.begin()
+  File "/home/stevef/.pyenv/versions/3.12.2/lib/python3.12/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "/home/stevef/.pyenv/versions/3.12.2/lib/python3.12/http/client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stevef/.pyenv/versions/3.12.2/lib/python3.12/socket.py", line 707, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [Errno 104] Connection reset by peer

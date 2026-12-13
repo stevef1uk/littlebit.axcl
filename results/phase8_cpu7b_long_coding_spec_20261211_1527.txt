@@ -1,0 +1,292 @@
+HEALTH rpi5d temp_c 46.1 throttle 0x0 available_kib 7602240 swap_used_kib 54240
+HEALTH rpi58 temp_c 48.8 throttle 0x0 available_kib 5707856 swap_used_kib 129632
+HEALTH rpi8c temp_c 47.7 throttle 0x50000 available_kib 7646256 swap_used_kib 0
+CONFIG speculative target_threads 4 draft_threads 2 max_pos 512 generation_limit 48
+LINE READY {"backend":"arm_cpu","kernel":"neon","version":"0.1.0-distributed-cpu-phase1","max_context":512,"vocab":152064,"layers":28,"threads":4}
+PROMPT 0 {"text": "Complete this Python function. Return only code and do not mutate the input.\n\ndef merge_intervals(intervals):\n    \"\"\"Merge overlapping or touching integer intervals.\n\n    The input may be empty, unsorted, contain duplicates, or contain nested\n    ranges. Return a new list of (start, end) tuples sorted by start.\n    For example, [(5, 7), (1, 3), (2, 6), (9, 10)] becomes\n    [(1, 7), (9, 10)], and [(1, 2), (2, 4)] becomes [(1, 4)].\n    \"\"\"\n", "tokens": [151644, 8948, 198, 2610, 525, 264, 10950, 15473, 17847, 13, 151645, 198, 151644, 872, 198, 12548, 419, 13027, 729, 13, 3411, 1172, 2038, 323, 653, 537, 67182, 279, 1946, 382, 750, 10880, 90807, 1548, 42198, 982, 262, 4210, 52096, 49817, 476, 30587, 7546, 26992, 382, 262, 576, 1946, 1231, 387, 4287, 11, 650, 28298, 11, 6644, 42328, 11, 476, 6644, 24034, 198, 262, 21283, 13, 3411, 264, 501, 1140, 315, 320, 2468, 11, 835, 8, 45225, 10615, 553, 1191, 624, 262, 1752, 3110, 11, 17826, 20, 11, 220, 22, 701, 320, 16, 11, 220, 18, 701, 320, 17, 11, 220, 21, 701, 320, 24, 11, 220, 16, 15, 7252, 9044, 198, 262, 17826, 16, 11, 220, 22, 701, 320, 24, 11, 220, 16, 15, 25035, 323, 17826, 16, 11, 220, 17, 701, 320, 17, 11, 220, 19, 7252, 9044, 17826, 16, 11, 220, 19, 7252, 624, 262, 3190, 151645, 198, 151644, 77091, 198]}
+HEALTH rpi5d temp_c 58.7 throttle 0x0 available_kib 7533632 swap_used_kib 54240
+HEALTH rpi58 temp_c 48.8 throttle 0x0 available_kib 5703856 swap_used_kib 129632
+HEALTH rpi8c temp_c 47.2 throttle 0x50000 available_kib 7645120 swap_used_kib 0
+HEALTH rpi5d temp_c 60.9 throttle 0x0 available_kib 7530320 swap_used_kib 54240
+HEALTH rpi58 temp_c 48.8 throttle 0x0 available_kib 5694096 swap_used_kib 129632
+HEALTH rpi8c temp_c 48.8 throttle 0x50000 available_kib 7642768 swap_used_kib 0
+HEALTH rpi5d temp_c 62.0 throttle 0x0 available_kib 7529424 swap_used_kib 54240
+HEALTH rpi58 temp_c 48.3 throttle 0x0 available_kib 5713664 swap_used_kib 129632
+HEALTH rpi8c temp_c 48.3 throttle 0x50000 available_kib 7643344 swap_used_kib 0
+LINE CHUNK 73594
+LINE CHUNK 12669
+LINE CHUNK 198
+LINE CHUNK 750
+LINE CHUNK 10880
+LINE CHUNK 90807
+LINE CHUNK 1548
+LINE CHUNK 42198
+LINE CHUNK 982
+HEALTH rpi5d temp_c 61.5 throttle 0x0 available_kib 7534672 swap_used_kib 54240
+LINE CHUNK 262
+HEALTH rpi58 temp_c 48.3 throttle 0x0 available_kib 5709616 swap_used_kib 129632
+HEALTH rpi8c temp_c 48.3 throttle 0x50000 available_kib 7644640 swap_used_kib 0
+LINE CHUNK 421
+LINE CHUNK 537
+LINE CHUNK 26992
+LINE CHUNK 510
+LINE CHUNK 286
+LINE CHUNK 470
+LINE CHUNK 14599
+LINE CHUNK 262
+LINE CHUNK 671
+LINE CHUNK 15967
+LINE CHUNK 26992
+LINE CHUNK 553
+LINE CHUNK 279
+LINE CHUNK 1191
+LINE CHUNK 897
+LINE CHUNK 198
+LINE CHUNK 262
+LINE CHUNK 26992
+LINE CHUNK 10614
+HEALTH rpi5d temp_c 62.6 throttle 0x0 available_kib 7533664 swap_used_kib 54240
+HEALTH rpi58 temp_c 48.3 throttle 0x0 available_kib 5720528 swap_used_kib 129632
+LINE CHUNK 4857
+HEALTH rpi8c temp_c 47.2 throttle 0x50000 available_kib 7642624 swap_used_kib 0
+LINE CHUNK 27504
+LINE CHUNK 856
+LINE CHUNK 25
+LINE CHUNK 856
+LINE CHUNK 58
+LINE CHUNK 15
+LINE CHUNK 9604
+LINE CHUNK 262
+LINE CHUNK 26001
+LINE CHUNK 284
+LINE CHUNK 4167
+LINE CHUNK 262
+LINE CHUNK 369
+LINE CHUNK 9873
+LINE CHUNK 304
+LINE CHUNK 26992
+LINE CHUNK 510
+LINE CHUNK 286
+LINE DONE {"prompt_tokens":153,"completion_tokens":48,"prompt_eval_ms":30508.558,"prompt_tok_s":5.015,"decode_ms":20984.955,"decode_tok_s":2.240}
+REFERENCE 0 {"tokens": [73594, 12669, 198, 750, 10880, 90807, 1548, 42198, 982, 262, 421, 537, 26992, 510, 286, 470, 14599, 262, 671, 15967, 26992, 553, 279, 1191, 897, 198, 262, 26992, 10614, 4857, 27504, 856, 25, 856, 58, 15, 9604, 262, 26001, 284, 4167, 262, 369, 9873, 304, 26992, 510, 286], "stats": {"prompt_tokens": 153, "completion_tokens": 48, "prompt_eval_ms": 30508.558, "prompt_tok_s": 5.015, "decode_ms": 20984.955, "decode_tok_s": 2.24}}
+PROMPT 1 {"text": "Implement a Python function that parses an application log and summarizes errors.\nEach log entry is a dictionary with keys 'timestamp', 'level', and 'service'.\nThe entries may be unordered. Return a dictionary mapping each service to the\nnumber of entries whose level is 'ERROR', ignoring entries without a service.\nAlso return the timestamp of the most recent error for each service. Timestamps\nare ISO 8601 strings in the same timezone, so they can be compared as strings.\nThe input must not be modified, and empty input should produce an empty mapping.\nUse only the Python standard library. Include type annotations and handle missing\nor None values safely. Return only the implementation, without an explanation.\n", "tokens": [151644, 8948, 198, 2610, 525, 264, 10950, 15473, 17847, 13, 151645, 198, 151644, 872, 198, 62980, 264, 13027, 729, 429, 70835, 458, 3766, 1487, 323, 93494, 5975, 624, 4854, 1487, 4343, 374, 264, 10997, 448, 6894, 364, 13035, 516, 364, 3294, 516, 323, 364, 7936, 23569, 785, 10695, 1231, 387, 55733, 13, 3411, 264, 10997, 12731, 1817, 2473, 311, 279, 198, 4082, 315, 10695, 6693, 2188, 374, 364, 3682, 516, 30903, 10695, 2041, 264, 2473, 624, 13394, 470, 279, 11441, 315, 279, 1429, 3213, 1465, 369, 1817, 2473, 13, 32758, 82, 198, 546, 21940, 220, 23, 21, 15, 16, 9069, 304, 279, 1852, 33957, 11, 773, 807, 646, 387, 7707, 438, 9069, 624, 785, 1946, 1969, 537, 387, 10807, 11, 323, 4287, 1946, 1265, 8193, 458, 4287, 12731, 624, 10253, 1172, 279, 13027, 5297, 6733, 13, 29734, 943, 32207, 323, 3705, 7402, 198, 269, 2240, 2750, 21000, 13, 3411, 1172, 279, 8129, 11, 2041, 458, 16148, 624, 151645, 198, 151644, 77091, 198]}
+HEALTH rpi5d temp_c 62.6 throttle 0x0 available_kib 7532896 swap_used_kib 54240
+HEALTH rpi58 temp_c 48.3 throttle 0x0 available_kib 5712800 swap_used_kib 129632
+HEALTH rpi8c temp_c 46.6 throttle 0x50000 available_kib 7643104 swap_used_kib 0
+HEALTH rpi5d temp_c 65.9 throttle 0x0 available_kib 7530880 swap_used_kib 54240
+HEALTH rpi58 temp_c 47.7 throttle 0x0 available_kib 5720144 swap_used_kib 129632
+HEALTH rpi8c temp_c 48.8 throttle 0x50000 available_kib 7642304 swap_used_kib 0
+HEALTH rpi5d temp_c 67.0 throttle 0x0 available_kib 7529744 swap_used_kib 54240
+HEALTH rpi58 temp_c 47.7 throttle 0x0 available_kib 5730112 swap_used_kib 129632
+HEALTH rpi8c temp_c 47.7 throttle 0x50000 available_kib 7641472 swap_used_kib 0
+HEALTH rpi5d temp_c 66.4 throttle 0x0 available_kib 7531504 swap_used_kib 54240
+HEALTH rpi58 temp_c 48.8 throttle 0x0 available_kib 5718576 swap_used_kib 129632
+HEALTH rpi8c temp_c 47.7 throttle 0x50000 available_kib 7641856 swap_used_kib 0
+LINE CHUNK 73594
+LINE CHUNK 12669
+LINE CHUNK 198
+LINE CHUNK 1499
+LINE CHUNK 19496
+LINE CHUNK 1159
+LINE CHUNK 29126
+HEALTH rpi5d temp_c 65.9 throttle 0x0 available_kib 7533552 swap_used_kib 54240
+HEALTH rpi58 temp_c 47.2 throttle 0x0 available_kib 5733168 swap_used_kib 129632
+LINE CHUNK 11
+HEALTH rpi8c temp_c 47.7 throttle 0x50000 available_kib 7641248 swap_used_kib 0
+LINE CHUNK 1759
+LINE CHUNK 11
+LINE CHUNK 12256
+LINE CHUNK 271
+LINE CHUNK 750
+LINE CHUNK 62079
+LINE CHUNK 20196
+LINE CHUNK 12531
+LINE CHUNK 26092
+LINE CHUNK 25
+LINE CHUNK 1759
+LINE CHUNK 58
+LINE CHUNK 13448
+LINE CHUNK 17303
+LINE CHUNK 11
+LINE CHUNK 12256
+LINE CHUNK 17303
+LINE CHUNK 5053
+HEALTH rpi5d temp_c 65.9 throttle 0x0 available_kib 7533008 swap_used_kib 54224
+LINE CHUNK 2467
+HEALTH rpi58 temp_c 47.7 throttle 0x0 available_kib 5723456 swap_used_kib 129632
+HEALTH rpi8c temp_c 47.7 throttle 0x50000 available_kib 7641248 swap_used_kib 0
+LINE CHUNK 1464
+LINE CHUNK 29126
+LINE CHUNK 17303
+LINE CHUNK 11
+LINE CHUNK 29126
+LINE CHUNK 17303
+LINE CHUNK 11
+LINE CHUNK 526
+LINE CHUNK 83320
+LINE CHUNK 262
+LINE CHUNK 1465
+LINE CHUNK 27251
+LINE CHUNK 25
+LINE CHUNK 29126
+LINE CHUNK 17303
+LINE CHUNK 11
+LINE CHUNK 29126
+HEALTH rpi5d temp_c 65.9 throttle 0x0 available_kib 7506400 swap_used_kib 54208
+LINE CHUNK 17303
+HEALTH rpi58 temp_c 47.7 throttle 0x0 available_kib 5704512 swap_used_kib 129632
+HEALTH rpi8c temp_c 47.7 throttle 0x50000 available_kib 7640896 swap_used_kib 0
+LINE CHUNK 11
+LINE CHUNK 526
+LINE CHUNK 5053
+LINE DONE {"prompt_tokens":162,"completion_tokens":48,"prompt_eval_ms":32735.371,"prompt_tok_s":4.949,"decode_ms":21963.353,"decode_tok_s":2.140}
+REFERENCE 1 {"tokens": [73594, 12669, 198, 1499, 19496, 1159, 29126, 11, 1759, 11, 12256, 271, 750, 62079, 20196, 12531, 26092, 25, 1759, 58, 13448, 17303, 11, 12256, 17303, 5053, 2467, 1464, 29126, 17303, 11, 29126, 17303, 11, 526, 83320, 262, 1465, 27251, 25, 29126, 17303, 11, 29126, 17303, 11, 526, 5053], "stats": {"prompt_tokens": 162, "completion_tokens": 48, "prompt_eval_ms": 32735.371, "prompt_tok_s": 4.949, "decode_ms": 21963.353, "decode_tok_s": 2.14}}
+LINE BYE
+LINE 1297057
+LINE 49598
+[worker rpi5d] control connected
+[worker rpi5d] coordinator hello from coordinator
+[worker rpi58] control connected
+[worker rpi58] coordinator hello from coordinator
+[worker rpi58] accepted upstream rpi5d
+[worker rpi58] ready layers [14,28)
+[worker rpi5d] connected to downstream 192.168.10.3:17972
+[worker rpi5d] ready layers [0,14)
+[coordinator] cluster: 2 workers, 28 layers, vocab 152064
+LINE READY {"backend":"distributed","kernel":"remote","mode":"speculative","name":"coordinator","version":"0.1.0-distributed-cpu-phase1","max_context":512,"vocab":152064,"layers":28,"threads":4}
+HEALTH rpi5d temp_c 67.5 throttle 0x0 available_kib 7542224 swap_used_kib 54208
+HEALTH rpi58 temp_c 47.7 throttle 0x0 available_kib 5677040 swap_used_kib 129632
+HEALTH rpi8c temp_c 48.3 throttle 0x50000 available_kib 7623040 swap_used_kib 0
+HEALTH rpi5d temp_c 56.5 throttle 0x0 available_kib 7551408 swap_used_kib 54208
+HEALTH rpi58 temp_c 56.5 throttle 0x0 available_kib 5668080 swap_used_kib 129632
+HEALTH rpi8c temp_c 47.7 throttle 0x50000 available_kib 7621568 swap_used_kib 0
+HEALTH rpi5d temp_c 53.2 throttle 0x0 available_kib 7552160 swap_used_kib 54208
+HEALTH rpi58 temp_c 53.2 throttle 0x0 available_kib 5670224 swap_used_kib 129632
+HEALTH rpi8c temp_c 54.3 throttle 0x50000 available_kib 7624096 swap_used_kib 0
+LINE CHUNK 73594
+LINE CHUNK 12669
+LINE CHUNK 198
+LINE CHUNK 750
+LINE CHUNK 10880
+LINE CHUNK 90807
+LINE CHUNK 1548
+LINE CHUNK 42198
+LINE CHUNK 982
+LINE CHUNK 262
+LINE CHUNK 421
+LINE CHUNK 537
+LINE CHUNK 26992
+LINE CHUNK 510
+LINE CHUNK 286
+LINE CHUNK 470
+LINE CHUNK 14599
+LINE CHUNK 262
+LINE CHUNK 671
+LINE CHUNK 15967
+LINE CHUNK 26992
+LINE CHUNK 553
+LINE CHUNK 279
+HEALTH rpi5d temp_c 57.6 throttle 0x0 available_kib 7555872 swap_used_kib 54208
+LINE CHUNK 1191
+LINE CHUNK 897
+HEALTH rpi58 temp_c 54.3 throttle 0x0 available_kib 5655968 swap_used_kib 129632
+HEALTH rpi8c temp_c 52.1 throttle 0x50000 available_kib 7618848 swap_used_kib 0
+LINE CHUNK 198
+LINE CHUNK 262
+LINE CHUNK 26992
+LINE CHUNK 10614
+LINE CHUNK 4857
+LINE CHUNK 27504
+LINE CHUNK 856
+LINE CHUNK 25
+LINE CHUNK 856
+LINE CHUNK 58
+LINE CHUNK 15
+LINE CHUNK 9604
+LINE CHUNK 262
+LINE CHUNK 26001
+LINE CHUNK 284
+LINE CHUNK 4167
+LINE CHUNK 262
+LINE CHUNK 369
+LINE CHUNK 9873
+LINE CHUNK 304
+LINE CHUNK 26992
+LINE CHUNK 510
+LINE CHUNK 286
+LINE DONE {"prompt_tokens":153,"completion_tokens":48,"prompt_eval_ms":22761.176,"prompt_tok_s":6.722,"decode_ms":12073.783,"decode_tok_s":3.893,"draft_proposed":42,"draft_accepted":32,"draft_acceptance":0.762,"target_only_fallbacks":1,"draft_prefill_ms":3422.267,"draft_ms":1658.084,"verify_ms":10365.901,"total_ms":38265.318}
+CLUSTER 0 {"tokens": [73594, 12669, 198, 750, 10880, 90807, 1548, 42198, 982, 262, 421, 537, 26992, 510, 286, 470, 14599, 262, 671, 15967, 26992, 553, 279, 1191, 897, 198, 262, 26992, 10614, 4857, 27504, 856, 25, 856, 58, 15, 9604, 262, 26001, 284, 4167, 262, 369, 9873, 304, 26992, 510, 286], "stats": {"prompt_tokens": 153, "completion_tokens": 48, "prompt_eval_ms": 22761.176, "prompt_tok_s": 6.722, "decode_ms": 12073.783, "decode_tok_s": 3.893, "draft_proposed": 42, "draft_accepted": 32, "draft_acceptance": 0.762, "target_only_fallbacks": 1, "draft_prefill_ms": 3422.267, "draft_ms": 1658.084, "verify_ms": 10365.901, "total_ms": 38265.318}, "text": "```python\ndef merge_intervals(intervals):\n    if not intervals:\n        return []\n\n    # Sort intervals by the start value\n    intervals.sort(key=lambda x: x[0])\n\n    merged = []\n    for interval in intervals:\n       "}
+HEALTH rpi5d temp_c 63.1 throttle 0x0 available_kib 7557792 swap_used_kib 54176
+HEALTH rpi58 temp_c 52.7 throttle 0x0 available_kib 5658384 swap_used_kib 129632
+HEALTH rpi8c temp_c 49.9 throttle 0x50000 available_kib 7620128 swap_used_kib 0
+HEALTH rpi5d temp_c 64.2 throttle 0x0 available_kib 7548960 swap_used_kib 54176
+HEALTH rpi58 temp_c 54.9 throttle 0x0 available_kib 5644416 swap_used_kib 129632
+HEALTH rpi8c temp_c 47.7 throttle 0x50000 available_kib 7621280 swap_used_kib 0
+HEALTH rpi5d temp_c 53.2 throttle 0x0 available_kib 7555584 swap_used_kib 54176
+HEALTH rpi58 temp_c 61.5 throttle 0x0 available_kib 5654192 swap_used_kib 129632
+HEALTH rpi8c temp_c 48.8 throttle 0x50000 available_kib 7620592 swap_used_kib 0
+LINE CHUNK 73594
+LINE CHUNK 12669
+LINE CHUNK 198
+LINE CHUNK 1499
+LINE CHUNK 19496
+HEALTH rpi5d temp_c 56.5 throttle 0x0 available_kib 7551568 swap_used_kib 54176
+LINE CHUNK 1159
+LINE CHUNK 29126
+HEALTH rpi58 temp_c 57.1 throttle 0x0 available_kib 5655008 swap_used_kib 129632
+HEALTH rpi8c temp_c 54.3 throttle 0x50000 available_kib 7622416 swap_used_kib 0
+LINE CHUNK 11
+LINE CHUNK 1759
+LINE CHUNK 11
+LINE CHUNK 12256
+LINE CHUNK 271
+LINE CHUNK 750
+LINE CHUNK 62079
+LINE CHUNK 20196
+LINE CHUNK 12531
+LINE CHUNK 26092
+LINE CHUNK 25
+LINE CHUNK 1759
+LINE CHUNK 58
+LINE CHUNK 13448
+LINE CHUNK 17303
+LINE CHUNK 11
+LINE CHUNK 12256
+LINE CHUNK 17303
+LINE CHUNK 5053
+LINE CHUNK 2467
+LINE CHUNK 1464
+LINE CHUNK 29126
+LINE CHUNK 17303
+LINE CHUNK 11
+LINE CHUNK 29126
+LINE CHUNK 17303
+LINE CHUNK 11
+LINE CHUNK 526
+LINE CHUNK 83320
+LINE CHUNK 262
+LINE CHUNK 1465
+LINE CHUNK 27251
+HEALTH rpi5d temp_c 58.2 throttle 0x0 available_kib 7558992 swap_used_kib 54176
+HEALTH rpi58 temp_c 56.5 throttle 0x0 available_kib 5636976 swap_used_kib 129632
+HEALTH rpi8c temp_c 52.7 throttle 0x50000 available_kib 7623840 swap_used_kib 0
+LINE CHUNK 25
+LINE CHUNK 29126
+LINE CHUNK 17303
+LINE CHUNK 11
+LINE CHUNK 29126
+LINE CHUNK 17303
+LINE CHUNK 11
+LINE CHUNK 526
+LINE CHUNK 5053
+LINE DONE {"prompt_tokens":162,"completion_tokens":48,"prompt_eval_ms":24375.750,"prompt_tok_s":6.646,"decode_ms":12579.816,"decode_tok_s":3.736,"draft_proposed":45,"draft_accepted":32,"draft_acceptance":0.711,"target_only_fallbacks":0,"draft_prefill_ms":3621.320,"draft_ms":1786.317,"verify_ms":10733.242,"total_ms":40587.517}
+CLUSTER 1 {"tokens": [73594, 12669, 198, 1499, 19496, 1159, 29126, 11, 1759, 11, 12256, 271, 750, 62079, 20196, 12531, 26092, 25, 1759, 58, 13448, 17303, 11, 12256, 17303, 5053, 2467, 1464, 29126, 17303, 11, 29126, 17303, 11, 526, 83320, 262, 1465, 27251, 25, 29126, 17303, 11, 29126, 17303, 11, 526, 5053], "stats": {"prompt_tokens": 162, "completion_tokens": 48, "prompt_eval_ms": 24375.75, "prompt_tok_s": 6.646, "decode_ms": 12579.816, "decode_tok_s": 3.736, "draft_proposed": 45, "draft_accepted": 32, "draft_acceptance": 0.711, "target_only_fallbacks": 0, "draft_prefill_ms": 3621.32, "draft_ms": 1786.317, "verify_ms": 10733.242, "total_ms": 40587.517}, "text": "```python\nfrom typing import Dict, List, Optional\n\ndef summarize_errors(log_entries: List[Dict[str, Optional[str]]]) -> Dict[str, Dict[str, int]]:\n    error_summary: Dict[str, Dict[str, int]]"}
+LINE BYE
+[worker rpi58] stopped
+[worker rpi5d] stopped
+WORKER_EXIT rpi58 1297057 0
+WORKER_EXIT rpi5d 49598 0
+PASS speculative cases 2
+HEALTH rpi5d temp_c 55.4 throttle 0x0 available_kib 7588864 swap_used_kib 54176
+HEALTH rpi58 temp_c 55.4 throttle 0x0 available_kib 5675584 swap_used_kib 129632
+HEALTH rpi8c temp_c 52.7 throttle 0x50000 available_kib 7638832 swap_used_kib 0

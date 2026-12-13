@@ -1,0 +1,46 @@
+CMM_IDLE_MIB 18
+HEALTH rpi5d temp_c 45.5 throttle 0x0 available_kib 7583712 swap_used_kib 54064
+HEALTH rpi58 temp_c 48.3 throttle 0x0 available_kib 5658224 swap_used_kib 128608
+HEALTH rpi8c temp_c 47.2 throttle 0x50000 available_kib 7628464 swap_used_kib 4096
+LINE 1423612
+BENCH CHECK warmup values=12 different=0 max_abs=0
+BENCH CHECK scalar_neon values=12 different=0 max_abs=0
+BENCH CHECK scalar_asm values=12 different=0 max_abs=0
+BENCH SHAPE in=64 out=3 batch=4 threads=4 weight_mib=0.00
+BENCH CHECK warmup values=75776 different=0 max_abs=0
+BENCH SHAPE in=3584 out=18944 batch=4 threads=4 weight_mib=40.47
+BENCH CHECK sample values=75776 different=0 max_abs=0
+BENCH RUN 0 neon_ms=6.017742 asm_ms=5.468594
+BENCH CHECK sample values=75776 different=0 max_abs=0
+BENCH RUN 1 neon_ms=5.551097 asm_ms=5.351998
+BENCH CHECK sample values=75776 different=0 max_abs=0
+BENCH RUN 2 neon_ms=6.075152 asm_ms=13.222859
+BENCH CHECK sample values=75776 different=0 max_abs=0
+BENCH RUN 3 neon_ms=16.181626 asm_ms=8.248615
+BENCH CHECK sample values=75776 different=0 max_abs=0
+BENCH RUN 4 neon_ms=10.987338 asm_ms=16.321168
+BENCH CHECK sample values=75776 different=0 max_abs=0
+BENCH RUN 5 neon_ms=5.296737 asm_ms=11.885647
+BENCH CHECK sample values=75776 different=0 max_abs=0
+BENCH RUN 6 neon_ms=5.228271 asm_ms=5.263014
+BENCH CHECK warmup values=14336 different=0 max_abs=0
+BENCH SHAPE in=18944 out=3584 batch=4 threads=4 weight_mib=40.47
+BENCH CHECK sample values=14336 different=0 max_abs=0
+BENCH RUN 0 neon_ms=5.274921 asm_ms=5.264106
+BENCH CHECK sample values=14336 different=0 max_abs=0
+BENCH RUN 1 neon_ms=5.249902 asm_ms=5.312551
+BENCH CHECK sample values=14336 different=0 max_abs=0
+BENCH RUN 2 neon_ms=5.271754 asm_ms=5.294403
+BENCH CHECK sample values=14336 different=0 max_abs=0
+BENCH RUN 3 neon_ms=5.207141 asm_ms=5.144398
+BENCH CHECK sample values=14336 different=0 max_abs=0
+BENCH RUN 4 neon_ms=5.788606 asm_ms=5.305089
+BENCH CHECK sample values=14336 different=0 max_abs=0
+BENCH RUN 5 neon_ms=5.476373 asm_ms=5.210067
+BENCH CHECK sample values=14336 different=0 max_abs=0
+BENCH RUN 6 neon_ms=5.039191 asm_ms=5.343219
+PASS assembly benchmark completed with parity checks
+HEALTH rpi5d temp_c 45.5 throttle 0x0 available_kib 7581648 swap_used_kib 54064
+HEALTH rpi58 temp_c 49.9 throttle 0x0 available_kib 5608160 swap_used_kib 128608
+HEALTH rpi8c temp_c 47.2 throttle 0x50000 available_kib 7626800 swap_used_kib 4096
+CMM_IDLE_MIB 18

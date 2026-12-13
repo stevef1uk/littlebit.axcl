@@ -1,0 +1,62 @@
+CONFIG chunk 0 max_pos 512 target_threads 4 generation_limit 8
+HEALTH rpi5d temp_c 46.6 throttle 0x0 available_kib 7586864 swap_used_kib 54096
+HEALTH rpi58 temp_c 49.9 throttle 0x0 available_kib 5705808 swap_used_kib 129632
+HEALTH rpi8c temp_c 49.9 throttle 0x50000 available_kib 7637840 swap_used_kib 0
+LINE 1314245
+LINE 51617
+[worker rpi5d] control connected
+[worker rpi5d] coordinator hello from prefill-prototype
+[worker rpi58] control connected
+[worker rpi58] coordinator hello from prefill-prototype
+[worker rpi58] accepted upstream rpi5d
+[worker rpi58] ready layers [14,28)
+[worker rpi5d] connected to downstream 192.168.10.3:17972
+[worker rpi5d] ready layers [0,14)
+LINE READY {"backend": "distributed", "mode": "greedy", "max_context": 512, "layers": 28, "vocab": 152064, "threads": 4}
+HEALTH rpi5d temp_c 58.7 throttle 0x0 available_kib 7545440 swap_used_kib 54096
+HEALTH rpi58 temp_c 49.4 throttle 0x0 available_kib 5668784 swap_used_kib 129632
+HEALTH rpi8c temp_c 48.8 throttle 0x50000 available_kib 7626672 swap_used_kib 0
+HEALTH rpi5d temp_c 50.5 throttle 0x0 available_kib 7555360 swap_used_kib 54096
+HEALTH rpi58 temp_c 59.8 throttle 0x0 available_kib 5687040 swap_used_kib 129632
+HEALTH rpi8c temp_c 50.5 throttle 0x50000 available_kib 7628960 swap_used_kib 0
+LINE CHUNK 73594
+LINE CHUNK 12669
+LINE CHUNK 198
+LINE CHUNK 750
+LINE CHUNK 10880
+LINE CHUNK 90807
+HEALTH rpi5d temp_c 53.2 throttle 0x0 available_kib 7553040 swap_used_kib 54096
+HEALTH rpi58 temp_c 58.7 throttle 0x0 available_kib 5672544 swap_used_kib 129632
+LINE CHUNK 1548
+LINE CHUNK 42198
+LINE DONE {"prompt_tokens": 153, "completion_tokens": 8, "prompt_eval_ms": 22835.44798799994, "decode_ms": 3241.8098779999127, "decode_tok_s": 2.1592876397547296}
+CLUSTER 0 {"tokens": [73594, 12669, 198, 750, 10880, 90807, 1548, 42198], "stats": {"prompt_tokens": 153, "completion_tokens": 8, "prompt_eval_ms": 22835.44798799994, "decode_ms": 3241.8098779999127, "decode_tok_s": 2.1592876397547296}}
+HEALTH rpi8c temp_c 48.8 throttle 0x50000 available_kib 7629552 swap_used_kib 0
+HEALTH rpi5d temp_c 60.4 throttle 0x0 available_kib 7551680 swap_used_kib 54096
+HEALTH rpi58 temp_c 51.6 throttle 0x0 available_kib 5690928 swap_used_kib 129632
+HEALTH rpi8c temp_c 48.3 throttle 0x50000 available_kib 7631904 swap_used_kib 0
+HEALTH rpi5d temp_c 52.1 throttle 0x0 available_kib 7550224 swap_used_kib 54096
+HEALTH rpi58 temp_c 62.0 throttle 0x0 available_kib 5662240 swap_used_kib 129632
+HEALTH rpi8c temp_c 49.4 throttle 0x50000 available_kib 7632320 swap_used_kib 0
+LINE CHUNK 73594
+LINE CHUNK 12669
+LINE CHUNK 198
+LINE CHUNK 1499
+LINE CHUNK 19496
+HEALTH rpi5d temp_c 51.6 throttle 0x0 available_kib 7550832 swap_used_kib 54096
+LINE CHUNK 1159
+HEALTH rpi58 temp_c 57.6 throttle 0x0 available_kib 5662880 swap_used_kib 129632
+HEALTH rpi8c temp_c 49.4 throttle 0x50000 available_kib 7630432 swap_used_kib 0
+LINE CHUNK 29126
+LINE CHUNK 11
+LINE DONE {"prompt_tokens": 162, "completion_tokens": 8, "prompt_eval_ms": 24067.797341998812, "decode_ms": 3266.226965999522, "decode_tok_s": 2.143145615068388}
+CLUSTER 1 {"tokens": [73594, 12669, 198, 1499, 19496, 1159, 29126, 11], "stats": {"prompt_tokens": 162, "completion_tokens": 8, "prompt_eval_ms": 24067.797341998812, "decode_ms": 3266.226965999522, "decode_tok_s": 2.143145615068388}}
+[worker rpi58] stopped
+[worker rpi5d] stopped
+LINE BYE
+WORKER_EXIT rpi58 1314245 0
+WORKER_EXIT rpi5d 51617 0
+PASS chunk 0 cases 2
+HEALTH rpi5d temp_c 52.1 throttle 0x0 available_kib 7578192 swap_used_kib 54096
+HEALTH rpi58 temp_c 57.1 throttle 0x0 available_kib 5686384 swap_used_kib 129632
+HEALTH rpi8c temp_c 48.3 throttle 0x50000 available_kib 7638416 swap_used_kib 0

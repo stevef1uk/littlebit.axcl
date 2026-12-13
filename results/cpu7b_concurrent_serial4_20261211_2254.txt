@@ -1,0 +1,187 @@
+CONFIG serial4 replicas 1 threads_per_replica 4 targets rpi5d/rpi5b/rpi58 splits 9/10/9 max_pos 64 warmup_per_replica 1 pairs 2
+HEALTH rpi5d temp_c 43.9 throttle 0x0 available_kib 7571568 swap_used_kib 89616
+HEALTH rpi58 temp_c 47.2 throttle 0x0 available_kib 5775120 swap_used_kib 295520
+HEALTH rpi8c temp_c 47.7 throttle 0x50000 available_kib 7700112 swap_used_kib 5120
+HEALTH rpi5b temp_c 47.2 throttle 0x0 available_kib 6438016 swap_used_kib 226304
+LINE 1742776
+LINE 593097
+LINE 105008
+[worker rpi5d-replica0] control connected
+[worker rpi5d-replica0] coordinator hello from coordinator
+[worker rpi5b-replica0] control connected
+[worker rpi5b-replica0] coordinator hello from coordinator
+[worker rpi58-replica0] control connected
+[worker rpi58-replica0] coordinator hello from coordinator
+[worker rpi58-replica0] accepted upstream rpi5b-replica0
+[worker rpi58-replica0] ready layers [19,28)
+[worker rpi5b-replica0] connected to downstream 192.168.10.3:17972
+[worker rpi5b-replica0] accepted upstream rpi5d-replica0
+[worker rpi5b-replica0] ready layers [9,19)
+[worker rpi5d-replica0] connected to downstream 192.168.10.2:17974
+[worker rpi5d-replica0] ready layers [0,9)
+[coordinator] cluster: 3 workers, 28 layers, vocab 152064
+LINE READY {"backend":"distributed","kernel":"remote","mode":"greedy","name":"coordinator","version":"0.1.0-distributed-cpu-phase1","max_context":64,"vocab":152064,"layers":28,"threads":4}
+LINE CHUNK 2585
+LINE CHUNK 646
+LINE CHUNK 358
+LINE CHUNK 990
+LINE CHUNK 432
+LINE CHUNK 311
+LINE CHUNK 1492
+LINE CHUNK 752
+LINE CHUNK 448
+LINE CHUNK 847
+LINE CHUNK 28459
+LINE CHUNK 30
+LINE CHUNK 2980
+LINE CHUNK 498
+HEALTH rpi5d temp_c 46.6 throttle 0x0 available_kib 7559984 swap_used_kib 89616
+HEALTH rpi58 temp_c 52.7 throttle 0x0 available_kib 5793856 swap_used_kib 295520
+LINE CHUNK 3410
+HEALTH rpi8c temp_c 47.7 throttle 0x50000 available_kib 7694176 swap_used_kib 5120
+HEALTH rpi5b temp_c 51.6 throttle 0x0 available_kib 6415872 swap_used_kib 226304
+LINE CHUNK 1045
+LINE CHUNK 10295
+LINE CHUNK 315
+LINE CHUNK 1246
+LINE CHUNK 432
+LINE CHUNK 646
+LINE CHUNK 387
+LINE CHUNK 1483
+LINE CHUNK 30
+LINE DONE {"prompt_tokens":7,"completion_tokens":24,"prompt_eval_ms":1267.189,"prompt_tok_s":5.524,"decode_ms":10522.625,"decode_tok_s":2.186,"draft_proposed":0,"draft_accepted":0,"draft_acceptance":0.000,"target_only_fallbacks":0,"draft_prefill_ms":0.000,"draft_ms":0.000,"verify_ms":0.000,"total_ms":11796.195}
+WARMUP 0 {"tokens": [2585, 646, 358, 990, 432, 311, 1492, 752, 448, 847, 28459, 30, 2980, 498, 3410, 1045, 10295, 315, 1246, 432, 646, 387, 1483, 30], "stats": {"prompt_tokens": 7, "completion_tokens": 24, "prompt_eval_ms": 1267.189, "prompt_tok_s": 5.524, "decode_ms": 10522.625, "decode_tok_s": 2.186, "draft_proposed": 0, "draft_accepted": 0, "draft_acceptance": 0.0, "target_only_fallbacks": 0, "draft_prefill_ms": 0.0, "draft_ms": 0.0, "verify_ms": 0.0, "total_ms": 11796.195}, "start": 1751655.300274667, "end": 1751667.094412788, "first_token_s": 1.2789640149567276, "latency_s": 11.794138120952994}
+LINE CHUNK 2585
+LINE CHUNK 646
+LINE CHUNK 358
+LINE CHUNK 990
+LINE CHUNK 432
+LINE CHUNK 311
+LINE CHUNK 1492
+LINE CHUNK 752
+LINE CHUNK 448
+LINE CHUNK 847
+LINE CHUNK 28459
+HEALTH rpi5d temp_c 48.3 throttle 0x0 available_kib 7558032 swap_used_kib 89616
+HEALTH rpi58 temp_c 51.6 throttle 0x0 available_kib 5804512 swap_used_kib 295520
+LINE CHUNK 30
+HEALTH rpi8c temp_c 46.1 throttle 0x50000 available_kib 7696208 swap_used_kib 5120
+HEALTH rpi5b temp_c 53.2 throttle 0x0 available_kib 6419280 swap_used_kib 226304
+LINE CHUNK 2980
+LINE CHUNK 498
+LINE CHUNK 3410
+LINE CHUNK 1045
+LINE CHUNK 10295
+LINE CHUNK 315
+LINE CHUNK 1246
+LINE CHUNK 432
+LINE CHUNK 646
+LINE CHUNK 387
+LINE CHUNK 1483
+LINE CHUNK 30
+LINE DONE {"prompt_tokens":7,"completion_tokens":24,"prompt_eval_ms":1040.441,"prompt_tok_s":6.728,"decode_ms":10401.849,"decode_tok_s":2.211,"draft_proposed":0,"draft_accepted":0,"draft_acceptance":0.000,"target_only_fallbacks":0,"draft_prefill_ms":0.000,"draft_ms":0.000,"verify_ms":0.000,"total_ms":11450.772}
+LINE CHUNK 3764
+LINE CHUNK 10
+LINE CHUNK 4999
+LINE CHUNK 1725
+LINE CHUNK 15
+LINE CHUNK 16
+LINE CHUNK 17
+HEALTH rpi5d temp_c 49.4 throttle 0x0 available_kib 7560512 swap_used_kib 89616
+LINE CHUNK 18
+HEALTH rpi58 temp_c 52.7 throttle 0x0 available_kib 5807136 swap_used_kib 295520
+HEALTH rpi8c temp_c 46.6 throttle 0x50000 available_kib 7693984 swap_used_kib 5120
+LINE CHUNK 19
+HEALTH rpi5b temp_c 53.2 throttle 0x0 available_kib 6428448 swap_used_kib 226304
+LINE CHUNK 20
+LINE CHUNK 21
+LINE CHUNK 22
+LINE CHUNK 23
+LINE CHUNK 24
+LINE CHUNK 25
+LINE CHUNK 35058
+LINE CHUNK 2179
+LINE CHUNK 30
+LINE CHUNK 31
+LINE CHUNK 75902
+LINE CHUNK 26056
+LINE CHUNK 90304
+LINE CHUNK 62
+LINE CHUNK 63
+LINE DONE {"prompt_tokens":8,"completion_tokens":24,"prompt_eval_ms":1158.089,"prompt_tok_s":6.908,"decode_ms":10416.929,"decode_tok_s":2.208,"draft_proposed":0,"draft_accepted":0,"draft_acceptance":0.000,"target_only_fallbacks":0,"draft_prefill_ms":0.000,"draft_ms":0.000,"verify_ms":0.000,"total_ms":11582.509}
+PAIR 0 {"order": [0, 1], "requests": [{"tokens": [2585, 646, 358, 990, 432, 311, 1492, 752, 448, 847, 28459, 30, 2980, 498, 3410, 1045, 10295, 315, 1246, 432, 646, 387, 1483, 30], "stats": {"prompt_tokens": 7, "completion_tokens": 24, "prompt_eval_ms": 1040.441, "prompt_tok_s": 6.728, "decode_ms": 10401.849, "decode_tok_s": 2.211, "draft_proposed": 0, "draft_accepted": 0, "draft_acceptance": 0.0, "target_only_fallbacks": 0, "draft_prefill_ms": 0.0, "draft_ms": 0.0, "verify_ms": 0.0, "total_ms": 11450.772}, "start": 1751667.094503229, "end": 1751678.544914262, "first_token_s": 1.0551092019304633, "latency_s": 11.450411032885313}, {"tokens": [3764, 10, 4999, 1725, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 35058, 2179, 30, 31, 75902, 26056, 90304, 62, 63], "stats": {"prompt_tokens": 8, "completion_tokens": 24, "prompt_eval_ms": 1158.089, "prompt_tok_s": 6.908, "decode_ms": 10416.929, "decode_tok_s": 2.208, "draft_proposed": 0, "draft_accepted": 0, "draft_acceptance": 0.0, "target_only_fallbacks": 0, "draft_prefill_ms": 0.0, "draft_ms": 0.0, "verify_ms": 0.0, "total_ms": 11582.509}, "start": 1751678.544946912, "end": 1751690.125872813, "first_token_s": 1.1730064370203763, "latency_s": 11.580925900954753}], "wall_s": 23.031402103835717, "overlap_s": 0.0, "output_tokens": 48, "aggregate_tokens_per_s_including_prefill": 2.084111066429861}
+LINE CHUNK 3764
+LINE CHUNK 10
+LINE CHUNK 4999
+LINE CHUNK 1725
+HEALTH rpi5d temp_c 49.9 throttle 0x0 available_kib 7559696 swap_used_kib 89616
+HEALTH rpi58 temp_c 53.2 throttle 0x0 available_kib 5796608 swap_used_kib 295520
+LINE CHUNK 15
+HEALTH rpi8c temp_c 47.2 throttle 0x50000 available_kib 7692960 swap_used_kib 5120
+HEALTH rpi5b temp_c 54.3 throttle 0x0 available_kib 6428960 swap_used_kib 226304
+LINE CHUNK 16
+LINE CHUNK 17
+LINE CHUNK 18
+LINE CHUNK 19
+LINE CHUNK 20
+LINE CHUNK 21
+LINE CHUNK 22
+LINE CHUNK 23
+LINE CHUNK 24
+LINE CHUNK 25
+LINE CHUNK 35058
+LINE CHUNK 2179
+LINE CHUNK 30
+LINE CHUNK 31
+LINE CHUNK 75902
+LINE CHUNK 26056
+LINE CHUNK 90304
+LINE CHUNK 62
+LINE CHUNK 63
+LINE DONE {"prompt_tokens":8,"completion_tokens":24,"prompt_eval_ms":1135.251,"prompt_tok_s":7.047,"decode_ms":10347.930,"decode_tok_s":2.223,"draft_proposed":0,"draft_accepted":0,"draft_acceptance":0.000,"target_only_fallbacks":0,"draft_prefill_ms":0.000,"draft_ms":0.000,"verify_ms":0.000,"total_ms":11491.430}
+LINE CHUNK 2585
+HEALTH rpi5d temp_c 48.8 throttle 0x0 available_kib 7558096 swap_used_kib 89616
+HEALTH rpi58 temp_c 53.2 throttle 0x0 available_kib 5806656 swap_used_kib 295520
+LINE CHUNK 646
+HEALTH rpi8c temp_c 47.2 throttle 0x50000 available_kib 7693280 swap_used_kib 5120
+HEALTH rpi5b temp_c 53.8 throttle 0x0 available_kib 6429632 swap_used_kib 226304
+LINE CHUNK 358
+LINE CHUNK 990
+LINE CHUNK 432
+LINE CHUNK 311
+LINE CHUNK 1492
+LINE CHUNK 752
+LINE CHUNK 448
+LINE CHUNK 847
+LINE CHUNK 28459
+LINE CHUNK 30
+LINE CHUNK 2980
+LINE CHUNK 498
+LINE CHUNK 3410
+LINE CHUNK 1045
+LINE CHUNK 10295
+LINE CHUNK 315
+LINE CHUNK 1246
+LINE CHUNK 432
+LINE CHUNK 646
+LINE CHUNK 387
+LINE CHUNK 1483
+HEALTH rpi5d temp_c 51.0 throttle 0x0 available_kib 7557696 swap_used_kib 89616
+HEALTH rpi58 temp_c 54.3 throttle 0x0 available_kib 5798368 swap_used_kib 295520
+LINE CHUNK 30
+LINE DONE {"prompt_tokens":7,"completion_tokens":24,"prompt_eval_ms":1072.642,"prompt_tok_s":6.526,"decode_ms":10508.556,"decode_tok_s":2.189,"draft_proposed":0,"draft_accepted":0,"draft_acceptance":0.000,"target_only_fallbacks":0,"draft_prefill_ms":0.000,"draft_ms":0.000,"verify_ms":0.000,"total_ms":11591.449}
+PAIR 1 {"order": [1, 0], "requests": [{"tokens": [3764, 10, 4999, 1725, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 35058, 2179, 30, 31, 75902, 26056, 90304, 62, 63], "stats": {"prompt_tokens": 8, "completion_tokens": 24, "prompt_eval_ms": 1135.251, "prompt_tok_s": 7.047, "decode_ms": 10347.93, "decode_tok_s": 2.223, "draft_proposed": 0, "draft_accepted": 0, "draft_acceptance": 0.0, "target_only_fallbacks": 0, "draft_prefill_ms": 0.0, "draft_ms": 0.0, "verify_ms": 0.0, "total_ms": 11491.43}, "start": 1751690.125984124, "end": 1751701.619186713, "first_token_s": 1.1473841611295938, "latency_s": 11.493202588986605}, {"tokens": [2585, 646, 358, 990, 432, 311, 1492, 752, 448, 847, 28459, 30, 2980, 498, 3410, 1045, 10295, 315, 1246, 432, 646, 387, 1483, 30], "stats": {"prompt_tokens": 7, "completion_tokens": 24, "prompt_eval_ms": 1072.642, "prompt_tok_s": 6.526, "decode_ms": 10508.556, "decode_tok_s": 2.189, "draft_proposed": 0, "draft_accepted": 0, "draft_acceptance": 0.0, "target_only_fallbacks": 0, "draft_prefill_ms": 0.0, "draft_ms": 0.0, "verify_ms": 0.0, "total_ms": 11591.449}, "start": 1751701.619226254, "end": 1751713.20880699, "first_token_s": 1.0865975390188396, "latency_s": 11.589580735890195}], "wall_s": 23.082865817006677, "overlap_s": 0.0, "output_tokens": 48, "aggregate_tokens_per_s_including_prefill": 2.079464498928691}
+LINE BYE
+[worker rpi58-replica0] stopped
+[worker rpi5b-replica0] stopped
+[worker rpi5d-replica0] stopped
+WORKER_EXIT rpi58 1742776 0
+WORKER_EXIT rpi5b 593097 0
+WORKER_EXIT rpi5d 105008 0
+PASS serial4 pairs 2 replicas 1
+HEALTH rpi8c temp_c 47.2 throttle 0x50000 available_kib 7696576 swap_used_kib 5120
+HEALTH rpi5b temp_c 55.4 throttle 0x0 available_kib 6440096 swap_used_kib 226304
+HEALTH rpi5d temp_c 46.1 throttle 0x0 available_kib 7564560 swap_used_kib 89616
+HEALTH rpi58 temp_c 52.1 throttle 0x0 available_kib 5784448 swap_used_kib 295520
+HEALTH rpi8c temp_c 47.2 throttle 0x50000 available_kib 7695920 swap_used_kib 5120
+HEALTH rpi5b temp_c 52.7 throttle 0x0 available_kib 6439296 swap_used_kib 226304

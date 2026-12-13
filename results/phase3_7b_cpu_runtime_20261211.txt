@@ -1,0 +1,91 @@
+Phase 3: 7B CPU reference and local two-stage parity (measured)
+Date: 2026-12-11
+Source HEAD: 9eb372b, with uncommitted CPU-only changes in the working tree
+
+Build and baseline
+------------------
+ARM build host: rpi8c, aarch64, CMake 3.31.6, g++ 14.2.0
+Build directory: /home/stevef/dev/littlebit.axcl-cpu-build-20261211-1428/build-cpu-only
+Configuration: Release, LITTLEBIT_BUILD_AXCL=OFF, parallel build=2
+Build result: littlebit-cpu, littlebit-worker and littlebit-coordinator built.
+CMake noted that the explicitly supplied BUILD_TESTING variable is unused.
+CTest: 6/6 passed, including no_axcl_in_cpu_backend.
+ARM binary check: all three executables are aarch64; no libaxcl dependency.
+0.5B integration: line protocol passed; 3-worker distributed test matched the
+single-node reference on all three existing prompts. All workers stopped.
+
+Binary SHA-256 on rpi5d:
+  littlebit-cpu         d4b3e0d13efa188305ab5b1626eb6a16b413d11c0b4bfc100c2b8c3e4c4497cc
+  littlebit-worker      3b02a13c7e9311a3da746c7c4eadfdf8968a557e7e01a872e15abb60f12d209e
+  littlebit-coordinator 548f70dc5d85f34d1706a324f755df2a2bee2fceea657cbc6a39f4fb73b2d54e
+
+7B CPU bundle
+-------------
+Host: rpi5d
+Source BF16 checkpoint: /home/stevef/dev/littlebit.axcl/models/7b_original
+Exported full CPU bundle:
+  /home/stevef/dev/littlebit.axcl/models/cpu_qwen7b_full_cpu_20261211_1422
+Size: 5.2 GiB
+Manifest SHA-256:
+  c581ad9b3eb8f91a415375c301e013f4c47f0c756274ea79e2c11ba6c0f4a37d
+Manifest: Qwen2.5-Coder-7B-Instruct, layers [0,28), owns embeddings and head,
+339 outputs. Quantization is signed INT4 offset-8, block size 32, 20 bytes per
+block, round-to-nearest-even.
+197 INT4 matrices: mean relative weight RMSE 0.0964379; maximum 0.1124622.
+These are weight-quantization measurements, not generation-quality measurements.
+
+Single-process 7B CPU reference
+------------------------------
+Host: rpi5d; backend arm_cpu; NEON kernel; vocab 152064; 28 layers; max context 64.
+Prompt token IDs: 9707 1879 374
+Repeated greedy output at 1, 2, 3 and 4 threads: 264 4285 2025
+Full-vocabulary logit check after prefill: 152064/152064 finite; argmax=264;
+logit file size=608256 bytes. Temporary logit file removed after validation.
+
+Decode measurements (each sample decoded two tokens after prefill):
+  threads=1: 1.409 tok/s (one sample)
+  threads=2: 2.351 tok/s (first process sample), then 2.374 and 2.288 tok/s
+             (two warm samples; warm mean 2.331)
+  threads=3: 2.393, 2.387 tok/s (mean 2.390)
+  threads=4: 2.383, 2.341 tok/s (mean 2.362)
+
+Three threads were the highest observed mean, about 2.5% above two threads;
+the samples are too short to establish a repeatable advantage. Four threads
+showed no meaningful improvement over two. This is thread-count tuning, not a
+source-level optimization or a sustained-throughput result. No distributed
+speedup is claimed.
+
+Local two-stage 7B target-only pipeline
+---------------------------------------
+Host: rpi5d, both workers, coordinator and single-node reference on the same Pi.
+Layer split: worker 0 [0,14) with embeddings; worker 1 [14,28) with final norm/head.
+Both workers used the same full CPU bundle, model config qwen2_5_coder_7b,
+one thread and max context 64.
+The generalized test_distributed.py compared each pipeline token stream against
+the single-node CPU reference; all three prompts matched exactly:
+  [1,2,3,4,5,6,7,8]
+    -> [3764,10,4999,1725,15]
+  [10,11,12]
+    -> [28007,69979,11]
+  [9707,1879,374,264,10950,17847,13]
+    -> [2585,646,358,990,432,311,1492,752]
+Result: distributed line protocol OK; both workers stopped cleanly.
+This validates a same-host two-stage path only, not the intended rpi5d/rpi58
+network topology, context boundaries, or speculative decoding.
+
+Safety and remaining gates
+--------------------------
+rpi5d maximum sampled temperature was 57.1 C during short tests; throttled=0x0.
+During the two-stage
+run, available memory was reported as 7.2 GiB and swap use stayed near 53 MiB.
+After testing, no littlebit CPU/worker/coordinator processes remained.
+rpi8c returned to 18 MiB / 7040 MiB idle CMM with no AXCL process listed.
+The one-shot axcl-smi query reported a nonfatal log-file permission warning;
+the CMM and process table were still returned. rpi8c throttled=0x50000 denotes
+historical flags; no current throttle bits were reported.
+
+Not completed:
+- rpi58 SSH authentication/host-key setup is unresolved.
+- No target-only run has yet used workers on both rpi5d and rpi58.
+- The rpi8c draft plus distributed 7B speculative path has not been run.
+- No end-to-end multi-Pi performance comparison or speedup has been measured.

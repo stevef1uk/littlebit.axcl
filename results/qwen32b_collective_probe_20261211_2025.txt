@@ -1,0 +1,18 @@
+HEALTH omen cpu_c=47.0 available_kib=25496164 swap_free_kib=4608428 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77584642048
+HEALTH rpi5b cpu_c=47.7 throttle=0x0 available_kib=6409968 swap_free_kib=8180640 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=47.2 throttle=0x0 available_kib=5786912 swap_free_kib=8104336 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=45.5 throttle=0x0 available_kib=7598336 swap_free_kib=2015712 memory_full_avg10=None oom_kill=0
+ALLREDUCE {"mode": "wired-omen-and-three-pis", "batch": 1, "floats_per_rank": 5120, "warmup": 8, "samples": 128, "median_ms": 0.9058905, "p95_ms": 1.177324, "sum_ms": 120.025119}
+WORKER_PASS rank=1 batch=1
+WORKER_PASS rank=2 batch=1
+WORKER_PASS rank=3 batch=1
+PASS all ranks checked every reduced vector
+ALLREDUCE {"mode": "wired-omen-and-three-pis", "batch": 4, "floats_per_rank": 20480, "warmup": 8, "samples": 128, "median_ms": 3.2817735, "p95_ms": 3.593822, "sum_ms": 424.7583}
+WORKER_PASS rank=1 batch=4
+WORKER_PASS rank=2 batch=4
+WORKER_PASS rank=3 batch=4
+PASS all ranks checked every reduced vector
+HEALTH omen cpu_c=41.875 available_kib=25542428 swap_free_kib=4608428 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77584637952
+HEALTH rpi5b cpu_c=48.3 throttle=0x0 available_kib=6389808 swap_free_kib=8180640 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=48.8 throttle=0x0 available_kib=5766496 swap_free_kib=8104336 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=45.0 throttle=0x0 available_kib=7590736 swap_free_kib=2015712 memory_full_avg10=None oom_kill=0

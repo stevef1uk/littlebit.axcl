@@ -1,0 +1,84 @@
+HEALTH rpi5d temp_c 45.5 throttle 0x0 available_kib 7601344 swap_used_kib 54448
+HEALTH rpi58 temp_c 46.6 throttle 0x0 available_kib 5638304 swap_used_kib 115296
+HEALTH rpi8c temp_c 48.8 throttle 0x50000 available_kib 7646496 swap_used_kib 0
+LINE READY {"backend":"arm_cpu","kernel":"neon","version":"0.1.0-distributed-cpu-phase1","max_context":64,"vocab":152064,"layers":28,"threads":2}
+LINE CHUNK 2585
+LINE CHUNK 646
+LINE CHUNK 358
+LINE CHUNK 990
+LINE CHUNK 432
+LINE CHUNK 311
+LINE CHUNK 1492
+LINE CHUNK 752
+LINE CHUNK 448
+LINE CHUNK 847
+LINE CHUNK 28459
+LINE CHUNK 30
+LINE CHUNK 2980
+LINE CHUNK 498
+LINE CHUNK 3410
+HEALTH rpi5d temp_c 56.5 throttle 0x0 available_kib 7578496 swap_used_kib 54448
+HEALTH rpi58 temp_c 47.2 throttle 0x0 available_kib 5639536 swap_used_kib 115296
+LINE CHUNK 1045
+HEALTH rpi8c temp_c 48.8 throttle 0x50000 available_kib 7644864 swap_used_kib 0
+LINE CHUNK 10295
+LINE CHUNK 315
+LINE CHUNK 1246
+LINE CHUNK 432
+LINE CHUNK 646
+LINE CHUNK 387
+LINE CHUNK 1483
+LINE CHUNK 30
+LINE DONE {"prompt_tokens":7,"completion_tokens":24,"prompt_eval_ms":2006.373,"prompt_tok_s":3.489,"decode_ms":9782.080,"decode_tok_s":2.351}
+REFERENCE {"prompt": [9707, 1879, 374, 264, 10950, 17847, 13], "tokens": [2585, 646, 358, 990, 432, 311, 1492, 752, 448, 847, 28459, 30, 2980, 498, 3410, 1045, 10295, 315, 1246, 432, 646, 387, 1483, 30], "stats": {"prompt_tokens": 7, "completion_tokens": 24, "prompt_eval_ms": 2006.373, "prompt_tok_s": 3.489, "decode_ms": 9782.08, "decode_tok_s": 2.351}}
+LINE BYE
+LINE 1268565
+LINE 45154
+[worker rpi5d] control connected
+[worker rpi5d] coordinator hello from coordinator
+[worker rpi58] control connected
+[worker rpi58] coordinator hello from coordinator
+[worker rpi58] accepted upstream rpi5d
+[worker rpi58] ready layers [14,28)
+[worker rpi5d] connected to downstream 192.168.10.3:17972
+[worker rpi5d] ready layers [0,14)
+[coordinator] cluster: 2 workers, 28 layers, vocab 152064
+LINE READY {"backend":"distributed","kernel":"remote","mode":"speculative","name":"coordinator","version":"0.1.0-distributed-cpu-phase1","max_context":64,"vocab":152064,"layers":28,"threads":2}
+LINE CHUNK 2585
+LINE CHUNK 646
+LINE CHUNK 358
+LINE CHUNK 990
+HEALTH rpi5d temp_c 52.7 throttle 0x0 available_kib 7559232 swap_used_kib 54448
+LINE CHUNK 432
+HEALTH rpi58 temp_c 50.5 throttle 0x0 available_kib 5584160 swap_used_kib 115296
+HEALTH rpi8c temp_c 51.0 throttle 0x50000 available_kib 7635056 swap_used_kib 0
+LINE CHUNK 311
+LINE CHUNK 1492
+LINE CHUNK 752
+LINE CHUNK 448
+LINE CHUNK 847
+LINE CHUNK 28459
+LINE CHUNK 30
+LINE CHUNK 2980
+LINE CHUNK 498
+LINE CHUNK 3410
+LINE CHUNK 1045
+LINE CHUNK 10295
+LINE CHUNK 315
+LINE CHUNK 1246
+LINE CHUNK 432
+LINE CHUNK 646
+LINE CHUNK 387
+LINE CHUNK 1483
+LINE CHUNK 30
+LINE DONE {"prompt_tokens":7,"completion_tokens":24,"prompt_eval_ms":2061.815,"prompt_tok_s":3.395,"decode_ms":9110.266,"decode_tok_s":2.525,"draft_proposed":26,"draft_accepted":14,"draft_acceptance":0.538,"target_only_fallbacks":0,"draft_prefill_ms":146.037,"draft_ms":875.121,"verify_ms":8189.618,"total_ms":11323.580}
+CLUSTER {"prompt": [9707, 1879, 374, 264, 10950, 17847, 13], "tokens": [2585, 646, 358, 990, 432, 311, 1492, 752, 448, 847, 28459, 30, 2980, 498, 3410, 1045, 10295, 315, 1246, 432, 646, 387, 1483, 30], "stats": {"prompt_tokens": 7, "completion_tokens": 24, "prompt_eval_ms": 2061.815, "prompt_tok_s": 3.395, "decode_ms": 9110.266, "decode_tok_s": 2.525, "draft_proposed": 26, "draft_accepted": 14, "draft_acceptance": 0.538, "target_only_fallbacks": 0, "draft_prefill_ms": 146.037, "draft_ms": 875.121, "verify_ms": 8189.618, "total_ms": 11323.58}}
+LINE BYE
+[worker rpi58] stopped
+[worker rpi5d] stopped
+WORKER_EXIT rpi58 1268565 0
+WORKER_EXIT rpi5d 45154 0
+PASS speculative cases 1
+HEALTH rpi5d temp_c 53.2 throttle 0x0 available_kib 7590736 swap_used_kib 54448
+HEALTH rpi58 temp_c 51.0 throttle 0x0 available_kib 5643856 swap_used_kib 116320
+HEALTH rpi8c temp_c 50.5 throttle 0x50000 available_kib 7641216 swap_used_kib 0

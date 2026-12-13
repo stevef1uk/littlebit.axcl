@@ -1,0 +1,51 @@
+HEALTH pi@192.168.10.3 47.7 0x0 6133200 0 141158996 kernel_errors []
+-- The CXX compiler identification is GNU 12.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/pi/dev/littlebit-prefill-rpi4-build-20261212-2107/build
+[ 10%] Building CXX object CMakeFiles/littlebit_distributed.dir/common/distributed/socket.cpp.o
+[ 10%] Building CXX object CMakeFiles/littlebit_common.dir/common/version.cpp.o
+[ 15%] Building CXX object CMakeFiles/littlebit_common.dir/common/quantization/quant_block.cpp.o
+[ 21%] Linking CXX static library liblittlebit_common.a
+[ 21%] Built target littlebit_common
+[ 26%] Building CXX object CMakeFiles/littlebit_distributed.dir/common/distributed/protocol.cpp.o
+[ 31%] Building CXX object CMakeFiles/littlebit_cpu.dir/backends/arm_cpu/backend.cpp.o
+[ 36%] Building CXX object CMakeFiles/littlebit_cpu.dir/backends/arm_cpu/ops.cpp.o
+[ 42%] Building CXX object CMakeFiles/littlebit_cpu.dir/backends/arm_cpu/transformer.cpp.o
+[ 47%] Building CXX object CMakeFiles/littlebit_cpu.dir/backends/arm_cpu/layer_weights.cpp.o
+[ 52%] Linking CXX static library liblittlebit_distributed.a
+[ 52%] Built target littlebit_distributed
+[ 57%] Building CXX object CMakeFiles/littlebit_cpu.dir/backends/arm_cpu/shard_batch_proto_20261211.cpp.o
+[ 63%] Building CXX object CMakeFiles/littlebit_cpu.dir/backends/arm_cpu/model.cpp.o
+[ 68%] Building CXX object CMakeFiles/littlebit_cpu.dir/backends/arm_cpu/scalar_matmul.cpp.o
+[ 73%] Building CXX object CMakeFiles/littlebit_cpu.dir/backends/arm_cpu/neon_matmul_batch_proto_20261211.cpp.o
+[ 78%] Building CXX object CMakeFiles/littlebit_cpu.dir/backends/arm_cpu/avx2_matmul.cpp.o
+[ 84%] Building CXX object CMakeFiles/littlebit_cpu.dir/backends/arm_cpu/quantized_matmul.cpp.o
+[ 89%] Linking CXX static library liblittlebit_cpu.a
+[ 89%] Built target littlebit_cpu
+[ 94%] Building CXX object CMakeFiles/littlebit-worker.dir/distributed/worker/worker_main.cpp.o
+[100%] Linking CXX executable littlebit-worker
+HEALTH pi@192.168.10.3 51.6 0x0 5979280 0 141157200 kernel_errors []
+[100%] Built target littlebit-worker
+[ 31%] Built target littlebit_common
+[ 31%] Built target littlebit_distributed
+[ 89%] Built target littlebit_cpu
+[ 94%] Building CXX object CMakeFiles/littlebit-coordinator.dir/distributed/coordinator/coordinator_main.cpp.o
+[100%] Linking CXX executable littlebit-coordinator
+[100%] Built target littlebit-coordinator
+[ 18%] Built target littlebit_common
+[ 87%] Built target littlebit_cpu
+[ 93%] Building CXX object CMakeFiles/littlebit-cpu.dir/tools/cpu_cli.cpp.o
+[100%] Linking CXX executable littlebit-cpu
+[100%] Built target littlebit-cpu
+HEALTH pi@192.168.10.3 49.4 0x0 6007536 0 141156532 kernel_errors []
+HEALTH pi@192.168.10.3 48.3 0x0 6010832 0 141156532 kernel_errors []
+BUILD_PASS CPU-only worker, coordinator and CLI

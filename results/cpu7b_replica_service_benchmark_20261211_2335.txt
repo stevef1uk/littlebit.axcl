@@ -1,0 +1,104 @@
+CMM_IDLE_MIB 18
+HEALTH rpi5d temp_c 42.8 throttle 0x0 available_kib 7567664 swap_used_kib 89616
+HEALTH rpi58 temp_c 47.7 throttle 0x0 available_kib 5793696 swap_used_kib 295520
+HEALTH rpi8c temp_c 47.2 throttle 0x50000 available_kib 7693552 swap_used_kib 5120
+HEALTH rpi5b temp_c 47.7 throttle 0x0 available_kib 6457680 swap_used_kib 246784
+LINE 1778690
+LINE 109599
+LINE 605452
+LINE 28031
+LINE 28042
+[worker rpi5d] control connected
+[worker rpi5d] coordinator hello from coordinator
+[worker rpi58] control connected
+[worker rpi58] coordinator hello from coordinator
+[worker rpi58] accepted upstream rpi5d
+[worker rpi58] ready layers [14,28)
+[worker rpi5d] connected to downstream 192.168.10.3:17972
+[worker rpi5d] ready layers [0,14)
+[coordinator] cluster: 2 workers, 28 layers, vocab 152064
+[worker rpi8c] control connected
+[worker rpi8c] coordinator hello from coordinator
+[worker rpi5b] control connected
+[worker rpi5b] coordinator hello from coordinator
+[worker rpi5b] accepted upstream rpi8c
+[worker rpi5b] ready layers [14,28)
+[coordinator] cluster: [worker rpi8c] connected to downstream 192.168.1.63:18072
+[worker rpi8c] ready layers [0,14)
+2 workers, 28 layers, vocab 152064
+[server] listening on http://127.0.0.1:18082
+[http] 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+READY {"status": "ok", "model": "qwen2.5-coder-7b-replicas", "worker": {"backend": "distributed", "kernel": "remote", "mode": "speculative", "name": "coordinator", "version": "0.1.0-distributed-cpu-phase1", "max_context": 128, "vocab": 152064, "layers": 28, "threads": 4, "replicas": 2}}
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+HEALTH rpi5d temp_c 46.6 throttle 0x0 available_kib 7548256 swap_used_kib 89616
+HEALTH rpi58 temp_c 49.9 throttle 0x0 available_kib 5757584 swap_used_kib 295520
+HEALTH rpi8c temp_c 49.9 throttle 0x50000 available_kib 7427616 swap_used_kib 5120
+WARMUP {"prompt": "Write Python code: def add(a, b):", "text": " return a + b\n\ndef subtract(a, b): return a - b\n\ndef multiply(a, b): return a", "start": 1753809.627813484, "first": 1753811.979919954, "end": 1753816.314718742, "ttft_s": 2.3521064699161798, "latency_s": 6.686905257869512, "stats": {"prompt_tokens": 10, "completion_tokens": 24, "prompt_eval_ms": 1644.196, "prompt_tok_s": 6.082, "decode_ms": 4338.529, "decode_tok_s": 5.301, "draft_proposed": 17, "draft_accepted": 17, "draft_acceptance": 1.0, "target_only_fallbacks": 0, "draft_prefill_ms": 672.612, "draft_ms": 685.711, "verify_ms": 3649.691, "total_ms": 6664.817, "first_token_ms": 2330.3370919966255, "replica": 0, "queue_wait_ms": 0.1873619985417463, "wall_ms": 6665.239}, "usage": {"prompt_tokens": 10, "completion_tokens": 24, "total_tokens": 34}}
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+HEALTH rpi5b temp_c 48.8 throttle 0x0 available_kib 6444688 swap_used_kib 246784
+HEALTH rpi5d temp_c 43.9 throttle 0x0 available_kib 7550096 swap_used_kib 89616
+HEALTH rpi58 temp_c 46.6 throttle 0x0 available_kib 5769760 swap_used_kib 295520
+HEALTH rpi8c temp_c 59.3 throttle 0x50000 available_kib 7420144 swap_used_kib 7168
+HEALTH rpi5b temp_c 56.0 throttle 0x0 available_kib 6415456 swap_used_kib 249856
+WARMUP {"prompt": "Write Python code: def square(x):", "text": " return x * x\n\ndef cube(x): return x * x * x\n\ndef power(x, n): return x", "start": 1753816.314830513, "first": 1753821.467970428, "end": 1753827.210168133, "ttft_s": 5.153139915084466, "latency_s": 10.895337620051578, "stats": {"prompt_tokens": 8, "completion_tokens": 24, "prompt_eval_ms": 4772.465, "prompt_tok_s": 1.676, "decode_ms": 5882.236, "decode_tok_s": 3.91, "draft_proposed": 23, "draft_accepted": 15, "draft_acceptance": 0.652, "target_only_fallbacks": 0, "draft_prefill_ms": 214.29, "draft_ms": 776.027, "verify_ms": 5086.02, "total_ms": 10877.494, "first_token_ms": 4995.393331999367, "replica": 1, "queue_wait_ms": 0.18660299974726513, "wall_ms": 10878.284}, "usage": {"prompt_tokens": 8, "completion_tokens": 24, "total_tokens": 32}}
+[http] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+BATCH 1 {"requests": [{"prompt": "Write Python code: def add(a, b):", "text": " return a + b\n\ndef subtract(a, b): return a - b\n\ndef multiply(a, b): return a", "start": 1753827.210665618, "first": 1753829.140103223, "end": 1753833.448667917, "ttft_s": 1.929437604965642, "latency_s": 6.238002298865467, "stats": {"prompt_tokens": 10, "completion_tokens": 24, "prompt_eval_ms": 1652.987, "prompt_tok_s": 6.05, "decode_ms": 4263.88, "decode_tok_s": 5.394, "draft_proposed": 17, "draft_accepted": 17, "draft_acceptance": 1.0, "target_only_fallbacks": 0, "draft_prefill_ms": 211.163, "draft_ms": 671.987, "verify_ms": 3591.54, "total_ms": 6136.982, "first_token_ms": 1873.2457759979297, "replica": 0, "queue_wait_ms": 0.0825039969640784, "wall_ms": 6137.744}, "usage": {"prompt_tokens": 10, "completion_tokens": 24, "total_tokens": 34}}], "wall_s": 6.238002298865467, "generation_window_s": 4.308564693899825, "output_tokens": 24, "post_first_tokens": 23, "output_tok_s_including_prefill": 3.847385565145589, "post_first_tok_s_generation_window": 5.338204630549932}
+SERVER_CLEANUP 28042 0 
+HEALTH rpi5d temp_c 47.2 throttle 0x0 available_kib 7567184 swap_used_kib 89616
+HEALTH rpi58 temp_c 49.9 throttle 0x0 available_kib 5792000 swap_used_kib 295520
+HEALTH rpi8c temp_c 53.8 throttle 0x50000 available_kib 7615328 swap_used_kib 7168
+HEALTH rpi5b temp_c 47.2 throttle 0x0 available_kib 6429872 swap_used_kib 249856
+Traceback (most recent call last):
+  File "/home/stevef/dev/littlebit.axcl/results/cpu7b_replica_service_benchmark_20261211_2335.py", line 165, in main
+    batch(count, references)
+  File "/home/stevef/dev/littlebit.axcl/results/cpu7b_replica_service_benchmark_20261211_2335.py", line 74, in batch
+    rows = [future.result() for future in futures]
+            ^^^^^^^^^^^^^^^
+  File "/home/stevef/.pyenv/versions/3.12.2/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/stevef/.pyenv/versions/3.12.2/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/stevef/.pyenv/versions/3.12.2/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stevef/dev/littlebit.axcl/results/cpu7b_replica_service_benchmark_20261211_2335.py", line 38, in request
+    with urlopen(req, timeout=180) as response:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stevef/.pyenv/versions/3.12.2/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stevef/.pyenv/versions/3.12.2/lib/python3.12/urllib/request.py", line 515, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stevef/.pyenv/versions/3.12.2/lib/python3.12/urllib/request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stevef/.pyenv/versions/3.12.2/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/home/stevef/.pyenv/versions/3.12.2/lib/python3.12/urllib/request.py", line 1373, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stevef/.pyenv/versions/3.12.2/lib/python3.12/urllib/request.py", line 1348, in do_open
+    r = h.getresponse()
+        ^^^^^^^^^^^^^^^
+  File "/home/stevef/.pyenv/versions/3.12.2/lib/python3.12/http/client.py", line 1423, in getresponse
+    response.begin()
+  File "/home/stevef/.pyenv/versions/3.12.2/lib/python3.12/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "/home/stevef/.pyenv/versions/3.12.2/lib/python3.12/http/client.py", line 300, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/stevef/dev/littlebit.axcl/results/cpu7b_replica_service_benchmark_20261211_2335.py", line 201, in <module>
+    main()
+  File "/home/stevef/dev/littlebit.axcl/results/cpu7b_replica_service_benchmark_20261211_2335.py", line 196, in main
+    probe.check_health()
+  File "/home/stevef/dev/littlebit.axcl/results/cpu7b_scaling_3_4_20261211_2234.py", line 42, in check_health
+    raise RuntimeError(f"kernel errors on {host}: {errors}")
+RuntimeError: kernel errors on rpi8c: ['Dec 11 23:31:13 rpi8c kernel: hwmon hwmon4: Undervoltage detected!']

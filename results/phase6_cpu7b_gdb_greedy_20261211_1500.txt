@@ -1,0 +1,49 @@
+HEALTH rpi5d temp_c 46.1 throttle 0x0 available_kib 7601552 swap_used_kib 54480
+HEALTH rpi58 temp_c 47.2 throttle 0x0 available_kib 5630576 swap_used_kib 109152
+HEALTH rpi8c temp_c 48.8 throttle 0x50000 available_kib 7640128 swap_used_kib 0
+LINE READY {"backend":"arm_cpu","kernel":"neon","version":"0.1.0-distributed-cpu-phase1","max_context":64,"vocab":152064,"layers":28,"threads":2}
+LINE CHUNK 2585
+LINE CHUNK 646
+LINE CHUNK 358
+LINE CHUNK 990
+LINE CHUNK 432
+LINE CHUNK 311
+LINE CHUNK 1492
+LINE CHUNK 752
+LINE DONE {"prompt_tokens":7,"completion_tokens":8,"prompt_eval_ms":2006.475,"prompt_tok_s":3.489,"decode_ms":2963.485,"decode_tok_s":2.362}
+REFERENCE {"prompt": [9707, 1879, 374, 264, 10950, 17847, 13], "tokens": [2585, 646, 358, 990, 432, 311, 1492, 752], "stats": {"prompt_tokens": 7, "completion_tokens": 8, "prompt_eval_ms": 2006.475, "prompt_tok_s": 3.489, "decode_ms": 2963.485, "decode_tok_s": 2.362}}
+LINE BYE
+LINE 1267306
+LINE 44941
+[worker rpi5d] control connected
+[worker rpi5d] coordinator hello from coordinator
+[worker rpi58] control connected
+[worker rpi58] coordinator hello from coordinator
+[worker rpi58] accepted upstream rpi5d
+[worker rpi58] ready layers [14,28)
+[worker rpi5d] connected to downstream 192.168.10.3:17972
+[worker rpi5d] ready layers [0,14)
+[coordinator] cluster: 2 workers, 28 layers, vocab 152064
+LINE READY {"backend":"distributed","kernel":"remote","mode":"greedy","name":"coordinator","version":"0.1.0-distributed-cpu-phase1","max_context":64,"vocab":152064,"layers":28,"threads":2}
+LINE CHUNK 2585
+HEALTH rpi5d temp_c 52.7 throttle 0x0 available_kib 7563456 swap_used_kib 54480
+HEALTH rpi58 temp_c 52.1 throttle 0x0 available_kib 5582352 swap_used_kib 115296
+LINE CHUNK 646
+HEALTH rpi8c temp_c 47.7 throttle 0x50000 available_kib 7641232 swap_used_kib 0
+LINE CHUNK 358
+LINE CHUNK 990
+LINE CHUNK 432
+LINE CHUNK 311
+LINE CHUNK 1492
+LINE CHUNK 752
+LINE DONE {"prompt_tokens":7,"completion_tokens":8,"prompt_eval_ms":2050.752,"prompt_tok_s":3.413,"decode_ms":3143.625,"decode_tok_s":2.227,"draft_proposed":0,"draft_accepted":0,"draft_acceptance":0.000,"target_only_fallbacks":0,"draft_prefill_ms":0.000,"draft_ms":0.000,"verify_ms":0.000,"total_ms":5199.268}
+CLUSTER {"prompt": [9707, 1879, 374, 264, 10950, 17847, 13], "tokens": [2585, 646, 358, 990, 432, 311, 1492, 752], "stats": {"prompt_tokens": 7, "completion_tokens": 8, "prompt_eval_ms": 2050.752, "prompt_tok_s": 3.413, "decode_ms": 3143.625, "decode_tok_s": 2.227, "draft_proposed": 0, "draft_accepted": 0, "draft_acceptance": 0.0, "target_only_fallbacks": 0, "draft_prefill_ms": 0.0, "draft_ms": 0.0, "verify_ms": 0.0, "total_ms": 5199.268}}
+LINE BYE
+[worker rpi58] stopped
+[worker rpi5d] stopped
+WORKER_EXIT rpi58 1267306 0
+WORKER_EXIT rpi5d 44941 0
+PASS greedy cases 1
+HEALTH rpi5d temp_c 50.5 throttle 0x0 available_kib 7582880 swap_used_kib 54480
+HEALTH rpi58 temp_c 50.5 throttle 0x0 available_kib 5606224 swap_used_kib 115296
+HEALTH rpi8c temp_c 48.3 throttle 0x50000 available_kib 7643184 swap_used_kib 0

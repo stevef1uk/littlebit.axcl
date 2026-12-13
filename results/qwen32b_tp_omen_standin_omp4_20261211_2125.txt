@@ -1,0 +1,39 @@
+HEALTH omen cpu_c=30.625 available_kib=25347800 swap_free_kib=4695920 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77148061696
+HEALTH rpi5b cpu_c=46.1 throttle=0x0 available_kib=6421088 swap_free_kib=8177568 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=46.6 throttle=0x0 available_kib=5734112 swap_free_kib=8105360 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=43.9 throttle=0x0 available_kib=7595760 swap_free_kib=2015280 memory_full_avg10=None oom_kill=0
+REFERENCE_STEP repeat=0 pos=0 batch=4 ms=42.2777
+REFERENCE_STEP repeat=0 pos=4 batch=1 ms=27.6583
+REFERENCE_STEP repeat=0 pos=5 batch=1 ms=26.5135
+REFERENCE_STEP repeat=0 pos=6 batch=1 ms=26.9422
+REFERENCE_STEP repeat=1 pos=0 batch=4 ms=40.0185
+REFERENCE_STEP repeat=1 pos=4 batch=1 ms=27.7299
+REFERENCE_STEP repeat=1 pos=5 batch=1 ms=27.192
+REFERENCE_STEP repeat=1 pos=6 batch=1 ms=31.7423
+STEP index=0 batch=4 seconds=0.294396 max_abs=0.0131869316 relative_rms=0.000412553054
+STEP index=1 batch=1 seconds=0.011616 max_abs=1.33514404e-05 relative_rms=4.88799856e-07
+STEP index=2 batch=1 seconds=0.013327 max_abs=1.43051147e-05 relative_rms=5.02793171e-07
+STEP index=3 batch=1 seconds=0.012949 max_abs=1.52587891e-05 relative_rms=5.07355992e-07
+STEP index=4 batch=4 seconds=0.035906 max_abs=0.0131869316 relative_rms=0.000412553054
+STEP index=5 batch=1 seconds=0.011125 max_abs=1.33514404e-05 relative_rms=4.88799856e-07
+STEP index=6 batch=1 seconds=0.012507 max_abs=1.43051147e-05 relative_rms=5.02793171e-07
+STEP index=7 batch=1 seconds=0.012909 max_abs=1.52587891e-05 relative_rms=5.07355992e-07
+WORKER_EXIT rank=0 code=0
+WORKER_EXIT rank=1 code=0
+WORKER_EXIT rank=2 code=0
+WORKER_EXIT rank=3 code=0
+Traceback (most recent call last):
+  File "/home/stevef/dev/littlebit.axcl/results/qwen32b_tp_layer_compare_20261211_2027.py", line 214, in <module>
+    main()
+  File "/home/stevef/dev/littlebit.axcl/results/qwen32b_tp_layer_compare_20261211_2027.py", line 204, in main
+    raise RuntimeError(f"layer reference mismatch in {mismatches} steps")
+RuntimeError: layer reference mismatch in 2 steps
+HEALTH omen cpu_c=33.375 available_kib=25396592 swap_free_kib=4695920 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77148057600
+HEALTH rpi5b cpu_c=47.7 throttle=0x0 available_kib=6416848 swap_free_kib=8177568 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=48.8 throttle=0x0 available_kib=5730560 swap_free_kib=8105360 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=43.3 throttle=0x0 available_kib=7592304 swap_free_kib=2015280 memory_full_avg10=None oom_kill=0
+Traceback (most recent call last):
+  File "<stdin>", line 11, in <module>
+  File "/home/stevef/.copilot/session-state/9c0ed041-e7a6-4795-b562-8d7320d89619/files/qwen32b_deploy_20261211_1940.py", line 89, in run
+    raise RuntimeError(f"command failed ({proc.returncode}): {command[0]}")
+RuntimeError: command failed (1): /home/stevef/.pyenv/versions/3.12.2/bin/python

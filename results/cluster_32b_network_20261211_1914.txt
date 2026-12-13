@@ -1,0 +1,32 @@
+PING
+PING 192.168.10.3 (192.168.10.3) 56(84) bytes of data.
+64 bytes from 192.168.10.3: icmp_seq=1 ttl=64 time=0.260 ms
+64 bytes from 192.168.10.3: icmp_seq=2 ttl=64 time=0.265 ms
+64 bytes from 192.168.10.3: icmp_seq=3 ttl=64 time=0.207 ms
+64 bytes from 192.168.10.3: icmp_seq=4 ttl=64 time=0.223 ms
+64 bytes from 192.168.10.3: icmp_seq=5 ttl=64 time=0.275 ms
+64 bytes from 192.168.10.3: icmp_seq=6 ttl=64 time=0.205 ms
+64 bytes from 192.168.10.3: icmp_seq=7 ttl=64 time=0.209 ms
+64 bytes from 192.168.10.3: icmp_seq=8 ttl=64 time=0.204 ms
+64 bytes from 192.168.10.3: icmp_seq=9 ttl=64 time=0.289 ms
+64 bytes from 192.168.10.3: icmp_seq=10 ttl=64 time=0.211 ms
+
+--- 192.168.10.3 ping statistics ---
+10 packets transmitted, 10 received, 0% packet loss, time 940ms
+rtt min/avg/max/mdev = 0.204/0.234/0.289/0.031 ms
+IPERF
+Connecting to host 192.168.10.3, port 19324
+[  5] local 192.168.10.6 port 45738 connected to 192.168.10.3 port 19324
+[ ID] Interval           Transfer     Bitrate         Retr  Cwnd
+[  5]   0.00-1.00   sec   282 MBytes  2.36 Gbits/sec  136    421 KBytes       
+[  5]   1.00-2.00   sec   281 MBytes  2.36 Gbits/sec  156    706 KBytes       
+[  5]   2.00-3.00   sec   279 MBytes  2.34 Gbits/sec  182    273 KBytes       
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Retr
+[  5]   0.00-3.00   sec   842 MBytes  2.35 Gbits/sec  474            sender
+[  5]   0.00-3.00   sec   839 MBytes  2.34 Gbits/sec                  receiver
+
+iperf Done.
+HEALTH
+throttled=0x0
+temp=46.6'C

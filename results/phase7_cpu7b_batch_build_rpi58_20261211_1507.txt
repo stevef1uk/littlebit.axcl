@@ -1,0 +1,90 @@
+HEALTH rpi5d temp_c 45.0 throttle 0x0 available_kib 7599328 swap_used_kib 54416
+HEALTH rpi58 temp_c 47.7 throttle 0x0 available_kib 5646336 swap_used_kib 116320
+HEALTH rpi8c temp_c 49.9 throttle 0x50000 available_kib 7517648 swap_used_kib 0
+LINE 1275638
+-- The CXX compiler identification is GNU 12.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/pi/dev/littlebit.axcl/cpu7b-batch-proto-src-20261211-1507/build
+[  5%] Building CXX object CMakeFiles/littlebit_distributed.dir/common/distributed/socket.cpp.o
+[  5%] Building CXX object CMakeFiles/littlebit_common.dir/common/version.cpp.o
+[  8%] Building CXX object CMakeFiles/littlebit_common.dir/common/quantization/quant_block.cpp.o
+[ 11%] Linking CXX static library liblittlebit_common.a
+[ 11%] Built target littlebit_common
+[ 14%] Building CXX object CMakeFiles/littlebit_distributed.dir/common/distributed/protocol.cpp.o
+[ 17%] Building CXX object CMakeFiles/littlebit_cpu.dir/backends/arm_cpu/backend.cpp.o
+[ 20%] Building CXX object CMakeFiles/littlebit_cpu.dir/backends/arm_cpu/ops.cpp.o
+[ 22%] Building CXX object CMakeFiles/littlebit_cpu.dir/backends/arm_cpu/transformer.cpp.o
+[ 25%] Building CXX object CMakeFiles/littlebit_cpu.dir/backends/arm_cpu/layer_weights.cpp.o
+[ 28%] Linking CXX static library liblittlebit_distributed.a
+[ 28%] Built target littlebit_distributed
+[ 31%] Building CXX object tests/CMakeFiles/test_protocol.dir/unit/test_protocol.cpp.o
+[ 34%] Building CXX object CMakeFiles/littlebit_cpu.dir/backends/arm_cpu/shard_batch_proto_20261211.cpp.o
+[ 37%] Linking CXX executable test_protocol
+[ 37%] Built target test_protocol
+[ 40%] Building CXX object CMakeFiles/littlebit_cpu.dir/backends/arm_cpu/model.cpp.o
+[ 42%] Building CXX object CMakeFiles/littlebit_cpu.dir/backends/arm_cpu/scalar_matmul.cpp.o
+[ 45%] Building CXX object CMakeFiles/littlebit_cpu.dir/backends/arm_cpu/neon_matmul_batch_proto_20261211.cpp.o
+[ 48%] Building CXX object CMakeFiles/littlebit_cpu.dir/backends/arm_cpu/avx2_matmul.cpp.o
+[ 51%] Building CXX object CMakeFiles/littlebit_cpu.dir/backends/arm_cpu/quantized_matmul.cpp.o
+[ 54%] Linking CXX static library liblittlebit_cpu.a
+[ 54%] Built target littlebit_cpu
+[ 60%] Building CXX object CMakeFiles/littlebit-worker.dir/distributed/worker/worker_main.cpp.o
+[ 60%] Building CXX object CMakeFiles/littlebit-cpu.dir/tools/cpu_cli.cpp.o
+HEALTH rpi5d temp_c 45.5 throttle 0x0 available_kib 7603376 swap_used_kib 54416
+HEALTH rpi58 temp_c 52.1 throttle 0x0 available_kib 5442624 swap_used_kib 129632
+[ 62%] Linking CXX executable littlebit-cpu
+[ 62%] Built target littlebit-cpu
+[ 65%] Building CXX object CMakeFiles/littlebit-coordinator.dir/distributed/coordinator/coordinator_main.cpp.o
+HEALTH rpi8c temp_c 48.3 throttle 0x50000 available_kib 7605696 swap_used_kib 0
+[ 68%] Linking CXX executable littlebit-worker
+[ 68%] Built target littlebit-worker
+[ 71%] Building CXX object tests/CMakeFiles/test_backend.dir/unit/test_backend.cpp.o
+[ 74%] Linking CXX executable test_backend
+[ 74%] Built target test_backend
+[ 77%] Building CXX object tests/CMakeFiles/test_quant.dir/unit/test_quant.cpp.o
+[ 80%] Linking CXX executable test_quant
+[ 80%] Built target test_quant
+[ 82%] Building CXX object tests/CMakeFiles/test_ops.dir/unit/test_ops.cpp.o
+[ 85%] Linking CXX executable littlebit-coordinator
+[ 85%] Built target littlebit-coordinator
+[ 88%] Building CXX object tests/CMakeFiles/test_transformer.dir/unit/test_transformer.cpp.o
+[ 91%] Linking CXX executable test_ops
+[ 91%] Built target test_ops
+[ 94%] Building CXX object tests/CMakeFiles/test_batch_prototype.dir/unit/test_batch_prototype_20261211.cpp.o
+[ 97%] Linking CXX executable test_transformer
+[ 97%] Built target test_transformer
+[100%] Linking CXX executable test_batch_prototype
+[100%] Built target test_batch_prototype
+Internal ctest changing into directory: /home/pi/dev/littlebit.axcl/cpu7b-batch-proto-src-20261211-1507/build
+Test project /home/pi/dev/littlebit.axcl/cpu7b-batch-proto-src-20261211-1507/build
+    Start 1: backend
+1/7 Test #1: backend ..........................   Passed    0.00 sec
+    Start 2: quant
+2/7 Test #2: quant ............................   Passed    0.00 sec
+    Start 3: ops
+3/7 Test #3: ops ..............................   Passed    0.00 sec
+    Start 4: protocol
+4/7 Test #4: protocol .........................   Passed    0.00 sec
+    Start 5: transformer
+5/7 Test #5: transformer ......................   Passed    0.00 sec
+    Start 6: batch_prototype
+6/7 Test #6: batch_prototype ..................   Passed    0.01 sec
+    Start 7: no_axcl_in_cpu_backend
+7/7 Test #7: no_axcl_in_cpu_backend ...........   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 7
+
+Total Test time (real) =   0.04 sec
+BUILD_PASS rpi58
+HEALTH rpi5d temp_c 48.3 throttle 0x0 available_kib 7575952 swap_used_kib 54400
+HEALTH rpi58 temp_c 52.1 throttle 0x0 available_kib 5515184 swap_used_kib 129632
+HEALTH rpi8c temp_c 47.7 throttle 0x50000 available_kib 7622352 swap_used_kib 0

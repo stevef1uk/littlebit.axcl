@@ -1,0 +1,87 @@
+HEALTH omen cpu_c=35.5 available_kib=25289856 swap_free_kib=4659548 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77158563840
+HEALTH rpi5b cpu_c=46.6 throttle=0x0 available_kib=6412800 swap_free_kib=8176544 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=47.2 throttle=0x0 available_kib=5834208 swap_free_kib=8105360 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=45.0 throttle=0x0 available_kib=7600848 swap_free_kib=2015360 memory_full_avg10=None oom_kill=0
+HEALTH rpi8c cpu_c=47.2 throttle=0x50000 available_kib=7618368 swap_free_kib=10481632 memory_full_avg10=None oom_kill=0
+NPU_CMM_MIB 18
+REFERENCE_STEP repeat=0 pos=0 batch=4 ms=50.7595
+REFERENCE_STEP repeat=0 pos=4 batch=1 ms=28.8192
+REFERENCE_STEP repeat=0 pos=5 batch=1 ms=27.2507
+REFERENCE_STEP repeat=0 pos=6 batch=1 ms=26.7483
+REFERENCE_STEP repeat=1 pos=0 batch=4 ms=38.9794
+REFERENCE_STEP repeat=1 pos=4 batch=1 ms=28.2616
+REFERENCE_STEP repeat=1 pos=5 batch=1 ms=30.8463
+REFERENCE_STEP repeat=1 pos=6 batch=1 ms=26.903
+PHASE index=0 phase=0 max_abs=0
+NORM index=0 rank=0 max_abs=0 changed_codes=0
+NORM index=0 rank=1 max_abs=0 changed_codes=0
+NORM index=0 rank=2 max_abs=0 changed_codes=0
+NORM index=0 rank=3 max_abs=0 changed_codes=0
+PHASE index=0 phase=1 max_abs=1.62124634e-05
+STEP index=0 batch=4 seconds=0.381583 max_abs=1.62124634e-05 relative_rms=4.5643381e-07
+PHASE index=1 phase=0 max_abs=0
+NORM index=1 rank=0 max_abs=0 changed_codes=0
+NORM index=1 rank=1 max_abs=0 changed_codes=0
+NORM index=1 rank=2 max_abs=0 changed_codes=0
+NORM index=1 rank=3 max_abs=0 changed_codes=0
+PHASE index=1 phase=1 max_abs=1.23977661e-05
+STEP index=1 batch=1 seconds=0.035652 max_abs=1.33514404e-05 relative_rms=4.61733038e-07
+PHASE index=2 phase=0 max_abs=0
+NORM index=2 rank=0 max_abs=0 changed_codes=0
+NORM index=2 rank=1 max_abs=0 changed_codes=0
+NORM index=2 rank=2 max_abs=0 changed_codes=0
+NORM index=2 rank=3 max_abs=0 changed_codes=0
+PHASE index=2 phase=1 max_abs=1.43051147e-05
+STEP index=2 batch=1 seconds=0.027536 max_abs=1.43051147e-05 relative_rms=4.81268785e-07
+PHASE index=3 phase=0 max_abs=0
+NORM index=3 rank=0 max_abs=0 changed_codes=0
+NORM index=3 rank=1 max_abs=0 changed_codes=0
+NORM index=3 rank=2 max_abs=0 changed_codes=0
+NORM index=3 rank=3 max_abs=0 changed_codes=0
+PHASE index=3 phase=1 max_abs=1.71661377e-05
+STEP index=3 batch=1 seconds=0.029116 max_abs=1.90734863e-05 relative_rms=4.86133729e-07
+PHASE index=4 phase=0 max_abs=0
+NORM index=4 rank=0 max_abs=0 changed_codes=0
+NORM index=4 rank=1 max_abs=0 changed_codes=0
+NORM index=4 rank=2 max_abs=0 changed_codes=0
+NORM index=4 rank=3 max_abs=0 changed_codes=0
+PHASE index=4 phase=1 max_abs=1.62124634e-05
+STEP index=4 batch=4 seconds=0.074798 max_abs=1.62124634e-05 relative_rms=4.5643381e-07
+PHASE index=5 phase=0 max_abs=0
+NORM index=5 rank=0 max_abs=0 changed_codes=0
+NORM index=5 rank=1 max_abs=0 changed_codes=0
+NORM index=5 rank=2 max_abs=0 changed_codes=0
+NORM index=5 rank=3 max_abs=0 changed_codes=0
+PHASE index=5 phase=1 max_abs=1.23977661e-05
+STEP index=5 batch=1 seconds=0.037005 max_abs=1.33514404e-05 relative_rms=4.61733038e-07
+PHASE index=6 phase=0 max_abs=0
+NORM index=6 rank=0 max_abs=0 changed_codes=0
+NORM index=6 rank=1 max_abs=0 changed_codes=0
+NORM index=6 rank=2 max_abs=0 changed_codes=0
+NORM index=6 rank=3 max_abs=0 changed_codes=0
+PHASE index=6 phase=1 max_abs=1.43051147e-05
+STEP index=6 batch=1 seconds=0.033184 max_abs=1.43051147e-05 relative_rms=4.81268785e-07
+PHASE index=7 phase=0 max_abs=0
+NORM index=7 rank=0 max_abs=0 changed_codes=0
+NORM index=7 rank=1 max_abs=0 changed_codes=0
+NORM index=7 rank=2 max_abs=0 changed_codes=0
+NORM index=7 rank=3 max_abs=0 changed_codes=0
+PHASE index=7 phase=1 max_abs=1.71661377e-05
+STEP index=7 batch=1 seconds=0.033004 max_abs=1.90734863e-05 relative_rms=4.86133729e-07
+WORKER_EXIT rank=0 code=0
+WORKER_EXIT rank=1 code=0
+WORKER_EXIT rank=2 code=0
+WORKER_EXIT rank=3 code=0
+PASS all ranks match the one-layer reference within tolerance
+HEALTH omen cpu_c=34.75 available_kib=25336500 swap_free_kib=4659548 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77158559744
+HEALTH rpi5b cpu_c=46.6 throttle=0x0 available_kib=6414800 swap_free_kib=8176544 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=48.8 throttle=0x0 available_kib=5804272 swap_free_kib=8105360 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=45.0 throttle=0x0 available_kib=7596800 swap_free_kib=2015360 memory_full_avg10=None oom_kill=0
+HEALTH rpi8c cpu_c=47.2 throttle=0x50000 available_kib=7617216 swap_free_kib=10481632 memory_full_avg10=None oom_kill=0
+NPU_CMM_MIB 18
+HEALTH omen cpu_c=33.375 available_kib=25340892 swap_free_kib=4659548 memory_full_avg10=0.0 oom_kill=10 disk_free_bytes=77158555648
+HEALTH rpi5b cpu_c=46.1 throttle=0x0 available_kib=6412320 swap_free_kib=8176544 memory_full_avg10=None oom_kill=0
+HEALTH rpi58 cpu_c=49.4 throttle=0x0 available_kib=5817728 swap_free_kib=8105360 memory_full_avg10=None oom_kill=0
+HEALTH rpi5d cpu_c=43.9 throttle=0x0 available_kib=7597120 swap_free_kib=2015360 memory_full_avg10=None oom_kill=0
+HEALTH rpi8c cpu_c=47.2 throttle=0x50000 available_kib=7619104 swap_free_kib=10481632 memory_full_avg10=None oom_kill=0
+NPU_CMM_MIB 18
