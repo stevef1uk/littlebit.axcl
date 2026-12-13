@@ -1,0 +1,36 @@
+
+==================== M2PRO p0_f32_th6 (th=6 max_pos=4096 kv=f32 plen=34) ====================
+LONGCTX_REQ id=0 kv=f32 max_pos=4096 prompt_len=34 gen_len=32 prefill_tok_s=6.76 ttft_ms=5030.6 tpot_med_ms=57.7 tpot_p95_ms=133.4 decode_tok_s=15.427 complete_ms=7040.0 prefill_attn_s=0.04 decode_attn_ms_per_tok=1.7 tokens=262,421,537,26992,510,286,470,4167,1066,262,671,15967,26992,553,1191,882,198,262,26992,10614,4857,27504,856,25,856,58,15,2546,1066,262,26001,284
+RANK_MEM rank=0 rss_mib=0.0 hwm_mib=0.0
+DECODED (7.7s wall): '    if not intervals:\n        return []\n    \n    # Sort intervals by start time\n    intervals.sort(key=lambda x: x[0])\n    \n    merged ='
+PARITY p0_f32_th6: EXACT_32/32
+
+==================== M2PRO p0_f16_th6 (th=6 max_pos=4096 kv=f16 plen=34) ====================
+LONGCTX_REQ id=0 kv=f16 max_pos=4096 prompt_len=34 gen_len=32 prefill_tok_s=34.76 ttft_ms=978.3 tpot_med_ms=56.9 tpot_p95_ms=99.7 decode_tok_s=15.523 complete_ms=2975.3 prefill_attn_s=0.05 decode_attn_ms_per_tok=1.6 tokens=262,421,537,26992,510,286,470,4167,1066,262,671,15967,26992,553,1191,882,198,262,26992,10614,4857,27504,856,25,856,58,15,2546,1066,262,26001,284
+RANK_MEM rank=0 rss_mib=0.0 hwm_mib=0.0
+DECODED (3.4s wall): '    if not intervals:\n        return []\n    \n    # Sort intervals by start time\n    intervals.sort(key=lambda x: x[0])\n    \n    merged ='
+PARITY p0_f16_th6: EXACT_32/32
+
+==================== M2PRO p0_f16_th8 (th=8 max_pos=4096 kv=f16 plen=34) ====================
+LONGCTX_REQ id=0 kv=f16 max_pos=4096 prompt_len=34 gen_len=32 prefill_tok_s=28.47 ttft_ms=1194.4 tpot_med_ms=69.9 tpot_p95_ms=102.1 decode_tok_s=13.427 complete_ms=3503.2 prefill_attn_s=0.07 decode_attn_ms_per_tok=1.9 tokens=262,421,537,26992,510,286,470,4167,1066,262,671,15967,26992,553,1191,882,198,262,26992,10614,4857,27504,856,25,856,58,15,2546,1066,262,26001,284
+RANK_MEM rank=0 rss_mib=0.0 hwm_mib=0.0
+DECODED (3.9s wall): '    if not intervals:\n        return []\n    \n    # Sort intervals by start time\n    intervals.sort(key=lambda x: x[0])\n    \n    merged ='
+PARITY p0_f16_th8: EXACT_32/32
+
+==================== M2PRO long_f32_th6 (th=6 max_pos=4096 kv=f32 plen=177) ====================
+LONGCTX_REQ id=0 kv=f32 max_pos=4096 prompt_len=177 gen_len=32 prefill_tok_s=37.59 ttft_ms=4708.6 tpot_med_ms=57.5 tpot_p95_ms=88.6 decode_tok_s=15.499 complete_ms=6708.7 prefill_attn_s=0.31 decode_attn_ms_per_tok=2.3 tokens=262,3190,262,8116,5612,551,61037,7424,1119,11030,315,3241,21416,382,262,549,903,7424,25,1759,315,61037,7424,11,1817,264,6451,448,6894,364,3790,516
+RANK_MEM rank=0 rss_mib=0.0 hwm_mib=0.0
+DECODED (7.2s wall): '    """\n    Summarize telemetry records into windows of window_ms.\n\n    :param records: List of telemetry records, each a dict with keys \'host\','
+PARITY long_f32_th6: DIFF(10/32)
+
+==================== M2PRO 4k_f16_th6 (th=6 max_pos=4096 kv=f16 plen=3840) ====================
+LONGCTX_REQ id=0 kv=f16 max_pos=4096 prompt_len=3840 gen_len=32 prefill_tok_s=33.13 ttft_ms=115915.2 tpot_med_ms=68.0 tpot_p95_ms=118.1 decode_tok_s=13.219 complete_ms=118260.4 prefill_attn_s=25.28 decode_attn_ms_per_tok=12.9 tokens=330,868,1271,12,19,23,17,24,12,38332,15204,698,27706,34683,64038,7,16,15,8,4675,220,22,15,198,13874,3989,2295,677,9217,4432,73594,151645
+RANK_MEM rank=0 rss_mib=0.0 hwm_mib=0.0
+DECODED (118.7s wall): ' "ORION-4829-DELTA"\ncompute_ring_checksum(10) returns 70\n```\nobj[\'answer\']\n```'
+
+==================== M2PRO 8k_f16_th6 (th=6 max_pos=8192 kv=f16 plen=7680) ====================
+LONGCTX_REQ id=0 kv=f16 max_pos=8192 prompt_len=7680 gen_len=32 prefill_tok_s=28.77 ttft_ms=266973.3 tpot_med_ms=77.0 tpot_p95_ms=110.9 decode_tok_s=12.067 complete_ms=269542.2 prefill_attn_s=88.90 decode_attn_ms_per_tok=23.3 tokens=330,868,1271,12,19,23,17,24,12,38332,15204,698,750,12564,34683,64038,44163,25,526,8,1464,526,510,262,470,320,22602,353,220,18,16,488
+RANK_MEM rank=0 rss_mib=0.0 hwm_mib=0.0
+DECODED (270.3s wall): ' "ORION-4829-DELTA"\ndef compute_ring_checksum(seed: int) -> int:\n    return (seed * 31 +'
+
+ALL M2 PRO 7B BENCHMARKS COMPLETE

@@ -1,6 +1,6 @@
 # LittleBit Distributed CPU (`distributed_cpu` branch)
 
-**Run quantized `Qwen2.5-Coder-7B-Instruct` and `Qwen2.5-Coder-14B-Instruct` across a cluster of four Raspberry Pi 5 (8 GB) nodes over 2.5 GbE — CPU-only, no GPU or NPU required.**
+**Run quantized `Qwen2.5-Coder-7B-Instruct`, `Qwen2.5-Coder-14B-Instruct`, and `Qwen2.5-Coder-32B-Instruct` across a cluster of four Raspberry Pi 5 (8 GB) nodes over 2.5 GbE — CPU-only, no GPU or NPU required.**
 
 This branch is a CPU-only distributed inference cluster built on custom LittleBit INT4 weights, ARM NEON dot-product kernels, continuous batching, and 4-way Tensor Parallelism (`TP=4`) with an OpenAI-compatible streaming HTTP API. *(The earlier single-Pi AX8850 NPU work lives on the original branch; no native binary arithmetic or full sub-bit model is claimed.)*
 
@@ -8,6 +8,7 @@ This branch is a CPU-only distributed inference cluster built on custom LittleBi
 
 | Engine & Model | Mode | HumanEval-50 (`pass@1`) | Single-Request Decode | 4-Req / 8-Req Aggregate | 4K / 8K Decode (FP16 KV) | Peak RSS / Pi |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **32B TP-4** (`Qwen2.5-Coder-32B` INT4) | 4-way Tensor Parallel + FP16 KV (1 slot) | *Bring-up verified* (`short` `32/32`, `p0` `30/32`) | **`1.47–1.50 tok/s`** (`~658–662 ms` TPOT) | `5.15 tok/s` prefill (`chunk=16`) | `4K` verified (`5.04 GiB` RSS) | `4.8 GiB` (512) · `5.0 GiB` (4K) |
 | **14B TP-4** (`Qwen2.5-Coder-14B` INT4) | 4-way Tensor Parallel + Continuous Batching + HTTP | **`43/50 (86.0%)`** *(vs `89.6%` BF16)* | **`3.17–3.28 tok/s`** (`~305–311 ms` TPOT) | **`4.47 tok/s`** (4 reqs, HTTP `4.46 tok/s`) | **`2.62 tok/s`** (4K) / **`2.25 tok/s`** (8K) | `2.3 GiB` (512) · `3.6 GiB` (8K×4 slots) |
 | **7B TP-4** (`Qwen2.5-Coder-7B` INT4) | 4-way Tensor Parallel + Continuous Batching + HTTP | **`44/50 (88.0%)`** *(vs `88.4%` BF16)* | **`5.95–6.33 tok/s`** (`~155–166 ms` TPOT) | **`8.90 tok/s`** (4 reqs) | **`5.66 tok/s`** (4K) / **`5.06 tok/s`** (8K) | `1.1 GiB` (512–8K) |
 | **7B Pipeline** (`Qwen2.5-Coder-7B` INT4) | 2 Replicas × 2-Stage Pipeline (Depth 2) + SRPF + HTTP | *Same 7B INT4 weights* | `1.89 tok/s` (`~403 ms` TPOT) | **`9.67 tok/s`** (8 reqs) · `6.27 tok/s` sustained | 512 baseline | `~1.8 GiB` |
@@ -30,6 +31,7 @@ This branch is a CPU-only distributed inference cluster built on custom LittleBi
 ## Documentation
 
 - [Architecture](docs/ARCHITECTURE.md): how the 4-way TP engine, 7B depth-2 pipeline, NEON INT4 kernels, and FP16 KV-cache work.
-- [Reproducible TP-4 Baseline & Results](docs/TP4_BASELINE_RESULTS.md): full measured tables (512 / 4K / 8K, HTTP acceptance & restart, 7B token-10 logit diagnostic) and raw log index.
+- [Reproducible TP-4 Baseline & Results](docs/TP4_BASELINE_RESULTS.md): full measured tables (7B / 14B / 32B, 512 / 4K / 8K, HumanEval-50, HTTP acceptance & restart, 7B token-10 logit diagnostic) and raw log index.
+- [32B Feasibility Assessment](docs/32B_FEASIBILITY_ASSESSMENT.md): checkpoint metadata, TP-4 shard dimensions, per-Pi memory budget, and risk register.
 - [Usage & API](docs/USAGE.md): starting the 14B TP-4 and 7B pipeline HTTP servers and streaming examples.
 - [Licensing & Attribution](docs/LICENSES.md): Apache-2.0 for independently authored code; upstream Samsung LittleBit (CC BY-NC 4.0) and Qwen (Apache-2.0) attributions. No model weights or vendor binaries are shipped in this repository.

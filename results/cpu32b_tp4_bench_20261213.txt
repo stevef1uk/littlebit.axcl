@@ -1,0 +1,60 @@
+
+==================== 32B TP-4: 32b_p0_512_f16 (key=p0 max_pos=512 kv=f16 plen=34) ====================
+LONGCTX_REQ id=0 kv=f16 max_pos=512 prompt_len=34 gen_len=32 prefill_tok_s=2.09 ttft_ms=16251.2 tpot_med_ms=712.0 tpot_p95_ms=768.7 decode_tok_s=1.379 complete_ms=38736.3 prefill_attn_s=0.06 decode_attn_ms_per_tok=1.9 tokens=262,421,537,26992,510,286,470,14599,262,671,15967,26992,3118,389,279,1191,882,198,262,10615,90807,284,10615,1548,42198,11,1376,27504,856,25,856,58
+RANK_MEM rank=0 rss_mib=4812.5 hwm_mib=4812.5
+RANK_MEM rank=1 rss_mib=4782.6 hwm_mib=4782.6
+RANK_MEM rank=2 rss_mib=4789.9 hwm_mib=4789.9
+RANK_MEM rank=3 rss_mib=4809.5 hwm_mib=4809.5
+POST_HEALTH rpi5d cpu_pct=52.7% temp_c=56.0 throttle=0x0 avail_mib=7375 swap_kib=13216 (delta=+3104)
+POST_HEALTH rpi58 cpu_pct=65.1% temp_c=56.5 throttle=0x0 avail_mib=6281 swap_kib=720976 (delta=+580688)
+POST_HEALTH rpi4-4 cpu_pct=55.1% temp_c=54.9 throttle=0x0 avail_mib=6892 swap_kib=46864 (delta=+46592)
+POST_HEALTH rpi5b cpu_pct=52.6% temp_c=57.6 throttle=0x0 avail_mib=6770 swap_kib=2048 (delta=+2048)
+DECODED (39.1s wall): '    if not intervals:\n        return []\n\n    # Sort intervals based on the start time\n    sorted_intervals = sorted(intervals, key=lambda x: x['
+PARITY 32b_p0_512_f16 (p0): DIFF(30/32)
+  exp=[262, 421, 537, 26992, 510, 286, 470, 14599, 262, 671, 15967, 26992, 3118, 389, 279, 5916]
+  got=[262, 421, 537, 26992, 510, 286, 470, 14599, 262, 671, 15967, 26992, 3118, 389, 279, 1191]
+
+==================== 32B TP-4: 32b_short_512_f16 (key=short max_pos=512 kv=f16 plen=21) ====================
+LONGCTX_REQ id=0 kv=f16 max_pos=512 prompt_len=21 gen_len=32 prefill_tok_s=3.59 ttft_ms=5855.0 tpot_med_ms=687.7 tpot_p95_ms=975.9 decode_tok_s=1.313 complete_ms=29469.9 prefill_attn_s=0.02 decode_attn_ms_per_tok=3.7 tokens=262,470,2629,1956,334,17,369,600,304,2088,7,16,11,308,10,16,1171,13874,19324,7771,729,1565,1242,47252,63,374,4396,323,29720,47417,279,2629
+RANK_MEM rank=0 rss_mib=4812.3 hwm_mib=4812.3
+RANK_MEM rank=1 rss_mib=4787.4 hwm_mib=4808.1
+RANK_MEM rank=2 rss_mib=4809.9 hwm_mib=4809.9
+RANK_MEM rank=3 rss_mib=4809.5 hwm_mib=4809.5
+POST_HEALTH rpi5d cpu_pct=62.8% temp_c=57.1 throttle=0x0 avail_mib=7363 swap_kib=18736 (delta=+5520)
+POST_HEALTH rpi58 cpu_pct=76.3% temp_c=59.3 throttle=0x0 avail_mib=6149 swap_kib=720304 (delta=+352)
+POST_HEALTH rpi4-4 cpu_pct=63.3% temp_c=57.1 throttle=0x0 avail_mib=6932 swap_kib=45392 (delta=-1424)
+POST_HEALTH rpi5b cpu_pct=61.6% temp_c=59.8 throttle=0x0 avail_mib=6788 swap_kib=2048 (delta=+0)
+DECODED (29.9s wall): '    return sum(i**2 for i in range(1, n+1))\n```\n\nYour function `sum_sq` is correct and efficiently calculates the sum'
+PARITY 32b_short_512_f16 (short): EXACT_32/32
+
+==================== 32B TP-4: 32b_long_512_f16 (key=long max_pos=512 kv=f16 plen=177) ====================
+LONGCTX_REQ id=0 kv=f16 max_pos=512 prompt_len=177 gen_len=32 prefill_tok_s=5.15 ttft_ms=34369.6 tpot_med_ms=658.4 tpot_p95_ms=727.9 decode_tok_s=1.504 complete_ms=54978.1 prefill_attn_s=0.31 decode_attn_ms_per_tok=4.2 tokens=262,504,15302,1159,42908,198,262,504,13142,1159,3076,11,22553,22680,198,262,504,6888,1159,374,13573,271,262,707,281,24,20,2592,982,286,421,2422
+RANK_MEM rank=0 rss_mib=4817.1 hwm_mib=4817.1
+RANK_MEM rank=1 rss_mib=4809.4 hwm_mib=4809.4
+RANK_MEM rank=2 rss_mib=4809.9 hwm_mib=4809.9
+RANK_MEM rank=3 rss_mib=4809.5 hwm_mib=4809.5
+POST_HEALTH rpi5d cpu_pct=72.4% temp_c=60.9 throttle=0x0 avail_mib=7380 swap_kib=18720 (delta=-16)
+POST_HEALTH rpi58 cpu_pct=82.7% temp_c=60.4 throttle=0x0 avail_mib=6126 swap_kib=661280 (delta=-58000)
+POST_HEALTH rpi4-4 cpu_pct=74.6% temp_c=60.4 throttle=0x0 avail_mib=6928 swap_kib=46496 (delta=+1120)
+POST_HEALTH rpi5b cpu_pct=74.6% temp_c=61.5 throttle=0x0 avail_mib=6798 swap_kib=2048 (delta=+0)
+DECODED (55.3s wall): '    from collections import defaultdict\n    from statistics import mean, median_high\n    from math import isinf\n\n    def p95(data):\n        if len'
+PARITY 32b_long_512_f16 (long): DIFF(23/32)
+  exp=[262, 504, 15302, 1159, 42908, 198, 262, 504, 13142, 1159, 3076, 11, 22553, 22680, 198, 262]
+  got=[262, 504, 15302, 1159, 42908, 198, 262, 504, 13142, 1159, 3076, 11, 22553, 22680, 198, 262]
+
+==================== 32B TP-4: 32b_p0_4096_f16 (key=p0 max_pos=4096 kv=f16 plen=34) ====================
+LONGCTX_REQ id=0 kv=f16 max_pos=4096 prompt_len=34 gen_len=32 prefill_tok_s=3.68 ttft_ms=9239.6 tpot_med_ms=662.2 tpot_p95_ms=783.0 decode_tok_s=1.469 complete_ms=30337.4 prefill_attn_s=0.04 decode_attn_ms_per_tok=2.0 tokens=262,421,537,26992,510,286,470,14599,262,671,15967,26992,3118,389,279,1191,882,198,262,10615,90807,284,10615,1548,42198,11,1376,27504,856,25,856,58
+RANK_MEM rank=0 rss_mib=5036.1 hwm_mib=5036.1
+RANK_MEM rank=1 rss_mib=5016.2 hwm_mib=5032.4
+RANK_MEM rank=2 rss_mib=5001.2 hwm_mib=5015.4
+RANK_MEM rank=3 rss_mib=5033.7 hwm_mib=5033.7
+POST_HEALTH rpi5d cpu_pct=65.1% temp_c=60.4 throttle=0x0 avail_mib=7302 swap_kib=24496 (delta=+5776)
+POST_HEALTH rpi58 cpu_pct=76.5% temp_c=60.9 throttle=0x0 avail_mib=6190 swap_kib=668832 (delta=+7552)
+POST_HEALTH rpi4-4 cpu_pct=67.6% temp_c=60.4 throttle=0x0 avail_mib=7127 swap_kib=56720 (delta=+10272)
+POST_HEALTH rpi5b cpu_pct=65.7% temp_c=62.6 throttle=0x0 avail_mib=6780 swap_kib=7168 (delta=+5120)
+DECODED (30.7s wall): '    if not intervals:\n        return []\n\n    # Sort intervals based on the start time\n    sorted_intervals = sorted(intervals, key=lambda x: x['
+PARITY 32b_p0_4096_f16 (p0): DIFF(30/32)
+  exp=[262, 421, 537, 26992, 510, 286, 470, 14599, 262, 671, 15967, 26992, 3118, 389, 279, 5916]
+  got=[262, 421, 537, 26992, 510, 286, 470, 14599, 262, 671, 15967, 26992, 3118, 389, 279, 1191]
+
+ALL 32B TP-4 BRING-UP BENCHMARKS COMPLETE

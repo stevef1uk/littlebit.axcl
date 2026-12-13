@@ -66,7 +66,27 @@ Evaluated end-to-end through the live 4-Pi TP-4 HTTP server (`concurrency=4`, `m
 - **Problem overlap:** `40/50` passed by both, `3` solved only by 14B (`HumanEval/93, 121, 141`), `4` solved only by 7B (`HumanEval/54, 74, 108, 134`), `3` missed by both (`HumanEval/120, 132, 163`).
 - Both models outperform the earlier single-Pi AX8850 scores (`43/50 = 86.0%` for 7B, `40/50 = 80.0%` for 14B) with zero truncations and zero throttling (`throttled=0x0`).
 
-## 6. Reproducing the Baseline
+## 6. 32B TP-4 Bring-Up Results (`Qwen2.5-Coder-32B-Instruct`, 32.76B params)
+
+Raw log: [cpu32b_tp4_bench_20261213.txt](../results/cpu32b_tp4_bench_20261213.txt) · Reference: [cpu32b_omen_reference_20261213.json](../results/cpu32b_omen_reference_20261213.json) · Feasibility study: [32B_FEASIBILITY_ASSESSMENT.md](32B_FEASIBILITY_ASSESSMENT.md).
+
+| Scenario (4-Pi TP-4, FP16 KV, `slots=1`) | `max_pos` | Prompt | Prefill tok/s | TTFT | Decode tok/s | Median TPOT | Peak RSS / Pi | Peak Temp | Parity vs OMEN 32B Ref |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **`32b_p0_512_f16`** *(cold)* | `512` | `34` tok | `2.09` | `16.25 s` | `1.379` | `712.0 ms` | **`4,812.5 MiB`** | `57.6°C` | `30/32` (`"start time"` vs `"starting point"`, then reconverges) |
+| **`32b_short_512_f16`** | `512` | `21` tok | `3.59` | `5.86 s` | `1.313` | `687.7 ms` | **`4,812.3 MiB`** | `59.8°C` | **`EXACT 32/32`** |
+| **`32b_long_512_f16`** | `512` | `177` tok | **`5.15`** | `34.37 s` | **`1.504`** | **`658.4 ms`** | **`4,817.1 MiB`** | `61.5°C` | `23/32` (identical 3 imports, then branches to `def p95(data):`) |
+| **`32b_p0_4096_f16`** *(warm)* | **`4096`** | `34` tok | `3.68` | `9.24 s` | **`1.469`** | **`662.2 ms`** | **`5,036.1 MiB`** | `62.6°C` | `30/32` (identical 32/32 to `32b_p0_512_f16`) |
+
+*Memory note:* On the cold first run, `rpi58` (tightest RAM node) pushed `~580 MiB` of idle background pages to swap; all subsequent runs including `4K` (`5,036 MiB` RSS) ran with zero swap thrashing and `throttled=0x0` on all 4 Pis.
+
+## 7. Cross-Platform ARM64 Portability Check — Apple M2 Pro (CPU-Only NEON)
+
+Running the identical `tp_engine_longctx_20261213.cpp` (`--world 1`, 6 P-cores, zero Metal GPU) on an Apple M2 Pro Mac mini ([cpu7b_m2pro_bench_20261213.txt](../results/cpu7b_m2pro_bench_20261213.txt)):
+- **7B INT4 `p0` (34 tok, FP16 KV):** **`15.523 tok/s`** decode (`56.9 ms` med TPOT), `34.76 tok/s` prefill, **`EXACT 32/32`** parity (`73.8 GB/s` effective INT4 bandwidth).
+- **7B INT4 `4K` (3,840 tok):** **`13.219 tok/s`** decode, `33.13 tok/s` prefill, exact `"ORION-4829-DELTA"` needle recall (32/32 identical tokens to 4-Pi TP-4).
+- **7B INT4 `8K` (7,680 tok):** **`12.067 tok/s`** decode, `28.77 tok/s` prefill, exact needle + verbatim function definition recall (32/32 identical tokens to 4-Pi TP-4).
+
+## 8. Reproducing the Baseline
 
 ```bash
 # 14B TP-4 core benchmark (1, 2, 4 concurrent)
