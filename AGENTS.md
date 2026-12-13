@@ -1,0 +1,7 @@
+# LittleBit.AXCL engineering instructions
+
+OMEN is the authoritative source workspace: ~/dev/littlebit.axcl. Raspberry Pi target: stevef@192.168.1.60 (rpi8c), same project path. Read docs/HANDOVER.md, docs/NEXT_TASK.md and docs/DESIGN.md before changes. Inspect actual source and git status; preserve untracked work. Do not assume this handover is more authoritative than measured results or actual files.
+
+Work autonomously on source edits, non-destructive tests and approved SSH/rsync deployment. Keep existing paged runtimes intact. Use new filenames for experiments and results. Do not overwrite previous benchmark evidence. Ask before privileged commands, service changes, reboots, destructive operations, dependency upgrades, large downloads, GPU training/benchmarks, compiler jobs, Git pushes or publication. Never bypass sandbox or approval controls. Do not use rsync --delete. No PCI remove/rescan: NVMe shares the PCIe switch. Stop testing if power, thermal, memory or I/O errors arise. Do not modify the existing Python environment. Use explicit cleanup of AXCL sessions and verify idle CMM after tests.
+
+Report measured versus estimated results separately. Preserve attribution: independently authored code Apache-2.0; upstream Samsung LittleBit CC BY-NC 4.0, Qwen Apache-2.0; vendor model redistribution terms unresolved. No publishing weights or proprietary SDK components. Do not claim native binary arithmetic or a full sub-bit model.
