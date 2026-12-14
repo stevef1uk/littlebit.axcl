@@ -1,0 +1,107 @@
+PROMPT[rate_limiter] tokens=559
+PROMPT[ttl_lru] tokens=545
+PROMPT[jsonl_stream] tokens=551
+PROMPT[ring_metrics] tokens=522
+
+==================== 7B PREFILL_CHUNK=16 (max_batch_tokens=16, slots=4, max_pos=1024) ====================
+SERVER_READY 7b chunk=16 config={'event': 'ready', 'mode': 'tp', 'world': 4, 'model_config': 'qwen2_5_coder_7b', 'max_slots_per_replica': 4, 'prefill_chunk': 16, 'max_batch_tokens': 16, 'max_queue': 8, 'max_pos': 1024, 'vocab': 152064}
+  [7b chunk=16 W1_4long] rate_limiter  gen=128 qwait=  0.0ms ttft= 123.5s comp= 154.2s tpot_mean= 241.5ms tpot_p95= 299.1ms during_pf=n/a post_pf=241.5ms(n=127)
+  [7b chunk=16 W1_4long] ttl_lru       gen=128 qwait=  0.0ms ttft=  93.3s comp= 147.6s tpot_mean= 427.9ms tpot_p95= 938.5ms during_pf=916.2ms(n=33) post_pf=256.6ms(n=94)
+  [7b chunk=16 W1_4long] jsonl_stream  gen=128 qwait=  0.0ms ttft= 111.6s comp= 151.8s tpot_mean= 317.0ms tpot_p95= 915.9ms during_pf=918.8ms(n=13) post_pf=248.4ms(n=114)
+  [7b chunk=16 W1_4long] ring_metrics  gen=128 qwait=  0.0ms ttft=  65.0s comp= 140.2s tpot_mean= 592.6ms tpot_p95= 957.8ms during_pf=902.0ms(n=65) post_pf=269.5ms(n=62)
+SUMMARY[7b chunk=16 W1_4long] wall=154.24s tot_gen=512 agg_tok_s=3.319 ttft_mean=98.3s ttft_max=123.5s tpot_mean=394.8ms tpot_p95_max=957.8ms
+HEALTH[7b_c16_W1] rpi5d rss=1199MiB hwm=1199MiB avail=7248MiB swap=33632KiB(delta=+992) temp=59.3C throttle=0x0
+HEALTH[7b_c16_W1] rpi58 rss=1177MiB hwm=1177MiB avail=5951MiB swap=623744KiB(delta=+0) temp=58.7C throttle=0x0
+HEALTH[7b_c16_W1] rpi4-4 rss=1177MiB hwm=1177MiB avail=7010MiB swap=66400KiB(delta=+8880) temp=58.2C throttle=0x0
+HEALTH[7b_c16_W1] rpi5b rss=1177MiB hwm=1177MiB avail=6695MiB swap=0KiB(delta=+0) temp=60.9C throttle=0x0
+  [7b chunk=16 W2_mixed] long_0        gen= 64 qwait=  0.0ms ttft=  70.9s comp=  83.1s tpot_mean= 194.5ms tpot_p95= 216.4ms during_pf=n/a post_pf=194.5ms(n=63)
+  [7b chunk=16 W2_mixed] long_1        gen= 64 qwait=  0.0ms ttft=  44.9s comp=  77.5s tpot_mean= 517.1ms tpot_p95= 968.9ms during_pf=864.9ms(n=30) post_pf=201.0ms(n=33)
+  [7b chunk=16 W2_mixed] short_p0      gen= 64 qwait=  0.0ms ttft=   2.8s comp=  55.2s tpot_mean= 831.2ms tpot_p95= 942.6ms during_pf=831.3ms(n=63) post_pf=n/a
+  [7b chunk=16 W2_mixed] short_p1      gen= 64 qwait=  0.0ms ttft=   5.9s comp=  58.7s tpot_mean= 838.2ms tpot_p95= 942.6ms during_pf=838.2ms(n=63) post_pf=n/a
+SUMMARY[7b chunk=16 W2_mixed] wall=83.13s tot_gen=256 agg_tok_s=3.079 ttft_mean=31.1s ttft_max=70.9s tpot_mean=595.3ms tpot_p95_max=968.9ms
+HEALTH[7b_c16_W2] rpi5d rss=1202MiB hwm=1202MiB avail=7244MiB swap=33392KiB(delta=+752) temp=60.4C throttle=0x0
+HEALTH[7b_c16_W2] rpi58 rss=1177MiB hwm=1177MiB avail=5965MiB swap=623744KiB(delta=+0) temp=60.4C throttle=0x0
+HEALTH[7b_c16_W2] rpi4-4 rss=1178MiB hwm=1178MiB avail=7013MiB swap=65920KiB(delta=+8400) temp=58.2C throttle=0x0
+HEALTH[7b_c16_W2] rpi5b rss=1177MiB hwm=1177MiB avail=6710MiB swap=0KiB(delta=+0) temp=60.4C throttle=0x0
+SHUTDOWN[7b chunk=16] rpi5d procs=CLEAN
+SHUTDOWN[7b chunk=16] rpi58 procs=CLEAN
+SHUTDOWN[7b chunk=16] rpi4-4 procs=CLEAN
+SHUTDOWN[7b chunk=16] rpi5b procs=CLEAN
+
+==================== 7B PREFILL_CHUNK=8 (max_batch_tokens=8, slots=4, max_pos=1024) ====================
+SERVER_READY 7b chunk=8 config={'event': 'ready', 'mode': 'tp', 'world': 4, 'model_config': 'qwen2_5_coder_7b', 'max_slots_per_replica': 4, 'prefill_chunk': 8, 'max_batch_tokens': 8, 'max_queue': 8, 'max_pos': 1024, 'vocab': 152064}
+  [7b chunk= 8 W1_4long] rate_limiter  gen=128 qwait=  0.0ms ttft= 138.4s comp= 165.0s tpot_mean= 209.2ms tpot_p95= 250.1ms during_pf=n/a post_pf=209.3ms(n=127)
+  [7b chunk= 8 W1_4long] ttl_lru       gen=128 qwait=  0.0ms ttft= 105.0s comp= 150.7s tpot_mean= 359.9ms tpot_p95= 493.5ms during_pf=464.0ms(n=72) post_pf=223.8ms(n=55)
+  [7b chunk= 8 W1_4long] jsonl_stream  gen=128 qwait=  0.0ms ttft= 124.4s comp= 159.3s tpot_mean= 275.2ms tpot_p95= 484.1ms during_pf=466.8ms(n=30) post_pf=216.0ms(n=97)
+  [7b chunk= 8 W1_4long] ring_metrics  gen=128 qwait=  0.0ms ttft=  66.2s comp= 131.2s tpot_mean= 511.9ms tpot_p95= 503.9ms during_pf=512.0ms(n=127) post_pf=n/a
+SUMMARY[7b chunk= 8 W1_4long] wall=165.02s tot_gen=512 agg_tok_s=3.103 ttft_mean=108.5s ttft_max=138.4s tpot_mean=339.0ms tpot_p95_max=503.9ms
+HEALTH[7b_c8_W1] rpi5d rss=1198MiB hwm=1198MiB avail=7253MiB swap=33392KiB(delta=+0) temp=59.8C throttle=0x0
+HEALTH[7b_c8_W1] rpi58 rss=1176MiB hwm=1176MiB avail=5888MiB swap=623744KiB(delta=+0) temp=60.4C throttle=0x0
+HEALTH[7b_c8_W1] rpi4-4 rss=1177MiB hwm=1177MiB avail=7027MiB swap=65792KiB(delta=+0) temp=59.8C throttle=0x0
+HEALTH[7b_c8_W1] rpi5b rss=1176MiB hwm=1176MiB avail=6706MiB swap=0KiB(delta=+0) temp=60.4C throttle=0x0
+  [7b chunk= 8 W2_mixed] long_0        gen= 64 qwait=  0.0ms ttft=  73.4s comp=  84.9s tpot_mean= 182.8ms tpot_p95= 216.0ms during_pf=n/a post_pf=182.9ms(n=63)
+  [7b chunk= 8 W2_mixed] long_1        gen= 64 qwait=  0.0ms ttft=  46.9s comp=  74.4s tpot_mean= 435.2ms tpot_p95= 504.2ms during_pf=455.7ms(n=58) post_pf=198.9ms(n=5)
+  [7b chunk= 8 W2_mixed] short_p0      gen= 64 qwait=  0.0ms ttft=   3.6s comp=  29.2s tpot_mean= 405.9ms tpot_p95= 437.0ms during_pf=405.9ms(n=63) post_pf=n/a
+  [7b chunk= 8 W2_mixed] short_p1      gen= 64 qwait=  0.0ms ttft=   5.8s comp=  31.8s tpot_mean= 411.5ms tpot_p95= 455.0ms during_pf=411.5ms(n=63) post_pf=n/a
+SUMMARY[7b chunk= 8 W2_mixed] wall=84.90s tot_gen=256 agg_tok_s=3.015 ttft_mean=32.4s ttft_max=73.4s tpot_mean=358.8ms tpot_p95_max=504.2ms
+HEALTH[7b_c8_W2] rpi5d rss=1201MiB hwm=1201MiB avail=7252MiB swap=33392KiB(delta=+0) temp=59.3C throttle=0x0
+HEALTH[7b_c8_W2] rpi58 rss=1176MiB hwm=1176MiB avail=5880MiB swap=623744KiB(delta=+0) temp=62.6C throttle=0x0
+HEALTH[7b_c8_W2] rpi4-4 rss=1177MiB hwm=1177MiB avail=7025MiB swap=65792KiB(delta=+0) temp=60.4C throttle=0x0
+HEALTH[7b_c8_W2] rpi5b rss=1176MiB hwm=1176MiB avail=6713MiB swap=0KiB(delta=+0) temp=61.5C throttle=0x0
+SHUTDOWN[7b chunk=8] rpi5d procs=CLEAN
+SHUTDOWN[7b chunk=8] rpi58 procs=CLEAN
+SHUTDOWN[7b chunk=8] rpi4-4 procs=CLEAN
+SHUTDOWN[7b chunk=8] rpi5b procs=CLEAN
+
+==================== 7B PREFILL_CHUNK=4 (max_batch_tokens=4, slots=4, max_pos=1024) ====================
+SERVER_READY 7b chunk=4 config={'event': 'ready', 'mode': 'tp', 'world': 4, 'model_config': 'qwen2_5_coder_7b', 'max_slots_per_replica': 4, 'prefill_chunk': 4, 'max_batch_tokens': 4, 'max_queue': 8, 'max_pos': 1024, 'vocab': 152064}
+  [7b chunk= 4 W1_4long] rate_limiter  gen=128 qwait=  0.0ms ttft= 160.0s comp= 184.2s tpot_mean= 190.3ms tpot_p95= 222.9ms during_pf=n/a post_pf=190.3ms(n=127)
+  [7b chunk= 4 W1_4long] ttl_lru       gen=128 qwait=  0.0ms ttft= 119.0s comp= 153.3s tpot_mean= 270.6ms tpot_p95= 309.1ms during_pf=270.6ms(n=127) post_pf=n/a
+  [7b chunk= 4 W1_4long] jsonl_stream  gen=128 qwait=  0.0ms ttft= 142.1s comp= 172.2s tpot_mean= 237.4ms tpot_p95= 290.4ms during_pf=268.3ms(n=67) post_pf=203.0ms(n=60)
+  [7b chunk= 4 W1_4long] ring_metrics  gen=128 qwait=  0.0ms ttft=  78.9s comp= 112.3s tpot_mean= 263.1ms tpot_p95= 293.3ms during_pf=263.2ms(n=127) post_pf=n/a
+SUMMARY[7b chunk= 4 W1_4long] wall=184.24s tot_gen=512 agg_tok_s=2.779 ttft_mean=125.0s ttft_max=160.0s tpot_mean=240.4ms tpot_p95_max=309.1ms
+HEALTH[7b_c4_W1] rpi5d rss=1197MiB hwm=1197MiB avail=7260MiB swap=33456KiB(delta=+64) temp=60.4C throttle=0x0
+HEALTH[7b_c4_W1] rpi58 rss=1175MiB hwm=1175MiB avail=5901MiB swap=623744KiB(delta=+0) temp=60.9C throttle=0x0
+HEALTH[7b_c4_W1] rpi4-4 rss=1176MiB hwm=1176MiB avail=7020MiB swap=65792KiB(delta=+0) temp=60.4C throttle=0x0
+HEALTH[7b_c4_W1] rpi5b rss=1176MiB hwm=1176MiB avail=6711MiB swap=0KiB(delta=+0) temp=61.5C throttle=0x0
+  [7b chunk= 4 W2_mixed] long_0        gen= 64 qwait=  0.0ms ttft=  87.5s comp=  98.8s tpot_mean= 179.4ms tpot_p95= 202.5ms during_pf=n/a post_pf=179.4ms(n=63)
+  [7b chunk= 4 W2_mixed] long_1        gen= 64 qwait=  0.0ms ttft=  55.2s comp=  71.7s tpot_mean= 262.2ms tpot_p95= 290.9ms during_pf=262.2ms(n=63) post_pf=n/a
+  [7b chunk= 4 W2_mixed] short_p0      gen= 64 qwait=  0.0ms ttft=   4.4s comp=  19.2s tpot_mean= 234.0ms tpot_p95= 266.1ms during_pf=234.1ms(n=63) post_pf=n/a
+  [7b chunk= 4 W2_mixed] short_p1      gen= 64 qwait=  0.0ms ttft=   7.6s comp=  22.6s tpot_mean= 238.3ms tpot_p95= 277.6ms during_pf=238.4ms(n=63) post_pf=n/a
+SUMMARY[7b chunk= 4 W2_mixed] wall=98.78s tot_gen=256 agg_tok_s=2.592 ttft_mean=38.7s ttft_max=87.5s tpot_mean=228.5ms tpot_p95_max=290.9ms
+HEALTH[7b_c4_W2] rpi5d rss=1200MiB hwm=1200MiB avail=7243MiB swap=33520KiB(delta=+128) temp=60.9C throttle=0x0
+HEALTH[7b_c4_W2] rpi58 rss=1175MiB hwm=1175MiB avail=5902MiB swap=623744KiB(delta=+0) temp=60.9C throttle=0x0
+HEALTH[7b_c4_W2] rpi4-4 rss=1176MiB hwm=1176MiB avail=7012MiB swap=65856KiB(delta=+64) temp=60.9C throttle=0x0
+HEALTH[7b_c4_W2] rpi5b rss=1176MiB hwm=1176MiB avail=6709MiB swap=0KiB(delta=+0) temp=60.4C throttle=0x0
+SHUTDOWN[7b chunk=4] rpi5d procs=CLEAN
+SHUTDOWN[7b chunk=4] rpi58 procs=CLEAN
+SHUTDOWN[7b chunk=4] rpi4-4 procs=CLEAN
+SHUTDOWN[7b chunk=4] rpi5b procs=CLEAN
+
+==================== 7B PARITY CHECK ACROSS CHUNK SIZES ====================
+PARITY 7b chunk=16 W1_4long rate_limiter  vs_chunk16=EXACT
+PARITY 7b chunk=16 W1_4long ttl_lru       vs_chunk16=EXACT
+PARITY 7b chunk=16 W1_4long jsonl_stream  vs_chunk16=EXACT
+PARITY 7b chunk=16 W1_4long ring_metrics  vs_chunk16=EXACT
+PARITY 7b chunk=16 W2_mixed long_0        vs_chunk16=EXACT
+PARITY 7b chunk=16 W2_mixed long_1        vs_chunk16=EXACT
+PARITY 7b chunk=16 W2_mixed short_p0      vs_chunk16=EXACT vs_ref=32/32
+PARITY 7b chunk=16 W2_mixed short_p1      vs_chunk16=EXACT
+PARITY 7b chunk= 8 W1_4long rate_limiter  vs_chunk16=EXACT
+PARITY 7b chunk= 8 W1_4long ttl_lru       vs_chunk16=EXACT
+PARITY 7b chunk= 8 W1_4long jsonl_stream  vs_chunk16=EXACT
+PARITY 7b chunk= 8 W1_4long ring_metrics  vs_chunk16=EXACT
+PARITY 7b chunk= 8 W2_mixed long_0        vs_chunk16=EXACT
+PARITY 7b chunk= 8 W2_mixed long_1        vs_chunk16=EXACT
+PARITY 7b chunk= 8 W2_mixed short_p0      vs_chunk16=EXACT vs_ref=32/32
+PARITY 7b chunk= 8 W2_mixed short_p1      vs_chunk16=EXACT
+PARITY 7b chunk= 4 W1_4long rate_limiter  vs_chunk16=EXACT
+PARITY 7b chunk= 4 W1_4long ttl_lru       vs_chunk16=EXACT
+PARITY 7b chunk= 4 W1_4long jsonl_stream  vs_chunk16=EXACT
+PARITY 7b chunk= 4 W1_4long ring_metrics  vs_chunk16=EXACT
+PARITY 7b chunk= 4 W2_mixed long_0        vs_chunk16=EXACT
+PARITY 7b chunk= 4 W2_mixed long_1        vs_chunk16=EXACT
+PARITY 7b chunk= 4 W2_mixed short_p0      vs_chunk16=EXACT vs_ref=32/32
+PARITY 7b chunk= 4 W2_mixed short_p1      vs_chunk16=EXACT
+
+ALL 7B PREFILL CHUNK SWEEP TESTS COMPLETE

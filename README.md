@@ -21,9 +21,10 @@ This branch is a CPU-only distributed inference cluster built on custom LittleBi
   - **14B TP-4 OpenAI-compatible HTTP server** (`GET /health`, `GET /v1/models`, `POST /v1/chat/completions`, `POST /v1/completions`, SSE streaming, disconnect/explicit cancellation, queue backpressure `429`, clean 4-rank shutdown & restart with `< 1%` HTTP overhead).
   - **7B Pipeline OpenAI-compatible HTTP server** (highest aggregate multi-user throughput: `9.67 tok/s` at 8 concurrent clients, SRPF prefill fairness).
   - **4K & 8K FP16 KV-cache TP-4 engine** (`tp_engine_longctx_20261213.cpp`) verified with exact long-range needle retrieval across 7,680 tokens on both 7B and 14B.
-- **Measured operating limits:**
-  - **RAM is comfortable:** FP16 KV sharded across 4 Pis fits 4 simultaneous 8K slots on 14B in `3.64 GiB` RSS/Pi (`> 4 GiB` headroom), and 32B fits 4 simultaneous 1K FP32 KV slots in `5.32 GiB` RSS/Pi with `+0–2 MiB` swap delta and zero throttling.
-  - **Prefill/decode interference & cold prefill are the practical ceilings (not KV/RAM capacity):** on 32B `conc=4` with ~520–560 token prompts (`chunk=16`), SRPF keeps short interactive TTFT at `11.7–23.9 s`, but interleaved `chunk=16` long-prompt prefill stretches active decode TPOT to `2.36–3.35 s/tok` (returning to `747–950 ms/tok` once prefill ends). Cold long-context prefill takes `3.5 min` (7B 4K), `7.6 min` (14B 4K), `8.2 min` (7B 8K), and `19.9 min` (14B 8K).
+- **Measured operating limits & recommended TP-4 defaults:**
+  - **RAM is comfortable:** FP16 KV sharded across 4 Pis fits 4 simultaneous 8K slots on 14B in `3.64 GiB` RSS/Pi (`> 4 GiB` headroom), and 32B fits 4 simultaneous 1K FP32 KV slots in `5.32 GiB` RSS/Pi with `≤ +4 MiB` swap delta and zero throttling.
+  - **Recommended default across 7B, 14B, and 32B TP-4: `prefill_chunk=8, max_batch_tokens=8`.** Controlled `16 / 8 / 4` sweeps across all three models proved `chunk=8` cuts decode-during-prefill stalls and mixed interactive completion nearly in **half (`-47% to -51%`)** for only **`-2.1% to -3.2%`** mixed aggregate throughput cost (because `int4_matmul_reuse` already tiles internally at `batch ≤ 8` for Cortex-A76 L1D), with `72/72` `EXACT` cross-chunk token parity.
+  - **Cold long-context prefill remains the UX ceiling:** full cold prefill takes `3.5 min` (7B 4K), `7.6 min` (14B 4K), `8.2 min` (7B 8K), and `19.9 min` (14B 8K).
 - **Next engineering priorities:**
   1. Port FP16 KV (`max_pos=4096|8192`) + **KV prefix caching / session reuse** into the live 14B TP-4 HTTP daemon so multi-turn coding sessions avoid cold re-prefill.
   2. Explore compute/communication overlap for TP-4 collectives.

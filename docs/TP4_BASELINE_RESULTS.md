@@ -139,6 +139,47 @@ Measured via the live 32B HTTP service ([cpu32b_tp4_longprompt_conc4_20261213.tx
 
 *Bottleneck diagnosis:* This is **long-prompt prefill interfering with active decode**, **not** a KV-cache or memory-capacity bottleneck. RAM stayed flat at `5.30–5.32 GiB`/Pi with near-zero swap delta (`≤ +2 MiB`), while interleaving `chunk=16` prefill steps for ~550-token prompts stretched active decode TPOT to `2.36–3.35 s/tok` (dropping back to `747–950 ms/tok` once prefill completed).
 
+### Controlled 7B / 14B / 32B `prefill_chunk` Sweep (`16` vs `8` vs `4`) & Recommended Defaults
+
+- **Configuration (held constant across all 9 runs):** 4× Raspberry Pi 5 (8 GB, 2.5 GbE), LittleBit INT4 TP-4, live OpenAI HTTP server (`tp-daemon`), `max_slots=4`, `concurrency=4`, `max_pos=1024`, FP32 KV-cache, SRPF policy, greedy decoding (`temperature=0`), `--max-batch-tokens = prefill_chunk`, queue wait `0.0 ms`.
+- **Workloads (identical prompt text and arrival timing within and across models):**
+  - **`W1_4long`:** 4 simultaneous coding prompts (`rate_limiter` 559 tok, `ttl_lru` 545 tok, `jsonl_stream` 551 tok, `ring_metrics` 522 tok = `2,177` prompt tok), `128` generated tokens each (`512` total).
+  - **`W2_mixed`:** 2 long coding prompts (`559`, `545` tok) at `t=0` + 2 short interactive prompts (`short_p0` 34 tok, `short_p1` 38 tok) arriving at `t=+500 ms`, `64` generated tokens each (`256` total).
+- **Raw artifacts:** [cpu7b_prefill_chunk_sweep_20261214.txt](../results/cpu7b_prefill_chunk_sweep_20261214.txt) / `.jsonl`, [cpu14b_prefill_chunk_sweep_20261214.txt](../results/cpu14b_prefill_chunk_sweep_20261214.txt) / `.jsonl`, [cpu32b_prefill_chunk_sweep_20261213.txt](../results/cpu32b_prefill_chunk_sweep_20261213.txt) / `.jsonl`; scripts: [cpu_tp4_prefill_chunk_sweep_20261214.py](../results/cpu_tp4_prefill_chunk_sweep_20261214.py), [cpu32b_prefill_chunk_sweep_20261213.py](../results/cpu32b_prefill_chunk_sweep_20261213.py).
+
+**Workload 1 (`W1_4long` — 4 simultaneous ~522–559 tok prompts, 128 gen tok each):**
+
+| Model | Chunk | Agg tok/s *(vs `16`)* | Wall Time | Mean / Max TTFT | Mean TPOT | Max p95 TPOT *(vs `16`)* | Decode TPOT *During Prefill* |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **7B TP-4** | `16` | `3.319` *(base)* | `154.2 s` | `98.3 s` / `123.5 s` | `394.8 ms` | `957.8 ms` *(base)* | `902–919 ms` |
+| **7B TP-4** | **`8`** | **`3.103`** (`-6.5%`) | `165.0 s` | `108.5 s` / `138.4 s` | `339.0 ms` | **`503.9 ms`** (**`-47.4%`**) | **`464–512 ms`** |
+| **7B TP-4** | `4` | `2.779` (`-16.3%`) | `184.2 s` | `125.0 s` / `160.0 s` | `240.4 ms` | `309.1 ms` (`-67.7%`) | `263–271 ms` |
+| **14B TP-4** | `16` | `1.580` *(base)* | `324.0 s` | `206.9 s` / `260.7 s` | `829.3 ms` | `2,029.2 ms` *(base)* | `1,925–1,974 ms` |
+| **14B TP-4** | **`8`** | **`1.535`** (`-2.8%`) | `333.5 s` | `219.2 s` / `279.1 s` | `683.7 ms` | **`1,059.7 ms`** (**`-47.8%`**) | **`974–989 ms`** |
+| **14B TP-4** | `4` | `1.301` (`-17.7%`) | `393.4 s` | `268.4 s` / `343.2 s` | `509.0 ms` | `625.4 ms` (`-69.2%`) | `561–575 ms` |
+| **32B TP-4** | `16` | `0.844` *(base)* | `606.3 s` | `387.6 s` / `487.2 s` | `1,549.5 ms` | `3,723.6 ms` *(base)* | `3,571–3,650 ms` |
+| **32B TP-4** | **`8`** | **`0.820`** (`-2.8%`) | `624.4 s` | `411.0 s` / `521.4 s` | `1,273.7 ms` | **`1,906.4 ms`** (**`-48.8%`**) | **`1,801–1,820 ms`** |
+| **32B TP-4** | `4` | `0.686` (`-18.7%`) | `746.0 s` | `511.5 s` / `651.6 s` | `954.7 ms` | `1,133.9 ms` (`-69.5%`) | `1,058–1,079 ms` |
+
+**Workload 2 (`W2_mixed` — 2 long @ `t=0` + 2 short @ `t=+500 ms`, 64 gen tok each):**
+
+| Model | Chunk | Agg tok/s *(vs `16`)* | Wall Time | `short_p0` TTFT | `short_p0` TPOT *During Prefill* *(vs `16`)* | `short_p0` / `short_p1` Complete | `long_0` TTFT / Complete |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **7B TP-4** | `16` | `3.079` *(base)* | `83.1 s` | `2.8 s` | `831.3 ms` *(base)* | `55.2 s` / `58.7 s` | `70.9 s` / `83.1 s` |
+| **7B TP-4** | **`8`** | **`3.015`** (`-2.1%`) | `84.9 s` | `3.6 s` | **`405.9 ms`** (**`-51.2%`**) | **`29.2 s` / `31.8 s`** (**`-47%`**) | `73.4 s` / `84.9 s` |
+| **7B TP-4** | `4` | `2.592` (`-15.8%`) | `98.8 s` | `4.4 s` | `234.1 ms` (`-71.8%`) | `19.2 s` / `22.6 s` (`-63%`) | `87.5 s` / `98.8 s` |
+| **14B TP-4** | `16` | `1.479` *(base)* | `173.1 s` | `6.3 s` | `1,731.1 ms` *(base)* | `115.4 s` / `122.8 s` | `148.1 s` / `173.1 s` |
+| **14B TP-4** | **`8`** | **`1.432`** (`-3.2%`) | `178.7 s` | `6.5 s` | **`844.2 ms`** (**`-51.2%`**) | **`59.7 s` / `66.1 s`** (**`-47%`**) | `155.4 s` / `178.7 s` |
+| **14B TP-4** | `4` | `1.234` (`-16.6%`) | `207.4 s` | `9.5 s` | `487.4 ms` (`-71.8%`) | `40.2 s` / `46.9 s` (`-63%`) | `184.1 s` / `207.4 s` |
+| **32B TP-4** | `16` | `0.783` *(base)* | `326.9 s` | `11.5 s` | `3,317.0 ms` *(base)* | `220.5 s` / `234.3 s` | `280.1 s` / `326.9 s` |
+| **32B TP-4** | **`8`** | **`0.762`** (`-2.7%`) | `336.0 s` | `13.4 s` | **`1,618.1 ms`** (**`-51.2%`**) | **`115.3 s` / `127.6 s`** (**`-47%`**) | `291.7 s` / `336.0 s` |
+| **32B TP-4** | `4` | `0.645` (`-17.6%`) | `397.2 s` | `17.6 s` | `966.3 ms` (`-70.9%`) | `78.4 s` / `92.2 s` (`-63%`) | `353.3 s` / `397.2 s` |
+
+- **Token-ID parity:** **72 / 72 request streams (`6,912` generated tokens) are 100% bit-for-bit `EXACT`** across `chunk=16, 8, 4` within each model. Against independent single-node references on `short_p0`: **7B `32/32`**, **14B `32/32`**, **32B `30/32`** *(same step-15 cross-ISA knife-edge tie documented in the Phase 2 parity diagnostic; full x86-reference parity is not claimed on 32B)*.
+- **Cluster stability:** Zero throttling (`throttled=0x0`), temps `58.2–63.7°C`, clean 4-rank shutdown (`procs=CLEAN`) across all 9 runs (`7B` `1,175–1,202 MiB` RSS, `14B` `2,400–2,509 MiB` RSS, `32B` `5,292–5,319 MiB` RSS).
+- **Why `chunk=8` wins across all three models:** `int4_matmul_reuse` already tiles batches internally at `batch ≤ 8` to stay inside Cortex-A76 64 KB L1D. Consequently, `chunk=16` offers almost no matmul advantage over `chunk=8` (`+2.1% to +3.2%` mixed throughput) while doubling decode-during-prefill stalls; dropping to `chunk=4` halves weight reuse per stream and incurs a steep `-15.8% to -18.7%` throughput penalty.
+- **Recommended default:** **`prefill_chunk=8, max_batch_tokens=8`** for **all three TP-4 models (7B, 14B, 32B)** (with `4 / 4` available as an interactive-priority option when halving decode stalls further outweighs `-16% to -19%` throughput).
+
 ### 7B / 14B / 32B Measured TP-4 Scaling Summary (4× Raspberry Pi 5, 2.5 GbE)
 
 | Model (LittleBit INT4 TP-4) | Active Weights / Pi | Single-Request Decode *(per-req)* | 4-Request Aggregate *(incl. prefill, 128 gen tok)* | Peak RSS / Pi (`4K` FP16 KV, 1 slot) |
