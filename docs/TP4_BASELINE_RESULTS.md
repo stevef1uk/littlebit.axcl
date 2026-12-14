@@ -226,6 +226,18 @@ Tested in isolated, opt-in [tp_daemon_prefixcache_20261214.cpp](../distributed/t
 - **Memory & cluster health:** Peak RSS rose from `5,303 MiB` (`S0`) to **`5,542 MiB`** (`S4` with `236.8 MiB` cached FP32 KV at `128 KiB/token/Pi`, matching the `+239 MiB` delta; `5,429–6,652 MiB` available RAM across all 4 Pis). Temps stayed `58.7–64.2°C`, **`throttled=0x0`**, and `procs=CLEAN` on all 4 Pis after every teardown.
 - **Scope qualification:** These speedups are **benchmark-specific to workloads with repeated or overlapping prompt prefixes** (e.g., shared repository context or multi-turn sessions) and **not a general inference speedup claim**; uncached cold prompts and per-token decode speed (`~700 ms/tok` single-request) are unchanged. The feature remains **opt-in and experimental**.
 
+### Experimental: Three-Model TP-4 KV Prefix Cache Benchmark (`7B` / `14B` / `32B`, 3 Paired Reps)
+
+Controlled `cache=off` (`0 MiB`) vs `cache=on` (`256 MiB` for `W1–W4`; tight `32 / 80 / 96 MiB` caps for `W5` pressure) across all three TP-4 models under identical prompt token IDs, `max_pos=1024`, `slots=4`, `chunk=8`, FP32 KV, SRPF, greedy decoding, and `eth1=2500M` pre-flight checks. Full report & artefacts: [cpu_tp4_prefix_cache_3model_bench_20261214.md](../results/cpu_tp4_prefix_cache_3model_bench_20261214.md) · [cpu_tp4_prefix_cache_3model_bench_20261214.py](../results/cpu_tp4_prefix_cache_3model_bench_20261214.py) · [cpu_tp4_prefix_cache_3model_bench_20261214.txt](../results/cpu_tp4_prefix_cache_3model_bench_20261214.txt) · [cpu_tp4_prefix_cache_3model_bench_20261214.jsonl](../results/cpu_tp4_prefix_cache_3model_bench_20261214.jsonl).
+
+| Model (`KV/tok/Pi`) | W1 Cold TTFT (`621` tok) Off → On | W2 Exact Hit TTFT (`620/621`) Off → On | W2 Complete Off → On | W3 4-Turn Session Wall Off → On | W4 Conc=4 Shared Wall Off → On | W4 Agg tok/s Off → On | Restore Overhead | Peak Cache / RSS HWM | Parity (`W1–W4`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **7B TP-4** (`28 KiB`) | `35.45 → 34.65 s` | `34.55 → 0.18 s` (**`194.1×`**) | `40.16 → 5.86 s` (**`6.86×`**) | `191.24 → 43.73 s` (**`-147.51 s` / `4.37×`**) | `151.56 → 26.40 s` (**`-125.16 s` / `5.74×`**) | `0.845 → 4.848` | `3.34 ms` | `148.8 MiB` / `1,345 MiB` | **`30/30 EXACT`** |
+| **14B TP-4** (`96 KiB`) | `74.01 → 73.62 s` | `73.70 → 0.40 s` (**`183.3×`**) | `85.32 → 12.06 s` (**`7.07×`**) | `406.65 → 92.85 s` (**`-313.79 s` / `4.38×`**) | `321.63 → 62.65 s` (**`-258.98 s` / `5.13×`**) | `0.398 → 2.043` | `11.41 ms` | `252.1 MiB` / `2,756 MiB` | **`30/30 EXACT`** |
+| **32B TP-4** (`128 KiB`) | `133.77 → 134.70 s` | `134.31 → 0.77 s` (**`174.9×`**) | `156.43 → 23.01 s` (**`6.80×`**) | `734.93 → 167.54 s` (**`-567.40 s` / `4.39×`**) | `581.72 → 112.68 s` (**`-469.04 s` / `5.16×`**) | `0.220 → 1.136` | `15.17 ms` | `238.5 MiB` / `5,546 MiB` | **`30/30 EXACT`** |
+
+- **Verification & recommendation:** **`90/90` paired streams (`2,880` tokens) matched `EXACT 32/32`** (`first_diff = -1`), `W5` verified bounded LRU eviction (`ev=4`), active-entry protection (`prot=1`), cancellation, and clean restart across all three models (`58.7–66.4°C`, `throttled=0x0`, `procs=CLEAN`). **Recommendation:** promote KV prefix caching as an **opt-in feature for all three TP-4 models** (`--prefix-cache-mib 256` on 7B/32B, `256–512` on 14B) while keeping production defaults (`0` / cache disabled) untouched until FP16 KV integration is completed.
+
 ### 7B / 14B / 32B Measured TP-4 Scaling Summary (4× Raspberry Pi 5, 2.5 GbE)
 
 | Model (LittleBit INT4 TP-4) | Active Weights / Pi | Single-Request Decode *(per-req)* | 4-Request Aggregate *(incl. prefill, 128 gen tok)* | Peak RSS / Pi (`4K` FP16 KV, 1 slot) |

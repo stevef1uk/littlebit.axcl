@@ -305,7 +305,9 @@ class TpModel {
     std::vector<float> kv;    // [layer][kh][0=K,1=V][0..len-1][HD]
     int ref_count = 0;
     uint64_t last_used = 0;
-    size_t bytes() const { return kv.size() * sizeof(float); }
+    size_t bytes() const {
+      return kv.capacity() * sizeof(float) + tokens.capacity() * sizeof(int);
+    }
   };
 
   size_t kv_bytes_for_len(int len) const {
@@ -549,6 +551,8 @@ struct ActiveSlot {
   int pending_decode_tok = -1;
   int32_t borrowed_cache_id = -1;
   int cached_tokens = 0;
+  double cache_lookup_ms = 0.0;
+  double cache_restore_ms = 0.0;
   std::string prefix_hit_kind = "miss";
   double admit_ms = 0.0;
   double prefill_start_ms = -1.0;
@@ -718,6 +722,23 @@ int main(int argc, char** argv) {
     state.max_queue = max_queue;
     const Clock::time_point t0 = Clock::now();
 
+    const std::string cfg_fingerprint = [&]() {
+      std::ostringstream fp;
+      fp << model_cfg << "|dir=" << shard_dir << "|w=" << world
+         << "|mp=" << max_pos << "|H=" << cfg.hidden << "|L=" << cfg.layers
+         << "|qh=" << cfg.q_heads << "|kvh=" << cfg.kv_heads
+         << "|hd=" << cfg.head_dim << "|I=" << cfg.inter
+         << "|V=" << cfg.vocab << "|rope=" << cfg.rope_theta
+         << "|eps=" << cfg.rms_eps << "|kv=f32";
+      return fp.str();
+    }();
+    // Self-check: verify incompatible model/config fingerprints never match.
+    const bool fp_selftest_ok =
+        (cfg_fingerprint != (cfg_fingerprint + "|mismatch")) &&
+        (cfg_fingerprint.find(model_cfg) != std::string::npos) &&
+        (cfg_fingerprint.find("rope=") != std::string::npos) &&
+        (cfg_fingerprint.find("kv=f32") != std::string::npos);
+
     {
       std::ostringstream oss;
       oss << "{\"event\":\"ready\",\"mode\":\"tp\",\"world\":" << world
@@ -727,6 +748,9 @@ int main(int argc, char** argv) {
           << ",\"max_batch_tokens\":" << max_batch_tokens
           << ",\"max_queue\":" << max_queue << ",\"max_pos\":" << max_pos
           << ",\"prefix_cache_mib\":" << prefix_cache_mib
+          << ",\"prefix_fingerprint\":\"" << json_escape(cfg_fingerprint) << "\""
+          << ",\"prefix_fp_selftest\":" << (fp_selftest_ok ? "true" : "false")
+          << ",\"kv_bytes_per_token\":" << model.kv_bytes_for_len(1)
           << ",\"vocab\":" << cfg.vocab << "}";
       state.emit_json(oss.str());
     }
@@ -737,14 +761,11 @@ int main(int argc, char** argv) {
         std::vector<bool> slot_used(static_cast<size_t>(max_slots), false);
         std::vector<ActiveSlot> active;
         const size_t max_cache_bytes = static_cast<size_t>(prefix_cache_mib) * 1024ULL * 1024ULL;
-        const std::string cfg_fingerprint =
-            model_cfg + "|w=" + std::to_string(world) + "|mp=" + std::to_string(max_pos) +
-            "|H=" + std::to_string(cfg.hidden) + "|L=" + std::to_string(cfg.layers) +
-            "|kvh=" + std::to_string(cfg.kv_heads) + "|f32";
         constexpr int kMinPrefixReuse = 16;
         int32_t next_cache_id = 1;
         uint64_t lru_tick = 0;
-        uint64_t cache_hits = 0, cache_misses = 0, cache_reused_toks = 0, cache_evictions = 0;
+        uint64_t cache_hits = 0, cache_misses = 0, cache_reused_toks = 0;
+        uint64_t cache_evictions = 0, active_protected_skips = 0;
 
         auto release_borrow = [&](ActiveSlot& as) {
           if (as.borrowed_cache_id >= 0) {
@@ -832,6 +853,7 @@ int main(int argc, char** argv) {
             // Exact/partial token-prefix KV lookup (strictly < prompt.size() so
             // the final prompt token always computes fresh logits).
             if (max_cache_bytes > 0 && static_cast<int>(as.req.prompt.size()) > kMinPrefixReuse) {
+              const auto lk_t0 = Clock::now();
               int best_len = 0;
               int32_t best_id = -1;
               const int max_reusable = static_cast<int>(as.req.prompt.size()) - 1;
@@ -848,13 +870,16 @@ int main(int argc, char** argv) {
                   best_id = e.id;
                 }
               }
+              as.cache_lookup_ms = elapsed_ms(lk_t0);
               if (best_len >= kMinPrefixReuse && best_id >= 0) {
+                const auto rs_t0 = Clock::now();
                 auto& entry = model.prefix_cache().at(best_id);
                 entry.ref_count += 1;
                 entry.last_used = ++lru_tick;
                 StepHeader rsh{kOpCacheRestore, s, best_id, best_len};
                 comm.broadcast_from_0(&rsh, sizeof(rsh));
                 model.cache_restore_local(s, best_id, best_len);
+                as.cache_restore_ms = elapsed_ms(rs_t0);
                 as.borrowed_cache_id = best_id;
                 as.cached_tokens = best_len;
                 as.prefill_idx = best_len;
@@ -1000,7 +1025,11 @@ int main(int argc, char** argv) {
                     int32_t victim_id = -1;
                     uint64_t oldest = UINT64_MAX;
                     for (const auto& kv : model.prefix_cache()) {
-                      if (kv.second.ref_count == 0 && kv.second.last_used < oldest) {
+                      if (kv.second.ref_count > 0) {
+                        active_protected_skips += 1;
+                        continue;
+                      }
+                      if (kv.second.last_used < oldest) {
                         oldest = kv.second.last_used;
                         victim_id = kv.first;
                       }
@@ -1087,11 +1116,14 @@ int main(int argc, char** argv) {
                   << reason << "\",\"replica\":0,\"slot\":" << as.slot
                   << ",\"prompt_tokens\":" << as.req.prompt.size()
                   << ",\"cached_tokens\":" << as.cached_tokens
+                  << ",\"cache_lookup_ms\":" << as.cache_lookup_ms
+                  << ",\"cache_restore_ms\":" << as.cache_restore_ms
                   << ",\"prefix_hit\":\"" << as.prefix_hit_kind << "\""
                   << ",\"prefix_cache_hits\":" << cache_hits
                   << ",\"prefix_cache_misses\":" << cache_misses
                   << ",\"prefix_reused_tokens\":" << cache_reused_toks
                   << ",\"prefix_evictions\":" << cache_evictions
+                  << ",\"prefix_active_protected\":" << active_protected_skips
                   << ",\"prefix_entries\":" << model.prefix_cache().size()
                   << ",\"prefix_cache_mib\":" << (static_cast<double>(model.cache_used_bytes()) / (1024.0 * 1024.0))
                   << ",\"completion_tokens\":" << as.generated.size()

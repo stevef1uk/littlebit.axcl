@@ -26,11 +26,14 @@ from tp14b_http_server_20261213 import TpDaemonBridge, build_ssh_rank_cmd  # noq
 PREFIX_EXTRA_KEYS = (
     "prompt_tokens",
     "cached_tokens",
+    "cache_lookup_ms",
+    "cache_restore_ms",
     "prefix_hit",
     "prefix_cache_hits",
     "prefix_cache_misses",
     "prefix_reused_tokens",
     "prefix_evictions",
+    "prefix_active_protected",
     "prefix_entries",
     "prefix_cache_mib",
 )

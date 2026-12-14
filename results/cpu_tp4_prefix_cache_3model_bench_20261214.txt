@@ -1,0 +1,560 @@
+LINK_CHECK[rpi5d] eth1=2500M
+LINK_CHECK[rpi58] eth1=2500M
+LINK_CHECK[rpi4-4] eth1=2500M
+LINK_CHECK[rpi5b] eth1=2500M
+SHARED_PREFIX tokens=552
+PROMPT[P_base     ] tokens=621
+PROMPT[P_partial_1] tokens=625
+PROMPT[P_partial_2] tokens=623
+PROMPT[P_partial_3] tokens=648
+PROMPT[P_partial_4] tokens=599
+PROMPT[P_other    ] tokens=729
+WORKLOAD_PROMPT[P_base     ] tokens=621
+WORKLOAD_PROMPT[P_partial_1] tokens=625
+WORKLOAD_PROMPT[P_partial_2] tokens=623
+WORKLOAD_PROMPT[P_partial_3] tokens=648
+WORKLOAD_PROMPT[P_partial_4] tokens=599
+WORKLOAD_PROMPT[P_other    ] tokens=729
+WORKLOAD_PROMPT[W3_t1      ] tokens=594
+WORKLOAD_PROMPT[W3_t2      ] tokens=693
+WORKLOAD_PROMPT[W3_t3      ] tokens=781
+WORKLOAD_PROMPT[W3_t4      ] tokens=857
+
+================ COMPATIBILITY & CORRECTNESS PILOT (7B & 14B) ================
+
+--- PILOT[7B] OFF (cache_mib=0) ---
+FINGERPRINT[7b]: qwen2_5_coder_7b|dir=/home/stevef/dev/littlebit.axcl/models/cpu_qwen7b_tp4_20261213/rank_0|w=4|mp=1024|H=3584|L=28|qh=28|kvh=4|hd=128|I=18944|V=152064|rope=1e+06|eps=1e-06|kv=f32 (kv_b/tok=28672)
+  [pilot_7b_off_base   ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft= 35.99s dec= 5.65s med/p95=182.2/201.2ms comp= 41.64s cache=0.0MiB(n=0,ev=0,prot=0)
+  [pilot_7b_off_part   ] hit=miss    cached=  0/625 lk/rs=0.00/0.00ms ttft= 34.34s dec= 5.82s med/p95=182.7/220.7ms comp= 40.16s cache=0.0MiB(n=0,ev=0,prot=0)
+
+--- PILOT[7B] ON (cache_mib=256) ---
+  [pilot_7b_on_cold    ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft= 35.32s dec= 5.57s med/p95=176.4/194.1ms comp= 40.89s cache=17.0MiB(n=1,ev=0,prot=0)
+  [pilot_7b_on_exact   ] hit=exact   cached=620/621 lk/rs=0.01/3.33ms ttft=  0.19s dec= 5.57s med/p95=179.2/196.3ms comp=  5.75s cache=17.0MiB(n=1,ev=0,prot=0)
+  [pilot_7b_on_part    ] hit=partial cached=554/625 lk/rs=0.00/3.00ms ttft=  4.55s dec= 5.61s med/p95=178.5/199.2ms comp= 10.16s cache=34.1MiB(n=2,ev=0,prot=0)
+  [pilot_7b_post_cancel] hit=exact   cached=620/621 lk/rs=0.01/3.35ms ttft=  0.19s dec= 5.64s med/p95=178.5/207.6ms comp=  5.83s cache=50.5MiB(n=3,ev=0,prot=0)
+PILOT[7B] PASS: exact=0.19s (192.5x), partial=4.55s (7.5x), cancel_ok, parity=EXACT_32/32
+  [pilot_7b_restart    ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft= 34.90s dec= 1.29s med/p95=184.4/202.7ms comp= 36.19s cache=17.0MiB(n=1,ev=0,prot=0)
+PILOT[7B] RESTART CLEAN: no stale entries, parity=EXACT_8/8
+
+--- PILOT[14B] OFF (cache_mib=0) ---
+FINGERPRINT[14b]: qwen2_5_coder_14b|dir=/home/stevef/dev/littlebit.axcl/models/cpu_qwen14b_tp4_r0_20261213|w=4|mp=1024|H=5120|L=48|qh=40|kvh=8|hd=128|I=13824|V=152064|rope=1e+06|eps=1e-06|kv=f32 (kv_b/tok=98304)
+  [pilot_14b_off_base  ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft= 76.54s dec=11.88s med/p95=376.2/443.9ms comp= 88.42s cache=0.0MiB(n=0,ev=0,prot=0)
+  [pilot_14b_off_part  ] hit=miss    cached=  0/625 lk/rs=0.00/0.00ms ttft= 74.24s dec=11.61s med/p95=373.0/406.2ms comp= 85.84s cache=0.0MiB(n=0,ev=0,prot=0)
+
+--- PILOT[14B] ON (cache_mib=256) ---
+  [pilot_14b_on_cold   ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft= 73.61s dec=11.57s med/p95=365.7/421.7ms comp= 85.18s cache=58.2MiB(n=1,ev=0,prot=0)
+  [pilot_14b_on_exact  ] hit=exact   cached=620/621 lk/rs=0.01/11.40ms ttft=  0.38s dec=11.53s med/p95=369.1/398.6ms comp= 11.91s cache=58.2MiB(n=1,ev=0,prot=0)
+  [pilot_14b_on_part   ] hit=partial cached=554/625 lk/rs=0.00/10.22ms ttft= 10.03s dec=11.66s med/p95=370.2/414.8ms comp= 21.69s cache=116.8MiB(n=2,ev=0,prot=0)
+  [pilot_14b_post_cancel] hit=exact   cached=620/621 lk/rs=0.01/11.24ms ttft=  0.42s dec=11.65s med/p95=379.1/398.6ms comp= 12.08s cache=173.0MiB(n=3,ev=0,prot=0)
+PILOT[14B] PASS: exact=0.38s (199.3x), partial=10.03s (7.4x), cancel_ok, parity=EXACT_32/32
+  [pilot_14b_restart   ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft= 74.14s dec= 2.69s med/p95=374.1/413.1ms comp= 76.83s cache=58.2MiB(n=1,ev=0,prot=0)
+PILOT[14B] RESTART CLEAN: no stale entries, parity=EXACT_8/8
+HEALTH[pilot_done] rpi5d rss=0MiB hwm=0MiB avail=7383MiB swap=0KiB(delta=+0) temp=56.5C throttle=0x0
+HEALTH[pilot_done] rpi58 rss=0MiB hwm=0MiB avail=5963MiB swap=776016KiB(delta=+9968) temp=59.3C throttle=0x0
+HEALTH[pilot_done] rpi4-4 rss=0MiB hwm=0MiB avail=7008MiB swap=103328KiB(delta=+656) temp=59.3C throttle=0x0
+HEALTH[pilot_done] rpi5b rss=0MiB hwm=0MiB avail=6713MiB swap=182272KiB(delta=+2048) temp=59.8C throttle=0x0
+================ PILOT PASSED (7B & 14B) ================
+
+LINK_CHECK[rpi5d] eth1=2500M
+LINK_CHECK[rpi58] eth1=2500M
+LINK_CHECK[rpi4-4] eth1=2500M
+LINK_CHECK[rpi5b] eth1=2500M
+SHARED_PREFIX tokens=552
+PROMPT[P_base     ] tokens=621
+PROMPT[P_partial_1] tokens=625
+PROMPT[P_partial_2] tokens=623
+PROMPT[P_partial_3] tokens=648
+PROMPT[P_partial_4] tokens=599
+PROMPT[P_other    ] tokens=729
+WORKLOAD_PROMPT[P_base     ] tokens=621
+WORKLOAD_PROMPT[P_partial_1] tokens=625
+WORKLOAD_PROMPT[P_partial_2] tokens=623
+WORKLOAD_PROMPT[P_partial_3] tokens=648
+WORKLOAD_PROMPT[P_partial_4] tokens=599
+WORKLOAD_PROMPT[P_other    ] tokens=729
+WORKLOAD_PROMPT[W3_t1      ] tokens=594
+WORKLOAD_PROMPT[W3_t2      ] tokens=693
+WORKLOAD_PROMPT[W3_t3      ] tokens=781
+WORKLOAD_PROMPT[W3_t4      ] tokens=857
+
+==================== FULL SUITE: 7B (3 PAIRED REPS) ====================
+
+--- 7B REP 1/3 [A: CACHE OFF (0 MiB)] ---
+  [7b_r1_off_W1        ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft= 35.45s dec= 5.67s med/p95=181.3/208.0ms comp= 41.12s cache=0.0MiB(n=0,ev=0,prot=0)
+  [7b_r1_off_W2        ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft= 34.53s dec= 5.59s med/p95=177.5/212.2ms comp= 40.13s cache=0.0MiB(n=0,ev=0,prot=0)
+  [7b_r1_off_W3t1      ] hit=miss    cached=  0/594 lk/rs=0.00/0.00ms ttft= 33.15s dec= 5.66s med/p95=178.6/210.6ms comp= 38.81s cache=0.0MiB(n=0,ev=0,prot=0)
+  [7b_r1_off_W3t2      ] hit=miss    cached=  0/693 lk/rs=0.00/0.00ms ttft= 38.98s dec= 5.76s med/p95=182.6/220.4ms comp= 44.73s cache=0.0MiB(n=0,ev=0,prot=0)
+  [7b_r1_off_W3t3      ] hit=miss    cached=  0/781 lk/rs=0.00/0.00ms ttft= 45.12s dec= 5.82s med/p95=186.0/210.3ms comp= 50.94s cache=0.0MiB(n=0,ev=0,prot=0)
+  [7b_r1_off_W3t4      ] hit=miss    cached=  0/857 lk/rs=0.00/0.00ms ttft= 51.01s dec= 6.23s med/p95=190.7/244.6ms comp= 57.23s cache=0.0MiB(n=0,ev=0,prot=0)
+  [7b_r1_off_W4_P_base ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft= 79.81s dec=14.06s med/p95=451.5/488.4ms comp= 93.88s cache=0.0MiB(n=0,ev=0,prot=0)
+  [7b_r1_off_W4_P_partial_2] hit=miss    cached=  0/623 lk/rs=0.00/0.00ms ttft=112.92s dec=14.95s med/p95=482.8/518.0ms comp=127.87s cache=0.0MiB(n=0,ev=0,prot=0)
+  [7b_r1_off_W4_P_partial_1] hit=miss    cached=  0/625 lk/rs=0.00/0.00ms ttft=131.82s dec=14.22s med/p95=491.9/531.9ms comp=146.04s cache=0.0MiB(n=0,ev=0,prot=0)
+  [7b_r1_off_W4_P_partial_3] hit=miss    cached=  0/648 lk/rs=0.00/0.00ms ttft=145.17s dec= 5.89s med/p95=186.3/233.3ms comp=151.06s cache=0.0MiB(n=0,ev=0,prot=0)
+HEALTH[7b_r1_off] rpi5d rss=1195MiB hwm=1195MiB avail=7319MiB swap=0KiB(delta=+0) temp=59.8C throttle=0x0
+HEALTH[7b_r1_off] rpi58 rss=1176MiB hwm=1176MiB avail=5924MiB swap=772944KiB(delta=-3072) temp=62.6C throttle=0x0
+HEALTH[7b_r1_off] rpi4-4 rss=1176MiB hwm=1176MiB avail=6914MiB swap=103296KiB(delta=-16) temp=62.0C throttle=0x0
+HEALTH[7b_r1_off] rpi5b rss=1176MiB hwm=1176MiB avail=6647MiB swap=182272KiB(delta=+0) temp=60.4C throttle=0x0
+
+--- 7B REP 1/3 [B: CACHE ON (256 MiB)] ---
+  [7b_r1_on_W1         ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft= 34.60s dec= 5.74s med/p95=181.8/211.9ms comp= 40.34s cache=17.0MiB(n=1,ev=0,prot=0)
+  [7b_r1_on_W2         ] hit=exact   cached=620/621 lk/rs=0.01/3.34ms ttft=  0.18s dec= 5.68s med/p95=181.0/204.1ms comp=  5.86s cache=17.0MiB(n=1,ev=0,prot=0)
+  [7b_r1_on_W3t1       ] hit=partial cached=553/594 lk/rs=0.00/3.04ms ttft=  2.69s dec= 5.64s med/p95=178.7/210.9ms comp=  8.33s cache=33.2MiB(n=2,ev=0,prot=0)
+  [7b_r1_on_W3t2       ] hit=partial cached=594/693 lk/rs=0.00/3.25ms ttft=  6.44s dec= 5.76s med/p95=181.2/209.4ms comp= 12.20s cache=52.2MiB(n=3,ev=0,prot=0)
+  [7b_r1_on_W3t3       ] hit=partial cached=693/781 lk/rs=0.01/3.71ms ttft=  6.03s dec= 5.83s med/p95=186.3/207.2ms comp= 11.86s cache=73.5MiB(n=4,ev=0,prot=0)
+  [7b_r1_on_W3t4       ] hit=partial cached=781/857 lk/rs=0.01/4.22ms ttft=  5.36s dec= 5.92s med/p95=188.3/220.5ms comp= 11.27s cache=97.0MiB(n=5,ev=0,prot=0)
+  [7b_r1_on_W4_P_base  ] hit=exact   cached=620/621 lk/rs=0.01/3.51ms ttft=  0.56s dec=17.00s med/p95=506.7/543.6ms comp= 17.56s cache=131.1MiB(n=7,ev=0,prot=0)
+  [7b_r1_on_W4_P_partial_2] hit=partial cached=554/623 lk/rs=0.01/2.96ms ttft=  7.06s dec=15.07s med/p95=484.3/543.5ms comp= 22.13s cache=148.8MiB(n=8,ev=0,prot=0)
+  [7b_r1_on_W4_P_partial_1] hit=partial cached=554/625 lk/rs=0.01/3.00ms ttft= 13.59s dec=11.27s med/p95=239.6/543.7ms comp= 24.86s cache=148.8MiB(n=8,ev=0,prot=0)
+  [7b_r1_on_W4_P_partial_3] hit=partial cached=554/648 lk/rs=0.01/2.93ms ttft= 20.49s dec= 6.36s med/p95=200.6/251.0ms comp= 26.85s cache=148.8MiB(n=8,ev=0,prot=0)
+HEALTH[7b_r1_on] rpi5d rss=1345MiB hwm=1345MiB avail=7161MiB swap=0KiB(delta=+0) temp=60.4C throttle=0x0
+HEALTH[7b_r1_on] rpi58 rss=1325MiB hwm=1325MiB avail=5829MiB swap=801616KiB(delta=+25600) temp=62.0C throttle=0x0
+HEALTH[7b_r1_on] rpi4-4 rss=1326MiB hwm=1326MiB avail=6772MiB swap=103296KiB(delta=-16) temp=62.6C throttle=0x0
+HEALTH[7b_r1_on] rpi5b rss=1325MiB hwm=1325MiB avail=6502MiB swap=182272KiB(delta=+0) temp=62.0C throttle=0x0
+PARITY[7B r1]: {'W1': -1, 'W2': -1, 'W3': [-1, -1, -1, -1], 'W4': [-1, -1, -1, -1]} (-1 == EXACT_32/32)
+
+--- 7B REP 1/3 [W5: CACHE PRESSURE (32 MiB)] ---
+  [7b_r1_W5_fill       ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft= 35.10s dec= 1.25s med/p95=177.3/196.0ms comp= 36.35s cache=17.0MiB(n=1,ev=0,prot=0)
+  [7b_r1_W5_active     ] hit=exact   cached=620/621 lk/rs=0.01/3.40ms ttft=  0.19s dec=19.75s med/p95=424.3/458.4ms comp= 19.94s cache=17.0MiB(n=1,ev=0,prot=0)
+  [7b_r1_W5_other1     ] hit=miss    cached=  0/729 lk/rs=0.00/0.00ms ttft= 44.75s dec= 1.28s med/p95=183.2/192.2ms comp= 46.03s cache=19.9MiB(n=1,ev=1,prot=0)
+  [7b_r1_W5_stillhot   ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft= 34.72s dec= 1.38s med/p95=183.2/278.3ms comp= 36.09s cache=17.0MiB(n=1,ev=2,prot=0)
+  [7b_r1_W5_evict      ] hit=miss    cached=  0/729 lk/rs=0.00/0.00ms ttft= 42.35s dec= 1.27s med/p95=181.5/193.6ms comp= 43.61s cache=19.9MiB(n=1,ev=3,prot=0)
+  [7b_r1_W5_repop      ] hit=miss    cached=  0/625 lk/rs=0.00/0.00ms ttft= 34.83s dec= 1.23s med/p95=172.8/183.5ms comp= 36.05s cache=17.1MiB(n=1,ev=4,prot=0)
+  [7b_r1_W5_postpart   ] hit=partial cached=554/623 lk/rs=0.00/2.98ms ttft=  4.52s dec= 1.32s med/p95=177.3/219.9ms comp=  5.84s cache=17.1MiB(n=1,ev=4,prot=1)
+HEALTH[7b_r1_w5] rpi5d rss=1210MiB hwm=1210MiB avail=7283MiB swap=0KiB(delta=+0) temp=58.7C throttle=0x0
+HEALTH[7b_r1_w5] rpi58 rss=1196MiB hwm=1196MiB avail=5970MiB swap=786128KiB(delta=+10112) temp=62.0C throttle=0x0
+HEALTH[7b_r1_w5] rpi4-4 rss=1196MiB hwm=1196MiB avail=6947MiB swap=103296KiB(delta=-16) temp=62.6C throttle=0x0
+HEALTH[7b_r1_w5] rpi5b rss=1196MiB hwm=1196MiB avail=6628MiB swap=182272KiB(delta=+0) temp=61.5C throttle=0x0
+
+--- 7B REP 2/3 [A: CACHE OFF (0 MiB)] ---
+  [7b_r2_off_W1        ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft= 36.17s dec= 5.77s med/p95=181.8/234.6ms comp= 41.94s cache=0.0MiB(n=0,ev=0,prot=0)
+  [7b_r2_off_W2        ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft= 34.55s dec= 5.62s med/p95=178.2/201.8ms comp= 40.16s cache=0.0MiB(n=0,ev=0,prot=0)
+  [7b_r2_off_W3t1      ] hit=miss    cached=  0/594 lk/rs=0.00/0.00ms ttft= 32.96s dec= 5.56s med/p95=176.3/201.5ms comp= 38.53s cache=0.0MiB(n=0,ev=0,prot=0)
+  [7b_r2_off_W3t2      ] hit=miss    cached=  0/693 lk/rs=0.00/0.00ms ttft= 39.36s dec= 5.77s med/p95=184.1/214.4ms comp= 45.13s cache=0.0MiB(n=0,ev=0,prot=0)
+  [7b_r2_off_W3t3      ] hit=miss    cached=  0/781 lk/rs=0.00/0.00ms ttft= 45.34s dec= 5.86s med/p95=187.7/203.3ms comp= 51.19s cache=0.0MiB(n=0,ev=0,prot=0)
+  [7b_r2_off_W3t4      ] hit=miss    cached=  0/857 lk/rs=0.00/0.00ms ttft= 50.53s dec= 5.85s med/p95=185.6/216.1ms comp= 56.38s cache=0.0MiB(n=0,ev=0,prot=0)
+  [7b_r2_off_W4_P_base ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft= 80.30s dec=14.18s med/p95=451.6/488.1ms comp= 94.48s cache=0.0MiB(n=0,ev=0,prot=0)
+  [7b_r2_off_W4_P_partial_2] hit=miss    cached=  0/623 lk/rs=0.00/0.00ms ttft=113.65s dec=15.00s med/p95=479.0/516.9ms comp=128.66s cache=0.0MiB(n=0,ev=0,prot=0)
+  [7b_r2_off_W4_P_partial_1] hit=miss    cached=  0/625 lk/rs=0.00/0.00ms ttft=132.66s dec=14.29s med/p95=488.4/528.3ms comp=146.95s cache=0.0MiB(n=0,ev=0,prot=0)
+  [7b_r2_off_W4_P_partial_3] hit=miss    cached=  0/648 lk/rs=0.00/0.00ms ttft=146.13s dec= 5.82s med/p95=185.0/217.1ms comp=151.95s cache=0.0MiB(n=0,ev=0,prot=0)
+HEALTH[7b_r2_off] rpi5d rss=1196MiB hwm=1196MiB avail=7314MiB swap=0KiB(delta=+0) temp=60.4C throttle=0x0
+HEALTH[7b_r2_off] rpi58 rss=1176MiB hwm=1176MiB avail=5944MiB swap=783056KiB(delta=+7040) temp=63.1C throttle=0x0
+HEALTH[7b_r2_off] rpi4-4 rss=1176MiB hwm=1176MiB avail=6975MiB swap=103296KiB(delta=-16) temp=62.0C throttle=0x0
+HEALTH[7b_r2_off] rpi5b rss=1176MiB hwm=1176MiB avail=6653MiB swap=182272KiB(delta=+0) temp=62.6C throttle=0x0
+
+--- 7B REP 2/3 [B: CACHE ON (256 MiB)] ---
+  [7b_r2_on_W1         ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft= 34.71s dec= 5.65s med/p95=177.9/206.6ms comp= 40.36s cache=17.0MiB(n=1,ev=0,prot=0)
+  [7b_r2_on_W2         ] hit=exact   cached=620/621 lk/rs=0.01/3.34ms ttft=  0.17s dec= 5.73s med/p95=179.9/211.5ms comp=  5.90s cache=17.0MiB(n=1,ev=0,prot=0)
+  [7b_r2_on_W3t1       ] hit=partial cached=553/594 lk/rs=0.00/3.00ms ttft=  2.64s dec= 5.67s med/p95=176.8/208.1ms comp=  8.30s cache=33.2MiB(n=2,ev=0,prot=0)
+  [7b_r2_on_W3t2       ] hit=partial cached=594/693 lk/rs=0.00/3.18ms ttft=  6.57s dec= 5.86s med/p95=186.1/216.0ms comp= 12.43s cache=52.2MiB(n=3,ev=0,prot=0)
+  [7b_r2_on_W3t3       ] hit=partial cached=693/781 lk/rs=0.01/3.79ms ttft=  5.85s dec= 5.86s med/p95=191.5/203.5ms comp= 11.71s cache=73.5MiB(n=4,ev=0,prot=0)
+  [7b_r2_on_W3t4       ] hit=partial cached=781/857 lk/rs=0.01/4.13ms ttft=  5.37s dec= 5.90s med/p95=188.2/217.0ms comp= 11.27s cache=97.0MiB(n=5,ev=0,prot=0)
+  [7b_r2_on_W4_P_base  ] hit=exact   cached=620/621 lk/rs=0.01/3.28ms ttft=  0.59s dec=15.43s med/p95=498.0/524.0ms comp= 16.02s cache=131.1MiB(n=7,ev=0,prot=0)
+  [7b_r2_on_W4_P_partial_2] hit=partial cached=554/623 lk/rs=0.01/2.98ms ttft=  7.12s dec=13.46s med/p95=489.2/512.4ms comp= 20.58s cache=148.8MiB(n=8,ev=0,prot=0)
+  [7b_r2_on_W4_P_partial_1] hit=partial cached=554/625 lk/rs=0.01/3.01ms ttft= 13.46s dec=10.80s med/p95=275.0/512.4ms comp= 24.27s cache=148.8MiB(n=8,ev=0,prot=0)
+  [7b_r2_on_W4_P_partial_3] hit=partial cached=554/648 lk/rs=0.01/2.96ms ttft= 18.89s dec= 7.50s med/p95=220.5/414.2ms comp= 26.39s cache=148.8MiB(n=8,ev=0,prot=0)
+HEALTH[7b_r2_on] rpi5d rss=1345MiB hwm=1345MiB avail=7093MiB swap=0KiB(delta=+0) temp=59.8C throttle=0x0
+HEALTH[7b_r2_on] rpi58 rss=1301MiB hwm=1321MiB avail=5831MiB swap=828112KiB(delta=+52096) temp=62.6C throttle=0x0
+HEALTH[7b_r2_on] rpi4-4 rss=1326MiB hwm=1326MiB avail=6832MiB swap=103296KiB(delta=-16) temp=60.9C throttle=0x0
+HEALTH[7b_r2_on] rpi5b rss=1325MiB hwm=1325MiB avail=6490MiB swap=182272KiB(delta=+0) temp=60.9C throttle=0x0
+PARITY[7B r2]: {'W1': -1, 'W2': -1, 'W3': [-1, -1, -1, -1], 'W4': [-1, -1, -1, -1]} (-1 == EXACT_32/32)
+
+--- 7B REP 2/3 [W5: CACHE PRESSURE (32 MiB)] ---
+  [7b_r2_W5_fill       ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft= 34.48s dec= 1.30s med/p95=184.0/214.1ms comp= 35.78s cache=17.0MiB(n=1,ev=0,prot=0)
+  [7b_r2_W5_active     ] hit=exact   cached=620/621 lk/rs=0.01/3.32ms ttft=  0.19s dec=19.56s med/p95=419.1/459.7ms comp= 19.75s cache=17.0MiB(n=1,ev=0,prot=0)
+  [7b_r2_W5_other1     ] hit=miss    cached=  0/729 lk/rs=0.00/0.00ms ttft= 44.56s dec= 1.47s med/p95=191.1/336.4ms comp= 46.03s cache=19.9MiB(n=1,ev=1,prot=0)
+  [7b_r2_W5_stillhot   ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft= 34.82s dec= 1.27s med/p95=178.9/197.4ms comp= 36.09s cache=17.0MiB(n=1,ev=2,prot=0)
+  [7b_r2_W5_evict      ] hit=miss    cached=  0/729 lk/rs=0.00/0.00ms ttft= 42.23s dec= 1.28s med/p95=182.9/205.1ms comp= 43.51s cache=19.9MiB(n=1,ev=3,prot=0)
+  [7b_r2_W5_repop      ] hit=miss    cached=  0/625 lk/rs=0.00/0.00ms ttft= 35.12s dec= 1.26s med/p95=178.5/192.0ms comp= 36.39s cache=17.1MiB(n=1,ev=4,prot=0)
+  [7b_r2_W5_postpart   ] hit=partial cached=554/623 lk/rs=0.01/3.06ms ttft=  4.49s dec= 1.26s med/p95=178.8/195.5ms comp=  5.75s cache=17.1MiB(n=1,ev=4,prot=1)
+HEALTH[7b_r2_w5] rpi5d rss=1210MiB hwm=1210MiB avail=7280MiB swap=0KiB(delta=+0) temp=59.3C throttle=0x0
+HEALTH[7b_r2_w5] rpi58 rss=1177MiB hwm=1195MiB avail=5877MiB swap=793504KiB(delta=+17488) temp=60.4C throttle=0x0
+HEALTH[7b_r2_w5] rpi4-4 rss=1196MiB hwm=1196MiB avail=6946MiB swap=103248KiB(delta=-64) temp=60.4C throttle=0x0
+HEALTH[7b_r2_w5] rpi5b rss=1196MiB hwm=1196MiB avail=6624MiB swap=182272KiB(delta=+0) temp=62.6C throttle=0x0
+
+--- 7B REP 3/3 [A: CACHE OFF (0 MiB)] ---
+  [7b_r3_off_W1        ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft= 34.80s dec= 5.67s med/p95=179.4/213.3ms comp= 40.47s cache=0.0MiB(n=0,ev=0,prot=0)
+  [7b_r3_off_W2        ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft= 34.59s dec= 5.72s med/p95=184.2/207.8ms comp= 40.31s cache=0.0MiB(n=0,ev=0,prot=0)
+  [7b_r3_off_W3t1      ] hit=miss    cached=  0/594 lk/rs=0.00/0.00ms ttft= 32.70s dec= 5.69s med/p95=180.8/204.9ms comp= 38.40s cache=0.0MiB(n=0,ev=0,prot=0)
+  [7b_r3_off_W3t2      ] hit=miss    cached=  0/693 lk/rs=0.00/0.00ms ttft= 39.11s dec= 5.68s med/p95=182.2/203.3ms comp= 44.79s cache=0.0MiB(n=0,ev=0,prot=0)
+  [7b_r3_off_W3t3      ] hit=miss    cached=  0/781 lk/rs=0.00/0.00ms ttft= 45.04s dec= 5.80s med/p95=183.4/205.7ms comp= 50.84s cache=0.0MiB(n=0,ev=0,prot=0)
+  [7b_r3_off_W3t4      ] hit=miss    cached=  0/857 lk/rs=0.00/0.00ms ttft= 50.53s dec= 5.88s med/p95=188.5/222.9ms comp= 56.41s cache=0.0MiB(n=0,ev=0,prot=0)
+  [7b_r3_off_W4_P_base ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft= 79.83s dec=14.06s med/p95=452.9/477.9ms comp= 93.89s cache=0.0MiB(n=0,ev=0,prot=0)
+  [7b_r3_off_W4_P_partial_2] hit=miss    cached=  0/623 lk/rs=0.00/0.00ms ttft=113.34s dec=15.02s med/p95=480.3/520.3ms comp=128.36s cache=0.0MiB(n=0,ev=0,prot=0)
+  [7b_r3_off_W4_P_partial_1] hit=miss    cached=  0/625 lk/rs=0.00/0.00ms ttft=132.35s dec=14.10s med/p95=486.8/521.4ms comp=146.45s cache=0.0MiB(n=0,ev=0,prot=0)
+  [7b_r3_off_W4_P_partial_3] hit=miss    cached=  0/648 lk/rs=0.00/0.00ms ttft=145.58s dec= 5.96s med/p95=185.8/237.0ms comp=151.55s cache=0.0MiB(n=0,ev=0,prot=0)
+HEALTH[7b_r3_off] rpi5d rss=1196MiB hwm=1196MiB avail=7300MiB swap=0KiB(delta=+0) temp=60.4C throttle=0x0
+HEALTH[7b_r3_off] rpi58 rss=1176MiB hwm=1176MiB avail=5926MiB swap=785984KiB(delta=+9968) temp=60.9C throttle=0x0
+HEALTH[7b_r3_off] rpi4-4 rss=1176MiB hwm=1176MiB avail=6977MiB swap=103248KiB(delta=-64) temp=62.6C throttle=0x0
+HEALTH[7b_r3_off] rpi5b rss=1176MiB hwm=1176MiB avail=6651MiB swap=182272KiB(delta=+0) temp=61.5C throttle=0x0
+
+--- 7B REP 3/3 [B: CACHE ON (256 MiB)] ---
+  [7b_r3_on_W1         ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft= 34.65s dec= 5.70s med/p95=178.1/223.1ms comp= 40.35s cache=17.0MiB(n=1,ev=0,prot=0)
+  [7b_r3_on_W2         ] hit=exact   cached=620/621 lk/rs=0.01/3.35ms ttft=  0.18s dec= 5.56s med/p95=177.5/198.8ms comp=  5.74s cache=17.0MiB(n=1,ev=0,prot=0)
+  [7b_r3_on_W3t1       ] hit=partial cached=553/594 lk/rs=0.00/3.00ms ttft=  2.67s dec= 5.81s med/p95=185.1/214.0ms comp=  8.48s cache=33.2MiB(n=2,ev=0,prot=0)
+  [7b_r3_on_W3t2       ] hit=partial cached=594/693 lk/rs=0.00/3.19ms ttft=  6.39s dec= 5.83s med/p95=184.7/213.2ms comp= 12.21s cache=52.2MiB(n=3,ev=0,prot=0)
+  [7b_r3_on_W3t3       ] hit=partial cached=693/781 lk/rs=0.01/3.74ms ttft=  5.88s dec= 6.00s med/p95=187.4/221.8ms comp= 11.88s cache=73.5MiB(n=4,ev=0,prot=0)
+  [7b_r3_on_W3t4       ] hit=partial cached=781/857 lk/rs=0.01/4.13ms ttft=  5.34s dec= 5.94s med/p95=189.6/219.8ms comp= 11.29s cache=97.0MiB(n=5,ev=0,prot=0)
+  [7b_r3_on_W4_P_base  ] hit=exact   cached=620/621 lk/rs=0.01/3.33ms ttft=  0.54s dec=15.41s med/p95=497.4/519.4ms comp= 15.95s cache=131.1MiB(n=7,ev=0,prot=0)
+  [7b_r3_on_W4_P_partial_2] hit=partial cached=554/623 lk/rs=0.01/2.95ms ttft=  7.08s dec=13.44s med/p95=489.7/507.6ms comp= 20.52s cache=148.8MiB(n=8,ev=0,prot=0)
+  [7b_r3_on_W4_P_partial_1] hit=partial cached=554/625 lk/rs=0.01/2.96ms ttft= 13.46s dec= 9.79s med/p95=239.2/507.9ms comp= 23.25s cache=148.8MiB(n=8,ev=0,prot=0)
+  [7b_r3_on_W4_P_partial_3] hit=partial cached=554/648 lk/rs=0.01/2.94ms ttft= 18.84s dec= 6.47s med/p95=201.2/245.7ms comp= 25.32s cache=148.8MiB(n=8,ev=0,prot=0)
+HEALTH[7b_r3_on] rpi5d rss=1345MiB hwm=1345MiB avail=7137MiB swap=0KiB(delta=+0) temp=59.8C throttle=0x0
+HEALTH[7b_r3_on] rpi58 rss=1325MiB hwm=1325MiB avail=5794MiB swap=785984KiB(delta=+9968) temp=62.0C throttle=0x0
+HEALTH[7b_r3_on] rpi4-4 rss=1325MiB hwm=1325MiB avail=6830MiB swap=103248KiB(delta=-64) temp=60.9C throttle=0x0
+HEALTH[7b_r3_on] rpi5b rss=1325MiB hwm=1325MiB avail=6507MiB swap=182272KiB(delta=+0) temp=60.9C throttle=0x0
+PARITY[7B r3]: {'W1': -1, 'W2': -1, 'W3': [-1, -1, -1, -1], 'W4': [-1, -1, -1, -1]} (-1 == EXACT_32/32)
+
+--- 7B REP 3/3 [W5: CACHE PRESSURE (32 MiB)] ---
+  [7b_r3_W5_fill       ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft= 36.27s dec= 1.25s med/p95=175.0/187.6ms comp= 37.53s cache=17.0MiB(n=1,ev=0,prot=0)
+  [7b_r3_W5_active     ] hit=exact   cached=620/621 lk/rs=0.01/3.49ms ttft=  0.18s dec=19.63s med/p95=410.0/468.6ms comp= 19.82s cache=17.0MiB(n=1,ev=0,prot=0)
+  [7b_r3_W5_other1     ] hit=miss    cached=  0/729 lk/rs=0.00/0.00ms ttft= 44.59s dec= 1.30s med/p95=185.6/194.9ms comp= 45.89s cache=19.9MiB(n=1,ev=1,prot=0)
+  [7b_r3_W5_stillhot   ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft= 34.49s dec= 1.39s med/p95=181.4/297.6ms comp= 35.88s cache=17.0MiB(n=1,ev=2,prot=0)
+  [7b_r3_W5_evict      ] hit=miss    cached=  0/729 lk/rs=0.00/0.00ms ttft= 41.39s dec= 1.29s med/p95=189.8/196.4ms comp= 42.68s cache=19.9MiB(n=1,ev=3,prot=0)
+  [7b_r3_W5_repop      ] hit=miss    cached=  0/625 lk/rs=0.00/0.00ms ttft= 34.79s dec= 1.22s med/p95=171.0/182.4ms comp= 36.01s cache=17.1MiB(n=1,ev=4,prot=0)
+  [7b_r3_W5_postpart   ] hit=partial cached=554/623 lk/rs=0.00/2.95ms ttft=  4.50s dec= 1.26s med/p95=180.5/207.3ms comp=  5.76s cache=17.1MiB(n=1,ev=4,prot=1)
+HEALTH[7b_r3_w5] rpi5d rss=1210MiB hwm=1210MiB avail=7289MiB swap=0KiB(delta=+0) temp=59.8C throttle=0x0
+HEALTH[7b_r3_w5] rpi58 rss=1196MiB hwm=1196MiB avail=5961MiB swap=784960KiB(delta=+8944) temp=61.5C throttle=0x0
+HEALTH[7b_r3_w5] rpi4-4 rss=1196MiB hwm=1196MiB avail=6956MiB swap=103248KiB(delta=-64) temp=59.8C throttle=0x0
+HEALTH[7b_r3_w5] rpi5b rss=1196MiB hwm=1196MiB avail=6633MiB swap=182272KiB(delta=+0) temp=61.5C throttle=0x0
+
+ALL REQUESTED THREE-MODEL PREFIX CACHE BENCHMARKS COMPLETED
+LINK_CHECK[rpi5d] eth1=2500M
+LINK_CHECK[rpi58] eth1=2500M
+LINK_CHECK[rpi4-4] eth1=2500M
+LINK_CHECK[rpi5b] eth1=2500M
+SHARED_PREFIX tokens=552
+PROMPT[P_base     ] tokens=621
+PROMPT[P_partial_1] tokens=625
+PROMPT[P_partial_2] tokens=623
+PROMPT[P_partial_3] tokens=648
+PROMPT[P_partial_4] tokens=599
+PROMPT[P_other    ] tokens=729
+WORKLOAD_PROMPT[P_base     ] tokens=621
+WORKLOAD_PROMPT[P_partial_1] tokens=625
+WORKLOAD_PROMPT[P_partial_2] tokens=623
+WORKLOAD_PROMPT[P_partial_3] tokens=648
+WORKLOAD_PROMPT[P_partial_4] tokens=599
+WORKLOAD_PROMPT[P_other    ] tokens=729
+WORKLOAD_PROMPT[W3_t1      ] tokens=594
+WORKLOAD_PROMPT[W3_t2      ] tokens=693
+WORKLOAD_PROMPT[W3_t3      ] tokens=781
+WORKLOAD_PROMPT[W3_t4      ] tokens=857
+
+==================== FULL SUITE: 14B (3 PAIRED REPS) ====================
+
+--- 14B REP 1/3 [A: CACHE OFF (0 MiB)] ---
+  [14b_r1_off_W1       ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft= 74.01s dec=11.68s med/p95=379.0/408.7ms comp= 85.69s cache=0.0MiB(n=0,ev=0,prot=0)
+  [14b_r1_off_W2       ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft= 75.10s dec=11.73s med/p95=373.3/452.7ms comp= 86.84s cache=0.0MiB(n=0,ev=0,prot=0)
+  [14b_r1_off_W3t1     ] hit=miss    cached=  0/594 lk/rs=0.00/0.00ms ttft= 69.95s dec=11.79s med/p95=373.1/404.7ms comp= 81.74s cache=0.0MiB(n=0,ev=0,prot=0)
+  [14b_r1_off_W3t2     ] hit=miss    cached=  0/693 lk/rs=0.00/0.00ms ttft= 83.90s dec=11.83s med/p95=379.4/416.2ms comp= 95.74s cache=0.0MiB(n=0,ev=0,prot=0)
+  [14b_r1_off_W3t3     ] hit=miss    cached=  0/781 lk/rs=0.00/0.00ms ttft= 98.31s dec=11.94s med/p95=386.6/416.1ms comp=110.25s cache=0.0MiB(n=0,ev=0,prot=0)
+  [14b_r1_off_W3t4     ] hit=miss    cached=  0/857 lk/rs=0.00/0.00ms ttft=107.91s dec=12.19s med/p95=393.0/418.1ms comp=120.10s cache=0.0MiB(n=0,ev=0,prot=0)
+  [14b_r1_off_W4_P_base] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft=169.26s dec=29.69s med/p95=960.9/992.0ms comp=198.95s cache=0.0MiB(n=0,ev=0,prot=0)
+  [14b_r1_off_W4_P_partial_2] hit=miss    cached=  0/623 lk/rs=0.00/0.00ms ttft=240.57s dec=31.90s med/p95=1026.9/1078.1ms comp=272.46s cache=0.0MiB(n=0,ev=0,prot=0)
+  [14b_r1_off_W4_P_partial_1] hit=miss    cached=  0/625 lk/rs=0.00/0.00ms ttft=281.07s dec=30.34s med/p95=1049.3/1111.9ms comp=311.42s cache=0.0MiB(n=0,ev=0,prot=0)
+  [14b_r1_off_W4_P_partial_3] hit=miss    cached=  0/648 lk/rs=0.00/0.00ms ttft=309.72s dec=11.89s med/p95=380.1/430.3ms comp=321.62s cache=0.0MiB(n=0,ev=0,prot=0)
+HEALTH[14b_r1_off] rpi5d rss=2502MiB hwm=2502MiB avail=7029MiB swap=0KiB(delta=+0) temp=59.8C throttle=0x0
+HEALTH[14b_r1_off] rpi58 rss=2482MiB hwm=2482MiB avail=5636MiB swap=783936KiB(delta=-1024) temp=63.1C throttle=0x0
+HEALTH[14b_r1_off] rpi4-4 rss=2482MiB hwm=2482MiB avail=6610MiB swap=103424KiB(delta=+192) temp=60.9C throttle=0x0
+HEALTH[14b_r1_off] rpi5b rss=2482MiB hwm=2482MiB avail=6370MiB swap=182272KiB(delta=+0) temp=61.5C throttle=0x0
+
+--- 14B REP 1/3 [B: CACHE ON (256 MiB)] ---
+  [14b_r1_on_W1        ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft= 74.29s dec=11.71s med/p95=372.8/419.7ms comp= 86.01s cache=58.2MiB(n=1,ev=0,prot=0)
+  [14b_r1_on_W2        ] hit=exact   cached=620/621 lk/rs=0.01/11.41ms ttft=  0.40s dec=11.91s med/p95=381.7/418.4ms comp= 12.31s cache=58.2MiB(n=1,ev=0,prot=0)
+  [14b_r1_on_W3t1      ] hit=partial cached=553/594 lk/rs=0.00/10.59ms ttft=  5.93s dec=11.76s med/p95=371.2/424.9ms comp= 17.69s cache=113.9MiB(n=2,ev=0,prot=0)
+  [14b_r1_on_W3t2      ] hit=partial cached=594/693 lk/rs=0.01/10.91ms ttft= 13.95s dec=11.93s med/p95=380.9/426.0ms comp= 25.88s cache=178.9MiB(n=3,ev=0,prot=0)
+  [14b_r1_on_W3t3      ] hit=partial cached=693/781 lk/rs=0.01/12.72ms ttft= 12.97s dec=12.26s med/p95=388.9/430.7ms comp= 25.24s cache=252.1MiB(n=4,ev=0,prot=0)
+  [14b_r1_on_W3t4      ] hit=partial cached=781/857 lk/rs=0.01/14.19ms ttft= 11.81s dec=12.22s med/p95=390.3/432.2ms comp= 24.02s cache=218.5MiB(n=3,ev=2,prot=2)
+  [14b_r1_on_W4_P_base ] hit=partial cached=553/621 lk/rs=0.01/10.07ms ttft= 19.59s dec=31.66s med/p95=1069.2/1137.5ms comp= 51.24s cache=199.7MiB(n=3,ev=6,prot=6)
+  [14b_r1_on_W4_P_partial_2] hit=partial cached=553/623 lk/rs=0.01/10.33ms ttft= 30.57s dec=25.58s med/p95=1037.0/1115.1ms comp= 56.14s cache=199.7MiB(n=3,ev=6,prot=6)
+  [14b_r1_on_W4_P_partial_1] hit=partial cached=553/625 lk/rs=0.01/10.11ms ttft= 38.12s dec=21.03s med/p95=519.1/1089.7ms comp= 59.15s cache=199.7MiB(n=3,ev=6,prot=6)
+  [14b_r1_on_W4_P_partial_3] hit=partial cached=553/648 lk/rs=0.01/10.24ms ttft= 48.80s dec=14.15s med/p95=447.6/614.4ms comp= 62.95s cache=199.7MiB(n=3,ev=6,prot=6)
+HEALTH[14b_r1_on] rpi5d rss=2702MiB hwm=2755MiB avail=6821MiB swap=0KiB(delta=+0) temp=60.4C throttle=0x0
+HEALTH[14b_r1_on] rpi58 rss=2682MiB hwm=2736MiB avail=5483MiB swap=790080KiB(delta=+5120) temp=64.2C throttle=0x0
+HEALTH[14b_r1_on] rpi4-4 rss=2682MiB hwm=2736MiB avail=6501MiB swap=106080KiB(delta=+2848) temp=62.0C throttle=0x0
+HEALTH[14b_r1_on] rpi5b rss=2682MiB hwm=2735MiB avail=6161MiB swap=182272KiB(delta=+0) temp=62.0C throttle=0x0
+PARITY[14B r1]: {'W1': -1, 'W2': -1, 'W3': [-1, -1, -1, -1], 'W4': [-1, -1, -1, -1]} (-1 == EXACT_32/32)
+
+--- 14B REP 1/3 [W5: CACHE PRESSURE (80 MiB)] ---
+  [14b_r1_W5_fill      ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft= 73.91s dec= 2.63s med/p95=361.9/402.5ms comp= 76.54s cache=58.2MiB(n=1,ev=0,prot=0)
+  [14b_r1_W5_active    ] hit=exact   cached=620/621 lk/rs=0.01/11.36ms ttft=  0.43s dec=41.78s med/p95=885.6/963.6ms comp= 42.21s cache=58.2MiB(n=1,ev=0,prot=0)
+  [14b_r1_W5_other1    ] hit=miss    cached=  0/729 lk/rs=0.00/0.00ms ttft= 95.12s dec= 2.68s med/p95=378.6/397.0ms comp= 97.80s cache=68.3MiB(n=1,ev=1,prot=0)
+  [14b_r1_W5_stillhot  ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft= 73.66s dec= 2.62s med/p95=374.8/392.6ms comp= 76.28s cache=58.2MiB(n=1,ev=2,prot=0)
+  [14b_r1_W5_evict     ] hit=miss    cached=  0/729 lk/rs=0.00/0.00ms ttft= 89.22s dec= 2.68s med/p95=377.4/413.7ms comp= 91.90s cache=68.3MiB(n=1,ev=3,prot=0)
+  [14b_r1_W5_repop     ] hit=miss    cached=  0/625 lk/rs=0.00/0.00ms ttft= 74.70s dec= 2.73s med/p95=381.5/422.8ms comp= 77.44s cache=58.6MiB(n=1,ev=4,prot=0)
+  [14b_r1_W5_postpart  ] hit=partial cached=554/623 lk/rs=0.00/10.29ms ttft=  9.62s dec= 2.69s med/p95=388.0/403.8ms comp= 12.31s cache=58.6MiB(n=1,ev=4,prot=1)
+HEALTH[14b_r1_w5] rpi5d rss=2555MiB hwm=2562MiB avail=6964MiB swap=0KiB(delta=+0) temp=59.8C throttle=0x0
+HEALTH[14b_r1_w5] rpi58 rss=2540MiB hwm=2548MiB avail=5578MiB swap=788032KiB(delta=+3072) temp=62.6C throttle=0x0
+HEALTH[14b_r1_w5] rpi4-4 rss=2541MiB hwm=2548MiB avail=6625MiB swap=106048KiB(delta=+2816) temp=60.9C throttle=0x0
+HEALTH[14b_r1_w5] rpi5b rss=2540MiB hwm=2548MiB avail=6308MiB swap=182272KiB(delta=+0) temp=62.0C throttle=0x0
+
+--- 14B REP 2/3 [A: CACHE OFF (0 MiB)] ---
+  [14b_r2_off_W1       ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft= 75.58s dec=11.50s med/p95=370.4/401.0ms comp= 87.08s cache=0.0MiB(n=0,ev=0,prot=0)
+  [14b_r2_off_W2       ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft= 73.43s dec=11.89s med/p95=376.4/418.2ms comp= 85.32s cache=0.0MiB(n=0,ev=0,prot=0)
+  [14b_r2_off_W3t1     ] hit=miss    cached=  0/594 lk/rs=0.00/0.00ms ttft= 69.88s dec=11.66s med/p95=375.6/400.4ms comp= 81.54s cache=0.0MiB(n=0,ev=0,prot=0)
+  [14b_r2_off_W3t2     ] hit=miss    cached=  0/693 lk/rs=0.00/0.00ms ttft= 83.92s dec=11.73s med/p95=377.1/414.2ms comp= 95.64s cache=0.0MiB(n=0,ev=0,prot=0)
+  [14b_r2_off_W3t3     ] hit=miss    cached=  0/781 lk/rs=0.00/0.00ms ttft= 96.93s dec=11.94s med/p95=380.5/426.1ms comp=108.87s cache=0.0MiB(n=0,ev=0,prot=0)
+  [14b_r2_off_W3t4     ] hit=miss    cached=  0/857 lk/rs=0.00/0.00ms ttft=108.36s dec=12.25s med/p95=389.3/448.3ms comp=120.61s cache=0.0MiB(n=0,ev=0,prot=0)
+  [14b_r2_off_W4_P_base] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft=169.00s dec=29.80s med/p95=957.4/1012.8ms comp=198.80s cache=0.0MiB(n=0,ev=0,prot=0)
+  [14b_r2_off_W4_P_partial_2] hit=miss    cached=  0/623 lk/rs=0.00/0.00ms ttft=239.90s dec=31.73s med/p95=1015.9/1085.6ms comp=271.64s cache=0.0MiB(n=0,ev=0,prot=0)
+  [14b_r2_off_W4_P_partial_1] hit=miss    cached=  0/625 lk/rs=0.00/0.00ms ttft=280.20s dec=30.46s med/p95=1054.8/1113.2ms comp=310.66s cache=0.0MiB(n=0,ev=0,prot=0)
+  [14b_r2_off_W4_P_partial_3] hit=miss    cached=  0/648 lk/rs=0.00/0.00ms ttft=308.94s dec=12.04s med/p95=378.7/440.7ms comp=320.98s cache=0.0MiB(n=0,ev=0,prot=0)
+HEALTH[14b_r2_off] rpi5d rss=2502MiB hwm=2502MiB avail=7039MiB swap=0KiB(delta=+0) temp=59.3C throttle=0x0
+HEALTH[14b_r2_off] rpi58 rss=2482MiB hwm=2482MiB avail=5653MiB swap=788032KiB(delta=+3072) temp=62.0C throttle=0x0
+HEALTH[14b_r2_off] rpi4-4 rss=2482MiB hwm=2482MiB avail=6697MiB swap=105984KiB(delta=+2752) temp=62.0C throttle=0x0
+HEALTH[14b_r2_off] rpi5b rss=2482MiB hwm=2482MiB avail=6368MiB swap=182272KiB(delta=+0) temp=61.5C throttle=0x0
+
+--- 14B REP 2/3 [B: CACHE ON (256 MiB)] ---
+  [14b_r2_on_W1        ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft= 73.62s dec=11.54s med/p95=370.6/394.2ms comp= 85.16s cache=58.2MiB(n=1,ev=0,prot=0)
+  [14b_r2_on_W2        ] hit=exact   cached=620/621 lk/rs=0.01/11.46ms ttft=  0.44s dec=11.51s med/p95=370.5/397.8ms comp= 11.95s cache=58.2MiB(n=1,ev=0,prot=0)
+  [14b_r2_on_W3t1      ] hit=partial cached=553/594 lk/rs=0.00/10.27ms ttft=  5.81s dec=12.43s med/p95=378.5/551.6ms comp= 18.25s cache=113.9MiB(n=2,ev=0,prot=0)
+  [14b_r2_on_W3t2      ] hit=partial cached=594/693 lk/rs=0.00/10.96ms ttft= 14.18s dec=11.70s med/p95=372.8/400.7ms comp= 25.88s cache=178.9MiB(n=3,ev=0,prot=0)
+  [14b_r2_on_W3t3      ] hit=partial cached=693/781 lk/rs=0.01/12.58ms ttft= 12.92s dec=11.98s med/p95=380.1/409.8ms comp= 24.90s cache=252.1MiB(n=4,ev=0,prot=0)
+  [14b_r2_on_W3t4      ] hit=partial cached=781/857 lk/rs=0.01/14.35ms ttft= 11.85s dec=12.11s med/p95=383.6/431.9ms comp= 23.95s cache=218.5MiB(n=3,ev=2,prot=2)
+  [14b_r2_on_W4_P_base ] hit=partial cached=553/621 lk/rs=0.01/10.19ms ttft= 19.43s dec=31.48s med/p95=1070.1/1140.5ms comp= 50.91s cache=199.7MiB(n=3,ev=6,prot=6)
+  [14b_r2_on_W4_P_partial_2] hit=partial cached=553/623 lk/rs=0.01/10.16ms ttft= 30.49s dec=25.24s med/p95=1026.1/1090.3ms comp= 55.73s cache=199.7MiB(n=3,ev=6,prot=6)
+  [14b_r2_on_W4_P_partial_1] hit=partial cached=553/625 lk/rs=0.00/10.00ms ttft= 37.86s dec=20.82s med/p95=502.3/1090.5ms comp= 58.69s cache=199.7MiB(n=3,ev=6,prot=6)
+  [14b_r2_on_W4_P_partial_3] hit=partial cached=553/648 lk/rs=0.01/10.10ms ttft= 48.49s dec=13.95s med/p95=437.2/596.7ms comp= 62.44s cache=199.7MiB(n=3,ev=6,prot=6)
+HEALTH[14b_r2_on] rpi5d rss=2702MiB hwm=2756MiB avail=6819MiB swap=0KiB(delta=+0) temp=59.8C throttle=0x0
+HEALTH[14b_r2_on] rpi58 rss=2682MiB hwm=2735MiB avail=5480MiB swap=787008KiB(delta=+2048) temp=63.1C throttle=0x0
+HEALTH[14b_r2_on] rpi4-4 rss=2682MiB hwm=2737MiB avail=6494MiB swap=105984KiB(delta=+2752) temp=62.0C throttle=0x0
+HEALTH[14b_r2_on] rpi5b rss=2682MiB hwm=2735MiB avail=6171MiB swap=182272KiB(delta=+0) temp=62.0C throttle=0x0
+PARITY[14B r2]: {'W1': -1, 'W2': -1, 'W3': [-1, -1, -1, -1], 'W4': [-1, -1, -1, -1]} (-1 == EXACT_32/32)
+
+--- 14B REP 2/3 [W5: CACHE PRESSURE (80 MiB)] ---
+  [14b_r2_W5_fill      ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft= 74.12s dec= 2.63s med/p95=376.7/392.6ms comp= 76.75s cache=58.2MiB(n=1,ev=0,prot=0)
+  [14b_r2_W5_active    ] hit=exact   cached=620/621 lk/rs=0.01/11.50ms ttft=  0.40s dec=41.62s med/p95=881.5/958.7ms comp= 42.02s cache=58.2MiB(n=1,ev=0,prot=0)
+  [14b_r2_W5_other1    ] hit=miss    cached=  0/729 lk/rs=0.00/0.00ms ttft= 94.79s dec= 2.83s med/p95=391.9/459.1ms comp= 97.61s cache=68.3MiB(n=1,ev=1,prot=0)
+  [14b_r2_W5_stillhot  ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft= 73.85s dec= 2.67s med/p95=371.7/409.8ms comp= 76.52s cache=58.2MiB(n=1,ev=2,prot=0)
+  [14b_r2_W5_evict     ] hit=miss    cached=  0/729 lk/rs=0.00/0.00ms ttft= 89.51s dec= 2.77s med/p95=391.3/416.1ms comp= 92.28s cache=68.3MiB(n=1,ev=3,prot=0)
+  [14b_r2_W5_repop     ] hit=miss    cached=  0/625 lk/rs=0.00/0.00ms ttft= 74.22s dec= 2.67s med/p95=370.6/409.5ms comp= 76.89s cache=58.6MiB(n=1,ev=4,prot=0)
+  [14b_r2_W5_postpart  ] hit=partial cached=554/623 lk/rs=0.00/10.30ms ttft=  9.81s dec= 2.58s med/p95=366.5/393.7ms comp= 12.39s cache=58.6MiB(n=1,ev=4,prot=1)
+HEALTH[14b_r2_w5] rpi5d rss=2555MiB hwm=2561MiB avail=6965MiB swap=0KiB(delta=+0) temp=59.8C throttle=0x0
+HEALTH[14b_r2_w5] rpi58 rss=2540MiB hwm=2548MiB avail=5626MiB swap=787008KiB(delta=+2048) temp=61.5C throttle=0x0
+HEALTH[14b_r2_w5] rpi4-4 rss=2541MiB hwm=2549MiB avail=6615MiB swap=105936KiB(delta=+2704) temp=59.8C throttle=0x0
+HEALTH[14b_r2_w5] rpi5b rss=2540MiB hwm=2549MiB avail=6314MiB swap=182272KiB(delta=+0) temp=62.0C throttle=0x0
+
+--- 14B REP 3/3 [A: CACHE OFF (0 MiB)] ---
+  [14b_r3_off_W1       ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft= 73.69s dec=11.63s med/p95=372.0/404.0ms comp= 85.32s cache=0.0MiB(n=0,ev=0,prot=0)
+  [14b_r3_off_W2       ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft= 73.70s dec=11.50s med/p95=366.0/401.6ms comp= 85.20s cache=0.0MiB(n=0,ev=0,prot=0)
+  [14b_r3_off_W3t1     ] hit=miss    cached=  0/594 lk/rs=0.00/0.00ms ttft= 70.09s dec=11.63s med/p95=370.6/422.4ms comp= 81.72s cache=0.0MiB(n=0,ev=0,prot=0)
+  [14b_r3_off_W3t2     ] hit=miss    cached=  0/693 lk/rs=0.00/0.00ms ttft= 83.56s dec=11.75s med/p95=371.4/413.6ms comp= 95.31s cache=0.0MiB(n=0,ev=0,prot=0)
+  [14b_r3_off_W3t3     ] hit=miss    cached=  0/781 lk/rs=0.00/0.00ms ttft= 96.67s dec=11.94s med/p95=385.7/405.2ms comp=108.61s cache=0.0MiB(n=0,ev=0,prot=0)
+  [14b_r3_off_W3t4     ] hit=miss    cached=  0/857 lk/rs=0.00/0.00ms ttft=108.76s dec=12.09s med/p95=384.3/428.0ms comp=120.85s cache=0.0MiB(n=0,ev=0,prot=0)
+  [14b_r3_off_W4_P_base] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft=170.12s dec=29.88s med/p95=963.9/1022.6ms comp=200.00s cache=0.0MiB(n=0,ev=0,prot=0)
+  [14b_r3_off_W4_P_partial_2] hit=miss    cached=  0/623 lk/rs=0.00/0.00ms ttft=241.35s dec=31.86s med/p95=1026.5/1084.5ms comp=273.21s cache=0.0MiB(n=0,ev=0,prot=0)
+  [14b_r3_off_W4_P_partial_1] hit=miss    cached=  0/625 lk/rs=0.00/0.00ms ttft=281.82s dec=30.55s med/p95=1054.2/1149.7ms comp=312.37s cache=0.0MiB(n=0,ev=0,prot=0)
+  [14b_r3_off_W4_P_partial_3] hit=miss    cached=  0/648 lk/rs=0.00/0.00ms ttft=310.69s dec=11.97s med/p95=386.5/432.5ms comp=322.66s cache=0.0MiB(n=0,ev=0,prot=0)
+HEALTH[14b_r3_off] rpi5d rss=2502MiB hwm=2502MiB avail=7037MiB swap=0KiB(delta=+0) temp=59.8C throttle=0x0
+HEALTH[14b_r3_off] rpi58 rss=2482MiB hwm=2482MiB avail=5614MiB swap=784960KiB(delta=+0) temp=63.1C throttle=0x0
+HEALTH[14b_r3_off] rpi4-4 rss=2482MiB hwm=2482MiB avail=6710MiB swap=105920KiB(delta=+2688) temp=62.0C throttle=0x0
+HEALTH[14b_r3_off] rpi5b rss=2482MiB hwm=2482MiB avail=6371MiB swap=182272KiB(delta=+0) temp=61.5C throttle=0x0
+
+--- 14B REP 3/3 [B: CACHE ON (256 MiB)] ---
+  [14b_r3_on_W1        ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft= 73.51s dec=11.70s med/p95=374.3/408.7ms comp= 85.21s cache=58.2MiB(n=1,ev=0,prot=0)
+  [14b_r3_on_W2        ] hit=exact   cached=620/621 lk/rs=0.01/11.33ms ttft=  0.39s dec=11.68s med/p95=376.1/400.8ms comp= 12.06s cache=58.2MiB(n=1,ev=0,prot=0)
+  [14b_r3_on_W3t1      ] hit=partial cached=553/594 lk/rs=0.00/10.27ms ttft=  5.77s dec=11.89s med/p95=373.1/427.5ms comp= 17.66s cache=113.9MiB(n=2,ev=0,prot=0)
+  [14b_r3_on_W3t2      ] hit=partial cached=594/693 lk/rs=0.00/11.14ms ttft= 13.95s dec=11.88s med/p95=374.7/419.7ms comp= 25.82s cache=178.9MiB(n=3,ev=0,prot=0)
+  [14b_r3_on_W3t3      ] hit=partial cached=693/781 lk/rs=0.01/12.61ms ttft= 13.14s dec=11.96s med/p95=380.7/421.5ms comp= 25.10s cache=252.1MiB(n=4,ev=0,prot=0)
+  [14b_r3_on_W3t4      ] hit=partial cached=781/857 lk/rs=0.01/14.33ms ttft= 11.95s dec=12.21s med/p95=387.0/426.3ms comp= 24.16s cache=218.5MiB(n=3,ev=2,prot=2)
+  [14b_r3_on_W4_P_base ] hit=partial cached=553/621 lk/rs=0.01/10.14ms ttft= 19.63s dec=31.41s med/p95=1068.6/1139.6ms comp= 51.03s cache=199.7MiB(n=3,ev=6,prot=6)
+  [14b_r3_on_W4_P_partial_2] hit=partial cached=553/623 lk/rs=0.01/10.13ms ttft= 30.52s dec=25.32s med/p95=1035.3/1101.5ms comp= 55.84s cache=199.7MiB(n=3,ev=6,prot=6)
+  [14b_r3_on_W4_P_partial_1] hit=partial cached=553/625 lk/rs=0.01/10.22ms ttft= 37.93s dec=20.93s med/p95=492.7/1097.4ms comp= 58.85s cache=199.7MiB(n=3,ev=6,prot=6)
+  [14b_r3_on_W4_P_partial_3] hit=partial cached=553/648 lk/rs=0.01/10.34ms ttft= 48.72s dec=13.92s med/p95=452.5/579.4ms comp= 62.64s cache=199.7MiB(n=3,ev=6,prot=6)
+HEALTH[14b_r3_on] rpi5d rss=2702MiB hwm=2756MiB avail=6819MiB swap=0KiB(delta=+0) temp=59.3C throttle=0x0
+HEALTH[14b_r3_on] rpi58 rss=2682MiB hwm=2736MiB avail=5452MiB swap=784960KiB(delta=+0) temp=63.7C throttle=0x0
+HEALTH[14b_r3_on] rpi4-4 rss=2682MiB hwm=2735MiB avail=6559MiB swap=105920KiB(delta=+2688) temp=62.0C throttle=0x0
+HEALTH[14b_r3_on] rpi5b rss=2682MiB hwm=2736MiB avail=6158MiB swap=182272KiB(delta=+0) temp=62.0C throttle=0x0
+PARITY[14B r3]: {'W1': -1, 'W2': -1, 'W3': [-1, -1, -1, -1], 'W4': [-1, -1, -1, -1]} (-1 == EXACT_32/32)
+
+--- 14B REP 3/3 [W5: CACHE PRESSURE (80 MiB)] ---
+  [14b_r3_W5_fill      ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft= 74.40s dec= 2.68s med/p95=380.8/404.6ms comp= 77.08s cache=58.2MiB(n=1,ev=0,prot=0)
+  [14b_r3_W5_active    ] hit=exact   cached=620/621 lk/rs=0.01/11.39ms ttft=  0.38s dec=41.61s med/p95=881.5/976.9ms comp= 41.99s cache=58.2MiB(n=1,ev=0,prot=0)
+  [14b_r3_W5_other1    ] hit=miss    cached=  0/729 lk/rs=0.00/0.00ms ttft= 95.00s dec= 2.70s med/p95=392.9/399.1ms comp= 97.70s cache=68.3MiB(n=1,ev=1,prot=0)
+  [14b_r3_W5_stillhot  ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft= 73.71s dec= 2.60s med/p95=366.0/397.4ms comp= 76.32s cache=58.2MiB(n=1,ev=2,prot=0)
+  [14b_r3_W5_evict     ] hit=miss    cached=  0/729 lk/rs=0.00/0.00ms ttft= 88.92s dec= 2.70s med/p95=378.8/401.1ms comp= 91.62s cache=68.3MiB(n=1,ev=3,prot=0)
+  [14b_r3_W5_repop     ] hit=miss    cached=  0/625 lk/rs=0.00/0.00ms ttft= 74.11s dec= 2.62s med/p95=369.5/391.0ms comp= 76.73s cache=58.6MiB(n=1,ev=4,prot=0)
+  [14b_r3_W5_postpart  ] hit=partial cached=554/623 lk/rs=0.00/10.24ms ttft=  9.67s dec= 2.56s med/p95=365.5/377.4ms comp= 12.23s cache=58.6MiB(n=1,ev=4,prot=1)
+HEALTH[14b_r3_w5] rpi5d rss=2555MiB hwm=2562MiB avail=6960MiB swap=0KiB(delta=+0) temp=58.7C throttle=0x0
+HEALTH[14b_r3_w5] rpi58 rss=2540MiB hwm=2548MiB avail=5617MiB swap=784960KiB(delta=+0) temp=62.0C throttle=0x0
+HEALTH[14b_r3_w5] rpi4-4 rss=2541MiB hwm=2548MiB avail=6703MiB swap=105904KiB(delta=+2672) temp=62.0C throttle=0x0
+HEALTH[14b_r3_w5] rpi5b rss=2540MiB hwm=2548MiB avail=6304MiB swap=182272KiB(delta=+0) temp=60.9C throttle=0x0
+
+ALL REQUESTED THREE-MODEL PREFIX CACHE BENCHMARKS COMPLETED
+LINK_CHECK[rpi5d] eth1=2500M
+LINK_CHECK[rpi58] eth1=2500M
+LINK_CHECK[rpi4-4] eth1=2500M
+Traceback (most recent call last):
+  File "/home/stevef/dev/littlebit.axcl/results/cpu_tp4_prefix_cache_3model_bench_20261214.py", line 533, in <module>
+    main()
+  File "/home/stevef/dev/littlebit.axcl/results/cpu_tp4_prefix_cache_3model_bench_20261214.py", line 511, in main
+    verify_cluster_links()
+  File "/home/stevef/dev/littlebit.axcl/results/cpu_tp4_prefix_cache_3model_bench_20261214.py", line 495, in verify_cluster_links
+    spd = subprocess.run(
+          ^^^^^^^^^^^^^^^
+  File "/home/stevef/.pyenv/versions/3.12.2/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=8', 'pi@192.168.10.2', 'cat /sys/class/net/eth1/speed']' returned non-zero exit status 1.
+LINK_CHECK[rpi5d] eth1=2500M
+LINK_CHECK[rpi58] eth1=2500M
+LINK_CHECK[rpi4-4] eth1=2500M
+LINK_CHECK[rpi5b] eth1=EINVAL_fallback ping=(rtt min/avg/max/mdev = 0.212/0.228/0.245/0.016 ms)
+SHARED_PREFIX tokens=552
+PROMPT[P_base     ] tokens=621
+PROMPT[P_partial_1] tokens=625
+PROMPT[P_partial_2] tokens=623
+PROMPT[P_partial_3] tokens=648
+PROMPT[P_partial_4] tokens=599
+PROMPT[P_other    ] tokens=729
+WORKLOAD_PROMPT[P_base     ] tokens=621
+WORKLOAD_PROMPT[P_partial_1] tokens=625
+WORKLOAD_PROMPT[P_partial_2] tokens=623
+WORKLOAD_PROMPT[P_partial_3] tokens=648
+WORKLOAD_PROMPT[P_partial_4] tokens=599
+WORKLOAD_PROMPT[P_other    ] tokens=729
+WORKLOAD_PROMPT[W3_t1      ] tokens=594
+WORKLOAD_PROMPT[W3_t2      ] tokens=693
+WORKLOAD_PROMPT[W3_t3      ] tokens=781
+WORKLOAD_PROMPT[W3_t4      ] tokens=857
+
+==================== FULL SUITE: 32B (3 PAIRED REPS) ====================
+
+--- 32B REP 1/3 [A: CACHE OFF (0 MiB)] ---
+  [32b_r1_off_W1       ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft=153.21s dec=24.73s med/p95=760.7/985.4ms comp=177.94s cache=0.0MiB(n=0,ev=0,prot=0)
+  [32b_r1_off_W2       ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft=136.97s dec=23.13s med/p95=734.9/845.8ms comp=160.10s cache=0.0MiB(n=0,ev=0,prot=0)
+  [32b_r1_off_W3t1     ] hit=miss    cached=  0/594 lk/rs=0.00/0.00ms ttft=128.57s dec=22.48s med/p95=727.5/758.6ms comp=151.06s cache=0.0MiB(n=0,ev=0,prot=0)
+  [32b_r1_off_W3t2     ] hit=miss    cached=  0/693 lk/rs=0.00/0.00ms ttft=152.07s dec=22.72s med/p95=725.9/767.9ms comp=174.79s cache=0.0MiB(n=0,ev=0,prot=0)
+  [32b_r1_off_W3t3     ] hit=miss    cached=  0/781 lk/rs=0.00/0.00ms ttft=175.39s dec=22.97s med/p95=738.8/769.0ms comp=198.36s cache=0.0MiB(n=0,ev=0,prot=0)
+  [32b_r1_off_W3t4     ] hit=miss    cached=  0/857 lk/rs=0.00/0.00ms ttft=195.21s dec=23.09s med/p95=742.5/780.4ms comp=218.30s cache=0.0MiB(n=0,ev=0,prot=0)
+  [32b_r1_off_W4_P_base] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft=317.60s dec=54.90s med/p95=1748.4/1920.7ms comp=372.50s cache=0.0MiB(n=0,ev=0,prot=0)
+  [32b_r1_off_W4_P_partial_2] hit=miss    cached=  0/623 lk/rs=0.00/0.00ms ttft=446.20s dec=57.28s med/p95=1845.1/1940.8ms comp=503.48s cache=0.0MiB(n=0,ev=0,prot=0)
+  [32b_r1_off_W4_P_partial_1] hit=miss    cached=  0/625 lk/rs=0.00/0.00ms ttft=518.81s dec=53.77s med/p95=1853.4/1961.9ms comp=572.58s cache=0.0MiB(n=0,ev=0,prot=0)
+  [32b_r1_off_W4_P_partial_3] hit=miss    cached=  0/648 lk/rs=0.00/0.00ms ttft=569.33s dec=22.86s med/p95=736.4/816.0ms comp=592.18s cache=0.0MiB(n=0,ev=0,prot=0)
+HEALTH[32b_r1_off] rpi5d rss=5314MiB hwm=5314MiB avail=6879MiB swap=976KiB(delta=+976) temp=63.1C throttle=0x0
+HEALTH[32b_r1_off] rpi58 rss=5136MiB hwm=5217MiB avail=5968MiB swap=1109616KiB(delta=+324656) temp=62.0C throttle=0x0
+HEALTH[32b_r1_off] rpi4-4 rss=5294MiB hwm=5294MiB avail=6447MiB swap=125584KiB(delta=+19696) temp=60.9C throttle=0x0
+HEALTH[32b_r1_off] rpi5b rss=5293MiB hwm=5293MiB avail=6265MiB swap=409600KiB(delta=+227328) temp=64.2C throttle=0x0
+
+--- 32B REP 1/3 [B: CACHE ON (256 MiB)] ---
+  [32b_r1_on_W1        ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft=135.67s dec=22.26s med/p95=709.1/765.8ms comp=157.93s cache=77.6MiB(n=1,ev=0,prot=0)
+  [32b_r1_on_W2        ] hit=exact   cached=620/621 lk/rs=0.01/15.17ms ttft=  0.77s dec=22.47s med/p95=721.0/792.0ms comp= 23.24s cache=77.6MiB(n=1,ev=0,prot=0)
+  [32b_r1_on_W3t1      ] hit=partial cached=553/594 lk/rs=0.00/13.75ms ttft= 10.27s dec=22.23s med/p95=711.0/761.4ms comp= 32.50s cache=151.9MiB(n=2,ev=0,prot=0)
+  [32b_r1_on_W3t2      ] hit=partial cached=594/693 lk/rs=0.00/14.61ms ttft= 24.45s dec=22.95s med/p95=733.9/823.1ms comp= 47.39s cache=238.5MiB(n=3,ev=0,prot=0)
+  [32b_r1_on_W3t3      ] hit=partial cached=693/781 lk/rs=0.01/16.93ms ttft= 22.28s dec=23.27s med/p95=735.2/851.3ms comp= 45.56s cache=184.3MiB(n=2,ev=2,prot=2)
+  [32b_r1_on_W3t4      ] hit=partial cached=781/857 lk/rs=0.00/18.87ms ttft= 20.09s dec=22.90s med/p95=735.2/777.4ms comp= 42.98s cache=204.8MiB(n=2,ev=3,prot=3)
+  [32b_r1_on_W4_P_base ] hit=partial cached=553/621 lk/rs=0.00/13.70ms ttft= 34.80s dec=55.23s med/p95=1869.0/2044.8ms comp= 90.02s cache=188.1MiB(n=2,ev=7,prot=7)
+  [32b_r1_on_W4_P_partial_2] hit=partial cached=553/623 lk/rs=0.01/13.68ms ttft= 53.87s dec=45.18s med/p95=1829.6/1902.1ms comp= 99.05s cache=188.1MiB(n=2,ev=7,prot=7)
+  [32b_r1_on_W4_P_partial_1] hit=partial cached=553/625 lk/rs=0.00/13.62ms ttft= 66.85s dec=37.76s med/p95=933.5/1902.1ms comp=104.62s cache=188.1MiB(n=2,ev=7,prot=7)
+  [32b_r1_on_W4_P_partial_3] hit=partial cached=553/648 lk/rs=0.00/13.64ms ttft= 85.59s dec=26.44s med/p95=828.4/1124.3ms comp=112.03s cache=188.1MiB(n=2,ev=7,prot=7)
+HEALTH[32b_r1_on] rpi5d rss=5501MiB hwm=5546MiB avail=6680MiB swap=752KiB(delta=+752) temp=62.0C throttle=0x0
+HEALTH[32b_r1_on] rpi58 rss=5461MiB hwm=5497MiB avail=5465MiB swap=901424KiB(delta=+116464) temp=61.5C throttle=0x0
+HEALTH[32b_r1_on] rpi4-4 rss=5478MiB hwm=5528MiB avail=6291MiB swap=136592KiB(delta=+30704) temp=60.9C throttle=0x0
+HEALTH[32b_r1_on] rpi5b rss=5483MiB hwm=5531MiB avail=6046MiB swap=409600KiB(delta=+227328) temp=63.7C throttle=0x0
+PARITY[32B r1]: {'W1': -1, 'W2': -1, 'W3': [-1, -1, -1, -1], 'W4': [-1, -1, -1, -1]} (-1 == EXACT_32/32)
+
+--- 32B REP 1/3 [W5: CACHE PRESSURE (96 MiB)] ---
+  [32b_r1_W5_fill      ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft=134.20s dec= 5.03s med/p95=714.8/757.8ms comp=139.22s cache=77.6MiB(n=1,ev=0,prot=0)
+  [32b_r1_W5_active    ] hit=exact   cached=620/621 lk/rs=0.01/15.27ms ttft=  0.75s dec=76.08s med/p95=1604.2/1723.8ms comp= 76.83s cache=77.6MiB(n=1,ev=0,prot=0)
+  [32b_r1_W5_other1    ] hit=miss    cached=  0/729 lk/rs=0.00/0.00ms ttft=170.19s dec= 5.11s med/p95=716.8/779.4ms comp=175.30s cache=91.1MiB(n=1,ev=1,prot=0)
+  [32b_r1_W5_stillhot  ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft=133.76s dec= 5.01s med/p95=700.2/749.1ms comp=138.76s cache=77.6MiB(n=1,ev=2,prot=0)
+  [32b_r1_W5_evict     ] hit=miss    cached=  0/729 lk/rs=0.00/0.00ms ttft=159.84s dec= 5.17s med/p95=735.5/755.4ms comp=165.01s cache=91.1MiB(n=1,ev=3,prot=0)
+  [32b_r1_W5_repop     ] hit=miss    cached=  0/625 lk/rs=0.00/0.00ms ttft=134.03s dec= 5.10s med/p95=721.3/765.7ms comp=139.13s cache=78.1MiB(n=1,ev=4,prot=0)
+  [32b_r1_W5_postpart  ] hit=partial cached=554/623 lk/rs=0.00/13.72ms ttft= 17.18s dec= 4.97s med/p95=707.7/730.4ms comp= 22.15s cache=78.1MiB(n=1,ev=4,prot=1)
+HEALTH[32b_r1_w5] rpi5d rss=5385MiB hwm=5396MiB avail=6785MiB swap=752KiB(delta=+752) temp=61.5C throttle=0x0
+HEALTH[32b_r1_w5] rpi58 rss=5275MiB hwm=5369MiB avail=5615MiB swap=972624KiB(delta=+187664) temp=60.9C throttle=0x0
+HEALTH[32b_r1_w5] rpi4-4 rss=5372MiB hwm=5384MiB avail=6374MiB swap=130352KiB(delta=+24464) temp=60.4C throttle=0x0
+HEALTH[32b_r1_w5] rpi5b rss=5372MiB hwm=5383MiB avail=6185MiB swap=408576KiB(delta=+226304) temp=66.4C throttle=0x0
+
+--- 32B REP 2/3 [A: CACHE OFF (0 MiB)] ---
+  [32b_r2_off_W1       ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft=133.68s dec=22.04s med/p95=707.2/750.5ms comp=155.72s cache=0.0MiB(n=0,ev=0,prot=0)
+  [32b_r2_off_W2       ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft=134.31s dec=22.12s med/p95=707.0/744.6ms comp=156.43s cache=0.0MiB(n=0,ev=0,prot=0)
+  [32b_r2_off_W3t1     ] hit=miss    cached=  0/594 lk/rs=0.00/0.00ms ttft=126.84s dec=21.97s med/p95=704.2/735.4ms comp=148.81s cache=0.0MiB(n=0,ev=0,prot=0)
+  [32b_r2_off_W3t2     ] hit=miss    cached=  0/693 lk/rs=0.00/0.00ms ttft=150.87s dec=22.46s med/p95=721.9/759.6ms comp=173.33s cache=0.0MiB(n=0,ev=0,prot=0)
+  [32b_r2_off_W3t3     ] hit=miss    cached=  0/781 lk/rs=0.00/0.00ms ttft=173.09s dec=22.55s med/p95=724.1/757.6ms comp=195.64s cache=0.0MiB(n=0,ev=0,prot=0)
+  [32b_r2_off_W3t4     ] hit=miss    cached=  0/857 lk/rs=0.00/0.00ms ttft=193.64s dec=22.95s med/p95=735.3/787.8ms comp=216.58s cache=0.0MiB(n=0,ev=0,prot=0)
+  [32b_r2_off_W4_P_base] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft=310.22s dec=53.79s med/p95=1726.3/1816.2ms comp=364.01s cache=0.0MiB(n=0,ev=0,prot=0)
+  [32b_r2_off_W4_P_partial_2] hit=miss    cached=  0/623 lk/rs=0.00/0.00ms ttft=436.99s dec=56.28s med/p95=1813.3/1901.1ms comp=493.27s cache=0.0MiB(n=0,ev=0,prot=0)
+  [32b_r2_off_W4_P_partial_1] hit=miss    cached=  0/625 lk/rs=0.00/0.00ms ttft=508.51s dec=53.60s med/p95=1861.6/1930.6ms comp=562.12s cache=0.0MiB(n=0,ev=0,prot=0)
+  [32b_r2_off_W4_P_partial_3] hit=miss    cached=  0/648 lk/rs=0.00/0.00ms ttft=558.95s dec=22.64s med/p95=715.7/824.4ms comp=581.59s cache=0.0MiB(n=0,ev=0,prot=0)
+HEALTH[32b_r2_off] rpi5d rss=5313MiB hwm=5313MiB avail=6912MiB swap=752KiB(delta=+752) temp=64.2C throttle=0x0
+HEALTH[32b_r2_off] rpi58 rss=5288MiB hwm=5294MiB avail=5641MiB swap=874064KiB(delta=+89104) temp=62.6C throttle=0x0
+HEALTH[32b_r2_off] rpi4-4 rss=5294MiB hwm=5294MiB avail=6510MiB swap=130000KiB(delta=+24112) temp=59.8C throttle=0x0
+HEALTH[32b_r2_off] rpi5b rss=5294MiB hwm=5294MiB avail=6262MiB swap=405504KiB(delta=+223232) temp=65.3C throttle=0x0
+
+--- 32B REP 2/3 [B: CACHE ON (256 MiB)] ---
+  [32b_r2_on_W1        ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft=133.70s dec=22.23s med/p95=711.2/751.4ms comp=155.93s cache=77.6MiB(n=1,ev=0,prot=0)
+  [32b_r2_on_W2        ] hit=exact   cached=620/621 lk/rs=0.01/15.15ms ttft=  0.78s dec=22.04s med/p95=708.2/742.5ms comp= 22.82s cache=77.6MiB(n=1,ev=0,prot=0)
+  [32b_r2_on_W3t1      ] hit=partial cached=553/594 lk/rs=0.01/13.69ms ttft= 10.33s dec=22.14s med/p95=706.0/764.1ms comp= 32.46s cache=151.9MiB(n=2,ev=0,prot=0)
+  [32b_r2_on_W3t2      ] hit=partial cached=594/693 lk/rs=0.00/14.61ms ttft= 24.29s dec=22.41s med/p95=720.9/759.3ms comp= 46.70s cache=238.5MiB(n=3,ev=0,prot=0)
+  [32b_r2_on_W3t3      ] hit=partial cached=693/781 lk/rs=0.01/16.72ms ttft= 22.53s dec=22.93s med/p95=732.2/770.7ms comp= 45.46s cache=184.3MiB(n=2,ev=2,prot=2)
+  [32b_r2_on_W3t4      ] hit=partial cached=781/857 lk/rs=0.00/19.01ms ttft= 19.91s dec=22.99s med/p95=738.4/767.6ms comp= 42.90s cache=204.8MiB(n=2,ev=3,prot=3)
+  [32b_r2_on_W4_P_base ] hit=partial cached=553/621 lk/rs=0.01/13.51ms ttft= 34.72s dec=64.76s med/p95=1899.8/3449.9ms comp= 99.47s cache=188.1MiB(n=2,ev=7,prot=7)
+  [32b_r2_on_W4_P_partial_2] hit=partial cached=553/623 lk/rs=0.00/13.50ms ttft= 53.44s dec=60.74s med/p95=1883.8/3450.0ms comp=114.18s cache=188.1MiB(n=2,ev=7,prot=7)
+  [32b_r2_on_W4_P_partial_1] hit=partial cached=553/625 lk/rs=0.00/13.55ms ttft= 66.30s dec=53.33s med/p95=1844.2/3449.8ms comp=119.63s cache=188.1MiB(n=2,ev=7,prot=7)
+  [32b_r2_on_W4_P_partial_3] hit=partial cached=553/648 lk/rs=0.00/13.53ms ttft= 91.24s dec=35.59s med/p95=806.9/2074.0ms comp=126.83s cache=188.1MiB(n=2,ev=7,prot=7)
+HEALTH[32b_r2_on] rpi5d rss=5501MiB hwm=5546MiB avail=6714MiB swap=752KiB(delta=+752) temp=61.5C throttle=0x0
+HEALTH[32b_r2_on] rpi58 rss=5421MiB hwm=5498MiB avail=5468MiB swap=948336KiB(delta=+163376) temp=61.5C throttle=0x0
+HEALTH[32b_r2_on] rpi4-4 rss=5483MiB hwm=5531MiB avail=6399MiB swap=132992KiB(delta=+27104) temp=61.5C throttle=0x0
+HEALTH[32b_r2_on] rpi5b rss=5483MiB hwm=5530MiB avail=6067MiB swap=407552KiB(delta=+225280) temp=64.8C throttle=0x0
+PARITY[32B r2]: {'W1': -1, 'W2': -1, 'W3': [-1, -1, -1, -1], 'W4': [-1, -1, -1, -1]} (-1 == EXACT_32/32)
+
+--- 32B REP 2/3 [W5: CACHE PRESSURE (96 MiB)] ---
+  [32b_r2_W5_fill      ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft=133.99s dec= 5.08s med/p95=695.2/837.1ms comp=139.06s cache=77.6MiB(n=1,ev=0,prot=0)
+  [32b_r2_W5_active    ] hit=exact   cached=620/621 lk/rs=0.01/15.15ms ttft=  0.73s dec=75.81s med/p95=1613.2/1714.8ms comp= 76.54s cache=77.6MiB(n=1,ev=0,prot=0)
+  [32b_r2_W5_other1    ] hit=miss    cached=  0/729 lk/rs=0.00/0.00ms ttft=169.62s dec= 5.12s med/p95=723.2/762.5ms comp=174.74s cache=91.1MiB(n=1,ev=1,prot=0)
+  [32b_r2_W5_stillhot  ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft=133.33s dec= 4.99s med/p95=715.7/727.9ms comp=138.32s cache=77.6MiB(n=1,ev=2,prot=0)
+  [32b_r2_W5_evict     ] hit=miss    cached=  0/729 lk/rs=0.00/0.00ms ttft=159.94s dec= 5.11s med/p95=723.8/750.9ms comp=165.05s cache=91.1MiB(n=1,ev=3,prot=0)
+  [32b_r2_W5_repop     ] hit=miss    cached=  0/625 lk/rs=0.00/0.00ms ttft=133.71s dec= 5.05s med/p95=713.3/755.4ms comp=138.76s cache=78.1MiB(n=1,ev=4,prot=0)
+  [32b_r2_W5_postpart  ] hit=partial cached=554/623 lk/rs=0.00/13.97ms ttft= 17.08s dec= 4.93s med/p95=699.5/740.3ms comp= 22.02s cache=78.1MiB(n=1,ev=4,prot=1)
+HEALTH[32b_r2_w5] rpi5d rss=5385MiB hwm=5396MiB avail=6815MiB swap=752KiB(delta=+752) temp=62.0C throttle=0x0
+HEALTH[32b_r2_w5] rpi58 rss=5288MiB hwm=5369MiB avail=5615MiB swap=957296KiB(delta=+172336) temp=61.5C throttle=0x0
+HEALTH[32b_r2_w5] rpi4-4 rss=5372MiB hwm=5384MiB avail=6499MiB swap=132400KiB(delta=+26512) temp=59.8C throttle=0x0
+HEALTH[32b_r2_w5] rpi5b rss=5372MiB hwm=5384MiB avail=6151MiB swap=407552KiB(delta=+225280) temp=64.8C throttle=0x0
+
+--- 32B REP 3/3 [A: CACHE OFF (0 MiB)] ---
+  [32b_r3_off_W1       ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft=133.77s dec=22.16s med/p95=717.1/741.5ms comp=155.94s cache=0.0MiB(n=0,ev=0,prot=0)
+  [32b_r3_off_W2       ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft=133.84s dec=22.02s med/p95=704.7/740.8ms comp=155.87s cache=0.0MiB(n=0,ev=0,prot=0)
+  [32b_r3_off_W3t1     ] hit=miss    cached=  0/594 lk/rs=0.00/0.00ms ttft=127.06s dec=21.98s med/p95=707.0/745.3ms comp=149.05s cache=0.0MiB(n=0,ev=0,prot=0)
+  [32b_r3_off_W3t2     ] hit=miss    cached=  0/693 lk/rs=0.00/0.00ms ttft=151.25s dec=22.39s med/p95=714.3/775.8ms comp=173.64s cache=0.0MiB(n=0,ev=0,prot=0)
+  [32b_r3_off_W3t3     ] hit=miss    cached=  0/781 lk/rs=0.00/0.00ms ttft=172.80s dec=22.80s med/p95=730.6/773.2ms comp=195.60s cache=0.0MiB(n=0,ev=0,prot=0)
+  [32b_r3_off_W3t4     ] hit=miss    cached=  0/857 lk/rs=0.00/0.00ms ttft=193.79s dec=22.90s med/p95=736.1/783.1ms comp=216.69s cache=0.0MiB(n=0,ev=0,prot=0)
+  [32b_r3_off_W4_P_base] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft=310.37s dec=53.87s med/p95=1732.6/1805.8ms comp=364.25s cache=0.0MiB(n=0,ev=0,prot=0)
+  [32b_r3_off_W4_P_partial_2] hit=miss    cached=  0/623 lk/rs=0.00/0.00ms ttft=437.35s dec=56.16s med/p95=1804.3/1880.3ms comp=493.51s cache=0.0MiB(n=0,ev=0,prot=0)
+  [32b_r3_off_W4_P_partial_1] hit=miss    cached=  0/625 lk/rs=0.00/0.00ms ttft=508.63s dec=53.80s med/p95=1863.3/1985.8ms comp=562.43s cache=0.0MiB(n=0,ev=0,prot=0)
+  [32b_r3_off_W4_P_partial_3] hit=miss    cached=  0/648 lk/rs=0.00/0.00ms ttft=559.33s dec=22.43s med/p95=721.3/781.4ms comp=581.76s cache=0.0MiB(n=0,ev=0,prot=0)
+HEALTH[32b_r3_off] rpi5d rss=5313MiB hwm=5313MiB avail=6907MiB swap=752KiB(delta=+752) temp=62.0C throttle=0x0
+HEALTH[32b_r3_off] rpi58 rss=5281MiB hwm=5293MiB avail=5671MiB swap=883088KiB(delta=+98128) temp=61.5C throttle=0x0
+HEALTH[32b_r3_off] rpi4-4 rss=5294MiB hwm=5294MiB avail=6588MiB swap=132016KiB(delta=+26128) temp=59.8C throttle=0x0
+HEALTH[32b_r3_off] rpi5b rss=5294MiB hwm=5294MiB avail=6230MiB swap=407552KiB(delta=+225280) temp=64.8C throttle=0x0
+
+--- 32B REP 3/3 [B: CACHE ON (256 MiB)] ---
+  [32b_r3_on_W1        ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft=134.70s dec=22.15s med/p95=709.9/763.9ms comp=156.84s cache=77.6MiB(n=1,ev=0,prot=0)
+  [32b_r3_on_W2        ] hit=exact   cached=620/621 lk/rs=0.01/15.31ms ttft=  0.77s dec=22.24s med/p95=710.6/759.5ms comp= 23.01s cache=77.6MiB(n=1,ev=0,prot=0)
+  [32b_r3_on_W3t1      ] hit=partial cached=553/594 lk/rs=0.00/13.68ms ttft= 10.17s dec=22.06s med/p95=710.8/735.4ms comp= 32.23s cache=151.9MiB(n=2,ev=0,prot=0)
+  [32b_r3_on_W3t2      ] hit=partial cached=594/693 lk/rs=0.00/14.64ms ttft= 24.41s dec=22.57s med/p95=720.7/793.0ms comp= 46.98s cache=238.5MiB(n=3,ev=0,prot=0)
+  [32b_r3_on_W3t3      ] hit=partial cached=693/781 lk/rs=0.01/16.94ms ttft= 22.20s dec=22.44s med/p95=725.1/761.0ms comp= 44.64s cache=184.3MiB(n=2,ev=2,prot=2)
+  [32b_r3_on_W3t4      ] hit=partial cached=781/857 lk/rs=0.00/19.01ms ttft= 19.89s dec=22.85s med/p95=726.2/848.2ms comp= 42.74s cache=204.8MiB(n=2,ev=3,prot=3)
+  [32b_r3_on_W4_P_base ] hit=partial cached=553/621 lk/rs=0.00/13.64ms ttft= 34.99s dec=55.58s med/p95=1870.1/2023.4ms comp= 90.57s cache=188.1MiB(n=2,ev=7,prot=7)
+  [32b_r3_on_W4_P_partial_2] hit=partial cached=553/623 lk/rs=0.00/13.68ms ttft= 54.53s dec=45.17s med/p95=1809.6/1911.1ms comp= 99.70s cache=188.1MiB(n=2,ev=7,prot=7)
+  [32b_r3_on_W4_P_partial_1] hit=partial cached=553/625 lk/rs=0.00/13.64ms ttft= 67.62s dec=37.64s med/p95=941.0/1874.7ms comp=105.26s cache=188.1MiB(n=2,ev=7,prot=7)
+  [32b_r3_on_W4_P_partial_3] hit=partial cached=553/648 lk/rs=0.00/13.65ms ttft= 86.14s dec=26.53s med/p95=811.8/1116.5ms comp=112.68s cache=188.1MiB(n=2,ev=7,prot=7)
+HEALTH[32b_r3_on] rpi5d rss=5501MiB hwm=5546MiB avail=6705MiB swap=752KiB(delta=+752) temp=63.1C throttle=0x0
+HEALTH[32b_r3_on] rpi58 rss=5469MiB hwm=5496MiB avail=5457MiB swap=897584KiB(delta=+112624) temp=63.7C throttle=0x0
+HEALTH[32b_r3_on] rpi4-4 rss=5483MiB hwm=5531MiB avail=6343MiB swap=132096KiB(delta=+26208) temp=60.9C throttle=0x0
+HEALTH[32b_r3_on] rpi5b rss=5482MiB hwm=5531MiB avail=6066MiB swap=406528KiB(delta=+224256) temp=63.1C throttle=0x0
+PARITY[32B r3]: {'W1': -1, 'W2': -1, 'W3': [-1, -1, -1, -1], 'W4': [-1, -1, -1, -1]} (-1 == EXACT_32/32)
+
+--- 32B REP 3/3 [W5: CACHE PRESSURE (96 MiB)] ---
+  [32b_r3_W5_fill      ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft=133.87s dec= 5.08s med/p95=712.8/794.9ms comp=138.95s cache=77.6MiB(n=1,ev=0,prot=0)
+  [32b_r3_W5_active    ] hit=exact   cached=620/621 lk/rs=0.01/15.18ms ttft=  0.74s dec=76.20s med/p95=1611.9/1726.7ms comp= 76.94s cache=77.6MiB(n=1,ev=0,prot=0)
+  [32b_r3_W5_other1    ] hit=miss    cached=  0/729 lk/rs=0.00/0.00ms ttft=170.05s dec= 5.09s med/p95=727.1/756.3ms comp=175.14s cache=91.1MiB(n=1,ev=1,prot=0)
+  [32b_r3_W5_stillhot  ] hit=miss    cached=  0/621 lk/rs=0.00/0.00ms ttft=133.03s dec= 5.00s med/p95=715.2/726.1ms comp=138.03s cache=77.6MiB(n=1,ev=2,prot=0)
+  [32b_r3_W5_evict     ] hit=miss    cached=  0/729 lk/rs=0.00/0.00ms ttft=160.28s dec= 5.09s med/p95=718.2/749.2ms comp=165.37s cache=91.1MiB(n=1,ev=3,prot=0)
+  [32b_r3_W5_repop     ] hit=miss    cached=  0/625 lk/rs=0.00/0.00ms ttft=135.05s dec= 5.04s med/p95=706.4/785.5ms comp=140.09s cache=78.1MiB(n=1,ev=4,prot=0)
+  [32b_r3_W5_postpart  ] hit=partial cached=554/623 lk/rs=0.00/13.64ms ttft= 17.07s dec= 4.99s med/p95=715.3/756.9ms comp= 22.06s cache=78.1MiB(n=1,ev=4,prot=1)
+HEALTH[32b_r3_w5] rpi5d rss=5385MiB hwm=5396MiB avail=6779MiB swap=752KiB(delta=+752) temp=61.5C throttle=0x0
+HEALTH[32b_r3_w5] rpi58 rss=5334MiB hwm=5376MiB avail=5582MiB swap=904384KiB(delta=+119424) temp=61.5C throttle=0x0
+HEALTH[32b_r3_w5] rpi4-4 rss=5372MiB hwm=5384MiB avail=6448MiB swap=132000KiB(delta=+26112) temp=59.8C throttle=0x0
+HEALTH[32b_r3_w5] rpi5b rss=5372MiB hwm=5383MiB avail=6175MiB swap=406528KiB(delta=+224256) temp=63.1C throttle=0x0
+
+ALL REQUESTED THREE-MODEL PREFIX CACHE BENCHMARKS COMPLETED
