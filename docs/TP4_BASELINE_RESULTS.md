@@ -180,6 +180,19 @@ Measured via the live 32B HTTP service ([cpu32b_tp4_longprompt_conc4_20261213.tx
 - **Why `chunk=8` wins across all three models:** `int4_matmul_reuse` already tiles batches internally at `batch ≤ 8` to stay inside Cortex-A76 64 KB L1D. Consequently, `chunk=16` offers almost no matmul advantage over `chunk=8` (`+2.1% to +3.2%` mixed throughput) while doubling decode-during-prefill stalls; dropping to `chunk=4` halves weight reuse per stream and incurs a steep `-15.8% to -18.7%` throughput penalty.
 - **Recommended default:** **`prefill_chunk=8, max_batch_tokens=8`** for **all three TP-4 models (7B, 14B, 32B)** (with `4 / 4` available as an interactive-priority option when halving decode stalls further outweighs `-16% to -19%` throughput).
 
+### Experiment 2 — 32B Bounded Decode-Priority Scheduling (`chunk=8` SRPF vs `2:1`)
+
+Tested in isolated [tp_daemon_decodeprio_20261214.cpp](../distributed/tp/tp_daemon_decodeprio_20261214.cpp) on 32B TP-4 (`chunk=8, max_batch_tokens=8`, `slots=4`, `conc=4`, `max_pos=1024`, identical `W1_4long` & `W2_mixed` workloads). Raw logs: [cpu32b_decodeprio_exp2_20261214.txt](../results/cpu32b_decodeprio_exp2_20261214.txt) · [cpu32b_decodeprio_exp2_20261214.jsonl](../results/cpu32b_decodeprio_exp2_20261214.jsonl).
+
+| Workload & Policy (`chunk=8`) | Wall Time | Agg tok/s | Max TTFT | `short_p0` TPOT *During Prefill* | Max p95 TPOT | `short_p0` Complete | Parity |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`W1_4long` — `SRPF_c8`** *(baseline)* | `623.9 s` | **`0.821`** | **`519.5 s`** | — (`1,747–1,774 ms` peers) | `1,849.0 ms` | — | `EXACT` |
+| **`W1_4long` — `2:1` decode-prio** | `643.5 s` (`+3.1%`) | `0.796` (`-3.0%`) | `548.7 s` (`+29.2 s`) | — (`1,114–1,659 ms` peers) | `1,860.7 ms` *(flat)* | — | `EXACT` |
+| **`W2_mixed` — `SRPF_c8`** *(baseline)* | `329.0 s` | **`0.778`** | **`283.6 s`** | `1,576.6 ms` | `1,662.5 ms` | `112.7 s` | `EXACT` |
+| **`W2_mixed` — `2:1` decode-prio** | `354.3 s` (`+7.7%`) | `0.723` (`-7.1%`) | `310.3 s` (`+26.7 s`) | `1,404.5 ms` (`-10.9%`) | `1,649.3 ms` *(flat)* | `101.4 s` (`-10.0%`) | `EXACT` |
+
+- **Conclusion:** **Retain `prefill_chunk=8, max_batch_tokens=8` with plain SRPF. Do not promote `2:1` or implement `3:1`.** Because 1 in 3 steps is still a full `chunk=8` prefill+decode step, p95 TPOT stays pinned at `1.65–1.86 s` while mixed aggregate throughput drops `-7.1%` and long-prompt TTFT increases `+9.4%` (`+26.7 s`). Cluster health was clean throughout (`58.7–63.7°C`, `throttled=0x0`, `procs=CLEAN`).
+
 ### 7B / 14B / 32B Measured TP-4 Scaling Summary (4× Raspberry Pi 5, 2.5 GbE)
 
 | Model (LittleBit INT4 TP-4) | Active Weights / Pi | Single-Request Decode *(per-req)* | 4-Request Aggregate *(incl. prefill, 128 gen tok)* | Peak RSS / Pi (`4K` FP16 KV, 1 slot) |

@@ -1,0 +1,74 @@
+PROMPT[rate_limiter] tokens=559
+PROMPT[ttl_lru] tokens=545
+PROMPT[jsonl_stream] tokens=551
+PROMPT[ring_metrics] tokens=522
+
+==================== 32B EXP2: SRPF_c8 (ratio=0, chunk=8, max_batch_tokens=8) ====================
+SERVER_READY SRPF_c8 config={'event': 'ready', 'mode': 'tp', 'world': 4, 'model_config': 'qwen2_5_coder_32b', 'max_slots_per_replica': 4, 'prefill_chunk': 8, 'max_batch_tokens': 8, 'max_queue': 8, 'max_pos': 1024, 'decode_prefill_ratio': 0, 'vocab': 152064}
+  [chunk= 8 r0_W1] rate_limiter  gen=128 qwait=  0.0ms ttft= 519.5s comp= 623.8s tpot_mean= 821.7ms tpot_p95= 952.8ms during_pf=n/a post_pf=821.8ms(n=127)
+  [chunk= 8 r0_W1] ttl_lru       gen=128 qwait=  0.0ms ttft= 392.6s comp= 569.5s tpot_mean=1393.2ms tpot_p95=1831.3ms during_pf=1762.2ms(n=72) post_pf=910.1ms(n=55)
+  [chunk= 8 r0_W1] jsonl_stream  gen=128 qwait=  0.0ms ttft= 466.3s comp= 602.4s tpot_mean=1072.3ms tpot_p95=1807.2ms during_pf=1773.8ms(n=30) post_pf=855.3ms(n=97)
+  [chunk= 8 r0_W1] ring_metrics  gen=128 qwait=  0.0ms ttft= 270.4s comp= 492.3s tpot_mean=1747.0ms tpot_p95=1849.0ms during_pf=1747.2ms(n=127) post_pf=n/a
+SUMMARY[chunk= 8 r0_W1] wall=623.92s tot_gen=512 agg_tok_s=0.821 ttft_mean=412.2s ttft_max=519.5s tpot_mean=1258.6ms tpot_p95_max=1849.0ms
+HEALTH[r0_W1] rpi5d rss=5315MiB hwm=5315MiB avail=6739MiB swap=71696KiB(delta=+11120) temp=61.5C throttle=0x0
+HEALTH[r0_W1] rpi58 rss=5164MiB hwm=5164MiB avail=5748MiB swap=927952KiB(delta=+241632) temp=60.4C throttle=0x0
+HEALTH[r0_W1] rpi4-4 rss=5293MiB hwm=5293MiB avail=6423MiB swap=78736KiB(delta=+10912) temp=60.4C throttle=0x0
+HEALTH[r0_W1] rpi5b rss=5265MiB hwm=5265MiB avail=6390MiB swap=167936KiB(delta=+167936) temp=62.6C throttle=0x0
+  [chunk= 8 r0_W2] long_0        gen= 64 qwait=  0.0ms ttft= 283.6s comp= 328.9s tpot_mean= 719.4ms tpot_p95= 783.8ms during_pf=n/a post_pf=719.4ms(n=63)
+  [chunk= 8 r0_W2] long_1        gen= 64 qwait=  0.0ms ttft= 182.9s comp= 287.5s tpot_mean=1659.9ms tpot_p95=1849.8ms during_pf=1736.1ms(n=58) post_pf=777.0ms(n=5)
+  [chunk= 8 r0_W2] short_p0      gen= 64 qwait=  0.0ms ttft=  13.3s comp= 112.7s tpot_mean=1576.6ms tpot_p95=1662.5ms during_pf=1576.6ms(n=63) post_pf=n/a
+  [chunk= 8 r0_W2] short_p1      gen= 64 qwait=  0.0ms ttft=  23.9s comp= 124.5s tpot_mean=1596.6ms tpot_p95=1703.7ms during_pf=1596.6ms(n=63) post_pf=n/a
+SUMMARY[chunk= 8 r0_W2] wall=328.96s tot_gen=256 agg_tok_s=0.778 ttft_mean=125.9s ttft_max=283.6s tpot_mean=1388.1ms tpot_p95_max=1849.8ms
+HEALTH[r0_W2] rpi5d rss=5318MiB hwm=5318MiB avail=6727MiB swap=71600KiB(delta=+11024) temp=62.6C throttle=0x0
+HEALTH[r0_W2] rpi58 rss=5293MiB hwm=5293MiB avail=5641MiB swap=794832KiB(delta=+108512) temp=60.4C throttle=0x0
+HEALTH[r0_W2] rpi4-4 rss=5295MiB hwm=5295MiB avail=6422MiB swap=77104KiB(delta=+9280) temp=60.4C throttle=0x0
+HEALTH[r0_W2] rpi5b rss=5293MiB hwm=5293MiB avail=6349MiB swap=143360KiB(delta=+143360) temp=63.1C throttle=0x0
+SHUTDOWN[SRPF_c8] rpi5d procs=CLEAN
+SHUTDOWN[SRPF_c8] rpi58 procs=CLEAN
+SHUTDOWN[SRPF_c8] rpi4-4 procs=CLEAN
+SHUTDOWN[SRPF_c8] rpi5b procs=CLEAN
+
+==================== 32B EXP2: DECODE_PRIO_2to1_c8 (ratio=2, chunk=8, max_batch_tokens=8) ====================
+SERVER_READY DECODE_PRIO_2to1_c8 config={'event': 'ready', 'mode': 'tp', 'world': 4, 'model_config': 'qwen2_5_coder_32b', 'max_slots_per_replica': 4, 'prefill_chunk': 8, 'max_batch_tokens': 8, 'max_queue': 8, 'max_pos': 1024, 'decode_prefill_ratio': 2, 'vocab': 152064}
+  [chunk= 8 r2_W1] rate_limiter  gen=128 qwait=  0.0ms ttft= 548.7s comp= 643.6s tpot_mean= 747.8ms tpot_p95= 821.6ms during_pf=n/a post_pf=747.2ms(n=127)
+  [chunk= 8 r2_W1] ttl_lru       gen=128 qwait=  0.0ms ttft= 380.5s comp= 546.8s tpot_mean=1309.4ms tpot_p95=1822.0ms during_pf=1308.8ms(n=127) post_pf=n/a
+  [chunk= 8 r2_W1] jsonl_stream  gen=128 qwait=  0.0ms ttft= 468.4s comp= 592.3s tpot_mean= 976.0ms tpot_p95=1818.6ms during_pf=1113.7ms(n=72) post_pf=793.3ms(n=55)
+  [chunk= 8 r2_W1] ring_metrics  gen=128 qwait=  0.0ms ttft= 258.7s comp= 469.3s tpot_mean=1658.4ms tpot_p95=1860.7ms during_pf=1658.5ms(n=127) post_pf=n/a
+SUMMARY[chunk= 8 r2_W1] wall=643.52s tot_gen=512 agg_tok_s=0.796 ttft_mean=414.1s ttft_max=548.7s tpot_mean=1172.9ms tpot_p95_max=1860.7ms
+HEALTH[r2_W1] rpi5d rss=5315MiB hwm=5315MiB avail=6770MiB swap=72048KiB(delta=+448) temp=62.0C throttle=0x0
+HEALTH[r2_W1] rpi58 rss=5294MiB hwm=5294MiB avail=5621MiB swap=791760KiB(delta=-1024) temp=60.9C throttle=0x0
+HEALTH[r2_W1] rpi4-4 rss=5295MiB hwm=5295MiB avail=6412MiB swap=77056KiB(delta=+0) temp=58.7C throttle=0x0
+HEALTH[r2_W1] rpi5b rss=5294MiB hwm=5294MiB avail=6327MiB swap=146432KiB(delta=+4096) temp=62.6C throttle=0x0
+  [chunk= 8 r2_W2] long_0        gen= 64 qwait=  0.0ms ttft= 310.3s comp= 354.3s tpot_mean= 697.3ms tpot_p95= 727.8ms during_pf=n/a post_pf=698.3ms(n=63)
+  [chunk= 8 r2_W2] long_1        gen= 64 qwait=  0.0ms ttft= 190.9s comp= 255.2s tpot_mean=1020.6ms tpot_p95=1714.6ms during_pf=1020.4ms(n=63) post_pf=n/a
+  [chunk= 8 r2_W2] short_p0      gen= 64 qwait=  0.0ms ttft=  12.9s comp= 101.4s tpot_mean=1404.9ms tpot_p95=1649.3ms during_pf=1404.5ms(n=63) post_pf=n/a
+  [chunk= 8 r2_W2] short_p1      gen= 64 qwait=  0.0ms ttft=  23.5s comp= 112.0s tpot_mean=1404.5ms tpot_p95=1670.6ms during_pf=1404.1ms(n=63) post_pf=n/a
+SUMMARY[chunk= 8 r2_W2] wall=354.25s tot_gen=256 agg_tok_s=0.723 ttft_mean=134.4s ttft_max=310.3s tpot_mean=1131.8ms tpot_p95_max=1714.6ms
+HEALTH[r2_W2] rpi5d rss=5318MiB hwm=5318MiB avail=6766MiB swap=72048KiB(delta=+448) temp=63.7C throttle=0x0
+HEALTH[r2_W2] rpi58 rss=5294MiB hwm=5294MiB avail=5633MiB swap=791760KiB(delta=-1024) temp=60.9C throttle=0x0
+HEALTH[r2_W2] rpi4-4 rss=5295MiB hwm=5295MiB avail=6374MiB swap=77136KiB(delta=+80) temp=60.9C throttle=0x0
+HEALTH[r2_W2] rpi5b rss=5294MiB hwm=5294MiB avail=6317MiB swap=145408KiB(delta=+3072) temp=63.1C throttle=0x0
+SHUTDOWN[DECODE_PRIO_2to1_c8] rpi5d procs=CLEAN
+SHUTDOWN[DECODE_PRIO_2to1_c8] rpi58 procs=CLEAN
+SHUTDOWN[DECODE_PRIO_2to1_c8] rpi4-4 procs=CLEAN
+SHUTDOWN[DECODE_PRIO_2to1_c8] rpi5b procs=CLEAN
+
+==================== PARITY CHECK (DECODE-PRIO vs SRPF_c8) ====================
+PARITY SRPF_c8                W1_4long rate_limiter  vs_base=EXACT
+PARITY SRPF_c8                W1_4long ttl_lru       vs_base=EXACT
+PARITY SRPF_c8                W1_4long jsonl_stream  vs_base=EXACT
+PARITY SRPF_c8                W1_4long ring_metrics  vs_base=EXACT
+PARITY SRPF_c8                W2_mixed long_0        vs_base=EXACT
+PARITY SRPF_c8                W2_mixed long_1        vs_base=EXACT
+PARITY SRPF_c8                W2_mixed short_p0      vs_base=EXACT vs_OMEN_ref=30/32
+PARITY SRPF_c8                W2_mixed short_p1      vs_base=EXACT
+PARITY DECODE_PRIO_2to1_c8    W1_4long rate_limiter  vs_base=EXACT
+PARITY DECODE_PRIO_2to1_c8    W1_4long ttl_lru       vs_base=EXACT
+PARITY DECODE_PRIO_2to1_c8    W1_4long jsonl_stream  vs_base=EXACT
+PARITY DECODE_PRIO_2to1_c8    W1_4long ring_metrics  vs_base=EXACT
+PARITY DECODE_PRIO_2to1_c8    W2_mixed long_0        vs_base=EXACT
+PARITY DECODE_PRIO_2to1_c8    W2_mixed long_1        vs_base=EXACT
+PARITY DECODE_PRIO_2to1_c8    W2_mixed short_p0      vs_base=EXACT vs_OMEN_ref=30/32
+PARITY DECODE_PRIO_2to1_c8    W2_mixed short_p1      vs_base=EXACT
+
+ALL 32B EXP2 DECODE-PRIORITY TESTS COMPLETE
