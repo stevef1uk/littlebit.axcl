@@ -1,0 +1,87 @@
+SHARED_PREFIX tokens=552
+PROMPT[P_base     ] tokens=621
+PROMPT[P_partial_1] tokens=625
+PROMPT[P_partial_2] tokens=623
+PROMPT[P_partial_3] tokens=648
+PROMPT[P_partial_4] tokens=599
+PROMPT[P_other    ] tokens=729
+
+=== S0: UNCACHED BASELINE (prefix_cache_mib=0, chunk=8) ===
+SERVER_READY cache_mib=0 config={'event': 'ready', 'mode': 'tp', 'world': 4, 'model_config': 'qwen2_5_coder_32b', 'max_slots_per_replica': 4, 'prefill_chunk': 8, 'max_batch_tokens': 8, 'max_queue': 8, 'max_pos': 1024, 'prefix_cache_mib': 0, 'vocab': 152064}
+  [S0_unc_base     ] hit=miss    cached=  0/621 ttft=135.29s prefill=135.28s tpot= 709.3ms comp=157.28s cache=0.0MiB(n=0,evict=0)
+  [S0_unc_part1    ] hit=miss    cached=  0/625 ttft=133.92s prefill=133.90s tpot= 696.6ms comp=155.51s cache=0.0MiB(n=0,evict=0)
+HEALTH[S0_uncached] rpi5d rss=5303MiB hwm=5303MiB avail=6901MiB swap=87968KiB(delta=-176) temp=60.4C throttle=0x0
+HEALTH[S0_uncached] rpi58 rss=5294MiB hwm=5294MiB avail=5663MiB swap=798720KiB(delta=-7168) temp=61.5C throttle=0x0
+HEALTH[S0_uncached] rpi4-4 rss=5294MiB hwm=5294MiB avail=6456MiB swap=79424KiB(delta=+0) temp=58.7C throttle=0x0
+HEALTH[S0_uncached] rpi5b rss=5294MiB hwm=5294MiB avail=6377MiB swap=165888KiB(delta=+0) temp=64.2C throttle=0x0
+SHUTDOWN[S0_uncached] rpi5d procs=CLEAN
+SHUTDOWN[S0_uncached] rpi58 procs=CLEAN
+SHUTDOWN[S0_uncached] rpi4-4 procs=CLEAN
+SHUTDOWN[S0_uncached] rpi5b procs=CLEAN
+
+=== S1-S5: PREFIX CACHE ENABLED (prefix_cache_mib=256, chunk=8) ===
+SERVER_READY cache_mib=256 config={'event': 'ready', 'mode': 'tp', 'world': 4, 'model_config': 'qwen2_5_coder_32b', 'max_slots_per_replica': 4, 'prefill_chunk': 8, 'max_batch_tokens': 8, 'max_queue': 8, 'max_pos': 1024, 'prefix_cache_mib': 256, 'vocab': 152064}
+
+--- S1: Cold request (miss -> populates cache) ---
+  [S1_cold_base    ] hit=miss    cached=  0/621 ttft=133.31s prefill=133.29s tpot= 710.2ms comp=155.32s cache=77.6MiB(n=1,evict=0)
+PARITY S1_cold_base vs uncached: EXACT_32/32
+HEALTH[S1_cold] rpi5d rss=5380MiB hwm=5380MiB avail=6825MiB swap=88032KiB(delta=-112) temp=62.6C throttle=0x0
+HEALTH[S1_cold] rpi58 rss=5371MiB hwm=5371MiB avail=5513MiB swap=798720KiB(delta=-7168) temp=60.9C throttle=0x0
+HEALTH[S1_cold] rpi4-4 rss=5372MiB hwm=5372MiB avail=6386MiB swap=79648KiB(delta=+224) temp=59.3C throttle=0x0
+HEALTH[S1_cold] rpi5b rss=5371MiB hwm=5371MiB avail=6302MiB swap=165888KiB(delta=+0) temp=63.7C throttle=0x0
+
+--- S2: Warm request (identical prefix -> exact hit) ---
+  [S2_warm_exact   ] hit=exact   cached=620/621 ttft=  0.74s prefill=  0.71s tpot= 700.6ms comp= 22.46s cache=77.6MiB(n=1,evict=0)
+PARITY S2_warm_exact vs uncached: EXACT_32/32 (TTFT speedup=182.8x)
+HEALTH[S2_warm] rpi5d rss=5380MiB hwm=5380MiB avail=6826MiB swap=88016KiB(delta=-128) temp=63.7C throttle=0x0
+HEALTH[S2_warm] rpi58 rss=5371MiB hwm=5371MiB avail=5535MiB swap=798720KiB(delta=-7168) temp=60.9C throttle=0x0
+HEALTH[S2_warm] rpi4-4 rss=5372MiB hwm=5372MiB avail=6400MiB swap=79648KiB(delta=+224) temp=59.8C throttle=0x0
+HEALTH[S2_warm] rpi5b rss=5371MiB hwm=5371MiB avail=6307MiB swap=165888KiB(delta=+0) temp=63.7C throttle=0x0
+
+--- S3: Warm request (partial prefix overlap ~480/545 tok) ---
+  [S3_warm_partial ] hit=partial cached=554/625 ttft= 17.33s prefill= 17.30s tpot= 706.3ms comp= 39.22s cache=155.8MiB(n=2,evict=0)
+PARITY S3_warm_partial vs uncached: EXACT_32/32 (TTFT speedup=7.7x)
+HEALTH[S3_partial] rpi5d rss=5459MiB hwm=5459MiB avail=6746MiB swap=88736KiB(delta=+592) temp=63.7C throttle=0x0
+HEALTH[S3_partial] rpi58 rss=5449MiB hwm=5449MiB avail=5506MiB swap=797696KiB(delta=-8192) temp=62.6C throttle=0x0
+HEALTH[S3_partial] rpi4-4 rss=5449MiB hwm=5449MiB avail=6322MiB swap=91248KiB(delta=+11824) temp=60.4C throttle=0x0
+HEALTH[S3_partial] rpi5b rss=5450MiB hwm=5450MiB avail=6227MiB swap=165888KiB(delta=+0) temp=63.7C throttle=0x0
+
+--- S4: 4 concurrent requests sharing the same cached prefix ---
+  [S4_c4_part1     ] hit=exact   cached=624/625 ttft=  1.96s prefill=  1.84s tpot=1826.6ms comp= 58.58s cache=236.8MiB(n=3,evict=1)
+  [S4_c4_base      ] hit=exact   cached=620/621 ttft=  1.96s prefill=  1.84s tpot=1826.6ms comp= 58.58s cache=236.8MiB(n=3,evict=1)
+  [S4_c4_part2     ] hit=partial cached=554/623 ttft= 25.75s prefill= 25.64s tpot=1390.5ms comp= 68.85s cache=236.8MiB(n=3,evict=1)
+  [S4_c4_part3     ] hit=partial cached=554/648 ttft= 56.35s prefill= 48.88s tpot= 766.7ms comp= 80.11s cache=236.8MiB(n=3,evict=1)
+S4_CONC4 wall=80.12s tot_gen=128 agg_tok_s=1.598 PARITY(base & part1)=EXACT_32/32
+HEALTH[S4_conc4] rpi5d rss=5542MiB hwm=5542MiB avail=6652MiB swap=92608KiB(delta=+4464) temp=62.6C throttle=0x0
+HEALTH[S4_conc4] rpi58 rss=5527MiB hwm=5529MiB avail=5429MiB swap=804864KiB(delta=-1024) temp=61.5C throttle=0x0
+HEALTH[S4_conc4] rpi4-4 rss=5532MiB hwm=5532MiB avail=6200MiB swap=92912KiB(delta=+13488) temp=61.5C throttle=0x0
+HEALTH[S4_conc4] rpi5b rss=5531MiB hwm=5531MiB avail=6130MiB swap=166912KiB(delta=+1024) temp=63.7C throttle=0x0
+
+--- S5: Cancellation during request using shared cached KV ---
+S5_POST_CANCEL health: active=0 cancelled=1
+  [S5_post_cancel  ] hit=partial cached=554/621 ttft= 16.26s prefill= 16.23s tpot= 703.8ms comp= 38.07s cache=233.5MiB(n=3,evict=3)
+PARITY S5_post_cancel vs uncached: EXACT_32/32 (hit=partial cached=554/621, shared KV intact & ref_count clean)
+HEALTH[S5_cancel] rpi5d rss=5539MiB hwm=5542MiB avail=6660MiB swap=92608KiB(delta=+4464) temp=61.5C throttle=0x0
+HEALTH[S5_cancel] rpi58 rss=5525MiB hwm=5529MiB avail=5448MiB swap=801488KiB(delta=-4400) temp=62.0C throttle=0x0
+HEALTH[S5_cancel] rpi4-4 rss=5528MiB hwm=5530MiB avail=6232MiB swap=95568KiB(delta=+16144) temp=60.9C throttle=0x0
+HEALTH[S5_cancel] rpi5b rss=5528MiB hwm=5530MiB avail=6140MiB swap=166912KiB(delta=+1024) temp=62.0C throttle=0x0
+SHUTDOWN[S1_S5_cached] rpi5d procs=CLEAN
+SHUTDOWN[S1_S5_cached] rpi58 procs=CLEAN
+SHUTDOWN[S1_S5_cached] rpi4-4 procs=CLEAN
+SHUTDOWN[S1_S5_cached] rpi5b procs=CLEAN
+
+=== S6: LRU EVICTION TEST (prefix_cache_mib=96, chunk=8) ===
+SERVER_READY cache_mib=96 config={'event': 'ready', 'mode': 'tp', 'world': 4, 'model_config': 'qwen2_5_coder_32b', 'max_slots_per_replica': 4, 'prefill_chunk': 8, 'max_batch_tokens': 8, 'max_queue': 8, 'max_pos': 1024, 'prefix_cache_mib': 96, 'vocab': 152064}
+  [S6_fill_1       ] hit=miss    cached=  0/621 ttft=133.49s prefill=133.48s tpot= 703.7ms comp=138.42s cache=77.6MiB(n=1,evict=0)
+  [S6_evict_2      ] hit=miss    cached=  0/729 ttft=159.32s prefill=159.31s tpot= 710.0ms comp=164.29s cache=91.1MiB(n=1,evict=1)
+PASS S6_LRU_EVICTION: evictions=1 cache_mib=91.1 entries=1
+HEALTH[S6_evict] rpi5d rss=5395MiB hwm=5395MiB avail=6787MiB swap=92400KiB(delta=+4256) temp=61.5C throttle=0x0
+HEALTH[S6_evict] rpi58 rss=5385MiB hwm=5385MiB avail=5526MiB swap=794800KiB(delta=-11088) temp=60.4C throttle=0x0
+HEALTH[S6_evict] rpi4-4 rss=5385MiB hwm=5385MiB avail=6403MiB swap=95632KiB(delta=+16208) temp=60.4C throttle=0x0
+HEALTH[S6_evict] rpi5b rss=5385MiB hwm=5385MiB avail=6263MiB swap=166912KiB(delta=+1024) temp=64.2C throttle=0x0
+SHUTDOWN[S6_evict] rpi5d procs=CLEAN
+SHUTDOWN[S6_evict] rpi58 procs=CLEAN
+SHUTDOWN[S6_evict] rpi4-4 procs=CLEAN
+SHUTDOWN[S6_evict] rpi5b procs=CLEAN
+
+ALL 32B TP-4 PREFIX CACHE BENCHMARKS PASSED

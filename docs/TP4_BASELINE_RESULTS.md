@@ -193,6 +193,39 @@ Tested in isolated [tp_daemon_decodeprio_20261214.cpp](../distributed/tp/tp_daem
 
 - **Conclusion:** **Retain `prefill_chunk=8, max_batch_tokens=8` with plain SRPF. Do not promote `2:1` or implement `3:1`.** Because 1 in 3 steps is still a full `chunk=8` prefill+decode step, p95 TPOT stays pinned at `1.65–1.86 s` while mixed aggregate throughput drops `-7.1%` and long-prompt TTFT increases `+9.4%` (`+26.7 s`). Cluster health was clean throughout (`58.7–63.7°C`, `throttled=0x0`, `procs=CLEAN`).
 
+### Experimental: 32B TP-4 KV Prefix Caching
+
+Tested in isolated, opt-in [tp_daemon_prefixcache_20261214.cpp](../distributed/tp/tp_daemon_prefixcache_20261214.cpp) + [tp_prefixcache_http_server_20261214.py](../server/tp_prefixcache_http_server_20261214.py) (production `tp_daemon_20261213.cpp`, `tp14b_http_server_20261213.py`, FP16 KV, and SRPF defaults untouched). Raw artefacts: [cpu32b_prefix_cache_20261214.txt](../results/cpu32b_prefix_cache_20261214.txt) · [cpu32b_prefix_cache_20261214.jsonl](../results/cpu32b_prefix_cache_20261214.jsonl) · [cpu32b_prefix_cache_20261214.py](../results/cpu32b_prefix_cache_20261214.py) · [cpu32b_prefix_cache_20261214.md](../results/cpu32b_prefix_cache_20261214.md).
+
+- **Configuration:** `Qwen2.5-Coder-32B-Instruct` LittleBit INT4 across 4× Raspberry Pi 5 (8 GB), TP-4, **FP32 KV**, `max_slots=4`, `prefill_chunk=8`, `max_batch_tokens=8`, `max_pos=1024`, SRPF scheduling, greedy decoding, OpenAI-compatible SSE HTTP interface.
+- **Prompts:** `552`-token shared coding repository prefix; `P_base=621`, `P_partial_1=625`, `P_partial_2=623`, `P_partial_3=648`, `P_partial_4=599`, and unrelated `P_other=729` tokens (`32` generated tokens in `S0–S5`; `8` generated tokens in `S6`).
+
+| Scenario | Request | Hit Type | Reused / Prompt | TTFT | Prefill | Decode TPOT | Complete | Cache (`MiB` / entries / evict) | Parity vs Uncached |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **S0 Uncached** (`0 MiB`) | `S0_unc_base` | `miss` *(cold baseline)* | `0 / 621` | `135.29 s` | `135.28 s` | `709.3 ms` | `157.28 s` | `0.0 / 0 / 0` | reference |
+| **S0 Uncached** (`0 MiB`) | `S0_unc_part1` | `miss` *(cold baseline)* | `0 / 625` | `133.92 s` | `133.90 s` | `696.6 ms` | `155.51 s` | `0.0 / 0 / 0` | reference |
+| **S1 Cold miss** (`256 MiB`) | `S1_cold_base` | `miss` *(cold)* | `0 / 621` | `133.31 s` | `133.29 s` | `710.2 ms` | `155.32 s` | `77.6 / 1 / 0` | **`EXACT 32/32`** |
+| **S2 Warm exact** (`256 MiB`) | `S2_warm_exact` | `exact` *(hit)* | `620 / 621` | **`0.74 s`** (**`182.8×`**) | `0.71 s` | `700.6 ms` | **`22.46 s`** (**`7.0×`**) | `77.6 / 1 / 0` | **`EXACT 32/32`** |
+| **S3 Warm partial** (`256 MiB`) | `S3_warm_partial` | `partial` *(hit)* | `554 / 625` | **`17.33 s`** (**`7.7×`**) | `17.30 s` | `706.3 ms` | **`39.22 s`** (**`4.0×`**) | `155.8 / 2 / 0` | **`EXACT 32/32`** |
+| **S4 Conc=4 shared** (`256 MiB`) | `S4_c4_base` | `exact` *(concurrent)* | `620 / 621` | `1.96 s` | `1.84 s` | `1,826.6 ms` | `58.58 s` | `236.8 / 3 / 1` | **`EXACT 32/32`** |
+| **S4 Conc=4 shared** (`256 MiB`) | `S4_c4_part1` | `exact` *(concurrent)* | `624 / 625` | `1.96 s` | `1.84 s` | `1,826.6 ms` | `58.58 s` | `236.8 / 3 / 1` | **`EXACT 32/32`** |
+| **S4 Conc=4 shared** (`256 MiB`) | `S4_c4_part2` | `partial` *(concurrent)* | `554 / 623` | `25.75 s` | `25.64 s` | `1,390.5 ms` | `68.85 s` | `236.8 / 3 / 1` | — |
+| **S4 Conc=4 shared** (`256 MiB`) | `S4_c4_part3` | `partial` *(concurrent)* | `554 / 648` | `56.35 s` | `48.88 s` | `766.7 ms` | `80.11 s` | `236.8 / 3 / 1` | — |
+| **S5 Cancel + verify** (`256 MiB`) | `S5_post_cancel` | `partial` *(post-cancel)* | `554 / 621` | `16.26 s` | `16.23 s` | `703.8 ms` | `38.07 s` | `233.5 / 3 / 3` | **`EXACT 32/32`** |
+| **S6 LRU eviction** (`96 MiB`) | `S6_fill_1` | `miss` *(cold)* | `0 / 621` | `133.49 s` | `133.48 s` | `703.7 ms` | `138.42 s` | `77.6 / 1 / 0` | — |
+| **S6 LRU eviction** (`96 MiB`) | `S6_evict_2` | `miss` *(cold)* | `0 / 729` | `159.32 s` | `159.31 s` | `710.0 ms` | `164.29 s` | `91.1 / 1 / 1` | — |
+
+- **Hit-class breakdown (vs uncached `S0` baseline):**
+  - **Cold miss (`S1`):** `133.31 s` TTFT / `155.32 s` complete vs `135.29 s` / `157.28 s` uncached — negligible cache-insert overhead, `EXACT 32/32` parity.
+  - **Exact prefix hit (`S2`, `620/621` reused):** **`182.8×` faster TTFT** (`135.29 s → 0.74 s`) and **`7.0×` faster completion** (`157.28 s → 22.46 s`), `EXACT 32/32` parity.
+  - **Partial prefix hit (`S3`, `554/625` reused):** **`7.7×` faster TTFT** (`133.92 s → 17.33 s`) and **`4.0×` faster completion** (`155.51 s → 39.22 s`), `EXACT 32/32` parity.
+  - **Four concurrent shared-prefix requests (`S4`):** `128` generated tokens across 4 simultaneous ~625-token prompts in **`80.12 s` wall time (`1.598 agg tok/s`)**, with copy-on-restore into private per-slot KV buffers preserving **`EXACT 32/32` parity** on both `P_base` and `P_partial_1`.
+- **Cancellation & LRU eviction safety:**
+  - **`S5` cancellation:** Mid-decode client disconnect on `P_partial_4` (sharing the 554-token cached prefix) cleanly freed the slot (`active=0`, `cancelled=1`, `ref_count` decremented); subsequent `S5_post_cancel` reused `554/621` tokens with `EXACT 32/32` parity.
+  - **`S6` bounded LRU eviction:** Under a `96 MiB/Pi` cap, inserting `P_other` (`729` tok = `91.1 MiB`) evicted `P_base` (`77.6 MiB`), keeping resident cache at `91.1 MiB <= 96.0 MiB` (`evictions=1`, `entries=1`).
+- **Memory & cluster health:** Peak RSS rose from `5,303 MiB` (`S0`) to **`5,542 MiB`** (`S4` with `236.8 MiB` cached FP32 KV at `128 KiB/token/Pi`, matching the `+239 MiB` delta; `5,429–6,652 MiB` available RAM across all 4 Pis). Temps stayed `58.7–64.2°C`, **`throttled=0x0`**, and `procs=CLEAN` on all 4 Pis after every teardown.
+- **Scope qualification:** These speedups are **benchmark-specific to workloads with repeated or overlapping prompt prefixes** (e.g., shared repository context or multi-turn sessions) and **not a general inference speedup claim**; uncached cold prompts and per-token decode speed (`~700 ms/tok` single-request) are unchanged. The feature remains **opt-in and experimental**.
+
 ### 7B / 14B / 32B Measured TP-4 Scaling Summary (4× Raspberry Pi 5, 2.5 GbE)
 
 | Model (LittleBit INT4 TP-4) | Active Weights / Pi | Single-Request Decode *(per-req)* | 4-Request Aggregate *(incl. prefill, 128 gen tok)* | Peak RSS / Pi (`4K` FP16 KV, 1 slot) |
