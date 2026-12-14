@@ -1,0 +1,64 @@
+
+==================== 7B TP-4 SCENARIO: 1req_p0 ====================
+REQ id=0 slot=0 prompt_len=34 gen_len=32 admit_ms=1.67 ttft_ms=1843.56 tpot_ms=189.77 tpot_med_ms=174.57 tpot_p95_ms=265.24 decode_tok_s=5.270 complete_ms=7726.43 tokens=262,421,537,26992,510,286,470,4167,1066,262,671,15967,26992,553,1191,882,198,262,26992,10614,4857,27504,856,25,856,58,15,2546,1066,262,26001,284
+RANK_MEM rank=0 rss_mib=1079.8 hwm_mib=1079.8
+SUMMARY total_reqs=1 total_gen_tokens=32 wall_s=7.7265 agg_tok_s=4.142 total_steps=34 comm_s=2.970 lm_head_s=0.338
+RANK_MEM rank=1 rss_mib=1076.5 hwm_mib=1076.5
+RANK_MEM rank=2 rss_mib=1076.9 hwm_mib=1076.9
+RANK_MEM rank=3 rss_mib=1076.5 hwm_mib=1076.5
+POST_HEALTH rpi5d cpu_pct=56.8% temp_c=49.4 throttle=0x0 avail_mib=7372 swap_kib=13872
+POST_HEALTH rpi58 cpu_pct=67.8% temp_c=51.0 throttle=0x0 avail_mib=6227 swap_kib=939040
+POST_HEALTH rpi4-4 cpu_pct=60.4% temp_c=52.1 throttle=0x0 avail_mib=7139 swap_kib=136016
+POST_HEALTH rpi5b cpu_pct=65.3% temp_c=52.7 throttle=0x0 avail_mib=6879 swap_kib=508160
+PARITY 1req_p0[0] (p0): EXACT_32/32
+
+==================== 7B TP-4 SCENARIO: 1req_long ====================
+REQ id=0 slot=0 prompt_len=177 gen_len=32 admit_ms=1.66 ttft_ms=9826.14 tpot_ms=201.56 tpot_med_ms=189.12 tpot_p95_ms=266.68 decode_tok_s=4.961 complete_ms=16074.38 tokens=262,3190,262,8116,5612,551,61037,7424,1119,11030,315,3241,21416,382,262,13522,510,262,481,7424,25,1759,315,45225,320,13035,21416,11,3468,11,17319,11771
+RANK_MEM rank=0 rss_mib=1084.0 hwm_mib=1084.0
+SUMMARY total_reqs=1 total_gen_tokens=32 wall_s=16.0744 agg_tok_s=1.991 total_steps=43 comm_s=5.815 lm_head_s=0.327
+RANK_MEM rank=1 rss_mib=1076.5 hwm_mib=1076.5
+RANK_MEM rank=2 rss_mib=1076.9 hwm_mib=1076.9
+RANK_MEM rank=3 rss_mib=1076.5 hwm_mib=1076.5
+POST_HEALTH rpi5d cpu_pct=59.9% temp_c=52.1 throttle=0x0 avail_mib=7354 swap_kib=13872
+POST_HEALTH rpi58 cpu_pct=69.7% temp_c=53.8 throttle=0x0 avail_mib=6216 swap_kib=939040
+POST_HEALTH rpi4-4 cpu_pct=62.5% temp_c=53.8 throttle=0x0 avail_mib=7107 swap_kib=136016
+POST_HEALTH rpi5b cpu_pct=65.6% temp_c=55.4 throttle=0x0 avail_mib=6873 swap_kib=507136
+PARITY 1req_long[0] (long): DIFF(10/32)
+  exp=[262, 3190, 262, 8116, 5612, 551, 61037, 7424, 1119, 11030, 11, 7681]
+  got=[262, 3190, 262, 8116, 5612, 551, 61037, 7424, 1119, 11030, 315, 3241]
+
+==================== 7B TP-4 SCENARIO: 2req_cb_b2 ====================
+REQ id=0 slot=0 prompt_len=34 gen_len=32 admit_ms=1.64 ttft_ms=2500.54 tpot_ms=253.29 tpot_med_ms=204.44 tpot_p95_ms=667.13 decode_tok_s=3.948 complete_ms=10352.67 tokens=262,421,537,26992,510,286,470,4167,1066,262,671,15967,26992,553,1191,882,198,262,26992,10614,4857,27504,856,25,856,58,15,2546,1066,262,26001,284
+REQ id=1 slot=1 prompt_len=38 gen_len=32 admit_ms=3.25 ttft_ms=4020.73 tpot_ms=214.22 tpot_med_ms=189.56 tpot_p95_ms=330.12 decode_tok_s=4.668 complete_ms=10661.64 tokens=262,707,1304,2327,3804,721,11,8654,982,286,656,20087,284,53213,741,286,656,59168,284,8654,271,262,707,633,1193,11,1376,982,286,421,1376,537
+RANK_MEM rank=0 rss_mib=1097.0 hwm_mib=1097.0
+SUMMARY total_reqs=2 total_gen_tokens=64 wall_s=10.6617 agg_tok_s=6.003 total_steps=36 comm_s=4.251 lm_head_s=0.373
+RANK_MEM rank=1 rss_mib=1091.5 hwm_mib=1091.5
+RANK_MEM rank=2 rss_mib=1091.9 hwm_mib=1091.9
+RANK_MEM rank=3 rss_mib=1091.6 hwm_mib=1091.6
+POST_HEALTH rpi5d cpu_pct=56.8% temp_c=51.0 throttle=0x0 avail_mib=7333 swap_kib=13872
+POST_HEALTH rpi58 cpu_pct=67.5% temp_c=54.9 throttle=0x0 avail_mib=6224 swap_kib=939040
+POST_HEALTH rpi4-4 cpu_pct=59.9% temp_c=53.2 throttle=0x0 avail_mib=7078 swap_kib=136016
+POST_HEALTH rpi5b cpu_pct=64.6% temp_c=56.5 throttle=0x0 avail_mib=6860 swap_kib=507136
+PARITY 2req_cb_b2[0] (p0): EXACT_32/32
+PARITY 2req_cb_b2[1] (p1): EXACT_32/32
+
+==================== 7B TP-4 SCENARIO: 4req_cb_b4 ====================
+REQ id=3 slot=3 prompt_len=30 gen_len=32 admit_ms=7.38 ttft_ms=1722.08 tpot_ms=421.04 tpot_med_ms=325.92 tpot_p95_ms=864.69 decode_tok_s=2.375 complete_ms=14774.36 tokens=262,1102,284,5613,262,369,1376,11,897,304,2839,9615,3932,286,501,3097,284,282,14129,11849,65884,792,9863,421,9252,770,1376,198,286,421,11402,3679
+REQ id=0 slot=0 prompt_len=34 gen_len=32 admit_ms=2.05 ttft_ms=4305.12 tpot_ms=366.34 tpot_med_ms=299.95 tpot_p95_ms=843.58 decode_tok_s=2.730 complete_ms=15661.67 tokens=262,421,537,26992,510,286,470,4167,1066,262,671,15967,26992,553,1191,882,198,262,26992,10614,4857,27504,856,25,856,58,15,2546,1066,262,26001,284
+REQ id=2 slot=2 prompt_len=37 gen_len=32 admit_ms=5.59 ttft_ms=5913.19 tpot_ms=326.06 tpot_med_ms=272.16 tpot_p95_ms=840.61 decode_tok_s=3.067 complete_ms=16021.05 tokens=262,2115,11,1290,284,220,15,11,2422,21096,8,481,220,16,198,262,1393,2115,2651,1290,510,286,5099,284,320,2359,488,1290,8,442,220,17
+REQ id=1 slot=1 prompt_len=38 gen_len=32 admit_ms=3.80 ttft_ms=8150.32 tpot_ms=274.69 tpot_med_ms=241.81 tpot_p95_ms=389.54 decode_tok_s=3.640 complete_ms=16665.79 tokens=262,707,1304,2327,3804,721,11,8654,982,286,656,20087,284,53213,741,286,656,59168,284,8654,271,262,707,633,1193,11,1376,982,286,421,1376,537
+RANK_MEM rank=0 rss_mib=1130.1 hwm_mib=1130.1
+SUMMARY total_reqs=4 total_gen_tokens=128 wall_s=16.6658 agg_tok_s=7.680 total_steps=41 comm_s=6.353 lm_head_s=0.530
+RANK_MEM rank=1 rss_mib=1121.6 hwm_mib=1121.6
+RANK_MEM rank=2 rss_mib=1122.0 hwm_mib=1122.0
+RANK_MEM rank=3 rss_mib=1121.7 hwm_mib=1121.7
+POST_HEALTH rpi5d cpu_pct=59.6% temp_c=54.3 throttle=0x0 avail_mib=7277 swap_kib=13968
+POST_HEALTH rpi58 cpu_pct=69.6% temp_c=56.5 throttle=0x0 avail_mib=6149 swap_kib=939040
+POST_HEALTH rpi4-4 cpu_pct=62.5% temp_c=56.0 throttle=0x0 avail_mib=7045 swap_kib=136016
+POST_HEALTH rpi5b cpu_pct=65.4% temp_c=57.6 throttle=0x0 avail_mib=6846 swap_kib=507136
+PARITY 4req_cb_b4[0] (p0): EXACT_32/32
+PARITY 4req_cb_b4[1] (p1): EXACT_32/32
+PARITY 4req_cb_b4[2] (p2): EXACT_32/32
+PARITY 4req_cb_b4[3] (p3): EXACT_32/32
+
+ALL 7B TP-4 REGRESSION BENCHMARKS COMPLETE
