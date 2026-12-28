@@ -37,6 +37,11 @@
 #include <omp.h>
 #endif
 
+#if defined(__aarch64__) && !defined(LITTLEBIT_FORCE_SCALAR)
+#include <arm_neon.h>
+#define LITTLEBIT_DAEMON_Q8_NEON 1
+#endif
+
 #include "backends/arm_cpu/layer_weights.h"
 #include "backends/arm_cpu/model.h"
 #include "backends/arm_cpu/multiseq_step_20261213.h"
@@ -48,6 +53,7 @@ namespace {
 
 using littlebit::common::Block;
 using littlebit::common::MatmulWorkspace;
+using littlebit::cpu::CpuModel;
 using littlebit::cpu::KVCache;
 using littlebit::cpu::MappedFile;
 using littlebit::cpu::ModelConfig;
@@ -250,16 +256,157 @@ struct TpLayerWeights {
   }
 };
 
+#ifdef LITTLEBIT_DAEMON_Q8_NEON
+inline float quantize_vec_i8_neon(const float* src, int8_t* dst, int n) {
+  float32x4_t vmax = vdupq_n_f32(0.0f);
+  for (int i = 0; i < n; i += 4) vmax = vmaxq_f32(vmax, vabsq_f32(vld1q_f32(src + i)));
+  const float amax = vmaxvq_f32(vmax);
+  if (amax < 1e-12f) { std::memset(dst, 0, static_cast<size_t>(n)); return 0.0f; }
+  const float scale = amax / 127.0f;
+  const float32x4_t vinv = vdupq_n_f32(127.0f / amax);
+  for (int i = 0; i < n; i += 8) {
+    int32x4_t q0 = vcvtnq_s32_f32(vmulq_f32(vld1q_f32(src + i), vinv));
+    int32x4_t q1 = vcvtnq_s32_f32(vmulq_f32(vld1q_f32(src + i + 4), vinv));
+    vst1_s8(dst + i, vqmovn_s16(vcombine_s16(vqmovn_s32(q0), vqmovn_s32(q1))));
+  }
+  return scale;
+}
+
+struct Q8AttnScratch {
+  std::vector<float> p_max, p_sum, p_out, q_s8;
+  std::vector<int8_t> q_i8;
+};
+
+struct Q8GqaSlotCache {
+  int kv_heads = 0, max_pos = 0, head_dim = 0;
+  std::vector<int8_t> k8, v8;
+  std::vector<float> ks8, vs8;
+
+  Q8GqaSlotCache(int kh, int mp, int hd) : kv_heads(kh), max_pos(mp), head_dim(hd) {
+    const size_t total = static_cast<size_t>(kh) * mp * hd;
+    k8.assign(total, 0); v8.assign(total, 0);
+    ks8.assign(static_cast<size_t>(kh) * mp, 0.0f);
+    vs8.assign(static_cast<size_t>(kh) * mp, 0.0f);
+  }
+
+  void reset() {
+    std::fill(k8.begin(), k8.end(), 0); std::fill(v8.begin(), v8.end(), 0);
+    std::fill(ks8.begin(), ks8.end(), 0.0f); std::fill(vs8.begin(), vs8.end(), 0.0f);
+  }
+
+  void append(int kh, int pos, const float* k_src, const float* v_src) {
+    const size_t idx = static_cast<size_t>(kh) * max_pos + pos;
+    const size_t off = idx * head_dim;
+    ks8[idx] = quantize_vec_i8_neon(k_src, k8.data() + off, head_dim);
+    vs8[idx] = quantize_vec_i8_neon(v_src, v8.data() + off, head_dim);
+  }
+
+  void attention(const float* q, float* out, int pos_t, int q_heads,
+                 Q8AttnScratch& sc, int threads) const {
+    const float scale = 1.0f / std::sqrt(static_cast<float>(head_dim));
+    const int len = pos_t + 1;
+    const int G = q_heads / kv_heads;
+    const int n_splits = (len >= 256 && threads > 1) ? std::min(threads, 4) : 1;
+    const int total_tasks = kv_heads * n_splits;
+    sc.p_max.assign(static_cast<size_t>(total_tasks) * G, -INFINITY);
+    sc.p_sum.assign(static_cast<size_t>(total_tasks) * G, 0.0f);
+    sc.p_out.assign(static_cast<size_t>(total_tasks) * G * head_dim, 0.0f);
+    sc.q_i8.resize(static_cast<size_t>(q_heads) * head_dim);
+    sc.q_s8.resize(static_cast<size_t>(q_heads));
+    for (int qh = 0; qh < q_heads; ++qh) {
+      sc.q_s8[qh] = quantize_vec_i8_neon(q + static_cast<size_t>(qh) * head_dim,
+                                         sc.q_i8.data() + static_cast<size_t>(qh) * head_dim, head_dim) * scale;
+    }
+#pragma omp parallel for schedule(static) if (threads > 1 && total_tasks > 1) num_threads(threads)
+    for (int task = 0; task < total_tasks; ++task) {
+      const int kh = task / n_splits, sp = task % n_splits;
+      const int p_begin = (len * sp) / n_splits, p_end = (len * (sp + 1)) / n_splits;
+      if (p_begin >= p_end) continue;
+      float* lmax = sc.p_max.data() + static_cast<size_t>(task) * G;
+      float* lsum = sc.p_sum.data() + static_cast<size_t>(task) * G;
+      float* lout = sc.p_out.data() + static_cast<size_t>(task) * G * head_dim;
+      const int qh0 = kh * G;
+      const int8_t* k_base = k8.data() + static_cast<size_t>(kh) * max_pos * head_dim;
+      const int8_t* v_base = v8.data() + static_cast<size_t>(kh) * max_pos * head_dim;
+      const float* ks_base = ks8.data() + static_cast<size_t>(kh) * max_pos;
+      const float* vs_base = vs8.data() + static_cast<size_t>(kh) * max_pos;
+      const int32x4_t zero = vdupq_n_s32(0);
+      float v_f32[128];
+      for (int p = p_begin; p < p_end; ++p) {
+        const int8_t* kp = k_base + static_cast<size_t>(p) * head_dim;
+        const int8_t* vp = v_base + static_cast<size_t>(p) * head_dim;
+        const float ks = ks_base[p];
+        const float32x4_t vvs = vdupq_n_f32(vs_base[p]);
+        for (int d = 0; d < head_dim; d += 8) {
+          int16x8_t v16 = vmovl_s8(vld1_s8(vp + d));
+          vst1q_f32(v_f32 + d, vmulq_f32(vcvtq_f32_s32(vmovl_s16(vget_low_s16(v16))), vvs));
+          vst1q_f32(v_f32 + d + 4, vmulq_f32(vcvtq_f32_s32(vmovl_s16(vget_high_s16(v16))), vvs));
+        }
+        for (int g = 0; g < G; ++g) {
+          const int8_t* qptr = sc.q_i8.data() + static_cast<size_t>(qh0 + g) * head_dim;
+          int32x4_t d0 = zero, d1 = zero;
+          for (int d = 0; d < head_dim; d += 32) {
+            d0 = vdotq_s32(d0, vld1q_s8(kp + d), vld1q_s8(qptr + d));
+            d1 = vdotq_s32(d1, vld1q_s8(kp + d + 16), vld1q_s8(qptr + d + 16));
+          }
+          const float score = static_cast<float>(vaddvq_s32(vaddq_s32(d0, d1))) * ks * sc.q_s8[qh0 + g];
+          const float old_m = lmax[g];
+          float* og = lout + static_cast<size_t>(g) * head_dim;
+          if (score > old_m) {
+            const float rescale = (old_m > -1e30f) ? std::exp(old_m - score) : 0.0f;
+            lsum[g] = lsum[g] * rescale + 1.0f; lmax[g] = score;
+            const float32x4_t vr = vdupq_n_f32(rescale);
+            for (int d = 0; d < head_dim; d += 8) {
+              vst1q_f32(og + d, vaddq_f32(vmulq_f32(vld1q_f32(og + d), vr), vld1q_f32(v_f32 + d)));
+              vst1q_f32(og + d + 4, vaddq_f32(vmulq_f32(vld1q_f32(og + d + 4), vr), vld1q_f32(v_f32 + d + 4)));
+            }
+          } else {
+            const float w = std::exp(score - old_m); lsum[g] += w;
+            const float32x4_t vw = vdupq_n_f32(w);
+            for (int d = 0; d < head_dim; d += 8) {
+              vst1q_f32(og + d, vfmaq_f32(vld1q_f32(og + d), vld1q_f32(v_f32 + d), vw));
+              vst1q_f32(og + d + 4, vfmaq_f32(vld1q_f32(og + d + 4), vld1q_f32(v_f32 + d + 4), vw));
+            }
+          }
+        }
+      }
+    }
+    for (int kh = 0; kh < kv_heads; ++kh) {
+      for (int g = 0; g < G; ++g) {
+        float gmax = -INFINITY;
+        for (int sp = 0; sp < n_splits; ++sp) gmax = std::max(gmax, sc.p_max[static_cast<size_t>(kh * n_splits + sp) * G + g]);
+        float* oh = out + static_cast<size_t>(kh * G + g) * head_dim;
+        std::fill(oh, oh + head_dim, 0.0f);
+        float gsum = 0.0f;
+        for (int sp = 0; sp < n_splits; ++sp) {
+          const int task = kh * n_splits + sp;
+          const float lm = sc.p_max[static_cast<size_t>(task) * G + g];
+          const float ls = sc.p_sum[static_cast<size_t>(task) * G + g];
+          if (ls == 0.0f) continue;
+          const float w = std::exp(lm - gmax); gsum += ls * w;
+          const float* lo = sc.p_out.data() + (static_cast<size_t>(task) * G + g) * head_dim;
+          const float32x4_t vw = vdupq_n_f32(w);
+          for (int d = 0; d < head_dim; d += 4) vst1q_f32(oh + d, vfmaq_f32(vld1q_f32(oh + d), vld1q_f32(lo + d), vw));
+        }
+        const float32x4_t vinv = vdupq_n_f32((gsum > 0.0f) ? (1.0f / gsum) : 0.0f);
+        for (int d = 0; d < head_dim; d += 4) vst1q_f32(oh + d, vmulq_f32(vld1q_f32(oh + d), vinv));
+      }
+    }
+  }
+};
+#endif
+
 class TpModel {
  public:
   TpModel(const ModelConfig& cfg, int rank, int world,
           const std::string& shard_dir, int max_slots, int threads,
-          ButterflyComm& comm)
+          ButterflyComm& comm, bool use_q8_kv = false)
       : cfg_(cfg),
         rank_(rank),
         world_(world),
         max_slots_(max_slots),
         threads_(std::max(1, threads)),
+        use_q8_kv_(use_q8_kv),
         comm_(comm) {
     qd_l_ = cfg_.q_dim() / world_;
     kd_l_ = cfg_.kv_dim() / world_;
@@ -278,9 +425,24 @@ class TpModel {
 
     layers_.reserve(static_cast<size_t>(cfg_.layers));
     caches_.resize(static_cast<size_t>(cfg_.layers));
+#ifdef LITTLEBIT_DAEMON_Q8_NEON
+    if (use_q8_kv_) {
+      q8_caches_.resize(static_cast<size_t>(cfg_.layers));
+      q8_scratches_.resize(static_cast<size_t>(std::max(1, max_slots_)));
+    }
+#endif
     for (int l = 0; l < cfg_.layers; ++l) {
       layers_.push_back(std::make_unique<TpLayerWeights>(
           cfg_, world_, shard_dir + "/layer_" + std::to_string(l)));
+#ifdef LITTLEBIT_DAEMON_Q8_NEON
+      if (use_q8_kv_) {
+        q8_caches_[static_cast<size_t>(l)].reserve(static_cast<size_t>(max_slots_));
+        for (int s = 0; s < max_slots_; ++s) {
+          q8_caches_[static_cast<size_t>(l)].emplace_back(kvh_l_, cfg_.max_pos, cfg_.head_dim);
+        }
+        continue;
+      }
+#endif
       caches_[static_cast<size_t>(l)].reserve(static_cast<size_t>(max_slots_));
       for (int s = 0; s < max_slots_; ++s) {
         caches_[static_cast<size_t>(l)].emplace_back(kvh_l_, cfg_.max_pos,
@@ -293,6 +455,12 @@ class TpModel {
   }
 
   void reset_slot(int slot) {
+#ifdef LITTLEBIT_DAEMON_Q8_NEON
+    if (use_q8_kv_) {
+      for (auto& per_layer : q8_caches_) per_layer[static_cast<size_t>(slot)].reset();
+      return;
+    }
+#endif
     for (auto& per_layer : caches_) per_layer[static_cast<size_t>(slot)].reset();
   }
 
@@ -426,6 +594,32 @@ class TpModel {
       int4_matmul_reuse(w.k_proj.as<Block>(), normed_.data(), k_.data(), H, kd_l_, batch, ws_, threads_);
       int4_matmul_reuse(w.v_proj.as<Block>(), normed_.data(), v_.data(), H, kd_l_, batch, ws_, threads_);
 
+#ifdef LITTLEBIT_DAEMON_Q8_NEON
+      if (use_q8_kv_) {
+        auto& q8_layer = q8_caches_[static_cast<size_t>(l)];
+        for (int t = 0; t < batch; ++t) {
+          const int slot = refs[t].slot;
+          const int pos = refs[t].pos;
+          Q8GqaSlotCache& q8c = q8_layer[static_cast<size_t>(slot)];
+          float* qt = q_.data() + static_cast<size_t>(t) * qd_l_;
+          float* kt = k_.data() + static_cast<size_t>(t) * kd_l_;
+          float* vt = v_.data() + static_cast<size_t>(t) * kd_l_;
+          for (int i = 0; i < qd_l_; ++i) qt[i] += w.q_bias[static_cast<size_t>(i)];
+          for (int i = 0; i < kd_l_; ++i) {
+            kt[i] += w.k_bias[static_cast<size_t>(i)];
+            vt[i] += w.v_bias[static_cast<size_t>(i)];
+          }
+          littlebit::cpu::apply_rope(qt, qh_l_, cfg_.head_dim, pos, inv_freq_.data());
+          littlebit::cpu::apply_rope(kt, kvh_l_, cfg_.head_dim, pos, inv_freq_.data());
+          for (int kh = 0; kh < kvh_l_; ++kh) {
+            q8c.append(kh, pos, kt + static_cast<size_t>(kh) * cfg_.head_dim,
+                       vt + static_cast<size_t>(kh) * cfg_.head_dim);
+          }
+          q8c.attention(qt, attn_.data() + static_cast<size_t>(t) * qd_l_, pos,
+                        qh_l_, q8_scratches_[static_cast<size_t>(slot)], threads_);
+        }
+      } else
+#endif
 #pragma omp parallel for schedule(dynamic, 1) if (threads_ > 1 && n_unique > 1) num_threads(threads_)
       for (int ui = 0; ui < n_unique; ++ui) {
         const int slot = unique_slots[static_cast<size_t>(ui)];
@@ -519,6 +713,7 @@ class TpModel {
  private:
   ModelConfig cfg_;
   int rank_, world_, max_slots_, threads_;
+  bool use_q8_kv_ = false;
   int qd_l_, kd_l_, qh_l_, kvh_l_, i_l_, v_l_;
   ButterflyComm& comm_;
 
@@ -526,6 +721,10 @@ class TpModel {
   std::vector<float> final_norm_, inv_freq_;
   std::vector<std::unique_ptr<TpLayerWeights>> layers_;
   std::vector<std::vector<KVCache>> caches_;
+#ifdef LITTLEBIT_DAEMON_Q8_NEON
+  std::vector<std::vector<Q8GqaSlotCache>> q8_caches_;
+  std::vector<Q8AttnScratch> q8_scratches_;
+#endif
 
   MatmulWorkspace ws_;
   std::vector<float> hidden_, normed_, q_, k_, v_, attn_, partial_, gate_, up_;
@@ -560,6 +759,7 @@ struct ActiveSlot {
   double first_tok_ms = -1.0;
   double last_tok_ms = -1.0;
   std::vector<int> generated;
+  std::vector<int> history;  // prompt + committed tokens (for draft sync)
 };
 
 struct SharedState {
@@ -653,11 +853,19 @@ struct SharedState {
 
 int main(int argc, char** argv) {
   int rank = 0, world = 4, base_port = 19700, max_pos = 512, max_slots = 4;
-  int prefill_chunk = 16, max_batch_tokens = 16, max_queue = 32, threads = 4;
+  int prefill_chunk = 8, max_batch_tokens = 8, max_queue = 32, threads = 4;
   int prefix_cache_mib = 256;
+  int draft_threads = 2;
+  std::string draft_k_arg = "0";
+  std::string draft_model_dir;
+  std::string kv_mode = "f32";
   if (const char* env_c = std::getenv("LITTLEBIT_PREFIX_CACHE_MIB")) {
     prefix_cache_mib = std::max(0, std::atoi(env_c));
   }
+  if (const char* env_dk = std::getenv("LITTLEBIT_DRAFT_K")) draft_k_arg = env_dk;
+  if (const char* env_dd = std::getenv("LITTLEBIT_DRAFT_MODEL_DIR")) draft_model_dir = env_dd;
+  if (const char* env_dt = std::getenv("LITTLEBIT_DRAFT_THREADS")) draft_threads = std::max(1, std::atoi(env_dt));
+  if (const char* env_kv = std::getenv("LITTLEBIT_KV_MODE")) kv_mode = env_kv;
   std::string shard_dir, model_cfg = "qwen2_5_coder_14b";
   std::vector<HostPort> peers;
 
@@ -676,13 +884,38 @@ int main(int argc, char** argv) {
     else if (a == "--max-batch-tokens" && i + 1 < argc) max_batch_tokens = std::stoi(argv[++i]);
     else if (a == "--max-queue" && i + 1 < argc) max_queue = std::stoi(argv[++i]);
     else if (a == "--prefix-cache-mib" && i + 1 < argc) prefix_cache_mib = std::max(0, std::stoi(argv[++i]));
+    else if (a == "--draft-k" && i + 1 < argc) draft_k_arg = argv[++i];
+    else if (a == "--draft-model-dir" && i + 1 < argc) draft_model_dir = argv[++i];
+    else if (a == "--draft-threads" && i + 1 < argc) draft_threads = std::max(1, std::stoi(argv[++i]));
+    else if (a == "--kv-mode" && i + 1 < argc) kv_mode = argv[++i];
     else if (a == "--threads" && i + 1 < argc) threads = std::stoi(argv[++i]);
+  }
+
+  // Resolve workload-aware default speculative depth: 7B -> K=2, 14B -> K=3.
+  int draft_k = 0;
+  if (draft_k_arg == "auto") {
+    if (model_cfg == "qwen2_5_coder_7b") draft_k = 2;
+    else if (model_cfg == "qwen2_5_coder_14b") draft_k = 3;
+    else draft_k = 0;
+  } else {
+    draft_k = std::max(0, std::atoi(draft_k_arg.c_str()));
+  }
+  const bool use_q8_kv = (kv_mode == "q8_gqa");
+  if (use_q8_kv && prefix_cache_mib > 0) {
+    // Prefix cache snapshot/restore uses FP32 layout; disable when opt-in Q8 GQA is selected.
+    prefix_cache_mib = 0;
   }
 
   try {
     ModelConfig cfg = model_config_from_name(model_cfg, max_pos);
     ButterflyComm comm(rank, world, peers, base_port);
-    TpModel model(cfg, rank, world, shard_dir, max_slots, threads, comm);
+    TpModel model(cfg, rank, world, shard_dir, max_slots, threads, comm, use_q8_kv);
+
+    std::unique_ptr<CpuModel> draft;
+    if (rank == 0 && draft_k > 0 && !draft_model_dir.empty()) {
+      ModelConfig dcfg = model_config_from_name("qwen2_5_coder_0_5b", max_pos);
+      draft = std::make_unique<CpuModel>(dcfg, draft_model_dir, draft_threads);
+    }
 
     // Non-zero follower ranks simply obey StepHeaders from rank 0 in lockstep.
     if (rank != 0) {
@@ -849,6 +1082,7 @@ int main(int argc, char** argv) {
             as.admit_ms = elapsed_ms(t0);
             as.req = std::move(next);
             as.slot = s;
+            as.history = as.req.prompt;
 
             // Exact/partial token-prefix KV lookup (strictly < prompt.size() so
             // the final prompt token always computes fresh logits).
@@ -913,15 +1147,59 @@ int main(int argc, char** argv) {
             continue;
           }
 
-          // Build mixed SRPF batch (decode prioritized, then SRPF prefill with
-          // anti-starvation aging).
+          // Build mixed SRPF batch (or workload-aware speculative step when
+          // active.size() == 1 and in decode phase).
           std::vector<int> b_toks;
           std::vector<SeqTokenRef> b_refs;
           std::vector<uint32_t> head_rows;
           std::vector<size_t> head_ai;
           std::vector<size_t> prefill_touched;
-          int budget = max_batch_tokens;
+          std::vector<int> spec_proposals;
+          bool is_spec_step = false;
+          int spec_step_pos = 0;
+          static std::string draft_owner_req_id;
 
+          const bool can_spec =
+              (draft && draft_k > 0 && active.size() == 1 &&
+               active[0].prefill_idx >= static_cast<int>(active[0].req.prompt.size()));
+          if (can_spec) {
+            ActiveSlot& as = active[0];
+            const int remaining = as.req.max_tokens - static_cast<int>(as.generated.size());
+            const int room = max_pos - as.pos;
+            const int max_m = std::min({draft_k, remaining - 1, room - 1});
+            if (max_m > 0) {
+              is_spec_step = true;
+              if (draft_owner_req_id != as.req.req_id || draft->position() != as.pos) {
+                draft->reset();
+                (void)draft->prefill(as.history);
+                draft_owner_req_id = as.req.req_id;
+              }
+              int din = as.pending_decode_tok;
+              for (int i = 0; i < max_m; ++i) {
+                if (din < 0 || din >= draft->config().vocab) break;
+                const int dtok = draft->decode(din, /*cache_only=*/false);
+                if (dtok < 0 || dtok >= cfg.vocab) break;
+                spec_proposals.push_back(dtok);
+                din = dtok;
+                if (std::find(as.req.eos_tokens.begin(), as.req.eos_tokens.end(),
+                              dtok) != as.req.eos_tokens.end()) {
+                  break;
+                }
+              }
+              spec_step_pos = as.pos;
+              b_toks.push_back(as.pending_decode_tok);
+              b_refs.push_back({as.slot, as.pos});
+              head_rows.push_back(0);
+              for (size_t i = 0; i < spec_proposals.size(); ++i) {
+                b_toks.push_back(spec_proposals[i]);
+                b_refs.push_back({as.slot, as.pos + static_cast<int>(i) + 1});
+                head_rows.push_back(static_cast<uint32_t>(i + 1));
+              }
+            }
+          }
+
+          int budget = max_batch_tokens;
+          if (!is_spec_step) {
           for (size_t ai = 0; ai < active.size(); ++ai) {
             ActiveSlot& as = active[ai];
             if (as.prefill_idx >= static_cast<int>(as.req.prompt.size())) {
@@ -979,6 +1257,7 @@ int main(int argc, char** argv) {
               head_ai.push_back(ai);
             }
           }
+          }  // end if (!is_spec_step)
 
           StepHeader sh{kOpStep, static_cast<int32_t>(b_refs.size()),
                         static_cast<int32_t>(head_rows.size())};
@@ -1052,21 +1331,79 @@ int main(int argc, char** argv) {
             }
           }
 
-          for (size_t k = 0; k < next_toks.size(); ++k) {
-            ActiveSlot& as = active[head_ai[k]];
-            const int tok = next_toks[k];
-            if (as.generated.empty()) as.first_tok_ms = step_done_ms;
-            as.last_tok_ms = step_done_ms;
-            as.generated.push_back(tok);
-            as.pending_decode_tok = tok;
-            state.total_gen_tokens.fetch_add(1);
-            if (!state.is_cancelled(as.req.req_id)) {
-              std::ostringstream oss;
-              oss << "{\"event\":\"token\",\"req_id\":\""
-                  << json_escape(as.req.req_id) << "\",\"token\":" << tok
-                  << ",\"index\":" << (as.generated.size() - 1)
-                  << ",\"ts_ms\":" << step_done_ms << "}";
-              state.emit_json(oss.str());
+          if (is_spec_step) {
+            ActiveSlot& as = active[0];
+            const int m = static_cast<int>(spec_proposals.size());
+            int acc = 0;
+            while (acc < m && next_toks[static_cast<size_t>(acc)] ==
+                                  spec_proposals[static_cast<size_t>(acc)]) {
+              ++acc;
+            }
+            as.history.push_back(as.pending_decode_tok);
+            auto emit_tok = [&](int tok) {
+              as.last_tok_ms = step_done_ms;
+              as.generated.push_back(tok);
+              state.total_gen_tokens.fetch_add(1);
+              if (!state.is_cancelled(as.req.req_id)) {
+                std::ostringstream oss;
+                oss << "{\"event\":\"token\",\"req_id\":\""
+                    << json_escape(as.req.req_id) << "\",\"token\":" << tok
+                    << ",\"index\":" << (as.generated.size() - 1)
+                    << ",\"ts_ms\":" << step_done_ms << "}";
+                state.emit_json(oss.str());
+              }
+            };
+            bool hit_stop = false;
+            for (int i = 0; i < acc; ++i) {
+              const int tok = spec_proposals[static_cast<size_t>(i)];
+              emit_tok(tok);
+              const bool is_eos =
+                  (std::find(as.req.eos_tokens.begin(), as.req.eos_tokens.end(),
+                             tok) != as.req.eos_tokens.end());
+              if (is_eos || static_cast<int>(as.generated.size()) >= as.req.max_tokens) {
+                hit_stop = true;
+                break;
+              }
+              as.history.push_back(tok);
+            }
+            if (!hit_stop) {
+              const int nxt = next_toks[static_cast<size_t>(acc)];
+              emit_tok(nxt);
+              as.pending_decode_tok = nxt;
+            }
+            // Commit accepted KV positions + pending slot; rollback rejected suffix.
+            as.pos = spec_step_pos + acc + 1;
+            if (draft && !hit_stop) {
+              if (acc == m && m > 0) {
+                const int lp = spec_proposals.back();
+                if (lp >= 0 && lp < draft->config().vocab) {
+                  (void)draft->decode(lp, /*cache_only=*/true);
+                }
+              } else if (m > 0) {
+                draft->rollback(as.pos);
+              }
+            }
+          } else {
+            for (size_t k = 0; k < next_toks.size(); ++k) {
+              ActiveSlot& as = active[head_ai[k]];
+              const int tok = next_toks[k];
+              if (as.generated.empty()) {
+                as.first_tok_ms = step_done_ms;
+              } else {
+                as.history.push_back(as.pending_decode_tok);
+              }
+              as.last_tok_ms = step_done_ms;
+              as.generated.push_back(tok);
+              as.pending_decode_tok = tok;
+              state.total_gen_tokens.fetch_add(1);
+              if (!state.is_cancelled(as.req.req_id)) {
+                std::ostringstream oss;
+                oss << "{\"event\":\"token\",\"req_id\":\""
+                    << json_escape(as.req.req_id) << "\",\"token\":" << tok
+                    << ",\"index\":" << (as.generated.size() - 1)
+                    << ",\"ts_ms\":" << step_done_ms << "}";
+                state.emit_json(oss.str());
+              }
             }
           }
 

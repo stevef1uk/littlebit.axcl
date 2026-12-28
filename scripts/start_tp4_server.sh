@@ -18,6 +18,14 @@ PORT="${3:-18891}"
 REPO="/home/stevef/dev/littlebit.axcl"
 TOKENIZER="${REPO}/models/qwen2.5-coder-14b-instruct-bf16-20261213/tokenizer.json"
 
+# Opt-in speed optimisations (all OFF by default to preserve production baseline):
+#   LITTLEBIT_DRAFT_K=0|2|3|auto       (auto -> 7B: K=2, 14B: K=3; active only when conc==1)
+#   LITTLEBIT_DRAFT_MODEL_DIR=/path    (rank 0 only, e.g. .../models/cpu_draft_05b_int4)
+#   LITTLEBIT_KV_MODE=f32|q8_gqa       (independent opt-in flag; default f32)
+DRAFT_K="${LITTLEBIT_DRAFT_K:-0}"
+DRAFT_DIR="${LITTLEBIT_DRAFT_MODEL_DIR:-}"
+KV_MODE="${LITTLEBIT_KV_MODE:-f32}"
+
 case "${MODEL,,}" in
   7b)
     CFG="qwen2_5_coder_7b"
@@ -55,7 +63,13 @@ case "${MODEL,,}" in
     ;;
 esac
 
-echo "[start_tp4_server] starting ${MID} on http://127.0.0.1:${PORT} (prefix_cache=${CACHE_MIB} MiB, chunk=8, slots=4)"
+RANK0_ENV="LITTLEBIT_PREFIX_CACHE_MIB=${CACHE_MIB} LITTLEBIT_KV_MODE=${KV_MODE}"
+WORKER_ENV="LITTLEBIT_KV_MODE=${KV_MODE}"
+if [[ "${DRAFT_K}" != "0" && -n "${DRAFT_DIR}" ]]; then
+  RANK0_ENV="${RANK0_ENV} LITTLEBIT_DRAFT_K=${DRAFT_K} LITTLEBIT_DRAFT_MODEL_DIR=${DRAFT_DIR}"
+fi
+
+echo "[start_tp4_server] starting ${MID} on http://127.0.0.1:${PORT} (prefix_cache=${CACHE_MIB} MiB, chunk=8, slots=4, draft_k=${DRAFT_K}, kv=${KV_MODE})"
 echo "[start_tp4_server] press Ctrl-C to stop all 4 Pi ranks cleanly"
 
 exec python3 -u "${REPO}/server/tp_prefixcache_http_server_20261214.py" \
@@ -71,7 +85,7 @@ exec python3 -u "${REPO}/server/tp_prefixcache_http_server_20261214.py" \
   --max-batch-tokens 8 \
   --max-queue 8 \
   --threads 4 \
-  --rank-spec "stevef@192.168.10.6|192.168.10.6|LITTLEBIT_PREFIX_CACHE_MIB=${CACHE_MIB} /home/stevef/dev/littlebit.axcl/multiseq-bin-20261213/tp-daemon-prefixcache|${S0}" \
-  --rank-spec "pi@192.168.10.3|192.168.10.3|/home/pi/dev/littlebit.axcl/multiseq-build-20261213/tp-daemon-prefixcache|${S1}" \
-  --rank-spec "pi@192.168.10.4|192.168.10.4|/home/pi/dev/littlebit.axcl/multiseq-bin-20261213/tp-daemon-prefixcache|${S2}" \
-  --rank-spec "pi@192.168.10.2|192.168.10.2|/home/pi/dev/littlebit.axcl/multiseq-bin-20261213/tp-daemon-prefixcache|${S3}"
+  --rank-spec "stevef@192.168.10.6|192.168.10.6|${RANK0_ENV} /home/stevef/dev/littlebit.axcl/multiseq-bin-20261213/tp-daemon-prefixcache|${S0}" \
+  --rank-spec "pi@192.168.10.3|192.168.10.3|${WORKER_ENV} /home/pi/dev/littlebit.axcl/multiseq-build-20261213/tp-daemon-prefixcache|${S1}" \
+  --rank-spec "pi@192.168.10.4|192.168.10.4|${WORKER_ENV} /home/pi/dev/littlebit.axcl/multiseq-bin-20261213/tp-daemon-prefixcache|${S2}" \
+  --rank-spec "pi@192.168.10.2|192.168.10.2|${WORKER_ENV} /home/pi/dev/littlebit.axcl/multiseq-bin-20261213/tp-daemon-prefixcache|${S3}"

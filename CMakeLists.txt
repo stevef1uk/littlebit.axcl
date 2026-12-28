@@ -14,6 +14,7 @@ find_package(Threads REQUIRED)
 option(LITTLEBIT_BUILD_AXCL "Build the existing AXCL worker (requires AXCL SDK)" OFF)
 option(LITTLEBIT_FORCE_SCALAR "Force scalar CPU kernels (disable SIMD paths)" OFF)
 option(LITTLEBIT_EXPERIMENTAL_BATCH "Use isolated CPU batch prototype" OFF)
+option(LITTLEBIT_HYBRID_INT4 "Use exact-parity Hybrid INT4 NEON multi-token kernel (-ffp-contract=off)" OFF)
 set(LITTLEBIT_CPU_TUNE "cortex-a76" CACHE STRING "aarch64 -mcpu value (cortex-a72 for Pi 4)")
 
 set(LITTLEBIT_SHARD_SOURCE backends/arm_cpu/shard.cpp)
@@ -21,6 +22,12 @@ set(LITTLEBIT_NEON_SOURCE backends/arm_cpu/neon_matmul.cpp)
 if(LITTLEBIT_EXPERIMENTAL_BATCH)
   set(LITTLEBIT_SHARD_SOURCE backends/arm_cpu/shard_batch_proto_20261211.cpp)
   set(LITTLEBIT_NEON_SOURCE backends/arm_cpu/neon_matmul_batch_proto_20261211.cpp)
+endif()
+if(LITTLEBIT_HYBRID_INT4)
+  set_source_files_properties(
+    backends/arm_cpu/multiseq_step_hybrid_int4.cpp
+    PROPERTIES COMPILE_OPTIONS "-ffp-contract=off"
+  )
 endif()
 
 # --- hardware-independent common library ---------------------------------
