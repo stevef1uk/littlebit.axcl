@@ -1,0 +1,46 @@
+
+==================== 14B TP-2 SCENARIO: 1req_p0 ====================
+REQ id=0 slot=0 prompt_len=34 gen_len=32 admit_ms=11.50 ttft_ms=18237.11 tpot_ms=506.84 tpot_med_ms=493.38 tpot_p95_ms=516.00 decode_tok_s=1.973 complete_ms=33949.13 tokens=262,671,15967,26992,553,862,1191,882,198,262,26992,10614,4857,27504,856,25,856,58,15,2546,1066,262,26001,284,4167,262,369,9873,304,26992,510,286
+RANK_MEM rank=0 rss_mib=4280.0 hwm_mib=4280.0
+SUMMARY total_reqs=1 total_gen_tokens=32 wall_s=33.9492 agg_tok_s=0.943 total_steps=34 comm_s=12.824 lm_head_s=1.381
+RANK_MEM rank=1 rss_mib=4197.4 hwm_mib=4197.4
+POST_HEALTH rpi5d cpu_pct=48.7% temp_c=54.9 throttle=0x0 avail_mib=7357 swap_kib=50016
+POST_HEALTH rpi8c cpu_pct=55.7% temp_c=69.2 throttle=0x0 avail_mib=7443 swap_kib=131200
+PARITY 1req_p0[0] (p0): EXACT_32/32
+
+==================== 14B TP-2 SCENARIO: 1req_long ====================
+REQ id=0 slot=0 prompt_len=177 gen_len=32 admit_ms=11.61 ttft_ms=26394.74 tpot_ms=512.32 tpot_med_ms=512.41 tpot_p95_ms=521.44 decode_tok_s=1.952 complete_ms=42276.67 tokens=262,504,15302,1159,42908,198,262,504,13142,1159,22553,22680,271,262,671,50399,14070,553,320,3790,11,11441,340,262,4911,31279,284,5613,262,369,3255,304
+RANK_MEM rank=0 rss_mib=4284.1 hwm_mib=4284.1
+SUMMARY total_reqs=1 total_gen_tokens=32 wall_s=42.2767 agg_tok_s=0.757 total_steps=43 comm_s=5.753 lm_head_s=0.835
+RANK_MEM rank=1 rss_mib=4276.7 hwm_mib=4276.7
+POST_HEALTH rpi5d cpu_pct=78.8% temp_c=57.1 throttle=0x0 avail_mib=7308 swap_kib=50032
+POST_HEALTH rpi8c cpu_pct=83.7% temp_c=73.0 throttle=0x80000 avail_mib=7397 swap_kib=132224
+PARITY 1req_long[0] (long): EXACT_32/32
+
+==================== 14B TP-2 SCENARIO: 2req_cb_b2 ====================
+REQ id=0 slot=0 prompt_len=34 gen_len=32 admit_ms=14.03 ttft_ms=8574.60 tpot_ms=610.11 tpot_med_ms=505.11 tpot_p95_ms=1732.88 decode_tok_s=1.639 complete_ms=27487.93 tokens=262,671,15967,26992,553,862,1191,882,198,262,26992,10614,4857,27504,856,25,856,58,15,2546,1066,262,26001,284,4167,262,369,9873,304,26992,510,286
+REQ id=1 slot=1 prompt_len=38 gen_len=32 admit_ms=26.69 ttft_ms=12711.80 tpot_ms=507.98 tpot_med_ms=503.16 tpot_p95_ms=542.32 decode_tok_s=1.969 complete_ms=28459.23 tokens=262,707,1304,2327,3804,721,11,8654,25,526,982,286,656,20087,284,53213,741,286,656,59168,284,8654,271,262,707,633,1193,11,1376,25,526,8
+RANK_MEM rank=0 rss_mib=4379.8 hwm_mib=4379.8
+SUMMARY total_reqs=2 total_gen_tokens=64 wall_s=28.4592 agg_tok_s=2.249 total_steps=36 comm_s=6.017 lm_head_s=1.084
+RANK_MEM rank=1 rss_mib=4367.1 hwm_mib=4367.1
+POST_HEALTH rpi5d cpu_pct=72.2% temp_c=60.4 throttle=0x0 avail_mib=7295 swap_kib=50048
+POST_HEALTH rpi8c cpu_pct=78.0% temp_c=76.8 throttle=0xe0000 avail_mib=7418 swap_kib=135536
+PARITY 2req_cb_b2[0] (p0): EXACT_32/32
+PARITY 2req_cb_b2[1] (p1): EXACT_32/32
+
+==================== 14B TP-2 SCENARIO: 4req_cb_b4 ====================
+REQ id=3 slot=3 prompt_len=30 gen_len=32 admit_ms=51.57 ttft_ms=4975.15 tpot_ms=1102.23 tpot_med_ms=725.60 tpot_p95_ms=2335.04 decode_tok_s=0.907 complete_ms=39144.19 tokens=262,3190,262,2988,1587,724,264,24034,10997,1119,264,3175,11591,10997,448,12756,72692,6894,382,262,17693,510,262,2839,320,8477,1648,576,24034,10997,311,45343
+REQ id=0 slot=0 prompt_len=34 gen_len=32 admit_ms=12.93 ttft_ms=11539.84 tpot_ms=948.05 tpot_med_ms=714.47 tpot_p95_ms=2335.04 decode_tok_s=1.055 complete_ms=40929.27 tokens=262,671,15967,26992,553,862,1191,882,198,262,26992,10614,4857,27504,856,25,856,58,15,2546,1066,262,26001,284,4167,262,369,9873,304,26992,510,286
+REQ id=2 slot=2 prompt_len=37 gen_len=32 admit_ms=38.68 ttft_ms=16167.91 tpot_ms=832.59 tpot_med_ms=709.40 tpot_p95_ms=2335.04 decode_tok_s=1.201 complete_ms=41978.19 tokens=262,2115,11,1290,284,220,15,11,2422,21096,340,262,1393,2115,366,1290,510,286,5099,284,320,2359,488,1290,8,442,220,17,198,286,421,10307
+REQ id=1 slot=1 prompt_len=38 gen_len=32 admit_ms=25.80 ttft_ms=22663.24 tpot_ms=670.71 tpot_med_ms=709.05 tpot_p95_ms=745.48 decode_tok_s=1.491 complete_ms=43455.28 tokens=262,707,1304,2327,3804,721,11,8654,25,526,982,286,656,20087,284,53213,741,286,656,59168,284,8654,271,262,707,633,1193,11,1376,25,526,8
+RANK_MEM rank=0 rss_mib=4577.8 hwm_mib=4577.8
+SUMMARY total_reqs=4 total_gen_tokens=128 wall_s=43.4553 agg_tok_s=2.946 total_steps=41 comm_s=7.594 lm_head_s=1.343
+RANK_MEM rank=1 rss_mib=4570.0 hwm_mib=4570.0
+POST_HEALTH rpi5d cpu_pct=79.7% temp_c=62.6 throttle=0x0 avail_mib=7289 swap_kib=50096
+POST_HEALTH rpi8c cpu_pct=90.0% temp_c=78.5 throttle=0xe0000 avail_mib=7478 swap_kib=135536
+PARITY 4req_cb_b4[0] (p0): EXACT_32/32
+PARITY 4req_cb_b4[1] (p1): EXACT_32/32
+PARITY 4req_cb_b4[2] (p2): EXACT_32/32
+PARITY 4req_cb_b4[3] (p3): EXACT_32/32
+
+ALL 14B TP-2 BENCHMARKS COMPLETE

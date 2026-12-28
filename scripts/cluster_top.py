@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Zero-handshake live top-style cluster monitor for the 4x Raspberry Pi 5 TP-4 cluster.
+"""Zero-handshake live top-style cluster monitor for the 5x Raspberry Pi 5 cluster.
 
 Uses ONE persistent SSH connection per Pi (no per-tick SSH handshakes or sshd
-forks) so live monitoring does not disturb synchronous TP-4 all-reduce barriers.
+forks) so live monitoring does not disturb synchronous TP all-reduce barriers.
+Routes 192.168.10.x cluster nodes via JumpHost stevef@192.168.1.60 (rpi8c).
 
 Usage:
   ~/dev/littlebit.axcl/scripts/cluster_top.py            # refresh every 2s
@@ -17,11 +18,15 @@ import sys
 import threading
 import time
 
+JUMP_HOST = "stevef@192.168.1.60"
+
+# (name, target, role, use_jump)
 NODES = [
-    ("rpi5d",  "stevef@192.168.10.6", "rank 0"),
-    ("rpi58",  "pi@192.168.10.3",     "rank 1"),
-    ("rpi4-4", "pi@192.168.10.4",     "rank 2"),
-    ("rpi5b",  "pi@192.168.10.2",     "rank 3"),
+    ("rpi5d",  "stevef@192.168.10.6", "rank 0", True),
+    ("rpi58",  "pi@192.168.10.3",     "rank 1", True),
+    ("rpi4-4", "pi@192.168.10.4",     "rank 2", True),
+    ("rpi5b",  "pi@192.168.10.2",     "rank 3", True),
+    ("rpi8c",  "stevef@192.168.1.60", "rank 4", False),
 ]
 
 SSH_OPTS = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=4", "-o", "ServerAliveInterval=10"]
@@ -93,15 +98,19 @@ def parse_block(name: str, role: str, lines: list[str]) -> dict:
 
 
 class PersistentNodeStream:
-    def __init__(self, name: str, target: str, role: str, interval: float):
+    def __init__(self, name: str, target: str, role: str, interval: float, use_jump: bool = False):
         self.name = name
         self.role = role
         self.lock = threading.Lock()
         self.latest: dict = {"ok": False, "name": name, "role": role, "err": "connecting..."}
         self.prev: dict | None = None
         self.samples = 0
+        cmd = list(SSH_OPTS)
+        if use_jump:
+            cmd += ["-J", JUMP_HOST]
+        cmd += [target, build_remote_loop(interval)]
         self.proc = subprocess.Popen(
-            SSH_OPTS + [target, build_remote_loop(interval)],
+            cmd,
             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, bufsize=1,
         )
         self.thread = threading.Thread(target=self._reader, daemon=True)
@@ -154,7 +163,7 @@ def render(streams: list[PersistentNodeStream], interval: float, clear: bool):
     if clear:
         sys.stdout.write("\033[H\033[J")
     now = time.strftime("%H:%M:%S")
-    print(f"LittleBit 4x Pi 5 Cluster Top (persistent SSH)  |  {now}  |  refresh {interval:.1f}s  (Ctrl-C to quit)")
+    print(f"LittleBit 5x Pi 5 Cluster Top (persistent SSH)  |  {now}  |  refresh {interval:.1f}s  (Ctrl-C to quit)")
     print("=" * 120)
     print(
         f"{'NODE':<7} {'ROLE':<6} {'CPU%':>6} {'CPU BAR':<14} {'LOAD':>5} "
@@ -210,13 +219,13 @@ def render(streams: list[PersistentNodeStream], interval: float, clear: bool):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Persistent-SSH live CPU & RAM monitor for the 4-Pi cluster")
+    ap = argparse.ArgumentParser(description="Persistent-SSH live CPU & RAM monitor for the 5-Pi cluster")
     ap.add_argument("-i", "--interval", type=float, default=2.0, help="Refresh interval in seconds (default: 2.0)")
     ap.add_argument("--once", action="store_true", help="Wait for 2 samples (1 delta) and exit")
     args = ap.parse_args()
 
     sample_interval = 0.5 if args.once else max(0.5, args.interval)
-    streams = [PersistentNodeStream(n, t, r, sample_interval) for n, t, r in NODES]
+    streams = [PersistentNodeStream(n, t, r, sample_interval, j) for n, t, r, j in NODES]
 
     def cleanup(*_):
         for st in streams:
