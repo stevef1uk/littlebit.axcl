@@ -269,3 +269,27 @@ python3 -u results/cpu14b_tp4_http_restart_test_20261213.py
 # 4K & 8K long-context benchmark (7B & 14B)
 python3 -u results/cpu_tp4_longctx_bench_20261213.py
 ```
+
+## 9. Experimental: TP-4 Inference Speed Optimisation Campaign (2026-12-28)
+
+Full ranked report, per-experiment tables, 5-repeat production validation, and clean production integration patch:
+- Report: [TP4_SPEED_OPTIMISATION_REPORT_20261228.md](TP4_SPEED_OPTIMISATION_REPORT_20261228.md)
+- Integration guide & rollback: [TP4_PROD_INTEGRATION_GUIDE_20261228.md](TP4_PROD_INTEGRATION_GUIDE_20261228.md)
+- Clean patch (against `distributed_cpu`): [tp4_prod_integration_20261228.patch](../patches/tp4_prod_integration_20261228.patch)
+
+**Combined 5-configuration ablation (`prefill_chunk=8, max_batch_tokens=8`, `throttled=0x0`, 100% `EXACT` parity across all rows; [exp_combined_3opt_20261228.json](../results/exp_combined_3opt_20261228.json)):**
+
+| Model | Configuration | 1-Req Decode (`p0`) | TTFT (`p0`) | 4-Req Agg | 8K-Ctx Decode (`attn`) | Peak RSS / Pi | Parity (`1r / 4r`) |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **7B** | Original baseline | `5.526 tok/s` | `2,214 ms` | `7.437 tok/s` | `4.280 tok/s` (`40.0 ms`) | `1,175 MiB` | Baseline |
+| **7B** | Hybrid INT4 only | `4.826 tok/s` | `2,025 ms` | `7.088 tok/s` | `4.418 tok/s` (`36.8 ms`) | `1,175 MiB` | `EXACT / EXACT` |
+| **7B** | Hybrid INT4 + `draft05b` (`K=4`) | **`7.052 tok/s`** (`+27.6%`) | `1,777 ms` | `7.962 tok/s` | `4.381 tok/s` (`36.3 ms`) | `1,175 MiB`\* | `EXACT / EXACT` |
+| **7B** | Hybrid INT4 + Q8 GQA | `5.409 tok/s` | `1,651 ms` | **`8.393 tok/s`** (`+12.9%`) | `4.553 tok/s` (`36.4 ms`) | **`1,119 MiB`** | `EXACT / EXACT` |
+| **7B** | **All Three Combined** | **`6.934 tok/s`** (**`+25.5%`**) | **`1,566 ms`** (**`-29.3%`**) | **`8.133 tok/s`** (**`+9.4%`**) | **`4.659 tok/s`** (**`+8.9%`**) | **`1,119 MiB`**\* | **`EXACT / EXACT`** |
+| **14B** | Original baseline | `2.829 tok/s` | `4,160 ms` | `3.709 tok/s` | `1.886 tok/s` (`119.0 ms`) | `2,481 MiB` | Baseline |
+| **14B** | Hybrid INT4 only | `2.485 tok/s` | `3,699 ms` | `3.470 tok/s` | `1.921 tok/s` (`113.5 ms`) | `2,481 MiB` | `EXACT / EXACT` |
+| **14B** | Hybrid INT4 + `draft05b` (`K=3`) | **`4.530 tok/s`** (`+60.1%`) | **`3,370 ms`** | **`4.193 tok/s`** (`+13.0%`) | `1.935 tok/s` (`112.6 ms`) | `2,481 MiB`\* | `EXACT / EXACT` |
+| **14B** | Hybrid INT4 + Q8 GQA | `2.804 tok/s` | `3,488 ms` | `3.948 tok/s` | **`2.340 tok/s`** (**`+24.1%`**, `68.1 ms`) | **`2,294 MiB`** | `EXACT / EXACT` |
+| **14B** | **All Three Combined** | **`4.580 tok/s`** (**`+61.9%`**) | **`3,438 ms`** (**`-17.4%`**) | `3.708 tok/s` | **`2.298 tok/s`** (**`+21.8%`**, `68.0 ms`) | **`2,294 MiB`**\* | **`EXACT / EXACT`** |
+
+*\*`draft05b` adds `+325–331 MiB` RSS on rank 0 (`rpi5d`) only (`0 MiB` on ranks 1–3). Based on 5-repeat `p0` + `long` validation, the recommended production speculative depths are **`7B: K=2`** and **`14B: K=3`**, gated to `active_slots == 1`. Chunked TP-4 all-reduce overlap (`-7.6% to -32.9%`) and N-gram drafting were rejected.*

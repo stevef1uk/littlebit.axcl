@@ -1,0 +1,10 @@
+=== EXP3B: HYBRID INT4 KERNEL + SPECULATIVE DECODING (7B & 14B) ===
+  [7b  none_k0     ] p0=5.229 tok/s (5.033-5.244) ver=191.2ms ttft=1648ms | long=5.185 tok/s | parity=EXACT
+  [7b  draft05b_k2 ] p0=6.990 tok/s (6.965-7.025) ver=254.5ms ttft=2261ms | long=5.781 tok/s | parity=EXACT
+  [7b  draft05b_k3 ] p0=6.901 tok/s (6.726-6.982) ver=270.3ms ttft=2044ms | long=5.219 tok/s | parity=EXACT
+  [7b  draft05b_k4 ] p0=7.406 tok/s (7.114-7.596) ver=304.9ms ttft=2193ms | long=4.967 tok/s | parity=EXACT
+  [14b none_k0     ] p0=2.757 tok/s (2.150-2.786) ver=362.7ms ttft=3477ms | long=2.726 tok/s | parity=EXACT
+  [14b draft05b_k2 ] p0=4.276 tok/s (4.256-4.378) ver=488.4ms ttft=3824ms | long=4.200 tok/s | parity=EXACT
+  [14b draft05b_k3 ] p0=4.756 tok/s (4.453-4.780) ver=519.2ms ttft=3724ms | long=4.498 tok/s | parity=EXACT
+  [14b draft05b_k4 ] p0=4.761 tok/s (4.579-4.822) ver=593.9ms ttft=3772ms | long=4.306 tok/s | parity=DIFF
+SAVED: results/exp3b_spec_plus_kernel_20261228.json

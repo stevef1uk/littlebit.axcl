@@ -27,14 +27,17 @@ This branch is a CPU-only distributed inference cluster built on custom LittleBi
   - **Cold long-context prefill remains the UX ceiling:** full cold prefill takes `3.5 min` (7B 4K), `7.6 min` (14B 4K), `8.2 min` (7B 8K), and `19.9 min` (14B 8K).
 - **Experimental results (opt-in, production defaults untouched):**
   - **7B / 14B / 32B TP-4 KV Prefix Caching:** Across 3 paired reps per model (`FP32 KV`, `chunk=8`), exact hits cut TTFT `175×–194×` (`-99.5%`), 4-turn coding sessions ran `4.37×–4.39×` faster (`-148 s` to `-567 s`), and 4 concurrent shared-prefix sessions ran `5.13×–5.74×` faster (`90/90` `EXACT 32/32` parity, `throttled=0x0`); benchmark-specific to overlapping prefixes, recommended as an opt-in feature for all three models. See [Three-Model KV Prefix Cache Benchmark](docs/TP4_BASELINE_RESULTS.md#experimental-three-model-tp-4-kv-prefix-cache-benchmark-7b--14b--32b-3-paired-reps).
+  - **TP-4 Inference Speed Optimisation Campaign (2026-12-28, `exp/speed-opt-20261228`):** Evaluated speculative decoding (`draft05b` vs N-gram), chunked all-reduce overlap, exact-parity Hybrid INT4 NEON kernels (`-ffp-contract=off`), Q8 GQA INT8 SDOT KV-cache (`512–8K`), and scheduling (`conc=1..8`). Combining **Hybrid INT4 + workload-aware `draft05b` (`7B: K=2`, `14B: K=3`, active when `conc==1`) + opt-in Q8 GQA** reached **`6.93–7.05 tok/s`** (`+25–40%`, TTFT `-29%`) on 7B and **`4.53–4.58 tok/s`** (`+60–62%`, 8K decode **`+21.8%`** / `-187 MiB`/Pi) on 14B with **100% `EXACT` parity** and `throttled=0x0`. Chunked all-reduce overlap (`-7.6% to -32.9%`) and N-gram drafting were rejected; `prefill_chunk=8, max_batch_tokens=8` was re-confirmed optimal through `conc=8`. See [TP-4 Speed Optimisation Report](docs/TP4_SPEED_OPTIMISATION_REPORT_20261228.md) and [Production Integration Guide](docs/TP4_PROD_INTEGRATION_GUIDE_20261228.md).
 - **Next engineering priorities:**
-  1. Port FP16 KV (`max_pos=4096|8192`) + **KV prefix caching / session reuse** into the live 14B TP-4 HTTP daemon so multi-turn coding sessions avoid cold re-prefill.
-  2. Explore compute/communication overlap for TP-4 collectives.
+  1. Review and apply the opt-in production integration patch ([tp4_prod_integration_20261228.patch](patches/tp4_prod_integration_20261228.patch): Exact-Parity Hybrid INT4 kernel + workload-aware `draft05b` `7B: K=2 / 14B: K=3` + opt-in `--kv-mode q8_gqa`), and overlap `draft->prefill()` with target prefill.
+  2. Run 4K–8K HumanEval / needle-in-a-haystack validation for Q8 GQA before considering it as a long-context default.
 
 ## Documentation
 
 - [Architecture](docs/ARCHITECTURE.md): how the 4-way TP engine, 7B depth-2 pipeline, NEON INT4 kernels, and FP16 KV-cache work.
 - [Reproducible TP-4 Baseline & Results](docs/TP4_BASELINE_RESULTS.md): full measured tables (7B / 14B / 32B, 512 / 4K / 8K, HumanEval-50, HTTP acceptance & restart, 7B token-10 logit diagnostic) and raw log index.
+- [TP-4 Speed Optimisation Report (2026-12-28)](docs/TP4_SPEED_OPTIMISATION_REPORT_20261228.md): ranked results across all 5 speed experiments, 5-repeat validation, concurrency/transition tests, and 5-configuration ablation tables.
+- [TP-4 Production Integration Guide](docs/TP4_PROD_INTEGRATION_GUIDE_20261228.md): file-by-file patch summary, build/deploy commands, exact-parity regression tests, and rollback steps.
 - [32B Feasibility Assessment](docs/32B_FEASIBILITY_ASSESSMENT.md): checkpoint metadata, TP-4 shard dimensions, per-Pi memory budget, and risk register.
 - [Usage & API](docs/USAGE.md): starting the 14B TP-4 and 7B pipeline HTTP servers and streaming examples.
 - [Licensing & Attribution](docs/LICENSES.md): Apache-2.0 for independently authored code; upstream Samsung LittleBit (CC BY-NC 4.0) and Qwen (Apache-2.0) attributions. No model weights or vendor binaries are shipped in this repository.

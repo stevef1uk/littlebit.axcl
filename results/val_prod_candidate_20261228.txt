@@ -1,0 +1,23 @@
+=== PRODUCTION CANDIDATE VALIDATION (repeats=5) ===
+  [5REP 7b  K=0 p0  ] dec=5.397 (5.163-5.422) tok/s | ttft=1912ms draft=0ms | r0_rss=1092MiB r0_cpu=56.6% T=67.5C | parity=EXACT
+  [5REP 7b  K=0 long] dec=5.115 (4.756-5.321) tok/s | ttft=8573ms draft=0ms | r0_rss=1095MiB r0_cpu=58.9% T=68.1C | parity=DIFF
+  [5REP 7b  K=2 p0  ] dec=6.912 (6.601-7.000) tok/s | ttft=1680ms draft=2566ms | r0_rss=1417MiB r0_cpu=61.6% T=69.7C | parity=EXACT
+  [5REP 7b  K=2 long] dec=4.697 (3.806-4.860) tok/s | ttft=8765ms draft=5307ms | r0_rss=1421MiB r0_cpu=63.4% T=71.4C | parity=DIFF
+  [5REP 7b  K=4 p0  ] dec=6.918 (6.758-7.027) tok/s | ttft=1719ms draft=3208ms | r0_rss=1418MiB r0_cpu=63.2% T=71.4C | parity=EXACT
+  [5REP 7b  K=4 long] dec=3.635 (2.954-4.208) tok/s | ttft=8644ms draft=8282ms | r0_rss=1422MiB r0_cpu=67.3% T=72.5C | parity=DIFF
+  [5REP 14b K=0 p0  ] dec=2.704 (2.615-2.820) tok/s | ttft=3640ms draft=0ms | r0_rss=2192MiB r0_cpu=62.5% T=69.7C | parity=EXACT
+  [5REP 14b K=0 long] dec=2.668 (2.381-2.681) tok/s | ttft=17394ms draft=0ms | r0_rss=2195MiB r0_cpu=61.3% T=69.7C | parity=EXACT
+  [5REP 14b K=3 p0  ] dec=4.442 (4.329-4.552) tok/s | ttft=3442ms draft=2853ms | r0_rss=2517MiB r0_cpu=59.9% T=70.8C | parity=EXACT
+  [5REP 14b K=3 long] dec=3.710 (3.597-3.809) tok/s | ttft=17355ms draft=5251ms | r0_rss=2521MiB r0_cpu=60.3% T=71.4C | parity=EXACT
+  [5REP 14b K=4 p0  ] dec=4.459 (3.575-4.637) tok/s | ttft=3478ms draft=3042ms | r0_rss=2517MiB r0_cpu=60.0% T=71.4C | parity=EXACT
+  [5REP 14b K=4 long] dec=3.546 (2.795-3.703) tok/s | ttft=18516ms draft=5530ms | r0_rss=2521MiB r0_cpu=59.7% T=70.3C | parity=EXACT
+
+=== CONCURRENCY (2 & 4) + LIVE SPEC <-> CB TRANSITION TESTS ===
+  [CONC 7b  c=2] K=0 agg=5.859 vs K=4 agg=5.977 | spec_p=1 cb_s=36 trans=0/1 | parity=EXACT
+  [CONC 7b  c=4] K=0 agg=7.922 vs K=4 agg=7.906 | spec_p=2 cb_s=46 trans=0/1 | parity=EXACT
+  [TRANS 7b  delay=4000ms] K=0 agg=5.904 vs K=4 agg=6.414 | spec_p=12 cb_s=31 spec->cb=1 cb->spec=2 | parity=EXACT
+  [CONC 14b c=2] K=0 agg=3.097 vs K=3 agg=3.141 | spec_p=1 cb_s=37 trans=1/1 | parity=EXACT
+  [CONC 14b c=4] K=0 agg=4.018 vs K=3 agg=4.109 | spec_p=2 cb_s=46 trans=0/1 | parity=EXACT
+  [TRANS 14b delay=8000ms] K=0 agg=3.021 vs K=3 agg=3.523 | spec_p=14 cb_s=32 spec->cb=1 cb->spec=2 | parity=EXACT
+
+SAVED: results/val_prod_candidate_20261228.json

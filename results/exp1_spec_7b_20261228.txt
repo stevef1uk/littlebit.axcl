@@ -1,0 +1,24 @@
+=== EXP1 SPECULATIVE TP-4 BENCHMARK: 7B (prompts=['p0', 'long'], gen=64, repeats=3) ===
+  [7b none     k=0 rep=0] parity=EXACT | p0: dec=4.753 tok/s (tpot=210.4ms acc=0.0% emit/p=1.00 draft=0ms ver=210.3ms) | long: dec=4.926 tok/s (acc=0.0% emit/p=1.00) | maxT=64.8C thr={'0x0'}
+  [7b none     k=0 rep=1] parity=EXACT | p0: dec=5.149 tok/s (tpot=194.2ms acc=0.0% emit/p=1.00 draft=0ms ver=194.2ms) | long: dec=4.713 tok/s (acc=0.0% emit/p=1.00) | maxT=66.4C thr={'0x0'}
+  [7b none     k=0 rep=2] parity=EXACT | p0: dec=5.005 tok/s (tpot=199.8ms acc=0.0% emit/p=1.00 draft=0ms ver=199.8ms) | long: dec=5.056 tok/s (acc=0.0% emit/p=1.00) | maxT=67.0C thr={'0x0'}
+  [7b ngram    k=2 rep=0] parity=EXACT | p0: dec=5.073 tok/s (tpot=197.1ms acc=25.0% emit/p=1.02 draft=0ms ver=200.2ms) | long: dec=5.043 tok/s (acc=13.6% emit/p=1.05) | maxT=68.1C thr={'0x0'}
+  [7b ngram    k=2 rep=1] parity=EXACT | p0: dec=5.226 tok/s (tpot=191.4ms acc=25.0% emit/p=1.02 draft=0ms ver=194.4ms) | long: dec=4.969 tok/s (acc=13.6% emit/p=1.05) | maxT=68.1C thr={'0x0'}
+  [7b ngram    k=2 rep=2] parity=EXACT | p0: dec=4.989 tok/s (tpot=200.4ms acc=25.0% emit/p=1.02 draft=0ms ver=203.6ms) | long: dec=3.941 tok/s (acc=13.6% emit/p=1.05) | maxT=65.9C thr={'0x0'}
+  [7b ngram    k=4 rep=0] parity=EXACT | p0: dec=3.720 tok/s (tpot=268.8ms acc=12.5% emit/p=1.02 draft=0ms ver=273.1ms) | long: dec=4.275 tok/s (acc=7.0% emit/p=1.05) | maxT=67.5C thr={'0x0'}
+  [7b ngram    k=4 rep=1] parity=EXACT | p0: dec=4.648 tok/s (tpot=215.1ms acc=12.5% emit/p=1.02 draft=0ms ver=218.6ms) | long: dec=3.777 tok/s (acc=7.0% emit/p=1.05) | maxT=66.4C thr={'0x0'}
+  [7b ngram    k=4 rep=2] parity=EXACT | p0: dec=4.108 tok/s (tpot=243.4ms acc=12.5% emit/p=1.02 draft=0ms ver=247.3ms) | long: dec=3.598 tok/s (acc=7.0% emit/p=1.05) | maxT=65.9C thr={'0x0'}
+  [7b ngram    k=8 rep=0] parity=EXACT | p0: dec=4.616 tok/s (tpot=216.6ms acc=6.2% emit/p=1.02 draft=0ms ver=220.1ms) | long: dec=3.760 tok/s (acc=3.6% emit/p=1.05) | maxT=67.5C thr={'0x0'}
+  [7b ngram    k=8 rep=1] parity=EXACT | p0: dec=4.643 tok/s (tpot=215.4ms acc=6.2% emit/p=1.02 draft=0ms ver=218.8ms) | long: dec=3.768 tok/s (acc=3.6% emit/p=1.05) | maxT=68.1C thr={'0x0'}
+  [7b ngram    k=8 rep=2] parity=EXACT | p0: dec=4.862 tok/s (tpot=205.7ms acc=6.2% emit/p=1.02 draft=0ms ver=208.9ms) | long: dec=3.683 tok/s (acc=3.6% emit/p=1.05) | maxT=68.1C thr={'0x0'}
+  [7b draft05b k=2 rep=0] parity=EXACT | p0: dec=6.973 tok/s (tpot=143.4ms acc=69.2% emit/p=2.33 draft=2181ms ver=253.7ms) | long: dec=5.900 tok/s (acc=52.5% emit/p=2.03) | maxT=70.3C thr={'0x0'}
+  [7b draft05b k=2 rep=1] parity=EXACT | p0: dec=7.231 tok/s (tpot=138.3ms acc=69.2% emit/p=2.33 draft=2060ms ver=246.3ms) | long: dec=5.864 tok/s (acc=52.5% emit/p=2.03) | maxT=70.3C thr={'0x0'}
+  [7b draft05b k=2 rep=2] parity=EXACT | p0: dec=7.015 tok/s (tpot=142.6ms acc=69.2% emit/p=2.33 draft=2039ms ver=257.0ms) | long: dec=5.778 tok/s (acc=52.5% emit/p=2.03) | maxT=70.8C thr={'0x0'}
+  [7b draft05b k=4 rep=0] parity=EXACT | p0: dec=5.733 tok/s (tpot=174.4ms acc=58.7% emit/p=3.32 draft=2695ms ver=436.4ms) | long: dec=3.850 tok/s (acc=35.0% emit/p=2.33) | maxT=70.8C thr={'0x0'}
+  [7b draft05b k=4 rep=1] parity=EXACT | p0: dec=5.752 tok/s (tpot=173.9ms acc=58.7% emit/p=3.32 draft=2636ms ver=437.6ms) | long: dec=3.653 tok/s (acc=35.0% emit/p=2.33) | maxT=69.7C thr={'0x0'}
+  [7b draft05b k=4 rep=2] parity=EXACT | p0: dec=5.833 tok/s (tpot=171.4ms acc=58.7% emit/p=3.32 draft=2696ms ver=426.4ms) | long: dec=3.926 tok/s (acc=35.0% emit/p=2.33) | maxT=71.4C thr={'0x0'}
+  [7b draft05b k=8 rep=0] parity=EXACT | p0: dec=4.708 tok/s (tpot=212.4ms acc=40.2% emit/p=3.94 draft=3900ms ver=592.5ms) | long: dec=2.730 tok/s (acc=20.2% emit/p=2.52) | maxT=72.5C thr={'0x0'}
+  [7b draft05b k=8 rep=1] parity=EXACT | p0: dec=4.724 tok/s (tpot=211.7ms acc=40.2% emit/p=3.94 draft=3956ms ver=586.0ms) | long: dec=2.795 tok/s (acc=20.2% emit/p=2.52) | maxT=70.8C thr={'0x0'}
+  [7b draft05b k=8 rep=2] parity=EXACT | p0: dec=4.672 tok/s (tpot=214.0ms acc=40.2% emit/p=3.94 draft=3950ms ver=595.7ms) | long: dec=2.792 tok/s (acc=20.2% emit/p=2.52) | maxT=71.9C thr={'0x0'}
+
+SAVED: results/exp1_spec_7b_20261228.json

@@ -1,0 +1,876 @@
+{
+  "microbench": [
+    {
+      "shape": "7b_tp4_q_proj",
+      "batch": 1,
+      "weight_mib": 1.91,
+      "base_ms": 0.142,
+      "opt_ms": 0.125,
+      "speedup": 1.136,
+      "base_gbps": 14.09,
+      "opt_gbps": 16.01,
+      "checksum_diff": 0.0
+    },
+    {
+      "shape": "7b_tp4_q_proj",
+      "batch": 2,
+      "weight_mib": 1.91,
+      "base_ms": 0.148,
+      "opt_ms": 0.138,
+      "speedup": 1.072,
+      "base_gbps": 13.6,
+      "opt_gbps": 14.59,
+      "checksum_diff": 0.0
+    },
+    {
+      "shape": "7b_tp4_q_proj",
+      "batch": 3,
+      "weight_mib": 1.91,
+      "base_ms": 0.23,
+      "opt_ms": 0.16,
+      "speedup": 1.438,
+      "base_gbps": 8.73,
+      "opt_gbps": 12.51,
+      "checksum_diff": 0.000604
+    },
+    {
+      "shape": "7b_tp4_q_proj",
+      "batch": 4,
+      "weight_mib": 1.91,
+      "base_ms": 0.255,
+      "opt_ms": 0.169,
+      "speedup": 1.509,
+      "base_gbps": 7.86,
+      "opt_gbps": 11.89,
+      "checksum_diff": 6e-05
+    },
+    {
+      "shape": "7b_tp4_q_proj",
+      "batch": 5,
+      "weight_mib": 1.91,
+      "base_ms": 0.42,
+      "opt_ms": 0.225,
+      "speedup": 1.867,
+      "base_gbps": 4.78,
+      "opt_gbps": 8.93,
+      "checksum_diff": 9.4e-05
+    },
+    {
+      "shape": "7b_tp4_q_proj",
+      "batch": 8,
+      "weight_mib": 1.91,
+      "base_ms": 0.515,
+      "opt_ms": 0.3,
+      "speedup": 1.717,
+      "base_gbps": 3.9,
+      "opt_gbps": 6.68,
+      "checksum_diff": 4.1e-05
+    },
+    {
+      "shape": "7b_tp4_q_proj",
+      "batch": 9,
+      "weight_mib": 1.91,
+      "base_ms": 0.657,
+      "opt_ms": 0.392,
+      "speedup": 1.676,
+      "base_gbps": 3.05,
+      "opt_gbps": 5.12,
+      "checksum_diff": 3.9e-05
+    },
+    {
+      "shape": "7b_tp4_o_proj",
+      "batch": 1,
+      "weight_mib": 1.91,
+      "base_ms": 0.098,
+      "opt_ms": 0.134,
+      "speedup": 0.731,
+      "base_gbps": 20.39,
+      "opt_gbps": 14.96,
+      "checksum_diff": 0.0
+    },
+    {
+      "shape": "7b_tp4_o_proj",
+      "batch": 2,
+      "weight_mib": 1.91,
+      "base_ms": 0.224,
+      "opt_ms": 0.132,
+      "speedup": 1.697,
+      "base_gbps": 8.94,
+      "opt_gbps": 15.19,
+      "checksum_diff": 0.0
+    },
+    {
+      "shape": "7b_tp4_o_proj",
+      "batch": 3,
+      "weight_mib": 1.91,
+      "base_ms": 0.537,
+      "opt_ms": 0.156,
+      "speedup": 3.442,
+      "base_gbps": 3.74,
+      "opt_gbps": 12.89,
+      "checksum_diff": 1.2e-05
+    },
+    {
+      "shape": "7b_tp4_o_proj",
+      "batch": 4,
+      "weight_mib": 1.91,
+      "base_ms": 0.258,
+      "opt_ms": 0.163,
+      "speedup": 1.583,
+      "base_gbps": 7.78,
+      "opt_gbps": 12.28,
+      "checksum_diff": 4.1e-05
+    },
+    {
+      "shape": "7b_tp4_o_proj",
+      "batch": 5,
+      "weight_mib": 1.91,
+      "base_ms": 1.939,
+      "opt_ms": 0.209,
+      "speedup": 9.278,
+      "base_gbps": 1.04,
+      "opt_gbps": 9.61,
+      "checksum_diff": 1.5e-05
+    },
+    {
+      "shape": "7b_tp4_o_proj",
+      "batch": 8,
+      "weight_mib": 1.91,
+      "base_ms": 1.407,
+      "opt_ms": 0.312,
+      "speedup": 4.51,
+      "base_gbps": 1.43,
+      "opt_gbps": 6.43,
+      "checksum_diff": 1.3e-05
+    },
+    {
+      "shape": "7b_tp4_o_proj",
+      "batch": 9,
+      "weight_mib": 1.91,
+      "base_ms": 0.546,
+      "opt_ms": 0.369,
+      "speedup": 1.48,
+      "base_gbps": 3.67,
+      "opt_gbps": 5.44,
+      "checksum_diff": 0.0
+    },
+    {
+      "shape": "7b_tp4_gate_up",
+      "batch": 1,
+      "weight_mib": 10.12,
+      "base_ms": 1.056,
+      "opt_ms": 0.896,
+      "speedup": 1.179,
+      "base_gbps": 10.05,
+      "opt_gbps": 11.83,
+      "checksum_diff": 0.0
+    },
+    {
+      "shape": "7b_tp4_gate_up",
+      "batch": 2,
+      "weight_mib": 10.12,
+      "base_ms": 2.157,
+      "opt_ms": 0.922,
+      "speedup": 2.339,
+      "base_gbps": 4.92,
+      "opt_gbps": 11.5,
+      "checksum_diff": 0.0
+    },
+    {
+      "shape": "7b_tp4_gate_up",
+      "batch": 3,
+      "weight_mib": 10.12,
+      "base_ms": 3.824,
+      "opt_ms": 1.15,
+      "speedup": 3.325,
+      "base_gbps": 2.77,
+      "opt_gbps": 9.23,
+      "checksum_diff": 1.3e-05
+    },
+    {
+      "shape": "7b_tp4_gate_up",
+      "batch": 4,
+      "weight_mib": 10.12,
+      "base_ms": 1.353,
+      "opt_ms": 1.177,
+      "speedup": 1.15,
+      "base_gbps": 7.84,
+      "opt_gbps": 9.01,
+      "checksum_diff": 0.000291
+    },
+    {
+      "shape": "7b_tp4_gate_up",
+      "batch": 5,
+      "weight_mib": 10.12,
+      "base_ms": 2.376,
+      "opt_ms": 1.548,
+      "speedup": 1.535,
+      "base_gbps": 4.46,
+      "opt_gbps": 6.85,
+      "checksum_diff": 8.7e-05
+    },
+    {
+      "shape": "7b_tp4_gate_up",
+      "batch": 8,
+      "weight_mib": 10.12,
+      "base_ms": 2.507,
+      "opt_ms": 1.78,
+      "speedup": 1.408,
+      "base_gbps": 4.23,
+      "opt_gbps": 5.96,
+      "checksum_diff": 0.00011
+    },
+    {
+      "shape": "7b_tp4_gate_up",
+      "batch": 9,
+      "weight_mib": 10.12,
+      "base_ms": 6.015,
+      "opt_ms": 2.931,
+      "speedup": 2.052,
+      "base_gbps": 1.76,
+      "opt_gbps": 3.62,
+      "checksum_diff": 5.3e-05
+    },
+    {
+      "shape": "7b_tp4_down",
+      "batch": 1,
+      "weight_mib": 10.12,
+      "base_ms": 0.924,
+      "opt_ms": 0.978,
+      "speedup": 0.945,
+      "base_gbps": 11.48,
+      "opt_gbps": 10.84,
+      "checksum_diff": 0.0
+    },
+    {
+      "shape": "7b_tp4_down",
+      "batch": 2,
+      "weight_mib": 10.12,
+      "base_ms": 1.013,
+      "opt_ms": 0.967,
+      "speedup": 1.048,
+      "base_gbps": 10.47,
+      "opt_gbps": 10.97,
+      "checksum_diff": 0.0
+    },
+    {
+      "shape": "7b_tp4_down",
+      "batch": 3,
+      "weight_mib": 10.12,
+      "base_ms": 1.176,
+      "opt_ms": 0.988,
+      "speedup": 1.19,
+      "base_gbps": 9.02,
+      "opt_gbps": 10.73,
+      "checksum_diff": 3.1e-05
+    },
+    {
+      "shape": "7b_tp4_down",
+      "batch": 4,
+      "weight_mib": 10.12,
+      "base_ms": 1.386,
+      "opt_ms": 1.141,
+      "speedup": 1.215,
+      "base_gbps": 7.65,
+      "opt_gbps": 9.3,
+      "checksum_diff": 2.3e-05
+    },
+    {
+      "shape": "7b_tp4_down",
+      "batch": 5,
+      "weight_mib": 10.12,
+      "base_ms": 2.398,
+      "opt_ms": 1.295,
+      "speedup": 1.852,
+      "base_gbps": 4.42,
+      "opt_gbps": 8.19,
+      "checksum_diff": 1.2e-05
+    },
+    {
+      "shape": "7b_tp4_down",
+      "batch": 8,
+      "weight_mib": 10.12,
+      "base_ms": 2.426,
+      "opt_ms": 1.676,
+      "speedup": 1.447,
+      "base_gbps": 4.37,
+      "opt_gbps": 6.33,
+      "checksum_diff": 3.1e-05
+    },
+    {
+      "shape": "7b_tp4_down",
+      "batch": 9,
+      "weight_mib": 10.12,
+      "base_ms": 3.825,
+      "opt_ms": 2.592,
+      "speedup": 1.476,
+      "base_gbps": 2.77,
+      "opt_gbps": 4.09,
+      "checksum_diff": 1e-05
+    },
+    {
+      "shape": "7b_tp4_lm_head",
+      "batch": 1,
+      "weight_mib": 81.21,
+      "base_ms": 8.604,
+      "opt_ms": 9.631,
+      "speedup": 0.893,
+      "base_gbps": 9.9,
+      "opt_gbps": 8.84,
+      "checksum_diff": 0.0
+    },
+    {
+      "shape": "7b_tp4_lm_head",
+      "batch": 2,
+      "weight_mib": 81.21,
+      "base_ms": 8.817,
+      "opt_ms": 8.918,
+      "speedup": 0.989,
+      "base_gbps": 9.66,
+      "opt_gbps": 9.55,
+      "checksum_diff": 0.0
+    },
+    {
+      "shape": "7b_tp4_lm_head",
+      "batch": 3,
+      "weight_mib": 81.21,
+      "base_ms": 9.732,
+      "opt_ms": 9.346,
+      "speedup": 1.041,
+      "base_gbps": 8.75,
+      "opt_gbps": 9.11,
+      "checksum_diff": 0.000149
+    },
+    {
+      "shape": "7b_tp4_lm_head",
+      "batch": 4,
+      "weight_mib": 81.21,
+      "base_ms": 18.187,
+      "opt_ms": 9.552,
+      "speedup": 1.904,
+      "base_gbps": 4.68,
+      "opt_gbps": 8.91,
+      "checksum_diff": 1.6e-05
+    },
+    {
+      "shape": "7b_tp4_lm_head",
+      "batch": 5,
+      "weight_mib": 81.21,
+      "base_ms": 19.753,
+      "opt_ms": 11.218,
+      "speedup": 1.761,
+      "base_gbps": 4.31,
+      "opt_gbps": 7.59,
+      "checksum_diff": 0.000104
+    },
+    {
+      "shape": "7b_tp4_lm_head",
+      "batch": 8,
+      "weight_mib": 81.21,
+      "base_ms": 19.803,
+      "opt_ms": 13.644,
+      "speedup": 1.451,
+      "base_gbps": 4.3,
+      "opt_gbps": 6.24,
+      "checksum_diff": 1.3e-05
+    },
+    {
+      "shape": "7b_tp4_lm_head",
+      "batch": 9,
+      "weight_mib": 81.21,
+      "base_ms": 30.482,
+      "opt_ms": 23.57,
+      "speedup": 1.293,
+      "base_gbps": 2.79,
+      "opt_gbps": 3.61,
+      "checksum_diff": 0.000108
+    },
+    {
+      "shape": "14b_tp4_q_proj",
+      "batch": 1,
+      "weight_mib": 3.91,
+      "base_ms": 0.295,
+      "opt_ms": 0.273,
+      "speedup": 1.081,
+      "base_gbps": 13.87,
+      "opt_gbps": 15.01,
+      "checksum_diff": 0.0
+    },
+    {
+      "shape": "14b_tp4_q_proj",
+      "batch": 2,
+      "weight_mib": 3.91,
+      "base_ms": 0.303,
+      "opt_ms": 0.286,
+      "speedup": 1.059,
+      "base_gbps": 13.54,
+      "opt_gbps": 14.35,
+      "checksum_diff": 0.0
+    },
+    {
+      "shape": "14b_tp4_q_proj",
+      "batch": 3,
+      "weight_mib": 3.91,
+      "base_ms": 0.472,
+      "opt_ms": 0.332,
+      "speedup": 1.422,
+      "base_gbps": 8.69,
+      "opt_gbps": 12.35,
+      "checksum_diff": 5e-06
+    },
+    {
+      "shape": "14b_tp4_q_proj",
+      "batch": 4,
+      "weight_mib": 3.91,
+      "base_ms": 0.5,
+      "opt_ms": 0.349,
+      "speedup": 1.433,
+      "base_gbps": 8.18,
+      "opt_gbps": 11.74,
+      "checksum_diff": 9e-06
+    },
+    {
+      "shape": "14b_tp4_q_proj",
+      "batch": 5,
+      "weight_mib": 3.91,
+      "base_ms": 0.793,
+      "opt_ms": 0.48,
+      "speedup": 1.652,
+      "base_gbps": 5.17,
+      "opt_gbps": 8.54,
+      "checksum_diff": 2e-05
+    },
+    {
+      "shape": "14b_tp4_q_proj",
+      "batch": 8,
+      "weight_mib": 3.91,
+      "base_ms": 1.022,
+      "opt_ms": 0.587,
+      "speedup": 1.741,
+      "base_gbps": 4.01,
+      "opt_gbps": 6.98,
+      "checksum_diff": 2.1e-05
+    },
+    {
+      "shape": "14b_tp4_q_proj",
+      "batch": 9,
+      "weight_mib": 3.91,
+      "base_ms": 1.24,
+      "opt_ms": 0.908,
+      "speedup": 1.366,
+      "base_gbps": 3.3,
+      "opt_gbps": 4.51,
+      "checksum_diff": 4e-06
+    },
+    {
+      "shape": "14b_tp4_o_proj",
+      "batch": 1,
+      "weight_mib": 3.91,
+      "base_ms": 0.3,
+      "opt_ms": 0.299,
+      "speedup": 1.003,
+      "base_gbps": 13.67,
+      "opt_gbps": 13.71,
+      "checksum_diff": 0.0
+    },
+    {
+      "shape": "14b_tp4_o_proj",
+      "batch": 2,
+      "weight_mib": 3.91,
+      "base_ms": 0.276,
+      "opt_ms": 0.274,
+      "speedup": 1.007,
+      "base_gbps": 14.84,
+      "opt_gbps": 14.94,
+      "checksum_diff": 0.0
+    },
+    {
+      "shape": "14b_tp4_o_proj",
+      "batch": 3,
+      "weight_mib": 3.91,
+      "base_ms": 0.36,
+      "opt_ms": 0.406,
+      "speedup": 0.887,
+      "base_gbps": 11.39,
+      "opt_gbps": 10.09,
+      "checksum_diff": 3.9e-05
+    },
+    {
+      "shape": "14b_tp4_o_proj",
+      "batch": 4,
+      "weight_mib": 3.91,
+      "base_ms": 0.512,
+      "opt_ms": 0.38,
+      "speedup": 1.347,
+      "base_gbps": 7.99,
+      "opt_gbps": 10.77,
+      "checksum_diff": 5.3e-05
+    },
+    {
+      "shape": "14b_tp4_o_proj",
+      "batch": 5,
+      "weight_mib": 3.91,
+      "base_ms": 0.802,
+      "opt_ms": 0.465,
+      "speedup": 1.725,
+      "base_gbps": 5.1,
+      "opt_gbps": 8.8,
+      "checksum_diff": 5e-06
+    },
+    {
+      "shape": "14b_tp4_o_proj",
+      "batch": 8,
+      "weight_mib": 3.91,
+      "base_ms": 0.892,
+      "opt_ms": 0.629,
+      "speedup": 1.418,
+      "base_gbps": 4.59,
+      "opt_gbps": 6.51,
+      "checksum_diff": 2.2e-05
+    },
+    {
+      "shape": "14b_tp4_o_proj",
+      "batch": 9,
+      "weight_mib": 3.91,
+      "base_ms": 1.077,
+      "opt_ms": 0.898,
+      "speedup": 1.199,
+      "base_gbps": 3.8,
+      "opt_gbps": 4.56,
+      "checksum_diff": 1e-06
+    },
+    {
+      "shape": "14b_tp4_gate_up",
+      "batch": 1,
+      "weight_mib": 10.55,
+      "base_ms": 1.1,
+      "opt_ms": 1.07,
+      "speedup": 1.028,
+      "base_gbps": 10.05,
+      "opt_gbps": 10.33,
+      "checksum_diff": 0.0
+    },
+    {
+      "shape": "14b_tp4_gate_up",
+      "batch": 2,
+      "weight_mib": 10.55,
+      "base_ms": 1.091,
+      "opt_ms": 1.09,
+      "speedup": 1.001,
+      "base_gbps": 10.14,
+      "opt_gbps": 10.15,
+      "checksum_diff": 0.0
+    },
+    {
+      "shape": "14b_tp4_gate_up",
+      "batch": 3,
+      "weight_mib": 10.55,
+      "base_ms": 1.339,
+      "opt_ms": 1.111,
+      "speedup": 1.205,
+      "base_gbps": 8.26,
+      "opt_gbps": 9.95,
+      "checksum_diff": 4.5e-05
+    },
+    {
+      "shape": "14b_tp4_gate_up",
+      "batch": 4,
+      "weight_mib": 10.55,
+      "base_ms": 1.514,
+      "opt_ms": 1.284,
+      "speedup": 1.179,
+      "base_gbps": 7.31,
+      "opt_gbps": 8.61,
+      "checksum_diff": 6.2e-05
+    },
+    {
+      "shape": "14b_tp4_gate_up",
+      "batch": 5,
+      "weight_mib": 10.55,
+      "base_ms": 2.455,
+      "opt_ms": 1.395,
+      "speedup": 1.76,
+      "base_gbps": 4.5,
+      "opt_gbps": 7.93,
+      "checksum_diff": 0.000128
+    },
+    {
+      "shape": "14b_tp4_gate_up",
+      "batch": 8,
+      "weight_mib": 10.55,
+      "base_ms": 2.49,
+      "opt_ms": 1.93,
+      "speedup": 1.29,
+      "base_gbps": 4.44,
+      "opt_gbps": 5.73,
+      "checksum_diff": 6.3e-05
+    },
+    {
+      "shape": "14b_tp4_gate_up",
+      "batch": 9,
+      "weight_mib": 10.55,
+      "base_ms": 3.646,
+      "opt_ms": 2.711,
+      "speedup": 1.345,
+      "base_gbps": 3.03,
+      "opt_gbps": 4.08,
+      "checksum_diff": 8.4e-05
+    },
+    {
+      "shape": "14b_tp4_down",
+      "batch": 1,
+      "weight_mib": 10.55,
+      "base_ms": 1.012,
+      "opt_ms": 1.094,
+      "speedup": 0.925,
+      "base_gbps": 10.93,
+      "opt_gbps": 10.11,
+      "checksum_diff": 0.0
+    },
+    {
+      "shape": "14b_tp4_down",
+      "batch": 2,
+      "weight_mib": 10.55,
+      "base_ms": 1.137,
+      "opt_ms": 1.065,
+      "speedup": 1.068,
+      "base_gbps": 9.72,
+      "opt_gbps": 10.38,
+      "checksum_diff": 0.0
+    },
+    {
+      "shape": "14b_tp4_down",
+      "batch": 3,
+      "weight_mib": 10.55,
+      "base_ms": 1.184,
+      "opt_ms": 1.191,
+      "speedup": 0.994,
+      "base_gbps": 9.34,
+      "opt_gbps": 9.29,
+      "checksum_diff": 8e-06
+    },
+    {
+      "shape": "14b_tp4_down",
+      "batch": 4,
+      "weight_mib": 10.55,
+      "base_ms": 1.676,
+      "opt_ms": 1.731,
+      "speedup": 0.968,
+      "base_gbps": 6.6,
+      "opt_gbps": 6.39,
+      "checksum_diff": 1.7e-05
+    },
+    {
+      "shape": "14b_tp4_down",
+      "batch": 5,
+      "weight_mib": 10.55,
+      "base_ms": 2.595,
+      "opt_ms": 1.44,
+      "speedup": 1.802,
+      "base_gbps": 4.26,
+      "opt_gbps": 7.68,
+      "checksum_diff": 3.9e-05
+    },
+    {
+      "shape": "14b_tp4_down",
+      "batch": 8,
+      "weight_mib": 10.55,
+      "base_ms": 2.855,
+      "opt_ms": 1.952,
+      "speedup": 1.463,
+      "base_gbps": 3.87,
+      "opt_gbps": 5.66,
+      "checksum_diff": 7.9e-05
+    },
+    {
+      "shape": "14b_tp4_down",
+      "batch": 9,
+      "weight_mib": 10.55,
+      "base_ms": 3.948,
+      "opt_ms": 3.257,
+      "speedup": 1.212,
+      "base_gbps": 2.8,
+      "opt_gbps": 3.4,
+      "checksum_diff": 2.6e-05
+    },
+    {
+      "shape": "14b_tp4_lm_head",
+      "batch": 1,
+      "weight_mib": 116.02,
+      "base_ms": 12.364,
+      "opt_ms": 12.607,
+      "speedup": 0.981,
+      "base_gbps": 9.84,
+      "opt_gbps": 9.65,
+      "checksum_diff": 0.0
+    },
+    {
+      "shape": "14b_tp4_lm_head",
+      "batch": 2,
+      "weight_mib": 116.02,
+      "base_ms": 12.334,
+      "opt_ms": 15.595,
+      "speedup": 0.791,
+      "base_gbps": 9.86,
+      "opt_gbps": 7.8,
+      "checksum_diff": 0.0
+    },
+    {
+      "shape": "14b_tp4_lm_head",
+      "batch": 3,
+      "weight_mib": 116.02,
+      "base_ms": 13.273,
+      "opt_ms": 14.824,
+      "speedup": 0.895,
+      "base_gbps": 9.17,
+      "opt_gbps": 8.21,
+      "checksum_diff": 0.000124
+    },
+    {
+      "shape": "14b_tp4_lm_head",
+      "batch": 4,
+      "weight_mib": 116.02,
+      "base_ms": 15.774,
+      "opt_ms": 14.522,
+      "speedup": 1.086,
+      "base_gbps": 7.71,
+      "opt_gbps": 8.38,
+      "checksum_diff": 3.8e-05
+    },
+    {
+      "shape": "14b_tp4_lm_head",
+      "batch": 5,
+      "weight_mib": 116.02,
+      "base_ms": 28.109,
+      "opt_ms": 15.688,
+      "speedup": 1.792,
+      "base_gbps": 4.33,
+      "opt_gbps": 7.75,
+      "checksum_diff": 0.000136
+    },
+    {
+      "shape": "14b_tp4_lm_head",
+      "batch": 8,
+      "weight_mib": 116.02,
+      "base_ms": 28.415,
+      "opt_ms": 19.144,
+      "speedup": 1.484,
+      "base_gbps": 4.28,
+      "opt_gbps": 6.35,
+      "checksum_diff": 6.2e-05
+    },
+    {
+      "shape": "14b_tp4_lm_head",
+      "batch": 9,
+      "weight_mib": 116.02,
+      "base_ms": 40.089,
+      "opt_ms": 31.953,
+      "speedup": 1.255,
+      "base_gbps": 3.03,
+      "opt_gbps": 3.81,
+      "checksum_diff": 5.5e-05
+    }
+  ],
+  "e2e": {
+    "7b": {
+      "1req_p0": {
+        "base": {
+          "agg_tok_s_med": 3.981,
+          "ttft_ms_med": 2253.9,
+          "decode_tok_s_med": 5.266,
+          "parity_exact": true
+        },
+        "opt": {
+          "agg_tok_s_med": 4.161,
+          "ttft_ms_med": 1760.0,
+          "decode_tok_s_med": 5.184,
+          "parity_exact": true
+        },
+        "speedup_agg": 1.045,
+        "speedup_ttft": 1.281
+      },
+      "1req_long": {
+        "base": {
+          "agg_tok_s_med": 2.01,
+          "ttft_ms_med": 9821.9,
+          "decode_tok_s_med": 5.082,
+          "parity_exact": true
+        },
+        "opt": {
+          "agg_tok_s_med": 2.202,
+          "ttft_ms_med": 8233.7,
+          "decode_tok_s_med": 4.819,
+          "parity_exact": true
+        },
+        "speedup_agg": 1.096,
+        "speedup_ttft": 1.193
+      },
+      "4req_cb_b4": {
+        "base": {
+          "agg_tok_s_med": 7.325,
+          "ttft_ms_med": 5252.3,
+          "decode_tok_s_med": 3.224,
+          "parity_exact": true
+        },
+        "opt": {
+          "agg_tok_s_med": 8.313,
+          "ttft_ms_med": 4272.7,
+          "decode_tok_s_med": 3.455,
+          "parity_exact": true
+        },
+        "speedup_agg": 1.135,
+        "speedup_ttft": 1.229
+      }
+    },
+    "14b": {
+      "1req_p0": {
+        "base": {
+          "agg_tok_s_med": 2.047,
+          "ttft_ms_med": 3993.8,
+          "decode_tok_s_med": 2.779,
+          "parity_exact": true
+        },
+        "opt": {
+          "agg_tok_s_med": 2.194,
+          "ttft_ms_med": 3377.9,
+          "decode_tok_s_med": 2.789,
+          "parity_exact": true
+        },
+        "speedup_agg": 1.072,
+        "speedup_ttft": 1.182
+      },
+      "1req_long": {
+        "base": {
+          "agg_tok_s_med": 0.978,
+          "ttft_ms_med": 21122.6,
+          "decode_tok_s_med": 2.719,
+          "parity_exact": true
+        },
+        "opt": {
+          "agg_tok_s_med": 1.129,
+          "ttft_ms_med": 16904.0,
+          "decode_tok_s_med": 2.653,
+          "parity_exact": true
+        },
+        "speedup_agg": 1.154,
+        "speedup_ttft": 1.25
+      },
+      "4req_cb_b4": {
+        "base": {
+          "agg_tok_s_med": 3.693,
+          "ttft_ms_med": 10771.1,
+          "decode_tok_s_med": 1.579,
+          "parity_exact": true
+        },
+        "opt": {
+          "agg_tok_s_med": 4.018,
+          "ttft_ms_med": 8952.1,
+          "decode_tok_s_med": 1.732,
+          "parity_exact": true
+        },
+        "speedup_agg": 1.088,
+        "speedup_ttft": 1.203
+      }
+    }
+  }
+}

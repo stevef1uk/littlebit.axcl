@@ -1,0 +1,13 @@
+=== COMBINED 3-OPT PRODUCTION BENCHMARK (7B & 14B) ===
+  [7b  orig_baseline       ] 1req=5.526 tok/s (ttft=2214ms) | 4req=7.437 tok/s | 8K=4.280 tok/s (attn=40.0ms) | rss=1175MiB net=346.6MiB | parity=EXACT
+  [7b  hybrid_int4_only    ] 1req=4.826 tok/s (ttft=2025ms) | 4req=7.088 tok/s | 8K=4.418 tok/s (attn=36.8ms) | rss=1175MiB net=524.0MiB | parity=EXACT
+  [7b  hybrid_plus_spec    ] 1req=7.052 tok/s (ttft=1777ms) | 4req=7.962 tok/s | 8K=4.381 tok/s (attn=36.3ms) | rss=1175MiB net=437.5MiB | parity=EXACT
+  [7b  hybrid_plus_q8gqa   ] 1req=5.409 tok/s (ttft=1651ms) | 4req=8.393 tok/s | 8K=4.553 tok/s (attn=36.4ms) | rss=1119MiB net=345.9MiB | parity=EXACT
+  [7b  all_three_combined  ] 1req=6.934 tok/s (ttft=1566ms) | 4req=8.133 tok/s | 8K=4.659 tok/s (attn=36.6ms) | rss=1119MiB net=437.4MiB | parity=EXACT
+  [14b orig_baseline       ] 1req=2.829 tok/s (ttft=4160ms) | 4req=3.709 tok/s | 8K=1.886 tok/s (attn=119.0ms) | rss=2481MiB net=824.7MiB | parity=EXACT
+  [14b hybrid_int4_only    ] 1req=2.485 tok/s (ttft=3699ms) | 4req=3.470 tok/s | 8K=1.921 tok/s (attn=113.5ms) | rss=2481MiB net=1091.7MiB | parity=EXACT
+  [14b hybrid_plus_spec    ] 1req=4.530 tok/s (ttft=3370ms) | 4req=4.193 tok/s | 8K=1.935 tok/s (attn=112.6ms) | rss=2481MiB net=962.4MiB | parity=EXACT
+  [14b hybrid_plus_q8gqa   ] 1req=2.804 tok/s (ttft=3488ms) | 4req=3.948 tok/s | 8K=2.340 tok/s (attn=68.1ms) | rss=2294MiB net=823.3MiB | parity=EXACT
+  [14b all_three_combined  ] 1req=4.580 tok/s (ttft=3438ms) | 4req=3.708 tok/s | 8K=2.298 tok/s (attn=68.0ms) | rss=2294MiB net=962.1MiB | parity=EXACT
+
+SAVED: results/exp_combined_3opt_20261228.json

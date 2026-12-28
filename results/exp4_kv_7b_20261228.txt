@@ -1,0 +1,17 @@
+=== EXP4 ATTENTION & KV-CACHE TP-4: 7B ===
+  [PARITY p0 f16_base] match=32/32 dec=5.418 tok/s attn=1.12ms
+  [PARITY p0 f16_gqa ] match=32/32 dec=5.334 tok/s attn=1.16ms
+  [PARITY p0 q8_gqa  ] match=32/32 dec=5.223 tok/s attn=1.07ms
+  [ctx= 512 f16_base] dec=5.249 tok/s (5.167-5.331) | step=190.6ms attn=2.9ms | rss=1076MiB T=64.2C
+  [ctx= 512 f16_gqa ] dec=5.411 tok/s (5.408-5.413) | step=184.8ms attn=3.2ms | rss=1076MiB T=64.8C
+  [ctx= 512 q8_gqa  ] dec=5.292 tok/s (5.184-5.400) | step=189.0ms attn=2.6ms | rss=1069MiB T=64.8C
+  [ctx=2048 f16_base] dec=5.121 tok/s (5.010-5.232) | step=195.4ms attn=9.0ms | rss=1091MiB T=64.8C
+  [ctx=2048 f16_gqa ] dec=5.034 tok/s (5.005-5.064) | step=198.6ms attn=9.7ms | rss=1091MiB T=65.3C
+  [ctx=2048 q8_gqa  ] dec=5.140 tok/s (5.098-5.182) | step=194.6ms attn=8.7ms | rss=1076MiB T=65.3C
+  [ctx=4096 f16_base] dec=4.664 tok/s (4.624-4.704) | step=214.4ms attn=18.2ms | rss=1119MiB T=65.9C
+  [ctx=4096 f16_gqa ] dec=4.877 tok/s (4.735-5.019) | step=205.2ms attn=19.0ms | rss=1118MiB T=65.9C
+  [ctx=4096 q8_gqa  ] dec=4.841 tok/s (4.796-4.887) | step=206.6ms attn=16.4ms | rss=1090MiB T=65.3C
+  [ctx=8192 f16_base] dec=4.403 tok/s (4.326-4.480) | step=227.2ms attn=35.7ms | rss=1175MiB T=67.0C
+  [ctx=8192 f16_gqa ] dec=4.339 tok/s (4.228-4.451) | step=230.6ms attn=36.4ms | rss=1175MiB T=67.0C
+  [ctx=8192 q8_gqa  ] dec=4.660 tok/s (4.606-4.714) | step=214.6ms attn=31.4ms | rss=1120MiB T=67.0C
+SAVED: results/exp4_kv_7b_20261228.json

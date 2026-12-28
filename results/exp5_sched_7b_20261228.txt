@@ -1,0 +1,18 @@
+=== EXP5 SCHEDULING & BATCHING TP-4: 7B ===
+  [conc=1 c8_b8_rec ] agg=4.077 tok/s | med_ttft=2119ms med_tpot=180.5ms max_p95=221.2ms | parity=EXACT rss=1078MiB
+  [conc=1 c4_b4     ] agg=3.952 tok/s | med_ttft=2383ms med_tpot=183.1ms max_p95=214.8ms | parity=EXACT rss=1078MiB
+  [conc=1 c8_b16    ] agg=4.091 tok/s | med_ttft=2018ms med_tpot=183.0ms max_p95=226.6ms | parity=EXACT rss=1078MiB
+  [conc=1 c16_b16   ] agg=4.182 tok/s | med_ttft=1792ms med_tpot=181.0ms max_p95=254.2ms | parity=EXACT rss=1079MiB
+  [conc=2 c8_b8_rec ] agg=3.296 tok/s | med_ttft=7778ms med_tpot=307.3ms max_p95=583.1ms | parity=EXACT rss=1096MiB
+  [conc=2 c4_b4     ] agg=2.832 tok/s | med_ttft=9605ms med_tpot=224.5ms max_p95=326.4ms | parity=EXACT rss=1096MiB
+  [conc=2 c8_b16    ] agg=3.179 tok/s | med_ttft=8744ms med_tpot=361.3ms max_p95=622.1ms | parity=EXACT rss=1097MiB
+  [conc=2 c16_b16   ] agg=3.475 tok/s | med_ttft=7093ms med_tpot=230.7ms max_p95=878.2ms | parity=EXACT rss=1097MiB
+  [conc=4 c8_b8_rec ] agg=4.817 tok/s | med_ttft=5650ms med_tpot=420.3ms max_p95=503.7ms | parity=EXACT rss=1130MiB
+  [conc=4 c4_b4     ] agg=4.053 tok/s | med_ttft=8290ms med_tpot=260.9ms max_p95=327.1ms | parity=EXACT rss=1129MiB
+  [conc=4 c8_b16    ] agg=4.872 tok/s | med_ttft=5562ms med_tpot=605.6ms max_p95=815.9ms | parity=EXACT rss=1131MiB
+  [conc=4 c16_b16   ] agg=5.223 tok/s | med_ttft=5305ms med_tpot=519.0ms max_p95=902.1ms | parity=EXACT rss=1131MiB
+  [conc=8 c8_b8_rec ] agg=5.173 tok/s | med_ttft=10728ms med_tpot=430.5ms max_p95=664.7ms | parity=EXACT rss=1192MiB
+  [conc=8 c4_b4     ] agg=3.939 tok/s | med_ttft=17420ms med_tpot=296.8ms max_p95=403.6ms | parity=EXACT rss=1192MiB
+  [conc=8 c8_b16    ] agg=5.411 tok/s | med_ttft=9354ms med_tpot=810.3ms max_p95=948.2ms | parity=EXACT rss=1193MiB
+  [conc=8 c16_b16   ] agg=5.505 tok/s | med_ttft=8499ms med_tpot=828.5ms max_p95=1037.7ms | parity=EXACT rss=1194MiB
+SAVED: results/exp5_sched_7b_20261228.json
