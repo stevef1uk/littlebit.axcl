@@ -226,10 +226,104 @@ class ButterflyComm {
     }
   }
 
+  int world() const { return world_; }
+
  private:
   int rank_ = 0;
   int world_ = 1;
   std::vector<UniqueFd> fds_;
+};
+
+// Keeps follower ranks alive with periodic kOpPing StepHeaders whenever rank 0
+// performs local-only work (e.g. speculative draft prefill/decode or startup
+// draft model load) between lockstep StepHeader broadcasts.
+class FollowerHeartbeat {
+ public:
+  FollowerHeartbeat(ButterflyComm& comm, int interval_ms = 10000)
+      : comm_(comm), interval_ms_(interval_ms) {
+    if (comm_.world() <= 1 || interval_ms_ <= 0) return;
+    worker_ = std::thread([this]() { run(); });
+  }
+
+  ~FollowerHeartbeat() { shutdown(); }
+
+  void arm() {
+    if (!worker_.joinable()) return;
+    std::lock_guard<std::mutex> lk(mu_);
+    armed_ = true;
+    arm_epoch_ += 1;
+    cv_.notify_one();
+  }
+
+  void disarm() {
+    if (!worker_.joinable()) return;
+    std::unique_lock<std::mutex> lk(mu_);
+    armed_ = false;
+    cv_.notify_one();
+    cv_.wait(lk, [this]() { return !in_ping_; });
+  }
+
+  void shutdown() {
+    {
+      std::lock_guard<std::mutex> lk(mu_);
+      if (stopped_) return;
+      armed_ = false;
+      stopped_ = true;
+    }
+    cv_.notify_all();
+    if (worker_.joinable()) worker_.join();
+  }
+
+  struct Scope {
+    FollowerHeartbeat& hb;
+    explicit Scope(FollowerHeartbeat& h) : hb(h) { hb.arm(); }
+    ~Scope() { hb.disarm(); }
+    Scope(const Scope&) = delete;
+    Scope& operator=(const Scope&) = delete;
+  };
+
+ private:
+  void run() {
+    std::unique_lock<std::mutex> lk(mu_);
+    while (!stopped_) {
+      if (!armed_) {
+        cv_.wait(lk, [this]() { return stopped_ || armed_; });
+        continue;
+      }
+      const uint64_t epoch = arm_epoch_;
+      const bool woke = cv_.wait_for(
+          lk, std::chrono::milliseconds(interval_ms_),
+          [this, epoch]() { return stopped_ || !armed_ || arm_epoch_ != epoch; });
+      if (stopped_) break;
+      if (woke || !armed_) continue;
+      in_ping_ = true;
+      lk.unlock();
+      try {
+        StepHeader ping{kOpPing, 0, 0, 0};
+        comm_.broadcast_from_0(&ping, sizeof(ping));
+      } catch (...) {
+        lk.lock();
+        in_ping_ = false;
+        armed_ = false;
+        stopped_ = true;
+        cv_.notify_all();
+        return;
+      }
+      lk.lock();
+      in_ping_ = false;
+      cv_.notify_all();
+    }
+  }
+
+  ButterflyComm& comm_;
+  int interval_ms_ = 10000;
+  std::mutex mu_;
+  std::condition_variable cv_;
+  bool armed_ = false;
+  bool in_ping_ = false;
+  bool stopped_ = false;
+  uint64_t arm_epoch_ = 0;
+  std::thread worker_;
 };
 
 struct TpLayerWeights {
@@ -911,12 +1005,6 @@ int main(int argc, char** argv) {
     ButterflyComm comm(rank, world, peers, base_port);
     TpModel model(cfg, rank, world, shard_dir, max_slots, threads, comm, use_q8_kv);
 
-    std::unique_ptr<CpuModel> draft;
-    if (rank == 0 && draft_k > 0 && !draft_model_dir.empty()) {
-      ModelConfig dcfg = model_config_from_name("qwen2_5_coder_0_5b", max_pos);
-      draft = std::make_unique<CpuModel>(dcfg, draft_model_dir, draft_threads);
-    }
-
     // Non-zero follower ranks simply obey StepHeaders from rank 0 in lockstep.
     if (rank != 0) {
       std::vector<int> dummy_toks;
@@ -948,6 +1036,15 @@ int main(int argc, char** argv) {
           (void)model.forward_step(dummy_toks, refs, head_rows);
         }
       }
+    }
+
+    FollowerHeartbeat follower_hb(comm, 10000);
+
+    std::unique_ptr<CpuModel> draft;
+    if (draft_k > 0 && !draft_model_dir.empty()) {
+      FollowerHeartbeat::Scope hb_scope(follower_hb);
+      ModelConfig dcfg = model_config_from_name("qwen2_5_coder_0_5b", max_pos);
+      draft = std::make_unique<CpuModel>(dcfg, draft_model_dir, draft_threads);
     }
 
     // Rank 0: persistent JSON-lines coordinator + SRPF continuous-batching loop.
@@ -1168,6 +1265,7 @@ int main(int argc, char** argv) {
             const int room = max_pos - as.pos;
             const int max_m = std::min({draft_k, remaining - 1, room - 1});
             if (max_m > 0) {
+              FollowerHeartbeat::Scope hb_scope(follower_hb);
               is_spec_step = true;
               if (draft_owner_req_id != as.req.req_id || draft->position() != as.pos) {
                 draft->reset();
@@ -1480,6 +1578,7 @@ int main(int argc, char** argv) {
           active = std::move(keep);
         }
 
+        follower_hb.shutdown();
         StepHeader bye{kOpShutdown, 0, 0};
         comm.broadcast_from_0(&bye, sizeof(bye));
       } catch (const std::exception& e) {
