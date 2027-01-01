@@ -123,6 +123,74 @@ void protocol_tests() {
   std::copy_n(bytes.begin() + kHeaderBytes, 4,
               bytes.begin() + kHeaderBytes + kRecordBytes);
   rejects([&] { (void)decode_frame(bytes); }, "invalid or duplicate route");
+
+  Frame tensor{Type::TensorWork, 1, 1, 0, 0, 0, {{0, 0, 0, {1.5f, -2.0f}}}};
+  tensor.width = 2;
+  bytes = encode_frame(tensor);
+  check(decode_frame(bytes).records.at(0).tensor == std::vector<float>({1.5f, -2.0f}),
+        "tensor protocol round trip failed");
+  auto invalid = bytes;
+  write_u32(invalid, 40, kMaxHidden + 1);
+  rejects([&] { (void)decode_frame(invalid); }, "invalid tensor width");
+  invalid = bytes;
+  invalid.pop_back();
+  rejects([&] { (void)decode_frame(invalid); }, "truncated or trailing payload");
+  invalid = bytes;
+  write_u32(invalid, kHeaderBytes + 8, 0x7fc00000);
+  rejects([&] { (void)decode_frame(invalid); }, "non-finite tensor value");
+}
+
+void tensor_tests() {
+  Input in;
+  in.tokens = {0, 0};
+  in.owners = {0, 1};
+  in.top_k = 2;
+  in.logits = {0, 0, 0, 0};
+  in.hidden_size = 2;
+  in.intermediate_size = 1;
+  in.activations = {1, 2, -0.5f, 1.25f};
+  in.weights = {
+      {0, {1, 0}, {0, 1}, {1, 2}},
+      {1, {0, 1}, {1, 0}, {3, -1}},
+  };
+  std::vector<float> expected;
+  for (std::size_t token = 0; token < 2; ++token) {
+    const double x = in.activations[2 * token];
+    const double y = in.activations[2 * token + 1];
+    const double a = x * y / (1.0 + std::exp(-x));
+    const double b = y * x / (1.0 + std::exp(-y));
+    expected.push_back(static_cast<float>((a + 3 * b) / 2));
+    expected.push_back(static_cast<float>((2 * a - b) / 2));
+  }
+  const auto baseline = reference(in);
+  Metrics metrics;
+  const auto actual = run(in, {}, nullptr, &metrics);
+  check(actual.size() == expected.size(), "wrong tensor output size");
+  for (std::size_t i = 0; i < actual.size(); ++i)
+    check(std::fabs(actual[i] - expected[i]) < 0.000001f &&
+          std::fabs(baseline[i] - expected[i]) < 0.000001f,
+          "tensor output differs from independent calculation");
+  check(metrics.sent_frames == 6 && metrics.received_frames == 6 &&
+        metrics.sent_bytes == 328 && metrics.received_bytes == 328,
+        "tensor communication accounting wrong");
+  check(run(in, {Fault::WrongResultValue, 0}) != baseline,
+        "reference did not detect an incorrect tensor result");
+  rejects([&] { (void)run(in, {Fault::WrongWorkValue, 0}); }, "connection closed");
+  auto invalid = in;
+  invalid.activations.pop_back();
+  rejects([&] { (void)run(invalid); }, "invalid tensor dimensions");
+  invalid = in;
+  invalid.weights.pop_back();
+  rejects([&] { (void)run(invalid); }, "missing routed expert weights");
+  invalid = in;
+  invalid.weights[0].gate[0] = std::numeric_limits<float>::quiet_NaN();
+  rejects([&] { (void)run(invalid); }, "non-finite expert weight");
+  invalid = in;
+  invalid.tokens.clear();
+  invalid.activations.clear();
+  invalid.logits.clear();
+  invalid.weights.clear();
+  check(run(invalid).empty() && reference(invalid).empty(), "empty tensor batch failed");
 }
 
 void hand_calculated_tests() {
@@ -570,6 +638,7 @@ void execution_tests() {
 int main() {
   try {
     protocol_tests();
+    tensor_tests();
     hand_calculated_tests();
     execution_tests();
     std::cout << "synthetic MoE experiment tests passed\n";

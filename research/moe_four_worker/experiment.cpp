@@ -27,6 +27,7 @@
 #include <cerrno>
 #include <chrono>
 #include <climits>
+#include <cmath>
 #include <cstdlib>
 #include <cstring>
 #include <functional>
@@ -49,7 +50,7 @@ using Deadline = Clock::time_point;
 constexpr std::uint32_t kMagic = 0x31454f4d; // "MOE1" in little endian
 constexpr std::uint32_t kNoExpert = std::numeric_limits<std::uint32_t>::max();
 constexpr std::size_t kMaxRoutes = kMaxTokens * kMaxTopK;
-constexpr std::size_t kMaxPayload = kMaxTokens * kRecordBytes;
+constexpr std::size_t kMaxPayload = kMaxTokens * (8 + 4 * kMaxHidden);
 
 void require(bool condition, const char* message) {
   if (!condition) throw std::runtime_error(message);
@@ -88,20 +89,42 @@ std::uint32_t unsigned_bits(std::int32_t value) {
   return bits;
 }
 
+std::uint32_t float_bits(float value) {
+  std::uint32_t bits;
+  static_assert(sizeof(value) == sizeof(bits), "32-bit float required");
+  std::memcpy(&bits, &value, sizeof(bits));
+  return bits;
+}
+
+float bits_float(std::uint32_t bits) {
+  float value;
+  std::memcpy(&value, &bits, sizeof(value));
+  return value;
+}
+
+bool tensor_type(Type type) {
+  return type == Type::TensorWork || type == Type::TensorResult;
+}
+
 void validate_header(const std::vector<std::uint8_t>& bytes) {
   require(bytes.size() >= kHeaderBytes, "truncated header");
   require(get_u32(bytes, 0) == kMagic, "bad magic");
   require(get_u32(bytes, 4) == kVersion, "unsupported version");
   const auto type = get_u32(bytes, 8);
   require(type >= static_cast<std::uint32_t>(Type::Work) &&
-          type <= static_cast<std::uint32_t>(Type::Resume), "unknown message type");
+          type <= static_cast<std::uint32_t>(Type::TensorResult), "unknown message type");
   require(get_u32(bytes, 12) != 0, "invalid experiment id");
   require(get_u32(bytes, 20) < kWorkers, "invalid worker id");
   const auto expert = get_u32(bytes, 24);
   const auto count = get_u32(bytes, 28);
   const auto size = get_u32(bytes, 32);
+  const auto width = get_u32(bytes, 40);
+  const bool tensor = tensor_type(static_cast<Type>(type));
+  require(tensor ? width > 0 && width <= kMaxHidden : width == 0,
+          "invalid tensor width");
   require(count <= kMaxTokens && size <= kMaxPayload &&
-          size == count * kRecordBytes, "invalid payload length");
+          size == count * (tensor ? 8 + 4 * width : kRecordBytes),
+          "invalid payload length");
   require(get_u32(bytes, 36) == 0, "non-success or invalid status");
   if (type == static_cast<std::uint32_t>(Type::Stop) ||
       type == static_cast<std::uint32_t>(Type::Stopped)) {
@@ -176,13 +199,77 @@ MoeRoutePlan make_plan(const Input& in) {
   require(in.timeout_ms >= 10 && in.timeout_ms <= 30000, "invalid timeout");
   for (auto value : in.tokens)
     require(value >= -10000 && value <= 10000, "synthetic input out of range");
-  return littlebit::distributed::plan_moe_routes(
+  const bool tensor = in.hidden_size != 0;
+  if (tensor) {
+    require(in.hidden_size <= kMaxHidden && in.intermediate_size > 0 &&
+            in.intermediate_size <= kMaxIntermediate &&
+            in.activations.size() == in.tokens.size() * in.hidden_size,
+            "invalid tensor dimensions");
+    for (float value : in.activations)
+      require(std::isfinite(value), "non-finite activation");
+    std::vector<bool> experts(in.owners.size(), false);
+    const std::size_t matrix_size =
+        static_cast<std::size_t>(in.hidden_size) * in.intermediate_size;
+    for (const auto& weight : in.weights) {
+      require(weight.expert < in.owners.size() && !experts[weight.expert] &&
+              weight.gate.size() == matrix_size && weight.up.size() == matrix_size &&
+              weight.down.size() == matrix_size, "invalid expert weights");
+      experts[weight.expert] = true;
+      for (const auto* matrix : {&weight.gate, &weight.up, &weight.down})
+        for (float value : *matrix)
+          require(std::isfinite(value), "non-finite expert weight");
+    }
+  } else {
+    require(in.intermediate_size == 0 && in.activations.empty() && in.weights.empty(),
+            "invalid scalar input");
+  }
+  auto plan = littlebit::distributed::plan_moe_routes(
       in.logits, in.tokens.size(), in.owners.size(), in.top_k, in.owners, kWorkers);
+  if (tensor) {
+    for (const auto& route : plan.routes) {
+      const auto it = std::find_if(in.weights.begin(), in.weights.end(),
+                                   [&](const ExpertWeights& value) {
+                                     return value.expert == route.expert;
+                                   });
+      require(it != in.weights.end(), "missing routed expert weights");
+    }
+  }
+  return plan;
 }
 
 std::int32_t expert_value(std::int32_t value, std::uint32_t expert,
                           std::uint32_t token) {
   return value * 2 + static_cast<std::int32_t>(expert * 17 + token);
+}
+
+std::vector<float> expert_tensor(const Input& in, std::uint32_t expert,
+                                 const float* activation) {
+  const auto it = std::find_if(in.weights.begin(), in.weights.end(),
+                               [&](const ExpertWeights& value) {
+                                 return value.expert == expert;
+                               });
+  require(it != in.weights.end(), "missing expert weights");
+  const auto hidden = static_cast<std::size_t>(in.hidden_size);
+  const auto intermediate = static_cast<std::size_t>(in.intermediate_size);
+  std::vector<float> gated(intermediate);
+  for (std::size_t row = 0; row < intermediate; ++row) {
+    float gate = 0.0f;
+    float up = 0.0f;
+    for (std::size_t col = 0; col < hidden; ++col) {
+      gate += it->gate[row * hidden + col] * activation[col];
+      up += it->up[row * hidden + col] * activation[col];
+    }
+    gated[row] = (gate / (1.0f + std::exp(-std::clamp(gate, -80.0f, 80.0f)))) * up;
+  }
+  std::vector<float> result(hidden);
+  for (std::size_t row = 0; row < hidden; ++row) {
+    float value = 0.0f;
+    for (std::size_t col = 0; col < intermediate; ++col)
+      value += it->down[row * intermediate + col] * gated[col];
+    require(std::isfinite(value), "non-finite expert result");
+    result[row] = value;
+  }
+  return result;
 }
 
 std::vector<float> combine(const Input& in, const MoeRoutePlan& plan,
@@ -266,7 +353,9 @@ void worker_loop(int fd, std::uint32_t rank, const Input& in,
       send_bytes(fd, encode_frame(frame), deadline);
       return;
     }
-    require(frame.type == Type::Work && frame.expert < in.owners.size() &&
+    const bool tensor = in.hidden_size != 0;
+    require(frame.type == (tensor ? Type::TensorWork : Type::Work) &&
+            frame.width == in.hidden_size && frame.expert < in.owners.size() &&
             in.owners[frame.expert] == rank && !seen_experts[frame.expert],
             "worker received unexpected expert");
     require(frame.records.size() == plan.expert_offsets[frame.expert + 1] -
@@ -277,16 +366,28 @@ void worker_loop(int fd, std::uint32_t rank, const Input& in,
               !seen_routes[record.route] && record.token < in.tokens.size() &&
               !seen_tokens[record.token] &&
               plan.routes[record.route].expert == frame.expert &&
-              plan.routes[record.route].token == record.token &&
-              record.value == in.tokens[record.token], "invalid or duplicate work record");
+              plan.routes[record.route].token == record.token,
+              "invalid or duplicate work record");
+      if (tensor) {
+        require(record.tensor.size() == in.hidden_size, "invalid work tensor");
+        for (std::size_t col = 0; col < in.hidden_size; ++col)
+          require(float_bits(record.tensor[col]) ==
+                  float_bits(in.activations[record.token * in.hidden_size + col]),
+                  "altered work tensor");
+      } else {
+        require(record.value == in.tokens[record.token], "invalid work value");
+      }
       seen_tokens[record.token] = true;
     }
     seen_experts[frame.expert] = true;
     for (auto& record : frame.records) {
       seen_routes[record.route] = true;
-      record.value = expert_value(record.value, frame.expert, record.token);
+      if (tensor)
+        record.tensor = expert_tensor(in, frame.expert, record.tensor.data());
+      else
+        record.value = expert_value(record.value, frame.expert, record.token);
     }
-    frame.type = Type::Result;
+    frame.type = tensor ? Type::TensorResult : Type::Result;
     const bool inject = !injected && rank == fault.worker &&
                         fault.kind != Fault::None && !frame.records.empty();
     if (inject) {
@@ -301,7 +402,10 @@ void worker_loop(int fd, std::uint32_t rank, const Input& in,
         std::this_thread::sleep_for(std::chrono::milliseconds(in.timeout_ms + 1000));
       }
       if (fault.kind == Fault::Missing) frame.records.pop_back();
-      if (fault.kind == Fault::WrongResultValue) ++frame.records.front().value;
+      if (fault.kind == Fault::WrongResultValue) {
+        if (tensor) frame.records.front().tensor.front() += 1.0f;
+        else ++frame.records.front().value;
+      }
       if (fault.kind == Fault::Reorder) {
         Frame deferred{Type::Deferred, frame.experiment, frame.request, rank,
                        frame.expert, 0, {}};
@@ -319,8 +423,9 @@ void worker_loop(int fd, std::uint32_t rank, const Input& in,
         frame.records.back().route = (frame.records.front().route + 1) % kMaxRoutes;
         encoded = encode_frame(frame);
       }
+      const auto record_bytes = tensor ? 8 + 4 * frame.width : kRecordBytes;
       std::copy_n(encoded.begin() + kHeaderBytes, 4,
-                  encoded.begin() + kHeaderBytes + kRecordBytes);
+                  encoded.begin() + kHeaderBytes + record_bytes);
     }
     if (inject && fault.kind == Fault::WrongOwner)
       encoded[20] = static_cast<std::uint8_t>((rank + 1) % kWorkers);
@@ -472,7 +577,7 @@ class Workers {
   }
 
   int socket(std::size_t rank) const { return sockets_[rank].get(); }
-  void finish(const Input& in) {
+  void finish(const Input& in, Metrics* metrics) {
     const auto deadline = Clock::now() + std::chrono::milliseconds(in.timeout_ms);
     std::array<int, kWorkers> fds{};
     std::array<bool, kWorkers> active{};
@@ -481,12 +586,20 @@ class Workers {
       fds[rank] = socket(rank);
       active[rank] = true;
       deadlines[rank] = deadline;
-      send_bytes(socket(rank), encode_frame({Type::Stop, in.experiment, 0, rank,
-                                              kNoExpert, 0, {}}), deadline);
+      auto bytes = encode_frame({Type::Stop, in.experiment, 0, rank, kNoExpert, 0, {}});
+      if (metrics) {
+        metrics->sent_bytes += bytes.size();
+        ++metrics->sent_frames;
+      }
+      send_bytes(socket(rank), std::move(bytes), deadline);
     }
     collect_frames(fds, active, deadlines, [&](std::uint32_t rank, const Frame& ack) {
       require(ack.type == Type::Stopped && ack.experiment == in.experiment &&
               ack.worker == rank, "unexpected shutdown response");
+      if (metrics) {
+        metrics->received_bytes += kHeaderBytes;
+        ++metrics->received_frames;
+      }
       return true;
     });
     for (std::size_t rank = 0; rank < kWorkers; ++rank) {
@@ -523,8 +636,12 @@ class Workers {
 
 std::vector<std::uint8_t> encode_frame(const Frame& frame) {
   require(frame.records.size() <= kMaxTokens, "too many records");
+  const bool tensor = tensor_type(frame.type);
+  require(tensor ? frame.width > 0 && frame.width <= kMaxHidden : frame.width == 0,
+          "invalid tensor width");
+  const std::size_t record_bytes = tensor ? 8 + 4 * frame.width : kRecordBytes;
   std::vector<std::uint8_t> out;
-  out.reserve(kHeaderBytes + frame.records.size() * kRecordBytes);
+  out.reserve(kHeaderBytes + frame.records.size() * record_bytes);
   put_u32(out, kMagic);
   put_u32(out, kVersion);
   put_u32(out, static_cast<std::uint32_t>(frame.type));
@@ -533,12 +650,22 @@ std::vector<std::uint8_t> encode_frame(const Frame& frame) {
   put_u32(out, frame.worker);
   put_u32(out, frame.expert);
   put_u32(out, static_cast<std::uint32_t>(frame.records.size()));
-  put_u32(out, static_cast<std::uint32_t>(frame.records.size() * kRecordBytes));
+  put_u32(out, static_cast<std::uint32_t>(frame.records.size() * record_bytes));
   put_u32(out, frame.status);
+  put_u32(out, frame.width);
   for (const auto& record : frame.records) {
     put_u32(out, record.route);
     put_u32(out, record.token);
-    put_u32(out, unsigned_bits(record.value));
+    if (tensor) {
+      require(record.tensor.size() == frame.width, "invalid tensor record");
+      for (float value : record.tensor) {
+        require(std::isfinite(value), "non-finite tensor value");
+        put_u32(out, float_bits(value));
+      }
+    } else {
+      require(record.tensor.empty(), "unexpected tensor record");
+      put_u32(out, unsigned_bits(record.value));
+    }
   }
   (void)decode_frame(out);
   return out;
@@ -551,11 +678,23 @@ Frame decode_frame(const std::vector<std::uint8_t>& bytes) {
   Frame frame{static_cast<Type>(get_u32(bytes, 8)), get_u32(bytes, 12),
               get_u32(bytes, 16), get_u32(bytes, 20), get_u32(bytes, 24),
               get_u32(bytes, 36), {}};
+  frame.width = get_u32(bytes, 40);
+  const bool tensor = tensor_type(frame.type);
+  const std::size_t record_bytes = tensor ? 8 + 4 * frame.width : kRecordBytes;
   std::vector<bool> seen(kMaxRoutes, false);
   for (std::uint32_t i = 0; i < count; ++i) {
-    const auto pos = kHeaderBytes + i * kRecordBytes;
-    Record record{get_u32(bytes, pos), get_u32(bytes, pos + 4),
-                  signed_bits(get_u32(bytes, pos + 8))};
+    const auto pos = kHeaderBytes + i * record_bytes;
+    Record record{get_u32(bytes, pos), get_u32(bytes, pos + 4), 0};
+    if (tensor) {
+      record.tensor.reserve(frame.width);
+      for (std::uint32_t col = 0; col < frame.width; ++col) {
+        const float value = bits_float(get_u32(bytes, pos + 8 + col * 4));
+        require(std::isfinite(value), "non-finite tensor value");
+        record.tensor.push_back(value);
+      }
+    } else {
+      record.value = signed_bits(get_u32(bytes, pos + 8));
+    }
     require(record.route < kMaxRoutes && !seen[record.route] &&
             record.token < kMaxTokens, "invalid or duplicate route");
     seen[record.route] = true;
@@ -566,6 +705,17 @@ Frame decode_frame(const std::vector<std::uint8_t>& bytes) {
 
 std::vector<float> reference(const Input& in) {
   const auto plan = make_plan(in);
+  if (in.hidden_size != 0) {
+    std::vector<float> output(in.activations.size(), 0.0f);
+    for (const auto& route : plan.routes) {
+      const auto offset = route.token * in.hidden_size;
+      const auto value = expert_tensor(in, static_cast<std::uint32_t>(route.expert),
+                                       in.activations.data() + offset);
+      for (std::size_t col = 0; col < in.hidden_size; ++col)
+        output[offset + col] += route.weight * value[col];
+    }
+    return output;
+  }
   std::vector<std::int32_t> values;
   values.reserve(plan.routes.size());
   for (const auto& route : plan.routes)
@@ -576,8 +726,10 @@ std::vector<float> reference(const Input& in) {
 }
 
 std::vector<float> run(const Input& in, FaultInjection fault,
-                       std::vector<std::uint32_t>* completion_order) {
+                       std::vector<std::uint32_t>* completion_order,
+                       Metrics* metrics) {
   const auto plan = make_plan(in);
+  if (metrics) *metrics = {};
   require(fault.worker < kWorkers, "invalid fault worker");
   struct sigaction action{};
   require(::sigaction(SIGCHLD, nullptr, &action) == 0 &&
@@ -589,6 +741,7 @@ std::vector<float> run(const Input& in, FaultInjection fault,
   Workers workers;
   workers.start(in, plan, fault);
   std::vector<std::int32_t> values(plan.routes.size());
+  std::vector<float> tensor_values(plan.routes.size() * in.hidden_size);
   std::vector<bool> seen(plan.routes.size(), false);
   std::vector<std::uint32_t> order;
   std::array<std::size_t, kWorkers> next{};
@@ -605,12 +758,19 @@ std::vector<float> run(const Input& in, FaultInjection fault,
       any = active[rank] = true;
       const auto expert = experts[rank][next[rank]];
       round_experts[rank] = expert;
-      Frame work{Type::Work, in.experiment, expert + 1, rank, expert, 0, {}};
+      Frame work{in.hidden_size ? Type::TensorWork : Type::Work,
+                 in.experiment, expert + 1, rank, expert, 0, {}};
+      work.width = in.hidden_size;
       for (std::size_t i = plan.expert_offsets[expert];
            i < plan.expert_offsets[expert + 1]; ++i) {
         const auto token = plan.routes[i].token;
-        work.records.push_back({static_cast<std::uint32_t>(i),
-                                static_cast<std::uint32_t>(token), in.tokens[token]});
+        Record record{static_cast<std::uint32_t>(i),
+                      static_cast<std::uint32_t>(token), in.tokens[token]};
+        if (in.hidden_size) {
+          const auto begin = in.activations.begin() + token * in.hidden_size;
+          record.tensor.assign(begin, begin + in.hidden_size);
+        }
+        work.records.push_back(std::move(record));
       }
       deadlines[rank] = Clock::now() + std::chrono::milliseconds(in.timeout_ms);
       auto bytes = encode_frame(work);
@@ -650,6 +810,10 @@ std::vector<float> run(const Input& in, FaultInjection fault,
           bytes[kHeaderBytes + 8] ^= 1;
         if (fault.kind == Fault::TruncatedWork) bytes.resize(kHeaderBytes + 1);
       }
+      if (metrics) {
+        metrics->sent_bytes += bytes.size();
+        ++metrics->sent_frames;
+      }
       send_bytes(workers.socket(rank), std::move(bytes), deadlines[rank]);
       if (inject && fault.kind == Fault::TruncatedWork)
         require(::shutdown(workers.socket(rank), SHUT_WR) == 0, "shutdown failed");
@@ -668,11 +832,21 @@ std::vector<float> run(const Input& in, FaultInjection fault,
       }
       const auto rank = fault.worker;
       const auto expert = experts[rank][next[rank]];
-      send_bytes(fds[rank], encode_frame({Type::Resume, in.experiment, expert + 1,
-                                          rank, expert, 0, {}}), deadlines[rank]);
+      auto bytes = encode_frame({Type::Resume, in.experiment, expert + 1,
+                                 rank, expert, 0, {}});
+      if (metrics) {
+        metrics->sent_bytes += bytes.size();
+        ++metrics->sent_frames;
+      }
+      send_bytes(fds[rank], std::move(bytes), deadlines[rank]);
       resumed = true;
     };
     collect_frames(fds, active, deadlines, [&](std::uint32_t rank, const Frame& result) {
+      if (metrics) {
+        metrics->received_bytes += kHeaderBytes + result.records.size() *
+            (tensor_type(result.type) ? 8 + 4 * result.width : kRecordBytes);
+        ++metrics->received_frames;
+      }
       const auto expert = experts[rank][next[rank]];
       if (result.type == Type::Deferred) {
         require((fault.kind == Fault::Reorder ||
@@ -688,7 +862,8 @@ std::vector<float> run(const Input& in, FaultInjection fault,
           maybe_resume();
         return false;
       }
-      require(result.type == Type::Result && result.experiment == in.experiment &&
+      require(result.type == (in.hidden_size ? Type::TensorResult : Type::Result) &&
+              result.width == in.hidden_size && result.experiment == in.experiment &&
               result.request == expert + 1 && result.worker == rank &&
               result.expert == expert && in.owners[expert] == rank,
               "unexpected response identity");
@@ -699,10 +874,16 @@ std::vector<float> run(const Input& in, FaultInjection fault,
         require(id < plan.routes.size() && !seen[id] &&
                 plan.routes[id].expert == expert &&
                 plan.routes[id].token == record.token &&
-                record.value == expert_value(in.tokens[record.token], expert, record.token),
+                (in.hidden_size || record.value ==
+                 expert_value(in.tokens[record.token], expert, record.token)),
                 "unexpected or duplicate route result");
         seen[id] = true;
-        values[id] = record.value;
+        if (in.hidden_size) {
+          std::copy(record.tensor.begin(), record.tensor.end(),
+                    tensor_values.begin() + id * in.hidden_size);
+        } else {
+          values[id] = record.value;
+        }
       }
       ++next[rank];
       order.push_back(rank);
@@ -713,8 +894,18 @@ std::vector<float> run(const Input& in, FaultInjection fault,
   }
   require(std::all_of(seen.begin(), seen.end(), [](bool value) { return value; }),
           "missing route results");
-  workers.finish(in);
+  workers.finish(in, metrics);
   if (completion_order) *completion_order = std::move(order);
+  if (in.hidden_size) {
+    std::vector<float> output(in.activations.size(), 0.0f);
+    for (std::size_t i = 0; i < plan.routes.size(); ++i) {
+      const auto& route = plan.routes[i];
+      for (std::size_t col = 0; col < in.hidden_size; ++col)
+        output[route.token * in.hidden_size + col] +=
+            route.weight * tensor_values[i * in.hidden_size + col];
+    }
+    return output;
+  }
   return combine(in, plan, values);
 }
 

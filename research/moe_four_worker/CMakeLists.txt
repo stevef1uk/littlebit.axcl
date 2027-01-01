@@ -34,6 +34,9 @@ add_executable(moe_four_worker_tests tests.cpp)
 target_link_libraries(moe_four_worker_tests PRIVATE moe_experiment)
 target_compile_options(moe_four_worker_tests PRIVATE -fno-fast-math -ffp-contract=off)
 
+add_executable(moe_tensor_demo tensor_demo.cpp)
+target_link_libraries(moe_tensor_demo PRIVATE moe_experiment)
+
 enable_testing()
 add_test(NAME moe_four_worker_tests COMMAND moe_four_worker_tests)
 set_tests_properties(moe_four_worker_tests PROPERTIES TIMEOUT 30)

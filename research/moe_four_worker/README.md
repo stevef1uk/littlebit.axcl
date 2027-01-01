@@ -1,4 +1,4 @@
-# Four-worker synthetic MoE experiment
+# Four-worker MoE experiment
 
 This standalone research prototype does not load model files, modify the
 production protocol, or contact the Pis. Its own CMake project compiles the
@@ -29,8 +29,11 @@ and tests.
 The existing router selects and groups routes. An expert has exactly one owner
 among four workers. Every expert, including one with no routes, is sent once;
 there is at most one outstanding expert batch per worker. Per batch, limits are
-64 scalar tokens, 128 experts, top-k 8, 64 records per expert and 768 payload
-bytes. These are deliberately small synthetic inputs, not model activations.
+64 tokens, 128 experts, top-k 8 and 64 records per expert. Tensor mode supports
+hidden dimensions up to 2048 and intermediate dimensions up to 768, with
+bounded FP32 activation payloads. The gated expert calculation is
+`down(silu(gate(x)) * up(x))`. Weights and inputs are supplied by the caller;
+the demonstration uses generated weights, not checkpoint weights.
 The synthetic integer expert function is `2 * input + 17 * expert + token`.
 The coordinator multiplies by the router's float weight and sums in the
 router's expert-grouped route order, independent of response arrival order.
@@ -41,7 +44,9 @@ requires IEEE binary32 round-to-nearest. Exact equality is not asserted across
 different floating-point environments.
 
 Worker responses are checked against the experiment, request, worker, expert,
-route and token identities, expected batch count, and synthetic value. Workers
+route and token identities and expected batch count. Scalar results are also
+checked against the synthetic value; tensor numerical correctness requires a
+separate reference comparison. Workers
 validate incoming routes and inputs against the original plan before modifying
 their state. Duplicate, missing or unexpected results fail the entire run.
 
@@ -69,18 +74,21 @@ handling; no retries or partial successes are supported.
 
 ## Experimental wire format
 
-All header fields are little-endian unsigned 32-bit integers. The 40-byte
-header contains, in order: magic `MOE1`, version 2, type (work 1, result 2,
-stop 3, stopped 4, test-only deferred 5, test-only resume 6), experiment ID,
+All header fields are little-endian unsigned 32-bit integers. The 44-byte
+header contains, in order: magic `MOE1`, version 3, type (work 1, result 2,
+stop 3, stopped 4, test-only deferred 5, test-only resume 6, tensor work 7,
+tensor result 8), experiment ID,
 request ID, worker ID, expert ID, record count, payload length, and response
-status. Only status zero is accepted; a worker
+status, followed by tensor width (zero for scalar and control frames).
+Only status zero is accepted; a worker
 failure is signalled by connection closure and a nonzero process exit. Work
 and result request ID is expert ID plus one. Stop and stopped have request zero,
 expert `0xffffffff`, and an empty payload. The coordinator requires each
 worker's stopped acknowledgement and rejects trailing data before success.
 
-Each 12-byte record contains route ID, token ID and the bit representation of
-a signed 32-bit synthetic input or result. Frame lengths, identities, duplicate
+Each scalar record contains route ID, token ID and the bit representation of
+a signed 32-bit synthetic input or result. Tensor records instead contain route
+ID, token ID and `width` FP32 values. Frame lengths, identities, duplicate
 route IDs, ownership and bounds are validated before use. Malformed input
 causes the worker to exit rather than accept another message; the coordinator
 fails the experiment and cleans up the remaining workers.
@@ -102,6 +110,12 @@ described above, passed in ten consecutive full-suite repetitions: 10 passed,
 0 failed, 0 skipped. The failure-injection cases check for remaining children
 after each rejected experiment. No experiment processes were found after any
 repetition. An initial run before the additional cleanup checks also passed.
+
+After adding tensor transport, the Release build and complete test passed on
+the same host. A one-token, generated-weight 2048-by-768 top-8 demonstration
+matched the sequential reference exactly. One local run measured 0.0236 s
+for the reference and 0.0186 s for four workers, with 71,408 bytes in each
+direction including framing. These are not Qwen3 inference measurements.
 
 The initial build took 1.214 seconds; each repeated test run took 0.578-0.587
 seconds including the measurement wrapper. Sampled process-tree RSS peaked at
