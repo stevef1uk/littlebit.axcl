@@ -175,10 +175,16 @@ void tensor_tests() {
         metrics.sent_bytes == 328 && metrics.received_bytes == 328,
         "tensor communication accounting wrong");
   const float first_expert = 2.0f / (1.0f + std::exp(-1.0f));
+  float direct[2] = {};
+  expert_compute(in.weights[0].gate.data(), in.weights[0].up.data(),
+                 in.weights[0].down.data(), in.activations.data(), 2, 1, direct);
   check(route_values.size() == 8 &&
         std::fabs(route_values[0] - first_expert) < 0.000001f &&
-        std::fabs(route_values[1] - 2 * first_expert) < 0.000001f,
+        std::fabs(route_values[1] - 2 * first_expert) < 0.000001f &&
+        direct[0] == route_values[0] && direct[1] == route_values[1],
         "returned per-route tensor is incorrect");
+  rejects([&] { expert_compute(nullptr, direct, direct, direct, 2, 1, direct); },
+          "invalid expert dimensions");
   std::vector<std::uint32_t> order;
   check(run(in, {Fault::Reorder, 0}, &order) == baseline &&
         !order.empty() && order.front() == 1, "tensor response reordering changed output");

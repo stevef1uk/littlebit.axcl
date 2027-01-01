@@ -253,25 +253,32 @@ std::vector<float> expert_tensor(const Input& in, std::uint32_t expert,
   require(it != in.weights.end(), "missing expert weights");
   const auto hidden = static_cast<std::size_t>(in.hidden_size);
   const auto intermediate = static_cast<std::size_t>(in.intermediate_size);
+  std::vector<float> result(hidden);
+  expert_compute(it->gate.data(), it->up.data(), it->down.data(), activation,
+                 hidden, intermediate, result.data());
+  return result;
+}
+
+void expert_compute_impl(const float* gate_weights, const float* up_weights,
+                         const float* down_weights, const float* activation,
+                         std::size_t hidden, std::size_t intermediate, float* result) {
   std::vector<float> gated(intermediate);
   for (std::size_t row = 0; row < intermediate; ++row) {
     float gate = 0.0f;
     float up = 0.0f;
     for (std::size_t col = 0; col < hidden; ++col) {
-      gate += it->gate[row * hidden + col] * activation[col];
-      up += it->up[row * hidden + col] * activation[col];
+      gate += gate_weights[row * hidden + col] * activation[col];
+      up += up_weights[row * hidden + col] * activation[col];
     }
     gated[row] = (gate / (1.0f + std::exp(-std::clamp(gate, -80.0f, 80.0f)))) * up;
   }
-  std::vector<float> result(hidden);
   for (std::size_t row = 0; row < hidden; ++row) {
     float value = 0.0f;
     for (std::size_t col = 0; col < intermediate; ++col)
-      value += it->down[row * intermediate + col] * gated[col];
+      value += down_weights[row * intermediate + col] * gated[col];
     require(std::isfinite(value), "non-finite expert result");
     result[row] = value;
   }
-  return result;
 }
 
 std::vector<float> combine(const Input& in, const MoeRoutePlan& plan,
@@ -635,6 +642,15 @@ class Workers {
 };
 
 } // namespace
+
+void expert_compute(const float* gate, const float* up, const float* down,
+                    const float* activation, std::size_t hidden,
+                    std::size_t intermediate, float* output) {
+  require(gate && up && down && activation && output && hidden > 0 &&
+          hidden <= kMaxHidden && intermediate > 0 && intermediate <= kMaxIntermediate,
+          "invalid expert dimensions");
+  expert_compute_impl(gate, up, down, activation, hidden, intermediate, output);
+}
 
 std::vector<std::uint8_t> encode_frame(const Frame& frame) {
   require(frame.records.size() <= kMaxTokens, "too many records");

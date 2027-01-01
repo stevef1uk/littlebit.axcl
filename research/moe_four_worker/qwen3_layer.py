@@ -311,12 +311,14 @@ def execute_layer(checkpoint, driver, token_ids, positions, key_valid, weights,
 
 
 def execute_layers(checkpoint, driver, token_ids, positions, key_valid, layers, weights,
-                   capacity, cache=None, mode="worker"):
+                   capacity, cache=None, mode="worker", runtime=None):
     """Execute consecutive layers for a batch, returning new cache only on success."""
     tokens = np.asarray(token_ids)
     positions = np.asarray(positions)
     valid = np.asarray(key_valid)
     layer_ids = tuple(layers)
+    if runtime is not None and mode != "worker":
+        raise ValueError("persistent runtime requires worker mode")
     if (
         tokens.ndim != 2 or not tokens.size or positions.shape != tokens.shape
         or valid.shape != tokens.shape or valid.dtype != np.bool_
@@ -359,9 +361,14 @@ def execute_layers(checkpoint, driver, token_ids, positions, key_valid, layers, 
             selected = selected_experts(stages["router_logits"], checkpoint.config["num_experts_per_tok"])
             timings["route_selection"] = time.perf_counter() - route_begin
             worker_begin = time.perf_counter()
-            result, _, fields, counts = worker_run(
-                driver, checkpoint, stages, selected, mode=mode, details=False, layer=layer,
-            )
+            if runtime is None:
+                result, _, fields, counts = worker_run(
+                    driver, checkpoint, stages, selected, mode=mode, details=False, layer=layer,
+                )
+            else:
+                result, _, fields, counts = runtime.run(
+                    checkpoint, stages, selected, layer, details=False,
+                )
             timings["moe_total"] = time.perf_counter() - worker_begin
             output = stages["attention_residual"] + result
             outputs.append(output)

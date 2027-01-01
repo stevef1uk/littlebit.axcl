@@ -89,6 +89,9 @@ struct FaultInjection {
 };
 
 std::vector<float> reference(const Input& input);
+void expert_compute(const float* gate, const float* up, const float* down,
+                    const float* activation, std::size_t hidden,
+                    std::size_t intermediate, float* output);
 std::vector<float> run(const Input& input, FaultInjection fault = {},
                        std::vector<std::uint32_t>* completion_order = nullptr,
                        Metrics* metrics = nullptr,

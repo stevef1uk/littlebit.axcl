@@ -53,7 +53,7 @@ def set_parameter(module, value):
 
 
 def build_trusted_layer(checkpoint, layer_index=0, dtype=torch.float32):
-    config = Qwen3MoeConfig.from_dict(checkpoint.config)
+    config = Qwen3MoeConfig.from_dict(dict(checkpoint.config))
     config._attn_implementation = "eager"
     with torch.device("meta"):
         layer = Qwen3MoeDecoderLayer(config, layer_idx=layer_index)

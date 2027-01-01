@@ -297,14 +297,107 @@ validation 24.9-26.1 ms, and aggregation about 0.011-0.012 ms. Encoding and
 sending took 0.65-0.70 ms per layer; collection took 45.5-54.5 ms and
 includes worker computation, not just IPC. Each layer exchanged 202,608
 bytes in each direction. Repeated execution still reloaded experts
-(120-148 ms per layer): persistent, bounded expert residency and worker
-reuse are the measured next performance investigation, not yet implemented.
+(120-148 ms per layer). The optional persistent runtime described below
+addresses this repeated loading; the original fresh-worker path remains available.
 
 In a separate masked, batched and failure-validation run sampled roughly
 every 20 ms, process-tree PSS peaked at 1,338,095 KiB and RSS at 2,709,856 KiB, including the
 Transformers reference, driver and workers. Sampling can miss short peaks;
 RSS counts shared pages repeatedly. These are local x86-64 measurements, not
 Pi performance or full-model inference.
+
+## Persistent expert runtime
+
+`PersistentRuntime` is an optional Linux-only local pool for `execute_layers`.
+The caller supplies an explicit cache capacity from 1 to 128 **per worker**
+and owns the pool lifetime:
+
+```python
+from persistent_checkpoint import CheckpointFingerprint
+from persistent_runtime import PersistentRuntime
+
+fingerprint = CheckpointFingerprint(checkpoint)
+with PersistentRuntime(checkpoint, fingerprint, shared_library, capacity=2) as pool:
+    output, records, cache = execute_layers(
+        checkpoint, driver, tokens, positions, valid, layers, weights,
+        cache_capacity, cache=cache, runtime=pool
+    )
+```
+
+Four subprocesses own experts by `expert_id % 4`. Their per-process LRU
+caches hold FP32 matrices indexed by checkpoint fingerprint, layer and
+expert, evicting before loading when full. A Qwen3 expert occupies 18 MiB
+of FP32 matrices; the configured cache bound is at most
+`4 * capacity * 18 MiB`, excluding process memory, temporary arrays, KV
+cache and other weights. This is a geometry-based estimate, not a measured
+peak or a recommended capacity. A lock serializes pool requests; route
+plans and activations are request-local. Aggregation follows the existing
+expert-grouped order, not response order. Framed messages carry bounded
+payloads, request/session identities and hashes; workers recompute and
+validate their assigned routes. A failed request poisons and disposes the
+pool: the caller must construct a new pool before retrying. `execute_layers`
+only returns new KV state after all layers succeed. Cleanup is bounded,
+reports surviving PIDs and retains those processes for a subsequent attempt.
+Linux parent-death signalling protects workers if their coordinator exits.
+
+The fingerprint hashes the contents and names of the configuration, index
+and all indexed shards. Before and after each request, metadata and file
+device, inode, size, modification and change times are checked. Workers
+also check file identity around reads. This assumes an immutable trusted
+checkpoint: later checks do not rehash the shards and do not provide an
+adversarial tamper-proof snapshot. KV caches themselves are not bound to a
+checkpoint; callers must never reuse them across models or requests.
+The experimental wire format is separate from the production protocol.
+
+Using an existing environment with NumPy, PyTorch, Transformers and
+safetensors, run:
+
+```sh
+env PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  MOE_PERSISTENT_LIBRARY="$build_dir/libmoe_persistent_math.so" \
+  "$reference_python" -m unittest discover -s research/moe_four_worker -p 'test*.py' -v
+env PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES='' TRANSFORMERS_OFFLINE=1 \
+  HF_HUB_OFFLINE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  "$reference_python" research/moe_four_worker/qwen3_persistent_validation.py \
+  models/qwen3-coder-30b-a3b-instruct-bf16-b2cff646 \
+  "$build_dir/moe_checkpoint_demo" "$build_dir/libmoe_persistent_math.so" \
+  --capacities 2 24
+```
+
+In a single local x86-64 Release run on 2027-01-01, full checkpoint
+fingerprinting took 75.3 s and attention-weight preload took 593 ms.
+Excluding both, the fresh sequential and fresh-worker three-layer pipelines
+took 1351 and 922 ms. Persistent capacity 2 took 599 ms cold and 323 ms
+warm, with 5/72 warm route cache hits. Capacity 24 took 557 ms cold and
+114 ms warm, with 72/72 warm route cache hits and 14/22/16/15 experts
+resident across workers. Capacity 24 is a tested configuration, not a
+universal maximum. Worker startup took 96/53 ms and clean shutdown 32/47 ms
+for capacities 2/24 respectively; these and fingerprinting are excluded
+from pipeline times. The earlier 81.8 ms resident Transformers figure
+above excludes weight loading and is not directly comparable.
+
+In the capacity-24 warm run, per-layer QKV plus normalization was
+7.7-8.6 ms, attention/output 6.2-6.6 ms, and MoE 20.5-24.5 ms. Sending
+frames took 0.15-0.31 ms per layer; response collection took 16.8-20.4 ms
+and includes expert computation, so it is not pure communication time.
+Per-layer route counts were 8/7/7/2, 2/6/7/9, and 4/10/4/6. Timings
+are single observations, not throughput claims. Five repeated identical
+requests kept the same worker PIDs; worker-only PSS changed from
+278425 to 278667 KiB at capacity 2 and from 1369404 to 1369928 KiB at
+capacity 24. The whole validation, including Transformers, sampled a
+2955115 KiB process-tree PSS peak; sampling may miss transient peaks.
+
+All three layers and exact selected-expert sets passed independent
+Transformers 4.55.0 / PyTorch CPU FP32 comparison at the existing
+`rtol=1e-4, atol=1e-5`. Causal layer output maximum absolute errors were
+4.77e-7 / 7.15e-7 / 3.66e-4; the masked two-item batch reached 2.81e-3
+at layer 2 while still satisfying the combined tolerance. Cached and
+uncached comparisons, two prefill chunkings, masked batches, injected worker
+failure and new-pool recovery passed. Release and ASan/UBSan CTest each
+passed both registered tests, including the native persistent C ABI test;
+26 Python tests passed. Python worker execution itself was not sanitizer
+instrumented. This does not establish BF16-intermediate correctness, Pi
+performance, or full-model generation readiness.
 
 The initial build took 1.214 seconds; each repeated test run took 0.578-0.587
 seconds including the measurement wrapper. Sampled process-tree RSS peaked at
