@@ -39,6 +39,7 @@ target_include_directories(littlebit_common PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 
 # --- distributed transport (CPU cluster) ----------------------------------
 add_library(littlebit_distributed STATIC
+  common/distributed/moe_routing.cpp
   common/distributed/socket.cpp
   common/distributed/protocol.cpp
 )
