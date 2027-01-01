@@ -51,6 +51,8 @@ constexpr std::uint32_t kMagic = 0x31454f4d; // "MOE1" in little endian
 constexpr std::uint32_t kNoExpert = std::numeric_limits<std::uint32_t>::max();
 constexpr std::size_t kMaxRoutes = kMaxTokens * kMaxTopK;
 constexpr std::size_t kMaxPayload = kMaxTokens * (8 + 4 * kMaxHidden);
+static_assert(sizeof(float) == 4 && std::numeric_limits<float>::is_iec559,
+              "tensor protocol requires IEEE 754 binary32");
 
 void require(bool condition, const char* message) {
   if (!condition) throw std::runtime_error(message);

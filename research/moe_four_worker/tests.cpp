@@ -173,6 +173,12 @@ void tensor_tests() {
   check(metrics.sent_frames == 6 && metrics.received_frames == 6 &&
         metrics.sent_bytes == 328 && metrics.received_bytes == 328,
         "tensor communication accounting wrong");
+  std::vector<std::uint32_t> order;
+  check(run(in, {Fault::Reorder, 0}, &order) == baseline &&
+        !order.empty() && order.front() == 1, "tensor response reordering changed output");
+  rejects([&] { (void)run(in, {Fault::Duplicate, 0}); }, "duplicate route");
+  rejects([&] { (void)run(in, {Fault::Missing, 0}); }, "missing or extra");
+  rejects([&] { (void)run(in, {Fault::WrongOwner, 0}); }, "response identity");
   check(run(in, {Fault::WrongResultValue, 0}) != baseline,
         "reference did not detect an incorrect tensor result");
   rejects([&] { (void)run(in, {Fault::WrongWorkValue, 0}); }, "connection closed");
@@ -191,6 +197,19 @@ void tensor_tests() {
   invalid.logits.clear();
   invalid.weights.clear();
   check(run(invalid).empty() && reference(invalid).empty(), "empty tensor batch failed");
+
+  Input large;
+  large.tokens.assign(32, 0);
+  large.owners = {0};
+  large.top_k = 1;
+  large.logits.assign(32, 0);
+  large.hidden_size = kMaxHidden;
+  large.intermediate_size = 1;
+  large.activations.assign(32 * kMaxHidden, 0.25f);
+  large.weights = {{0, std::vector<float>(kMaxHidden, 0),
+                    std::vector<float>(kMaxHidden, 0),
+                    std::vector<float>(kMaxHidden, 0)}};
+  check(run(large) == reference(large), "large tensor payload differs from reference");
 }
 
 void hand_calculated_tests() {
