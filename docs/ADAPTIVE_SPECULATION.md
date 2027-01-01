@@ -14,7 +14,13 @@ is discarded when it ends. Concurrency transitions continue to use the
 existing non-speculative batching path.
 
 This is an experimental heuristic, not a measured speedup. Local synthetic
-policy tests do not establish end-to-end output parity or performance.
+policy tests do not establish end-to-end output parity or performance. A
+local single-rank correctness check on 2027-01-01 used the existing
+Qwen2.5-Coder-0.5B CPU bundle as both target and draft, prompt token IDs
+`1,2,3`, and a 12-token limit. Adaptive and non-speculative output matched
+12/12 token IDs. This single case does not cover rejection, cancellation,
+EOS or multi-rank behavior.
+
 Before deployment, run exact-token and KV rollback tests against the
 existing fixed-depth and non-speculative paths, then obtain approval for
 representative four-Pi measurements.
