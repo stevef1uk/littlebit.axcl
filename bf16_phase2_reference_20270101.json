@@ -1,0 +1,6166 @@
+{
+  "reference": {
+    "transformers": "4.55.0",
+    "torch": "2.8.0+cu128",
+    "checkpoint": "/home/stevef/dev/littlebit.axcl/models/qwen3-coder-30b-a3b-instruct-bf16-b2cff646",
+    "device": "cpu"
+  },
+  "cases": {
+    "layer_0": {
+      "stage_metrics": {
+        "q_proj": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            4096
+          ],
+          "max_abs": 0.00048828125,
+          "max_relative": 159.6694560669456,
+          "rms": 3.7916867413900995e-05,
+          "different_elements": 4266,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "k_proj": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            512
+          ],
+          "max_abs": 0.00048828125,
+          "max_relative": 0.48125,
+          "rms": 4.121148915744387e-05,
+          "different_elements": 600,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "v_proj": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            512
+          ],
+          "max_abs": 0.0001220703125,
+          "max_relative": 4.229166666666667,
+          "rms": 2.0207887864804923e-05,
+          "different_elements": 828,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "q_norm_variance": {
+          "dtype_actual": "torch.float32",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            32,
+            1
+          ],
+          "max_abs": 5.25754876434803e-06,
+          "max_relative": 0.005090391481077516,
+          "rms": 1.2322507730646778e-06,
+          "different_elements": 96,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "k_norm_variance": {
+          "dtype_actual": "torch.float32",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            4,
+            1
+          ],
+          "max_abs": 1.7458805814385414e-06,
+          "max_relative": 0.005825825874379139,
+          "rms": 8.24099165761853e-07,
+          "different_elements": 12,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "attention_output": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            2048
+          ],
+          "max_abs": 0.00390625,
+          "max_relative": 39.39716312056738,
+          "rms": 0.00010038373781716048,
+          "different_elements": 3714,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "router_logits_linear": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            3,
+            128
+          ],
+          "max_abs": 0.03125,
+          "max_relative": 0.007575757575757576,
+          "rms": 0.011698387256553651,
+          "different_elements": 60,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "input_norm_variance": {
+          "dtype_actual": "torch.float32",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            1
+          ],
+          "max_abs": 6.874615792185068e-07,
+          "max_relative": 0.0025562259322362588,
+          "rms": 4.007727914611639e-07,
+          "different_elements": 3,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "post_norm_variance": {
+          "dtype_actual": "torch.float32",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            1
+          ],
+          "max_abs": 2.576212864369154e-06,
+          "max_relative": 0.003690375656378074,
+          "rms": 1.626074542100688e-06,
+          "different_elements": 3,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "input_norm_output": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            2048
+          ],
+          "max_abs": 0.0009765625,
+          "max_relative": 0.0078125,
+          "rms": 2.4523577978376628e-05,
+          "different_elements": 1588,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "q_norm_output": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            32,
+            128
+          ],
+          "max_abs": 0.0625,
+          "max_relative": 158.57333333333332,
+          "rms": 0.005374334045574611,
+          "different_elements": 6056,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "k_norm_output": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            4,
+            128
+          ],
+          "max_abs": 0.125,
+          "max_relative": 0.47572815533980584,
+          "rms": 0.008014178560570429,
+          "different_elements": 812,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "post_norm_output": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            2048
+          ],
+          "max_abs": 0.015625,
+          "max_relative": 6.043062200956938,
+          "rms": 0.0008920998621818358,
+          "different_elements": 4096,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "cos": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            128
+          ],
+          "max_abs": 0.0,
+          "max_relative": 0.0,
+          "rms": 0.0,
+          "different_elements": 0,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "sin": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            128
+          ],
+          "max_abs": 0.0,
+          "max_relative": 0.0,
+          "rms": 0.0,
+          "different_elements": 0,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "q_rope": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            32,
+            3,
+            128
+          ],
+          "max_abs": 0.0625,
+          "max_relative": 69.09302325581395,
+          "rms": 0.005779942898635569,
+          "different_elements": 6705,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "k_rope": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            4,
+            3,
+            128
+          ],
+          "max_abs": 0.125,
+          "max_relative": 0.47572815533980584,
+          "rms": 0.008329270124347851,
+          "different_elements": 859,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "attention_logits": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            32,
+            3,
+            3
+          ],
+          "max_abs": 0.125,
+          "max_relative": 0.3082191780821918,
+          "rms": 0.02219063752337021,
+          "different_elements": 98,
+          "actual_nonfinite": 96,
+          "expected_nonfinite": 96
+        },
+        "attention_probabilities_manual": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            32,
+            3,
+            3
+          ],
+          "max_abs": 0.009765625,
+          "max_relative": 0.09929078014184398,
+          "rms": 0.0016587408135077283,
+          "different_elements": 102,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "attention_context": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            32,
+            3,
+            128
+          ],
+          "max_abs": 0.0009765625,
+          "max_relative": 8.242603550295858,
+          "rms": 3.5748982807701586e-05,
+          "different_elements": 7079,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "attention_residual": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            2048
+          ],
+          "max_abs": 0.00390625,
+          "max_relative": 6.04,
+          "rms": 9.863567280513353e-05,
+          "different_elements": 3819,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "router_logits": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            3,
+            128
+          ],
+          "max_abs": 0.03125,
+          "max_relative": 0.007575757575757576,
+          "rms": 0.011698387256553651,
+          "different_elements": 60,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "router_probabilities_full": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            3,
+            128
+          ],
+          "max_abs": 0.00048828125,
+          "max_relative": 0.03529411764705882,
+          "rms": 7.850454428177267e-05,
+          "different_elements": 300,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        }
+      },
+      "expert_metrics": {
+        "expert_gate": {
+          "0": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 8.595959595959595,
+            "rms": 0.0009125169234265295,
+            "different_elements": 466,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "1": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 1.4296875,
+            "rms": 0.0009321178289799755,
+            "different_elements": 539,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "16": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 1.141566265060241,
+            "rms": 0.0011286955771100608,
+            "different_elements": 544,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "20": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 6.610619469026549,
+            "rms": 0.0014138559338246017,
+            "different_elements": 478,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "24": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 1.8792270531400965,
+            "rms": 0.0010511581609019978,
+            "different_elements": 466,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "36": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 0.9075144508670521,
+            "rms": 0.0012466305873812522,
+            "different_elements": 499,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "38": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 20.2,
+            "rms": 0.0010615297881741929,
+            "different_elements": 480,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "51": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 5.933333333333334,
+            "rms": 0.0012066294193880786,
+            "different_elements": 468,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "53": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 3.1379310344827585,
+            "rms": 0.0011127007632344885,
+            "different_elements": 543,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "55": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.007568359375,
+            "max_relative": 14.24731182795699,
+            "rms": 0.0011865344532008852,
+            "different_elements": 449,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "65": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              2,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 1.726530612244898,
+            "rms": 0.0011323435224537247,
+            "different_elements": 910,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "66": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 2.3,
+            "rms": 0.0009984109123394554,
+            "different_elements": 468,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "72": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 1.1257861635220126,
+            "rms": 0.0009128543643597117,
+            "different_elements": 449,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "84": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.005859375,
+            "max_relative": 8.15527950310559,
+            "rms": 0.001065249444466589,
+            "different_elements": 501,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "85": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 2.8297872340425534,
+            "rms": 0.0009070140198920389,
+            "different_elements": 428,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "86": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 3.467289719626168,
+            "rms": 0.0010555639069315078,
+            "different_elements": 510,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "98": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              2,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 4.025,
+            "rms": 0.0010172229202754864,
+            "different_elements": 929,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "100": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0048828125,
+            "max_relative": 0.44594594594594594,
+            "rms": 0.0009965749637609116,
+            "different_elements": 535,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "105": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 5.472049689440993,
+            "rms": 0.0013591833574192584,
+            "different_elements": 486,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "114": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 12.818181818181818,
+            "rms": 0.0010211644758576907,
+            "different_elements": 564,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "122": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 1.5491803278688525,
+            "rms": 0.0010010325758211972,
+            "different_elements": 480,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "125": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 6.264705882352941,
+            "rms": 0.0012380896149552594,
+            "different_elements": 477,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          }
+        },
+        "expert_up": {
+          "0": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 0.4854771784232365,
+            "rms": 0.0008600375158893907,
+            "different_elements": 465,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "1": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 0.79875,
+            "rms": 0.0008286925946329019,
+            "different_elements": 523,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "16": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 3.5737704918032787,
+            "rms": 0.0010461736961496716,
+            "different_elements": 560,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "20": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.005859375,
+            "max_relative": 78.78082191780823,
+            "rms": 0.0011979514905566112,
+            "different_elements": 480,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "24": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 10.829787234042554,
+            "rms": 0.0009573705318751311,
+            "different_elements": 491,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "36": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 0.7063492063492064,
+            "rms": 0.001032547403740912,
+            "different_elements": 498,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "38": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 5.6976744186046515,
+            "rms": 0.0008720915603627488,
+            "different_elements": 484,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "51": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 2.0409356725146197,
+            "rms": 0.0008521624902417911,
+            "different_elements": 455,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "53": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 1.3774193548387097,
+            "rms": 0.001049192105792296,
+            "different_elements": 526,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "55": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 9.599118942731277,
+            "rms": 0.0011232324331380214,
+            "different_elements": 488,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "65": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              2,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 4.694267515923567,
+            "rms": 0.0010797950802799753,
+            "different_elements": 952,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "66": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 1.0,
+            "rms": 0.0007979121447405056,
+            "different_elements": 434,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "72": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 2.6176470588235294,
+            "rms": 0.0007696878630769768,
+            "different_elements": 442,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "84": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 1.5632911392405062,
+            "rms": 0.0009140939168474833,
+            "different_elements": 520,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "85": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 18.786259541984734,
+            "rms": 0.0008698314100865078,
+            "different_elements": 440,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "86": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 6.361963190184049,
+            "rms": 0.0009310360658540487,
+            "different_elements": 503,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "98": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              2,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 54.12,
+            "rms": 0.0010413046647399055,
+            "different_elements": 946,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "100": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.005859375,
+            "max_relative": 1.1839080459770115,
+            "rms": 0.0009479061124266651,
+            "different_elements": 526,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "105": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.005859375,
+            "max_relative": 0.7894736842105263,
+            "rms": 0.00104045049331678,
+            "different_elements": 462,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "114": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 3.1675977653631286,
+            "rms": 0.0009221807419050892,
+            "different_elements": 573,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "122": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 6.359605911330049,
+            "rms": 0.0008866688296313738,
+            "different_elements": 476,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "125": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 1.6161137440758293,
+            "rms": 0.000958368464110742,
+            "different_elements": 473,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          }
+        },
+        "expert_act": {
+          "0": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.001953125,
+            "max_relative": 8.595959595959595,
+            "rms": 0.000486952973281729,
+            "different_elements": 487,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "1": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.001953125,
+            "max_relative": 1.4296875,
+            "rms": 0.0004663654975757069,
+            "different_elements": 551,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "16": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.001953125,
+            "max_relative": 1.141566265060241,
+            "rms": 0.0005711809571021233,
+            "different_elements": 556,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "20": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 6.610619469026549,
+            "rms": 0.0007693322212743129,
+            "different_elements": 494,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "24": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 1.8792270531400965,
+            "rms": 0.0005823443383731962,
+            "different_elements": 486,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "36": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 0.9075144508670521,
+            "rms": 0.0007312676721148772,
+            "different_elements": 504,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "38": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 20.2,
+            "rms": 0.0005629060454545645,
+            "different_elements": 478,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "51": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 5.933333333333334,
+            "rms": 0.000645913298121046,
+            "different_elements": 498,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "53": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.001953125,
+            "max_relative": 3.1379310344827585,
+            "rms": 0.0005981917768499668,
+            "different_elements": 559,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "55": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0048828125,
+            "max_relative": 14.24731182795699,
+            "rms": 0.000616449792828722,
+            "different_elements": 470,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "65": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              2,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 1.7377049180327868,
+            "rms": 0.0006108333322798437,
+            "different_elements": 928,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "66": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 2.3,
+            "rms": 0.0005259950390451315,
+            "different_elements": 462,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "72": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.001953125,
+            "max_relative": 1.1257861635220126,
+            "rms": 0.0004880694300331683,
+            "different_elements": 463,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "84": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 8.15527950310559,
+            "rms": 0.0005630366516229252,
+            "different_elements": 507,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "85": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.001953125,
+            "max_relative": 2.8297872340425534,
+            "rms": 0.00046430909319437256,
+            "different_elements": 445,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "86": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 3.467289719626168,
+            "rms": 0.0005779043788556502,
+            "different_elements": 518,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "98": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              2,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 4.025,
+            "rms": 0.0005027062764959425,
+            "different_elements": 925,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "100": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 0.44594594594594594,
+            "rms": 0.0005496174082975076,
+            "different_elements": 539,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "105": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 5.472049689440993,
+            "rms": 0.0007623698244210098,
+            "different_elements": 516,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "114": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 12.818181818181818,
+            "rms": 0.0005236425312552391,
+            "different_elements": 553,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "122": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.001953125,
+            "max_relative": 1.5491803278688525,
+            "rms": 0.0005056091284482263,
+            "different_elements": 502,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "125": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 6.264705882352941,
+            "rms": 0.000653398045547703,
+            "different_elements": 478,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          }
+        },
+        "expert_product": {
+          "0": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00048828125,
+            "max_relative": 8.588571428571429,
+            "rms": 0.00012706823598656824,
+            "different_elements": 617,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "1": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0009765625,
+            "max_relative": 1.4302721088435375,
+            "rms": 0.00014142345429238486,
+            "different_elements": 637,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "16": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.001953125,
+            "max_relative": 3.561797752808989,
+            "rms": 0.0002177601048051915,
+            "different_elements": 650,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "20": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.001953125,
+            "max_relative": 79.24870466321244,
+            "rms": 0.0002511923259268643,
+            "different_elements": 615,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "24": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 10.94238683127572,
+            "rms": 0.0002654669867574167,
+            "different_elements": 629,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "36": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 1.0674157303370786,
+            "rms": 0.0003011546153764008,
+            "different_elements": 625,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "38": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00146484375,
+            "max_relative": 20.092436974789916,
+            "rms": 0.0001805939379420659,
+            "different_elements": 625,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "51": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.001953125,
+            "max_relative": 5.894514767932489,
+            "rms": 0.00020370149690869153,
+            "different_elements": 606,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "53": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.001953125,
+            "max_relative": 3.077294685990338,
+            "rms": 0.000199378165575544,
+            "different_elements": 640,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "55": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.001953125,
+            "max_relative": 14.43646408839779,
+            "rms": 0.00020620439273746853,
+            "different_elements": 602,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "65": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              2,
+              768
+            ],
+            "max_abs": 0.001953125,
+            "max_relative": 4.7043478260869565,
+            "rms": 0.000253080268941104,
+            "different_elements": 1194,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "66": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0009765625,
+            "max_relative": 2.36046511627907,
+            "rms": 0.0001690540325123443,
+            "different_elements": 592,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "72": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0009765625,
+            "max_relative": 2.63855421686747,
+            "rms": 0.00015528826526364488,
+            "different_elements": 616,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "84": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 8.133333333333333,
+            "rms": 0.00022532801180709567,
+            "different_elements": 628,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "85": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.001953125,
+            "max_relative": 18.66412213740458,
+            "rms": 0.00018786337055335224,
+            "different_elements": 573,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "86": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.001953125,
+            "max_relative": 6.397849462365591,
+            "rms": 0.00016404612324230413,
+            "different_elements": 631,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "98": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              2,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 54.09090909090909,
+            "rms": 0.000292921026707284,
+            "different_elements": 1205,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "100": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 1.1326530612244898,
+            "rms": 0.0002048695964489789,
+            "different_elements": 648,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "105": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 5.3428571428571425,
+            "rms": 0.0003393115872063409,
+            "different_elements": 606,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "114": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.001953125,
+            "max_relative": 12.4375,
+            "rms": 0.00022074457461075217,
+            "different_elements": 639,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "122": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.001953125,
+            "max_relative": 6.3861386138613865,
+            "rms": 0.00016442176594457918,
+            "different_elements": 604,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "125": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.001953125,
+            "max_relative": 6.316129032258065,
+            "rms": 0.00023207243333475498,
+            "different_elements": 583,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          }
+        },
+        "expert_down": {
+          "0": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.00030517578125,
+            "max_relative": 6.410788381742739,
+            "rms": 8.598465226842961e-05,
+            "different_elements": 1461,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "1": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.001953125,
+            "max_relative": 4.12,
+            "rms": 0.0001094304546396659,
+            "different_elements": 1484,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "16": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.0009765625,
+            "max_relative": 5.407643312101911,
+            "rms": 0.00013807940198911896,
+            "different_elements": 1440,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "20": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 43.49315068493151,
+            "rms": 0.00018287453842461845,
+            "different_elements": 1499,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "24": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.0009765625,
+            "max_relative": 6.051428571428572,
+            "rms": 0.0001725734446610503,
+            "different_elements": 1318,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "36": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 17.00865800865801,
+            "rms": 0.0003001353824000011,
+            "different_elements": 1368,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "38": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.00048828125,
+            "max_relative": 5.444444444444445,
+            "rms": 0.00012330472510637463,
+            "different_elements": 1400,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "51": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.00048828125,
+            "max_relative": 11.725925925925926,
+            "rms": 0.00012053530532498965,
+            "different_elements": 1343,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "53": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.00048828125,
+            "max_relative": 23.554455445544555,
+            "rms": 0.00011105892991250779,
+            "different_elements": 1502,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "55": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.0009765625,
+            "max_relative": 5.053333333333334,
+            "rms": 0.00011801555883319923,
+            "different_elements": 1473,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "65": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              2,
+              2048
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 92.17006802721089,
+            "rms": 0.00021395693354740557,
+            "different_elements": 2432,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "66": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.00048828125,
+            "max_relative": 6.670886075949367,
+            "rms": 0.00010594568292244028,
+            "different_elements": 1294,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "72": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.00048828125,
+            "max_relative": 12.6,
+            "rms": 9.758222542974277e-05,
+            "different_elements": 1416,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "84": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 4.6521739130434785,
+            "rms": 0.00018278242108576612,
+            "different_elements": 1461,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "85": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.00048828125,
+            "max_relative": 5.879227053140097,
+            "rms": 0.00010601061979796413,
+            "different_elements": 1198,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "86": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.00048828125,
+            "max_relative": 2.5428571428571427,
+            "rms": 9.681851032224984e-05,
+            "different_elements": 1306,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "98": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              2,
+              2048
+            ],
+            "max_abs": 0.001953125,
+            "max_relative": 38.82608695652174,
+            "rms": 0.00019873928984765518,
+            "different_elements": 2405,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "100": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 95.34074074074074,
+            "rms": 0.00015292791618537455,
+            "different_elements": 1626,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "105": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.0009765625,
+            "max_relative": 4.221374045801527,
+            "rms": 0.00022128755767541965,
+            "different_elements": 1257,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "114": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.0009765625,
+            "max_relative": 11.982456140350877,
+            "rms": 0.0001687583788416746,
+            "different_elements": 1382,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "122": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.0009765625,
+            "max_relative": 25.197802197802197,
+            "rms": 9.738031873563033e-05,
+            "different_elements": 1348,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "125": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.0009765625,
+            "max_relative": 8.818181818181818,
+            "rms": 0.00019641139088431565,
+            "different_elements": 1082,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          }
+        }
+      },
+      "output": {
+        "dtype_actual": "torch.bfloat16",
+        "dtype_expected": "torch.bfloat16",
+        "shape": [
+          1,
+          3,
+          2048
+        ],
+        "max_abs": 0.0078125,
+        "max_relative": 473.8985507246377,
+        "rms": 0.00024625696031071564,
+        "different_elements": 4460,
+        "actual_nonfinite": 0,
+        "expected_nonfinite": 0
+      },
+      "routing_disagreements": [],
+      "same_bf16_input": {
+        "output": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            2048
+          ],
+          "max_abs": 0.0078125,
+          "max_relative": 473.8985507246377,
+          "rms": 0.00024625696031071564,
+          "different_elements": 4460,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "routing_disagreements": []
+      },
+      "bf16_input_dtype": "torch.bfloat16",
+      "fp32_input_dtype": "torch.float32"
+    },
+    "layer_1": {
+      "stage_metrics": {
+        "q_proj": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            4096
+          ],
+          "max_abs": 0.0009765625,
+          "max_relative": 61.13422818791946,
+          "rms": 8.987137564063415e-05,
+          "different_elements": 7537,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "k_proj": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            512
+          ],
+          "max_abs": 0.0009765625,
+          "max_relative": 1.6744186046511629,
+          "rms": 9.94472109167229e-05,
+          "different_elements": 845,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "v_proj": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            512
+          ],
+          "max_abs": 0.000244140625,
+          "max_relative": 1.4738955823293172,
+          "rms": 5.451374866769391e-05,
+          "different_elements": 1144,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "q_norm_variance": {
+          "dtype_actual": "torch.float32",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            32,
+            1
+          ],
+          "max_abs": 1.153559423983097e-05,
+          "max_relative": 0.008392658639461436,
+          "rms": 3.1846606438493668e-06,
+          "different_elements": 96,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "k_norm_variance": {
+          "dtype_actual": "torch.float32",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            4,
+            1
+          ],
+          "max_abs": 6.588641554117203e-06,
+          "max_relative": 0.006479836680406441,
+          "rms": 3.198441621248748e-06,
+          "different_elements": 12,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "attention_output": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            2048
+          ],
+          "max_abs": 0.001953125,
+          "max_relative": 132.13725490196077,
+          "rms": 0.00012898853788508287,
+          "different_elements": 4747,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "router_logits_linear": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            3,
+            128
+          ],
+          "max_abs": 0.03125,
+          "max_relative": 0.007575757575757576,
+          "rms": 0.011589181718045507,
+          "different_elements": 62,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "input_norm_variance": {
+          "dtype_actual": "torch.float32",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            1
+          ],
+          "max_abs": 2.5996938347816467e-05,
+          "max_relative": 0.004759037294867319,
+          "rms": 1.5217203892631208e-05,
+          "different_elements": 3,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "post_norm_variance": {
+          "dtype_actual": "torch.float32",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            1
+          ],
+          "max_abs": 4.099123179912567e-05,
+          "max_relative": 0.006520391667930826,
+          "rms": 2.442532119948584e-05,
+          "different_elements": 3,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "input_norm_output": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            2048
+          ],
+          "max_abs": 0.0009765625,
+          "max_relative": 476.70334928229664,
+          "rms": 5.142109728371016e-05,
+          "different_elements": 4478,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "q_norm_output": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            32,
+            128
+          ],
+          "max_abs": 0.0625,
+          "max_relative": 61.093896713615024,
+          "rms": 0.006798371903380059,
+          "different_elements": 7821,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "k_norm_output": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            4,
+            128
+          ],
+          "max_abs": 0.125,
+          "max_relative": 1.6711711711711712,
+          "rms": 0.00849383329509093,
+          "different_elements": 889,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "post_norm_output": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            2048
+          ],
+          "max_abs": 0.015625,
+          "max_relative": 52.88165680473373,
+          "rms": 0.0014595649746366548,
+          "different_elements": 4782,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "cos": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            128
+          ],
+          "max_abs": 0.0,
+          "max_relative": 0.0,
+          "rms": 0.0,
+          "different_elements": 0,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "sin": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            128
+          ],
+          "max_abs": 0.0,
+          "max_relative": 0.0,
+          "rms": 0.0,
+          "different_elements": 0,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "q_rope": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            32,
+            3,
+            128
+          ],
+          "max_abs": 0.0625,
+          "max_relative": 5.296774193548387,
+          "rms": 0.007248836136254253,
+          "different_elements": 8125,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "k_rope": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            4,
+            3,
+            128
+          ],
+          "max_abs": 0.125,
+          "max_relative": 4.720670391061453,
+          "rms": 0.008918122282523415,
+          "different_elements": 938,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "attention_logits": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            32,
+            3,
+            3
+          ],
+          "max_abs": 0.0625,
+          "max_relative": 0.015151515151515152,
+          "rms": 0.03301590137573626,
+          "different_elements": 84,
+          "actual_nonfinite": 96,
+          "expected_nonfinite": 96
+        },
+        "attention_probabilities_manual": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            32,
+            3,
+            3
+          ],
+          "max_abs": 0.013671875,
+          "max_relative": 0.062146892655367235,
+          "rms": 0.0028698250531243147,
+          "different_elements": 129,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "attention_context": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            32,
+            3,
+            128
+          ],
+          "max_abs": 0.000732421875,
+          "max_relative": 32.08843537414966,
+          "rms": 7.319886259519334e-05,
+          "different_elements": 9551,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "attention_residual": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            2048
+          ],
+          "max_abs": 0.00390625,
+          "max_relative": 52.41422594142259,
+          "rms": 0.0002572777904314348,
+          "different_elements": 4787,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "router_logits": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            3,
+            128
+          ],
+          "max_abs": 0.03125,
+          "max_relative": 0.007575757575757576,
+          "rms": 0.011589181718045507,
+          "different_elements": 62,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "router_probabilities_full": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            3,
+            128
+          ],
+          "max_abs": 0.0009765625,
+          "max_relative": 0.02727272727272727,
+          "rms": 0.00010005592005743768,
+          "different_elements": 321,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        }
+      },
+      "expert_metrics": {
+        "expert_gate": {
+          "2": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 8.555555555555555,
+            "rms": 0.0020015476221669987,
+            "different_elements": 582,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "9": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 1.328358208955224,
+            "rms": 0.0012297671453334218,
+            "different_elements": 530,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "10": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.005859375,
+            "max_relative": 4.748792270531401,
+            "rms": 0.001480832595147453,
+            "different_elements": 583,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "15": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.015625,
+            "max_relative": 1.2649402390438247,
+            "rms": 0.0013640539634504924,
+            "different_elements": 585,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "19": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0048828125,
+            "max_relative": 1.25,
+            "rms": 0.0011197987078041716,
+            "different_elements": 557,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "45": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.005859375,
+            "max_relative": 1.0480769230769231,
+            "rms": 0.0018281811940811619,
+            "different_elements": 565,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "49": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.015625,
+            "max_relative": 39.270270270270274,
+            "rms": 0.001992270399291248,
+            "different_elements": 594,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "50": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.015625,
+            "max_relative": 6.158878504672897,
+            "rms": 0.0022497401095657272,
+            "different_elements": 492,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "55": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.005859375,
+            "max_relative": 4.7534246575342465,
+            "rms": 0.0013041549107312646,
+            "different_elements": 525,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "62": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 3.1313868613138687,
+            "rms": 0.001799257454149081,
+            "different_elements": 579,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "68": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 9.219653179190752,
+            "rms": 0.0013549619057453054,
+            "different_elements": 543,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "70": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 8.960199004975124,
+            "rms": 0.0014209799040264793,
+            "different_elements": 551,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "74": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00439453125,
+            "max_relative": 2.2748538011695905,
+            "rms": 0.0012449436307466824,
+            "different_elements": 551,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "77": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.005859375,
+            "max_relative": 0.7894736842105263,
+            "rms": 0.0018463002173549293,
+            "different_elements": 595,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "79": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              2,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 4.694444444444445,
+            "rms": 0.0013341996689753605,
+            "different_elements": 1130,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "82": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 1.8674698795180722,
+            "rms": 0.001263738732872516,
+            "different_elements": 579,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "91": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0068359375,
+            "max_relative": 2.4714285714285715,
+            "rms": 0.0019741645150598438,
+            "different_elements": 597,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "96": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0068359375,
+            "max_relative": 25.983050847457626,
+            "rms": 0.0018974101872086657,
+            "different_elements": 580,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "99": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 28.91715976331361,
+            "rms": 0.0013093036908247212,
+            "different_elements": 568,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "105": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 2.3691275167785233,
+            "rms": 0.0019354000004059228,
+            "different_elements": 597,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "119": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 5.45925925925926,
+            "rms": 0.0014839501618469785,
+            "different_elements": 561,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "121": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 19.363636363636363,
+            "rms": 0.0013781938743662886,
+            "different_elements": 565,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "127": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.015625,
+            "max_relative": 1.7888446215139442,
+            "rms": 0.0014228407417389056,
+            "different_elements": 592,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          }
+        },
+        "expert_up": {
+          "2": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 2.389830508474576,
+            "rms": 0.0019280644703725362,
+            "different_elements": 583,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "9": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 10.690721649484535,
+            "rms": 0.0011260339340747475,
+            "different_elements": 571,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "10": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0048828125,
+            "max_relative": 1.217142857142857,
+            "rms": 0.001318031391665441,
+            "different_elements": 602,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "15": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0042724609375,
+            "max_relative": 1.7087378640776698,
+            "rms": 0.0011998363108065983,
+            "different_elements": 594,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "19": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 2.1620553359683794,
+            "rms": 0.0010010467799388186,
+            "different_elements": 561,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "45": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.009765625,
+            "max_relative": 8.160621761658032,
+            "rms": 0.001680172292683341,
+            "different_elements": 576,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "49": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.01190185546875,
+            "max_relative": 1.5116279069767442,
+            "rms": 0.0019248812441229753,
+            "different_elements": 609,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "50": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 15.207792207792208,
+            "rms": 0.0011360273050934182,
+            "different_elements": 573,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "55": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 1.6603773584905661,
+            "rms": 0.0011924093074893434,
+            "different_elements": 549,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "62": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 2.926829268292683,
+            "rms": 0.0017657148742587347,
+            "different_elements": 582,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "68": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 1.18555900621118,
+            "rms": 0.001473267763273249,
+            "different_elements": 538,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "70": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 4.392,
+            "rms": 0.0013417638711917639,
+            "different_elements": 592,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "74": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 3.6666666666666665,
+            "rms": 0.0011343358683973998,
+            "different_elements": 582,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "77": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.005859375,
+            "max_relative": 5.553191489361702,
+            "rms": 0.001618942986503484,
+            "different_elements": 573,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "79": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              2,
+              768
+            ],
+            "max_abs": 0.00439453125,
+            "max_relative": 4.126530612244898,
+            "rms": 0.0012306628898062556,
+            "different_elements": 1150,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "82": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 1.3076923076923077,
+            "rms": 0.0012185881607122196,
+            "different_elements": 593,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "91": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 25.345098039215685,
+            "rms": 0.0018827538958101368,
+            "different_elements": 594,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "96": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.01171875,
+            "max_relative": 2.977272727272727,
+            "rms": 0.0018655703564939706,
+            "different_elements": 597,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "99": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 23.60759493670886,
+            "rms": 0.0011629925936153392,
+            "different_elements": 576,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "105": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.009765625,
+            "max_relative": 16.923444976076556,
+            "rms": 0.0018228951892634846,
+            "different_elements": 582,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "119": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 7.30379746835443,
+            "rms": 0.0012974449258500026,
+            "different_elements": 576,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "121": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.005859375,
+            "max_relative": 1.6587837837837838,
+            "rms": 0.0013231102577402022,
+            "different_elements": 587,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "127": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 3.3819095477386933,
+            "rms": 0.0011922881413625427,
+            "different_elements": 595,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          }
+        },
+        "expert_act": {
+          "2": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 8.555555555555555,
+            "rms": 0.001048790727426859,
+            "different_elements": 562,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "9": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00244140625,
+            "max_relative": 1.328358208955224,
+            "rms": 0.0005600004717500749,
+            "different_elements": 535,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "10": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.002471923828125,
+            "max_relative": 4.748792270531401,
+            "rms": 0.0006966380921703296,
+            "different_elements": 572,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "15": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0029296875,
+            "max_relative": 1.2649402390438247,
+            "rms": 0.0006059380584645701,
+            "different_elements": 587,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "19": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.001953125,
+            "max_relative": 1.25,
+            "rms": 0.0005335426402161017,
+            "different_elements": 550,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "45": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 1.0382775119617225,
+            "rms": 0.0008980088599098031,
+            "different_elements": 571,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "49": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 39.270270270270274,
+            "rms": 0.00097058893362496,
+            "different_elements": 589,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "50": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.001953125,
+            "max_relative": 6.183098591549296,
+            "rms": 0.000573180883540151,
+            "different_elements": 550,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "55": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.001953125,
+            "max_relative": 4.7534246575342465,
+            "rms": 0.0005918172133545051,
+            "different_elements": 531,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "62": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.005859375,
+            "max_relative": 3.1313868613138687,
+            "rms": 0.0009217865104263738,
+            "different_elements": 576,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "68": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 9.219653179190752,
+            "rms": 0.0008453715871646972,
+            "different_elements": 548,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "70": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 8.960199004975124,
+            "rms": 0.0007228444763019187,
+            "different_elements": 547,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "74": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00244140625,
+            "max_relative": 2.2748538011695905,
+            "rms": 0.0005583979149162431,
+            "different_elements": 533,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "77": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 0.8,
+            "rms": 0.0009360628184297056,
+            "different_elements": 576,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "79": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              2,
+              768
+            ],
+            "max_abs": 0.0029296875,
+            "max_relative": 4.694444444444445,
+            "rms": 0.0006309075348311145,
+            "different_elements": 1109,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "82": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00244140625,
+            "max_relative": 1.8674698795180722,
+            "rms": 0.0006411060718223849,
+            "different_elements": 594,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "91": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 2.4714285714285715,
+            "rms": 0.000989904302136354,
+            "different_elements": 573,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "96": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0048828125,
+            "max_relative": 25.983050847457626,
+            "rms": 0.0010139944119572461,
+            "different_elements": 580,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "99": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.001953125,
+            "max_relative": 28.91715976331361,
+            "rms": 0.0005960181354340111,
+            "different_elements": 548,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "105": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 2.3691275167785233,
+            "rms": 0.0009790307301897519,
+            "different_elements": 589,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "119": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0029296875,
+            "max_relative": 5.507462686567164,
+            "rms": 0.0006826852450948748,
+            "different_elements": 562,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "121": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0029296875,
+            "max_relative": 19.363636363636363,
+            "rms": 0.0007204082894135908,
+            "different_elements": 561,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "127": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.015625,
+            "max_relative": 1.7888446215139442,
+            "rms": 0.0008461055254666381,
+            "different_elements": 592,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          }
+        },
+        "expert_product": {
+          "2": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.015625,
+            "max_relative": 8.26086956521739,
+            "rms": 0.0007624083857492391,
+            "different_elements": 656,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "9": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0009765625,
+            "max_relative": 10.72972972972973,
+            "rms": 0.0001583431698944468,
+            "different_elements": 637,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "10": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.001220703125,
+            "max_relative": 4.717391304347826,
+            "rms": 0.00019327921665703794,
+            "different_elements": 678,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "15": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 1.7375,
+            "rms": 0.00023751698779208937,
+            "different_elements": 678,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "19": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0009765625,
+            "max_relative": 2.132275132275132,
+            "rms": 0.00012745480073911744,
+            "different_elements": 654,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "45": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.002685546875,
+            "max_relative": 7.261682242990654,
+            "rms": 0.00035729908735546476,
+            "different_elements": 671,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "49": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 39.58156028368794,
+            "rms": 0.0005563357567337062,
+            "different_elements": 675,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "50": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0009765625,
+            "max_relative": 15.0,
+            "rms": 0.00015184418245151504,
+            "different_elements": 644,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "55": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.001953125,
+            "max_relative": 4.8125,
+            "rms": 0.000201098666783842,
+            "different_elements": 648,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "62": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.005859375,
+            "max_relative": 3.1317365269461077,
+            "rms": 0.0004079543497446129,
+            "different_elements": 658,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "68": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0234375,
+            "max_relative": 9.140127388535031,
+            "rms": 0.0011470111187322353,
+            "different_elements": 643,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "70": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.03125,
+            "max_relative": 8.893333333333333,
+            "rms": 0.0011469781621804313,
+            "different_elements": 677,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "74": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.000732421875,
+            "max_relative": 3.6405228758169934,
+            "rms": 0.00015033533284509613,
+            "different_elements": 644,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "77": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.001953125,
+            "max_relative": 5.549707602339181,
+            "rms": 0.0003418582910397047,
+            "different_elements": 651,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "79": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              2,
+              768
+            ],
+            "max_abs": 0.001953125,
+            "max_relative": 4.697777777777778,
+            "rms": 0.00018501605237102473,
+            "different_elements": 1317,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "82": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00146484375,
+            "max_relative": 1.8670520231213872,
+            "rms": 0.00017491068869973154,
+            "different_elements": 665,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "91": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.001953125,
+            "max_relative": 25.158102766798418,
+            "rms": 0.0003578615683709942,
+            "different_elements": 678,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "96": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 25.861313868613138,
+            "rms": 0.00037546817189282707,
+            "different_elements": 673,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "99": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0009765625,
+            "max_relative": 23.53886010362694,
+            "rms": 0.00015471416611900535,
+            "different_elements": 672,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "105": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 17.15311004784689,
+            "rms": 0.0004905482068216952,
+            "different_elements": 656,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "119": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.001953125,
+            "max_relative": 7.0119760479041915,
+            "rms": 0.00022817181550731434,
+            "different_elements": 663,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "121": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.001953125,
+            "max_relative": 20.794594594594596,
+            "rms": 0.0002084806783857737,
+            "different_elements": 669,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "127": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.03125,
+            "max_relative": 3.3312101910828025,
+            "rms": 0.0011384416824340153,
+            "different_elements": 661,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          }
+        },
+        "expert_down": {
+          "2": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 8.444444444444445,
+            "rms": 0.0006442513148717956,
+            "different_elements": 1565,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "9": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.0009765625,
+            "max_relative": 7.742857142857143,
+            "rms": 0.00010449525742168741,
+            "different_elements": 1639,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "10": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.00048828125,
+            "max_relative": 8.40983606557377,
+            "rms": 0.00012586623160579192,
+            "different_elements": 1748,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "15": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.00048828125,
+            "max_relative": 36.47008547008547,
+            "rms": 0.00012635425613895967,
+            "different_elements": 1796,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "19": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.000244140625,
+            "max_relative": 37.19672131147541,
+            "rms": 7.532713876225277e-05,
+            "different_elements": 1716,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "45": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.0009765625,
+            "max_relative": 8.986577181208053,
+            "rms": 0.00022201891557020623,
+            "different_elements": 1721,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "49": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.0029296875,
+            "max_relative": 27.91566265060241,
+            "rms": 0.0003426492952034796,
+            "different_elements": 1742,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "50": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.00048828125,
+            "max_relative": 10.835497835497835,
+            "rms": 9.333490783765856e-05,
+            "different_elements": 1561,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "55": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.0009765625,
+            "max_relative": 10.36231884057971,
+            "rms": 0.0001407449180601495,
+            "different_elements": 1624,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "62": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.0009765625,
+            "max_relative": 8.609022556390977,
+            "rms": 0.0002651611979361882,
+            "different_elements": 1668,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "68": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.0625,
+            "max_relative": 4.35251798561151,
+            "rms": 0.0017310054440564668,
+            "different_elements": 1807,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "70": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 4.56,
+            "rms": 0.0006200900776445646,
+            "different_elements": 1969,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "74": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.00048828125,
+            "max_relative": 16.130434782608695,
+            "rms": 8.854561336830635e-05,
+            "different_elements": 1600,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "77": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.000732421875,
+            "max_relative": 61.281879194630875,
+            "rms": 0.0002181286729657757,
+            "different_elements": 1644,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "79": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              2,
+              2048
+            ],
+            "max_abs": 0.00048828125,
+            "max_relative": 33.357541899441344,
+            "rms": 0.00012020768611006821,
+            "different_elements": 2812,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "82": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.0009765625,
+            "max_relative": 5.283018867924528,
+            "rms": 0.00018964255063854118,
+            "different_elements": 1033,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "91": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.0008087158203125,
+            "max_relative": 113.96969696969697,
+            "rms": 0.00023006579027128849,
+            "different_elements": 1771,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "96": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.0009765625,
+            "max_relative": 127.27027027027027,
+            "rms": 0.00023605951015104223,
+            "different_elements": 1639,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "99": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.00042724609375,
+            "max_relative": 17.756756756756758,
+            "rms": 9.723727941112086e-05,
+            "different_elements": 1675,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "105": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.001220703125,
+            "max_relative": 27.46082949308756,
+            "rms": 0.0003097821589661171,
+            "different_elements": 1735,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "119": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.001953125,
+            "max_relative": 3.3609022556390977,
+            "rms": 0.00026315971998141304,
+            "different_elements": 898,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "121": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.0006103515625,
+            "max_relative": 6.9393939393939394,
+            "rms": 0.00012904158853540264,
+            "different_elements": 1741,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "127": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.015625,
+            "max_relative": 4.235772357723577,
+            "rms": 0.0010232397206213085,
+            "different_elements": 1783,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          }
+        }
+      },
+      "output": {
+        "dtype_actual": "torch.bfloat16",
+        "dtype_expected": "torch.bfloat16",
+        "shape": [
+          1,
+          3,
+          2048
+        ],
+        "max_abs": 0.0234375,
+        "max_relative": 16.964912280701753,
+        "rms": 0.000607700553315111,
+        "different_elements": 4681,
+        "actual_nonfinite": 0,
+        "expected_nonfinite": 0
+      },
+      "routing_disagreements": [],
+      "same_bf16_input": {
+        "output": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            2048
+          ],
+          "max_abs": 0.015625,
+          "max_relative": 8.211267605633802,
+          "rms": 0.00038404387145222005,
+          "different_elements": 3729,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "routing_disagreements": []
+      },
+      "bf16_input_dtype": "torch.bfloat16",
+      "fp32_input_dtype": "torch.float32"
+    },
+    "layer_2": {
+      "stage_metrics": {
+        "q_proj": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            4096
+          ],
+          "max_abs": 0.00390625,
+          "max_relative": 15.16243654822335,
+          "rms": 0.0001476912002941083,
+          "different_elements": 7955,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "k_proj": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            512
+          ],
+          "max_abs": 0.0009765625,
+          "max_relative": 1.1803652968036529,
+          "rms": 0.00011408222485032599,
+          "different_elements": 972,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "v_proj": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            512
+          ],
+          "max_abs": 0.00048828125,
+          "max_relative": 70.65811965811966,
+          "rms": 8.504672781191017e-05,
+          "different_elements": 1165,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "q_norm_variance": {
+          "dtype_actual": "torch.float32",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            32,
+            1
+          ],
+          "max_abs": 0.00010350439697504044,
+          "max_relative": 0.016873791443174753,
+          "rms": 1.1480065913008916e-05,
+          "different_elements": 96,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "k_norm_variance": {
+          "dtype_actual": "torch.float32",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            4,
+            1
+          ],
+          "max_abs": 4.487636033445597e-06,
+          "max_relative": 0.004686879921719372,
+          "rms": 2.2228989320581385e-06,
+          "different_elements": 12,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "attention_output": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            2048
+          ],
+          "max_abs": 0.00390625,
+          "max_relative": 45.14492753623188,
+          "rms": 0.0001593651860920274,
+          "different_elements": 4690,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "router_logits_linear": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            3,
+            128
+          ],
+          "max_abs": 0.0625,
+          "max_relative": 0.009950248756218905,
+          "rms": 0.02321947200537371,
+          "different_elements": 206,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "input_norm_variance": {
+          "dtype_actual": "torch.float32",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            1
+          ],
+          "max_abs": 8.708983659744263e-05,
+          "max_relative": 0.009035273960658481,
+          "rms": 6.858323175085449e-05,
+          "different_elements": 3,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "post_norm_variance": {
+          "dtype_actual": "torch.float32",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            1
+          ],
+          "max_abs": 5.228165537118912e-05,
+          "max_relative": 0.0062549247250536484,
+          "rms": 3.9634125139950865e-05,
+          "different_elements": 3,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "input_norm_output": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            2048
+          ],
+          "max_abs": 0.001953125,
+          "max_relative": 17.060606060606062,
+          "rms": 7.986946601158361e-05,
+          "different_elements": 4414,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "q_norm_output": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            32,
+            128
+          ],
+          "max_abs": 0.0625,
+          "max_relative": 15.195121951219512,
+          "rms": 0.007585451416493605,
+          "different_elements": 8307,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "k_norm_output": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            4,
+            128
+          ],
+          "max_abs": 0.0625,
+          "max_relative": 1.1805555555555556,
+          "rms": 0.008463229420438426,
+          "different_elements": 1042,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "post_norm_output": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            2048
+          ],
+          "max_abs": 0.5,
+          "max_relative": 13.73469387755102,
+          "rms": 0.007403095214923053,
+          "different_elements": 4568,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "cos": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            128
+          ],
+          "max_abs": 0.0,
+          "max_relative": 0.0,
+          "rms": 0.0,
+          "different_elements": 0,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "sin": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            128
+          ],
+          "max_abs": 0.0,
+          "max_relative": 0.0,
+          "rms": 0.0,
+          "different_elements": 0,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "q_rope": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            32,
+            3,
+            128
+          ],
+          "max_abs": 0.0625,
+          "max_relative": 20.942857142857143,
+          "rms": 0.007941552968988368,
+          "different_elements": 8529,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "k_rope": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            4,
+            3,
+            128
+          ],
+          "max_abs": 0.0625,
+          "max_relative": 2.1411042944785277,
+          "rms": 0.008630915218409155,
+          "different_elements": 1082,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "attention_logits": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            32,
+            3,
+            3
+          ],
+          "max_abs": 0.25,
+          "max_relative": 1.734375,
+          "rms": 0.053849754698475645,
+          "different_elements": 108,
+          "actual_nonfinite": 96,
+          "expected_nonfinite": 96
+        },
+        "attention_probabilities_manual": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            32,
+            3,
+            3
+          ],
+          "max_abs": 0.01171875,
+          "max_relative": 0.16336633663366337,
+          "rms": 0.0023528553253638197,
+          "different_elements": 111,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "attention_context": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            32,
+            3,
+            128
+          ],
+          "max_abs": 0.0009765625,
+          "max_relative": 141.03960396039605,
+          "rms": 9.009354469121393e-05,
+          "different_elements": 9868,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "attention_residual": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            2048
+          ],
+          "max_abs": 0.0234375,
+          "max_relative": 13.720496894409937,
+          "rms": 0.0006576255769802307,
+          "different_elements": 4685,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "router_logits": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            3,
+            128
+          ],
+          "max_abs": 0.0625,
+          "max_relative": 0.009950248756218905,
+          "rms": 0.02321947200537371,
+          "different_elements": 206,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "router_probabilities_full": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            3,
+            128
+          ],
+          "max_abs": 0.00146484375,
+          "max_relative": 0.05194805194805195,
+          "rms": 0.00012668373605331356,
+          "different_elements": 336,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        }
+      },
+      "expert_metrics": {
+        "expert_gate": {
+          "16": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape_actual": [
+              2,
+              768
+            ],
+            "shape_expected": [
+              1,
+              768
+            ],
+            "shape_mismatch": true
+          },
+          "17": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 3.238993710691824,
+            "rms": 0.002958318222921262,
+            "different_elements": 617,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "40": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.03125,
+            "max_relative": 1.6411764705882352,
+            "rms": 0.007954799263618924,
+            "different_elements": 696,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "45": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.03125,
+            "max_relative": 1.2834008097165992,
+            "rms": 0.00805855051564707,
+            "different_elements": 715,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "49": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 2.475177304964539,
+            "rms": 0.00247249372034966,
+            "different_elements": 595,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "57": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.015625,
+            "max_relative": 30.140939597315437,
+            "rms": 0.0034153536507223934,
+            "different_elements": 611,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "68": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.01171875,
+            "max_relative": 1.0308519108280254,
+            "rms": 0.003305537757753667,
+            "different_elements": 646,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "77": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.046875,
+            "max_relative": 0.050314465408805034,
+            "rms": 0.022903423745598644,
+            "different_elements": 763,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "78": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              2,
+              768
+            ],
+            "max_abs": 0.03125,
+            "max_relative": 2.515151515151515,
+            "rms": 0.005412803274477175,
+            "different_elements": 1291,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "81": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.015625,
+            "max_relative": 0.6585365853658537,
+            "rms": 0.0037997172397333003,
+            "different_elements": 639,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "82": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 12.428571428571429,
+            "rms": 0.002359436260807112,
+            "different_elements": 604,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "83": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 2.048458149779736,
+            "rms": 0.0023698574899093123,
+            "different_elements": 569,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "89": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 1.0859004739336493,
+            "rms": 0.0024274957360834563,
+            "different_elements": 598,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "91": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 4.454545454545454,
+            "rms": 0.0024824943430637094,
+            "different_elements": 595,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "92": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.03125,
+            "max_relative": 6.397260273972603,
+            "rms": 0.01866295281490823,
+            "different_elements": 736,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "93": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.03125,
+            "max_relative": 0.9770331325301205,
+            "rms": 0.0081214071933425,
+            "different_elements": 701,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "95": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              2,
+              768
+            ],
+            "max_abs": 0.03125,
+            "max_relative": 5.045197740112994,
+            "rms": 0.0058805091972398025,
+            "different_elements": 1266,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "97": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 1.9310344827586208,
+            "rms": 0.0024317092780391115,
+            "different_elements": 590,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "107": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.015625,
+            "max_relative": 1.1560975609756097,
+            "rms": 0.004301911969698002,
+            "different_elements": 646,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "113": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.03125,
+            "max_relative": 0.8934352517985612,
+            "rms": 0.007807072508604742,
+            "different_elements": 686,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "115": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.015625,
+            "max_relative": 1.49645390070922,
+            "rms": 0.003357652667094279,
+            "different_elements": 614,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          }
+        },
+        "expert_up": {
+          "16": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape_actual": [
+              2,
+              768
+            ],
+            "shape_expected": [
+              1,
+              768
+            ],
+            "shape_mismatch": true
+          },
+          "17": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.015625,
+            "max_relative": 8.560975609756097,
+            "rms": 0.003122972915201009,
+            "different_elements": 614,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "40": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0625,
+            "max_relative": 1.1724137931034482,
+            "rms": 0.008173910632063873,
+            "different_elements": 706,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "45": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.03125,
+            "max_relative": 1.183206106870229,
+            "rms": 0.008285871892488134,
+            "different_elements": 724,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "49": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 7.36,
+            "rms": 0.002255779018259114,
+            "different_elements": 587,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "57": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.015625,
+            "max_relative": 5.930232558139535,
+            "rms": 0.0030802537500127024,
+            "different_elements": 622,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "68": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.015625,
+            "max_relative": 91.21686746987952,
+            "rms": 0.0035361914673321705,
+            "different_elements": 633,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "77": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.125,
+            "max_relative": 1.6710526315789473,
+            "rms": 0.005987632637266435,
+            "different_elements": 671,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "78": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              2,
+              768
+            ],
+            "max_abs": 0.03125,
+            "max_relative": 11.30188679245283,
+            "rms": 0.005189111766961212,
+            "different_elements": 1314,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "81": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.015625,
+            "max_relative": 34.40350877192982,
+            "rms": 0.00363346805565988,
+            "different_elements": 643,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "82": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 4.830985915492958,
+            "rms": 0.002159879530582637,
+            "different_elements": 595,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "83": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 10.537414965986395,
+            "rms": 0.0022642618534684743,
+            "different_elements": 580,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "89": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 4.959514170040486,
+            "rms": 0.002348318908533746,
+            "different_elements": 596,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "91": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 11.514851485148515,
+            "rms": 0.002431821028151798,
+            "different_elements": 578,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "92": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0625,
+            "max_relative": 57.052287581699346,
+            "rms": 0.004245048503055554,
+            "different_elements": 578,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "93": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.03125,
+            "max_relative": 3.241758241758242,
+            "rms": 0.007892607341397195,
+            "different_elements": 718,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "95": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              2,
+              768
+            ],
+            "max_abs": 0.03125,
+            "max_relative": 162.26553672316385,
+            "rms": 0.005705747303675052,
+            "different_elements": 1276,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "97": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 2.5280898876404496,
+            "rms": 0.002278842674738446,
+            "different_elements": 621,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "107": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.015625,
+            "max_relative": 1.347457627118644,
+            "rms": 0.00402737092010391,
+            "different_elements": 645,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "113": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.03125,
+            "max_relative": 10.327433628318584,
+            "rms": 0.0077846526036927126,
+            "different_elements": 700,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "115": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.015625,
+            "max_relative": 2.7142857142857144,
+            "rms": 0.0033541577623873897,
+            "different_elements": 614,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          }
+        },
+        "expert_act": {
+          "16": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape_actual": [
+              2,
+              768
+            ],
+            "shape_expected": [
+              1,
+              768
+            ],
+            "shape_mismatch": true
+          },
+          "17": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.005859375,
+            "max_relative": 3.238993710691824,
+            "rms": 0.001324849094937146,
+            "different_elements": 580,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "40": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.03125,
+            "max_relative": 1.6411764705882352,
+            "rms": 0.00446150801218111,
+            "different_elements": 588,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "45": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.03125,
+            "max_relative": 1.2834008097165992,
+            "rms": 0.0042848557332466845,
+            "different_elements": 596,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "49": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.005859375,
+            "max_relative": 2.4857142857142858,
+            "rms": 0.0011424835402926365,
+            "different_elements": 581,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "57": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 30.140939597315437,
+            "rms": 0.0016159122218541036,
+            "different_elements": 552,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "68": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.01171875,
+            "max_relative": 1.0308519108280254,
+            "rms": 0.0016136208618046763,
+            "different_elements": 602,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "77": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 0.05128205128205128,
+            "rms": 0.0020180289364005247,
+            "different_elements": 691,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "78": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              2,
+              768
+            ],
+            "max_abs": 0.015625,
+            "max_relative": 2.5,
+            "rms": 0.0027603795943223802,
+            "different_elements": 1172,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "81": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.01171875,
+            "max_relative": 0.6585365853658537,
+            "rms": 0.001786504305255817,
+            "different_elements": 592,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "82": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 12.428571428571429,
+            "rms": 0.0011416310551829096,
+            "different_elements": 580,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "83": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 2.048458149779736,
+            "rms": 0.0010566585007231503,
+            "different_elements": 545,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "89": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 1.085495283018868,
+            "rms": 0.0011005590397564604,
+            "different_elements": 581,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "91": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 4.454545454545454,
+            "rms": 0.0012392722457987915,
+            "different_elements": 577,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "92": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.015625,
+            "max_relative": 6.4520547945205475,
+            "rms": 0.001694101451753417,
+            "different_elements": 721,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "93": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.03125,
+            "max_relative": 0.977125,
+            "rms": 0.004889375848059679,
+            "different_elements": 566,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "95": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              2,
+              768
+            ],
+            "max_abs": 0.03125,
+            "max_relative": 5.045197740112994,
+            "rms": 0.0033556455643472534,
+            "different_elements": 1159,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "97": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 1.9310344827586208,
+            "rms": 0.0011672950501902108,
+            "different_elements": 563,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "107": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.01171875,
+            "max_relative": 1.1560975609756097,
+            "rms": 0.0022841002867594355,
+            "different_elements": 581,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "113": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.03125,
+            "max_relative": 0.8926630434782609,
+            "rms": 0.0045159667493183805,
+            "different_elements": 574,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "115": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 1.5142857142857142,
+            "rms": 0.0015332449563646472,
+            "different_elements": 578,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          }
+        },
+        "expert_product": {
+          "16": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape_actual": [
+              2,
+              768
+            ],
+            "shape_expected": [
+              1,
+              768
+            ],
+            "shape_mismatch": true
+          },
+          "17": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.009765625,
+            "max_relative": 8.5,
+            "rms": 0.0009300285093386745,
+            "different_elements": 691,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "40": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.078125,
+            "max_relative": 1.6398104265402844,
+            "rms": 0.007051693136948084,
+            "different_elements": 721,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "45": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0625,
+            "max_relative": 1.2806324110671936,
+            "rms": 0.006382422248210191,
+            "different_elements": 732,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "49": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 7.3544303797468356,
+            "rms": 0.00056512322163714,
+            "different_elements": 667,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "57": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.009765625,
+            "max_relative": 29.598540145985403,
+            "rms": 0.00122019209694825,
+            "different_elements": 703,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "68": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.009765625,
+            "max_relative": 90.69343065693431,
+            "rms": 0.001256436105798959,
+            "different_elements": 697,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "77": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.03125,
+            "max_relative": 1.6832298136645962,
+            "rms": 0.0013211732669114553,
+            "different_elements": 641,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "78": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              2,
+              768
+            ],
+            "max_abs": 0.03125,
+            "max_relative": 11.345177664974619,
+            "rms": 0.003489808533745265,
+            "different_elements": 1384,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "81": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.015625,
+            "max_relative": 34.47692307692308,
+            "rms": 0.0014997360401864171,
+            "different_elements": 711,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "82": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 12.529411764705882,
+            "rms": 0.0005112566152624337,
+            "different_elements": 659,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "83": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 10.53072625698324,
+            "rms": 0.0005198245097564353,
+            "different_elements": 667,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "89": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0029296875,
+            "max_relative": 4.922651933701657,
+            "rms": 0.0004951348718674448,
+            "different_elements": 676,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "91": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.015625,
+            "max_relative": 11.49402390438247,
+            "rms": 0.0008895781115579792,
+            "different_elements": 665,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "92": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 4.0,
+            "max_relative": 57.794701986754966,
+            "rms": 0.14434096740837093,
+            "different_elements": 674,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "93": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.046875,
+            "max_relative": 3.3195266272189348,
+            "rms": 0.006266200207320553,
+            "different_elements": 719,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "95": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              2,
+              768
+            ],
+            "max_abs": 0.0625,
+            "max_relative": 163.71186440677965,
+            "rms": 0.004282217177945816,
+            "different_elements": 1398,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "97": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 2.550239234449761,
+            "rms": 0.0005524228937033287,
+            "different_elements": 670,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "107": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.015625,
+            "max_relative": 1.3443983402489628,
+            "rms": 0.0021033389892487417,
+            "different_elements": 689,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "113": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.125,
+            "max_relative": 10.264,
+            "rms": 0.00961679869376969,
+            "different_elements": 717,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "115": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              768
+            ],
+            "max_abs": 0.0078125,
+            "max_relative": 2.7044334975369457,
+            "rms": 0.0012182119861199735,
+            "different_elements": 687,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          }
+        },
+        "expert_down": {
+          "16": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape_actual": [
+              2,
+              2048
+            ],
+            "shape_expected": [
+              1,
+              2048
+            ],
+            "shape_mismatch": true
+          },
+          "17": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.0029296875,
+            "max_relative": 53.73684210526316,
+            "rms": 0.0005864686337961287,
+            "different_elements": 1840,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "40": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.03125,
+            "max_relative": 9.682926829268293,
+            "rms": 0.00447375650208905,
+            "different_elements": 1976,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "45": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.0234375,
+            "max_relative": 7.943396226415095,
+            "rms": 0.004010252439237304,
+            "different_elements": 1972,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "49": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.00146484375,
+            "max_relative": 54.98882681564246,
+            "rms": 0.000352369099745475,
+            "different_elements": 1659,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "57": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.0029296875,
+            "max_relative": 10.368421052631579,
+            "rms": 0.0007670003416795764,
+            "different_elements": 1864,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "68": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.0029296875,
+            "max_relative": 5.259740259740259,
+            "rms": 0.0007416845865308961,
+            "different_elements": 1911,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "77": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.03125,
+            "max_relative": 14.241379310344827,
+            "rms": 0.0008787991837336717,
+            "different_elements": 1647,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "78": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              2,
+              2048
+            ],
+            "max_abs": 0.01171875,
+            "max_relative": 48.57746478873239,
+            "rms": 0.0021498078632689343,
+            "different_elements": 3692,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "81": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.0029296875,
+            "max_relative": 17.993788819875775,
+            "rms": 0.0009162564528096596,
+            "different_elements": 1907,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "82": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.00390625,
+            "max_relative": 19.307692307692307,
+            "rms": 0.00034514785193271233,
+            "different_elements": 1601,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "83": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.0009765625,
+            "max_relative": 26.21212121212121,
+            "rms": 0.00030891248114787995,
+            "different_elements": 1718,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "89": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.001220703125,
+            "max_relative": 24.192660550458715,
+            "rms": 0.0003260787792063173,
+            "different_elements": 1744,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "91": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.001953125,
+            "max_relative": 3.1481481481481484,
+            "rms": 0.000519548188253262,
+            "different_elements": 1586,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "92": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 8.0,
+            "max_relative": 6.247524752475248,
+            "rms": 0.17687704622483572,
+            "different_elements": 1399,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "93": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.0234375,
+            "max_relative": 8.0,
+            "rms": 0.0036496118693737332,
+            "different_elements": 1967,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "95": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              2,
+              2048
+            ],
+            "max_abs": 0.0234375,
+            "max_relative": 39.0352422907489,
+            "rms": 0.0028496960060034283,
+            "different_elements": 3686,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "97": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.0029296875,
+            "max_relative": 54.53719008264463,
+            "rms": 0.0003306458576379846,
+            "different_elements": 1777,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "107": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.005859375,
+            "max_relative": 24.424657534246574,
+            "rms": 0.001237596896003104,
+            "different_elements": 1890,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "113": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.046875,
+            "max_relative": 5.914285714285715,
+            "rms": 0.006608520094401539,
+            "different_elements": 1986,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          },
+          "115": {
+            "dtype_actual": "torch.bfloat16",
+            "dtype_expected": "torch.bfloat16",
+            "shape": [
+              1,
+              2048
+            ],
+            "max_abs": 0.0029296875,
+            "max_relative": 7.171428571428572,
+            "rms": 0.0008193816532134393,
+            "different_elements": 1900,
+            "actual_nonfinite": 0,
+            "expected_nonfinite": 0
+          }
+        }
+      },
+      "output": {
+        "dtype_actual": "torch.bfloat16",
+        "dtype_expected": "torch.bfloat16",
+        "shape": [
+          1,
+          3,
+          2048
+        ],
+        "max_abs": 8.0,
+        "max_relative": 41.421052631578945,
+        "rms": 0.10228804213137176,
+        "different_elements": 5114,
+        "actual_nonfinite": 0,
+        "expected_nonfinite": 0
+      },
+      "routing_disagreements": [
+        {
+          "token": 0,
+          "bf16_indices": [
+            113,
+            77,
+            78,
+            40,
+            95,
+            45,
+            93,
+            16
+          ],
+          "fp32_indices": [
+            113,
+            77,
+            78,
+            40,
+            95,
+            45,
+            93,
+            42
+          ],
+          "candidate_logits": [
+            {
+              "expert": 16,
+              "bf16": -5.75,
+              "fp32": -5.775454521179199
+            },
+            {
+              "expert": 40,
+              "bf16": -5.34375,
+              "fp32": -5.381207466125488
+            },
+            {
+              "expert": 42,
+              "bf16": -5.75,
+              "fp32": -5.774767875671387
+            },
+            {
+              "expert": 45,
+              "bf16": -5.71875,
+              "fp32": -5.7372145652771
+            },
+            {
+              "expert": 77,
+              "bf16": -4.25,
+              "fp32": -4.258603572845459
+            },
+            {
+              "expert": 78,
+              "bf16": -4.96875,
+              "fp32": -4.998895168304443
+            },
+            {
+              "expert": 93,
+              "bf16": -5.75,
+              "fp32": -5.771848201751709
+            },
+            {
+              "expert": 95,
+              "bf16": -5.65625,
+              "fp32": -5.696674346923828
+            },
+            {
+              "expert": 113,
+              "bf16": -3.78125,
+              "fp32": -3.8170413970947266
+            }
+          ]
+        }
+      ],
+      "same_bf16_input": {
+        "output": {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            2048
+          ],
+          "max_abs": 8.0,
+          "max_relative": 111.70270270270271,
+          "rms": 0.10222685146509813,
+          "different_elements": 4529,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        "routing_disagreements": [
+          {
+            "token": 0,
+            "bf16_indices": [
+              113,
+              77,
+              78,
+              40,
+              95,
+              45,
+              93,
+              16
+            ],
+            "fp32_indices": [
+              113,
+              77,
+              78,
+              40,
+              95,
+              45,
+              93,
+              42
+            ]
+          }
+        ]
+      },
+      "bf16_input_dtype": "torch.bfloat16",
+      "fp32_input_dtype": "torch.float32"
+    }
+  },
+  "matrix_characterization": {
+    "512_square": {
+      "torch.bfloat16": {
+        "matmul_output_dtype": "torch.bfloat16",
+        "linear_output_dtype": "torch.bfloat16",
+        "matmul_value": 512.0,
+        "linear_value": 512.0,
+        "matmul_weight_dtype": "torch.bfloat16",
+        "linear_weight_dtype": "torch.bfloat16",
+        "input_dtype": "torch.bfloat16"
+      },
+      "torch.float32": {
+        "matmul_output_dtype": "torch.float32",
+        "linear_output_dtype": "torch.float32",
+        "matmul_value": 512.0,
+        "linear_value": 512.0,
+        "matmul_weight_dtype": "torch.float32",
+        "linear_weight_dtype": "torch.float32",
+        "input_dtype": "torch.float32"
+      }
+    },
+    "2048_by_768": {
+      "torch.bfloat16": {
+        "matmul_output_dtype": "torch.bfloat16",
+        "linear_output_dtype": "torch.bfloat16",
+        "matmul_value": 768.0,
+        "linear_value": 768.0,
+        "matmul_weight_dtype": "torch.bfloat16",
+        "linear_weight_dtype": "torch.bfloat16",
+        "input_dtype": "torch.bfloat16"
+      },
+      "torch.float32": {
+        "matmul_output_dtype": "torch.float32",
+        "linear_output_dtype": "torch.float32",
+        "matmul_value": 768.0,
+        "linear_value": 768.0,
+        "matmul_weight_dtype": "torch.float32",
+        "linear_weight_dtype": "torch.float32",
+        "input_dtype": "torch.float32"
+      }
+    },
+    "4096_by_2048": {
+      "torch.bfloat16": {
+        "matmul_output_dtype": "torch.bfloat16",
+        "linear_output_dtype": "torch.bfloat16",
+        "matmul_value": 2048.0,
+        "linear_value": 2048.0,
+        "matmul_weight_dtype": "torch.bfloat16",
+        "linear_weight_dtype": "torch.bfloat16",
+        "input_dtype": "torch.bfloat16"
+      },
+      "torch.float32": {
+        "matmul_output_dtype": "torch.float32",
+        "linear_output_dtype": "torch.float32",
+        "matmul_value": 2048.0,
+        "linear_value": 2048.0,
+        "matmul_weight_dtype": "torch.float32",
+        "linear_weight_dtype": "torch.float32",
+        "input_dtype": "torch.float32"
+      }
+    },
+    "512_add_probe": {
+      "bf16_round_each_add": 256.0,
+      "fp32_exact_sum": 512.0
+    }
+  },
+  "masked_cache_characterization": {
+    "torch.bfloat16": {
+      "masked_cached_vs_full_per_layer": [
+        {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            2048
+          ],
+          "max_abs": 0.0,
+          "max_relative": 0.0,
+          "rms": 0.0,
+          "different_elements": 0,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            2048
+          ],
+          "max_abs": 0.0,
+          "max_relative": 0.0,
+          "rms": 0.0,
+          "different_elements": 0,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        {
+          "dtype_actual": "torch.bfloat16",
+          "dtype_expected": "torch.bfloat16",
+          "shape": [
+            1,
+            3,
+            2048
+          ],
+          "max_abs": 0.0,
+          "max_relative": 0.0,
+          "rms": 0.0,
+          "different_elements": 0,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        }
+      ],
+      "cache_key_dtype_after_each_token": [
+        "torch.bfloat16",
+        "torch.bfloat16",
+        "torch.bfloat16"
+      ],
+      "cache_value_dtype_after_each_token": [
+        "torch.bfloat16",
+        "torch.bfloat16",
+        "torch.bfloat16"
+      ],
+      "cache_key_shape": [
+        1,
+        4,
+        3,
+        128
+      ],
+      "cache_value_shape": [
+        1,
+        4,
+        3,
+        128
+      ]
+    },
+    "torch.float32": {
+      "masked_cached_vs_full_per_layer": [
+        {
+          "dtype_actual": "torch.float32",
+          "dtype_expected": "torch.float32",
+          "shape": [
+            1,
+            3,
+            2048
+          ],
+          "max_abs": 4.76837158203125e-07,
+          "max_relative": 0.05272727272727273,
+          "rms": 1.5270533660906664e-08,
+          "different_elements": 5598,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        {
+          "dtype_actual": "torch.float32",
+          "dtype_expected": "torch.float32",
+          "shape": [
+            1,
+            3,
+            2048
+          ],
+          "max_abs": 2.384185791015625e-07,
+          "max_relative": 0.000962000962000962,
+          "rms": 2.0215160160521016e-08,
+          "different_elements": 5462,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        },
+        {
+          "dtype_actual": "torch.float32",
+          "dtype_expected": "torch.float32",
+          "shape": [
+            1,
+            3,
+            2048
+          ],
+          "max_abs": 3.0517578125e-05,
+          "max_relative": 0.001128821059285682,
+          "rms": 3.9371364305631613e-07,
+          "different_elements": 5374,
+          "actual_nonfinite": 0,
+          "expected_nonfinite": 0
+        }
+      ],
+      "cache_key_dtype_after_each_token": [
+        "torch.float32",
+        "torch.float32",
+        "torch.float32"
+      ],
+      "cache_value_dtype_after_each_token": [
+        "torch.float32",
+        "torch.float32",
+        "torch.float32"
+      ],
+      "cache_key_shape": [
+        1,
+        4,
+        3,
+        128
+      ],
+      "cache_value_shape": [
+        1,
+        4,
+        3,
+        128
+      ]
+    }
+  },
+  "first_divergence": [
+    {
+      "layer": 2,
+      "operation": "router_topk",
+      "token": 0,
+      "bf16_indices": [
+        113,
+        77,
+        78,
+        40,
+        95,
+        45,
+        93,
+        16
+      ],
+      "fp32_indices": [
+        113,
+        77,
+        78,
+        40,
+        95,
+        45,
+        93,
+        42
+      ]
+    }
+  ]
+}

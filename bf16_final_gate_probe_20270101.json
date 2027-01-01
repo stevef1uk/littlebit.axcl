@@ -1,0 +1,1254 @@
+{
+  "reference": {
+    "torch": "2.8.0+cu128",
+    "transformers": "4.55.0",
+    "cpu": "",
+    "machine": "x86_64",
+    "torch_cpu_capability": "AVX512",
+    "mkldnn_enabled": true,
+    "threads": 1,
+    "checkpoint": "/home/stevef/dev/littlebit.axcl/models/qwen3-coder-30b-a3b-instruct-bf16-b2cff646",
+    "tokens": [
+      151644,
+      872,
+      198
+    ],
+    "positions": [
+      17,
+      18,
+      19
+    ],
+    "layer": 2
+  },
+  "same_layer_input_bf16_vs_rounded_fp32": {
+    "input_norm": {
+      "actual_dtype": "torch.bfloat16",
+      "reference_dtype": "torch.bfloat16",
+      "shape": [
+        1,
+        3,
+        2048
+      ],
+      "max_abs": 0.0009765625,
+      "rms": 3.983666386826786e-05,
+      "different_elements": 1610
+    },
+    "q_proj": {
+      "actual_dtype": "torch.bfloat16",
+      "reference_dtype": "torch.bfloat16",
+      "shape": [
+        1,
+        3,
+        4096
+      ],
+      "max_abs": 0.0009765625,
+      "rms": 6.487565892977784e-05,
+      "different_elements": 4750
+    },
+    "k_proj": {
+      "actual_dtype": "torch.bfloat16",
+      "reference_dtype": "torch.bfloat16",
+      "shape": [
+        1,
+        3,
+        512
+      ],
+      "max_abs": 0.0009765625,
+      "rms": 7.405180682736383e-05,
+      "different_elements": 668
+    },
+    "v_proj": {
+      "actual_dtype": "torch.bfloat16",
+      "reference_dtype": "torch.bfloat16",
+      "shape": [
+        1,
+        3,
+        512
+      ],
+      "max_abs": 0.00048828125,
+      "rms": 4.4514322288929425e-05,
+      "different_elements": 864
+    },
+    "q_norm": {
+      "actual_dtype": "torch.bfloat16",
+      "reference_dtype": "torch.bfloat16",
+      "shape": [
+        1,
+        3,
+        32,
+        128
+      ],
+      "max_abs": 0.0625,
+      "rms": 0.005372977062958025,
+      "different_elements": 6288
+    },
+    "k_norm": {
+      "actual_dtype": "torch.bfloat16",
+      "reference_dtype": "torch.bfloat16",
+      "shape": [
+        1,
+        3,
+        4,
+        128
+      ],
+      "max_abs": 0.125,
+      "rms": 0.007519500120296609,
+      "different_elements": 868
+    },
+    "probabilities": {
+      "actual_dtype": "torch.bfloat16",
+      "reference_dtype": "torch.bfloat16",
+      "shape": [
+        1,
+        32,
+        3,
+        3
+      ],
+      "max_abs": 0.015625,
+      "rms": 0.0025011902756379733,
+      "different_elements": 114
+    },
+    "attention_output": {
+      "actual_dtype": "torch.bfloat16",
+      "reference_dtype": "torch.bfloat16",
+      "shape": [
+        1,
+        3,
+        2048
+      ],
+      "max_abs": 0.00390625,
+      "rms": 0.00014944178715343563,
+      "different_elements": 4028
+    },
+    "residual": {
+      "actual_dtype": "torch.bfloat16",
+      "reference_dtype": "torch.bfloat16",
+      "shape": [
+        1,
+        3,
+        2048
+      ],
+      "max_abs": 0.015625,
+      "rms": 0.0003406112080881843,
+      "different_elements": 2542
+    },
+    "post_norm": {
+      "actual_dtype": "torch.bfloat16",
+      "reference_dtype": "torch.bfloat16",
+      "shape": [
+        1,
+        3,
+        2048
+      ],
+      "max_abs": 0.25,
+      "rms": 0.0034109554805060054,
+      "different_elements": 3394
+    },
+    "logits": {
+      "actual_dtype": "torch.bfloat16",
+      "reference_dtype": "torch.bfloat16",
+      "shape": [
+        1,
+        3,
+        128
+      ],
+      "max_abs": 0.03125,
+      "rms": 0.01369510674997567,
+      "different_elements": 76
+    }
+  },
+  "single_stage_interventions": {
+    "input_norm": {
+      "topk_token0": [
+        113,
+        77,
+        78,
+        40,
+        95,
+        45,
+        93,
+        16
+      ],
+      "logits_vs_baseline": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          3,
+          128
+        ],
+        "max_abs": 0.0625,
+        "rms": 0.014396708585609362,
+        "different_elements": 80
+      }
+    },
+    "q_proj": {
+      "topk_token0": [
+        113,
+        77,
+        78,
+        40,
+        95,
+        45,
+        93,
+        16
+      ],
+      "logits_vs_baseline": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          3,
+          128
+        ],
+        "max_abs": 0.03125,
+        "rms": 0.009830513587592122,
+        "different_elements": 44
+      }
+    },
+    "k_proj": {
+      "topk_token0": [
+        113,
+        77,
+        78,
+        40,
+        95,
+        45,
+        93,
+        16
+      ],
+      "logits_vs_baseline": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          3,
+          128
+        ],
+        "max_abs": 0.03125,
+        "rms": 0.006227580231025062,
+        "different_elements": 19
+      }
+    },
+    "v_proj": {
+      "topk_token0": [
+        113,
+        77,
+        78,
+        40,
+        95,
+        45,
+        93,
+        16
+      ],
+      "logits_vs_baseline": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          3,
+          128
+        ],
+        "max_abs": 0.0625,
+        "rms": 0.012881744099875898,
+        "different_elements": 66
+      }
+    },
+    "q_norm": {
+      "topk_token0": [
+        113,
+        77,
+        78,
+        40,
+        95,
+        45,
+        93,
+        16
+      ],
+      "logits_vs_baseline": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          3,
+          128
+        ],
+        "max_abs": 0.03125,
+        "rms": 0.009568319307746789,
+        "different_elements": 42
+      }
+    },
+    "k_norm": {
+      "topk_token0": [
+        113,
+        77,
+        78,
+        40,
+        95,
+        45,
+        93,
+        16
+      ],
+      "logits_vs_baseline": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          3,
+          128
+        ],
+        "max_abs": 0.03125,
+        "rms": 0.006859149578680169,
+        "different_elements": 23
+      }
+    },
+    "attention_output": {
+      "topk_token0": [
+        113,
+        77,
+        78,
+        40,
+        95,
+        45,
+        93,
+        16
+      ],
+      "logits_vs_baseline": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          3,
+          128
+        ],
+        "max_abs": 0.0625,
+        "rms": 0.014637582783800205,
+        "different_elements": 82
+      }
+    },
+    "residual": {
+      "topk_token0": [
+        113,
+        77,
+        78,
+        40,
+        95,
+        45,
+        93,
+        16
+      ],
+      "logits_vs_baseline": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          3,
+          128
+        ],
+        "max_abs": 0.0625,
+        "rms": 0.014016308685944652,
+        "different_elements": 75
+      }
+    },
+    "post_norm": {
+      "topk_token0": [
+        113,
+        77,
+        78,
+        40,
+        95,
+        45,
+        93,
+        16
+      ],
+      "logits_vs_baseline": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          3,
+          128
+        ],
+        "max_abs": 0.0625,
+        "rms": 0.014938533731228863,
+        "different_elements": 87
+      }
+    }
+  },
+  "same_post_norm_router": {
+    "bf16_topk": [
+      113,
+      77,
+      78,
+      40,
+      95,
+      45,
+      93,
+      16
+    ],
+    "fp32_topk": [
+      113,
+      77,
+      78,
+      40,
+      95,
+      45,
+      93,
+      42
+    ],
+    "fp32_logits_then_bf16_topk": [
+      113,
+      77,
+      78,
+      40,
+      95,
+      45,
+      93,
+      16
+    ],
+    "bf16_logits_16_42": [
+      -5.75,
+      -5.75
+    ],
+    "fp32_logits_16_42": [
+      -5.752225875854492,
+      -5.749792575836182
+    ],
+    "fp32_full_path_logits_16_42": [
+      -5.755184173583984,
+      -5.751778602600098
+    ],
+    "logits_bf16_vs_fp32": {
+      "actual_dtype": "torch.bfloat16",
+      "reference_dtype": "torch.float32",
+      "shape": [
+        1,
+        3,
+        128
+      ],
+      "max_abs": 0.02768421173095703,
+      "rms": 0.008685737325219703,
+      "different_elements": 384
+    }
+  },
+  "repetitions": [
+    {
+      "bf16": [
+        113,
+        77,
+        78,
+        40,
+        95,
+        45,
+        93,
+        16
+      ],
+      "fp32": [
+        113,
+        77,
+        78,
+        40,
+        95,
+        45,
+        93,
+        42
+      ],
+      "bf16_logits_16_42": [
+        -5.75,
+        -5.75
+      ],
+      "fp32_logits_16_42": [
+        -5.755184173583984,
+        -5.751778602600098
+      ]
+    },
+    {
+      "bf16": [
+        113,
+        77,
+        78,
+        40,
+        95,
+        45,
+        93,
+        16
+      ],
+      "fp32": [
+        113,
+        77,
+        78,
+        40,
+        95,
+        45,
+        93,
+        42
+      ],
+      "bf16_logits_16_42": [
+        -5.75,
+        -5.75
+      ],
+      "fp32_logits_16_42": [
+        -5.755184173583984,
+        -5.751778602600098
+      ]
+    },
+    {
+      "bf16": [
+        113,
+        77,
+        78,
+        40,
+        95,
+        45,
+        93,
+        16
+      ],
+      "fp32": [
+        113,
+        77,
+        78,
+        40,
+        95,
+        45,
+        93,
+        42
+      ],
+      "bf16_logits_16_42": [
+        -5.75,
+        -5.75
+      ],
+      "fp32_logits_16_42": [
+        -5.755184173583984,
+        -5.751778602600098
+      ]
+    },
+    {
+      "bf16": [
+        113,
+        77,
+        78,
+        40,
+        95,
+        45,
+        93,
+        16
+      ],
+      "fp32": [
+        113,
+        77,
+        78,
+        40,
+        95,
+        45,
+        93,
+        42
+      ],
+      "bf16_logits_16_42": [
+        -5.75,
+        -5.75
+      ],
+      "fp32_logits_16_42": [
+        -5.755184173583984,
+        -5.751778602600098
+      ]
+    },
+    {
+      "bf16": [
+        113,
+        77,
+        78,
+        40,
+        95,
+        45,
+        93,
+        16
+      ],
+      "fp32": [
+        113,
+        77,
+        78,
+        40,
+        95,
+        45,
+        93,
+        42
+      ],
+      "bf16_logits_16_42": [
+        -5.75,
+        -5.75
+      ],
+      "fp32_logits_16_42": [
+        -5.755184173583984,
+        -5.751778602600098
+      ]
+    }
+  ],
+  "experts": {
+    "16": {
+      "gate": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          768
+        ],
+        "max_abs": 0.007590770721435547,
+        "rms": 0.0013596535173755109,
+        "different_elements": 768
+      },
+      "up": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          768
+        ],
+        "max_abs": 0.007672786712646484,
+        "rms": 0.0015749803774517779,
+        "different_elements": 768
+      },
+      "silu": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          768
+        ],
+        "max_abs": 0.006459832191467285,
+        "rms": 0.0009252811993463492,
+        "different_elements": 768
+      },
+      "product": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          768
+        ],
+        "max_abs": 0.008289575576782227,
+        "rms": 0.0009608311178152536,
+        "different_elements": 768
+      },
+      "down": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          2048
+        ],
+        "max_abs": 0.0026094913482666016,
+        "rms": 0.0005987185023162371,
+        "different_elements": 2048
+      },
+      "weighted": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          2048
+        ],
+        "max_abs": 0.00013343803584575653,
+        "rms": 3.329888085488267e-05,
+        "different_elements": 2048
+      },
+      "bf16_linear_vs_matmul": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          768
+        ],
+        "max_abs": 0.0,
+        "rms": 0.0,
+        "different_elements": 0
+      }
+    },
+    "40": {
+      "gate": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          768
+        ],
+        "max_abs": 0.0069429874420166016,
+        "rms": 0.0014824380791262403,
+        "different_elements": 768
+      },
+      "up": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          768
+        ],
+        "max_abs": 0.009154796600341797,
+        "rms": 0.0014876494182652544,
+        "different_elements": 768
+      },
+      "silu": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          768
+        ],
+        "max_abs": 0.009998559951782227,
+        "rms": 0.0011454350526736144,
+        "different_elements": 768
+      },
+      "product": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          768
+        ],
+        "max_abs": 0.018305063247680664,
+        "rms": 0.0012799944805853183,
+        "different_elements": 768
+      },
+      "down": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          2048
+        ],
+        "max_abs": 0.0033102035522460938,
+        "rms": 0.000838735429817459,
+        "different_elements": 2048
+      },
+      "weighted": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          2048
+        ],
+        "max_abs": 0.00032022595405578613,
+        "rms": 7.066595544615213e-05,
+        "different_elements": 2048
+      },
+      "bf16_linear_vs_matmul": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          768
+        ],
+        "max_abs": 0.0,
+        "rms": 0.0,
+        "different_elements": 0
+      }
+    },
+    "45": {
+      "gate": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          768
+        ],
+        "max_abs": 0.007245779037475586,
+        "rms": 0.001403999783692619,
+        "different_elements": 767
+      },
+      "up": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          768
+        ],
+        "max_abs": 0.007277965545654297,
+        "rms": 0.0015150475248019491,
+        "different_elements": 768
+      },
+      "silu": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          768
+        ],
+        "max_abs": 0.0081099271774292,
+        "rms": 0.001035495693682442,
+        "different_elements": 768
+      },
+      "product": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          768
+        ],
+        "max_abs": 0.009697437286376953,
+        "rms": 0.0010957739146276342,
+        "different_elements": 768
+      },
+      "down": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          2048
+        ],
+        "max_abs": 0.0037382841110229492,
+        "rms": 0.0007372425507197267,
+        "different_elements": 2048
+      },
+      "weighted": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          2048
+        ],
+        "max_abs": 0.0002582743763923645,
+        "rms": 4.3983605841226e-05,
+        "different_elements": 2048
+      },
+      "bf16_linear_vs_matmul": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          768
+        ],
+        "max_abs": 0.0,
+        "rms": 0.0,
+        "different_elements": 0
+      }
+    },
+    "77": {
+      "gate": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          768
+        ],
+        "max_abs": 0.015506744384765625,
+        "rms": 0.004322632974882873,
+        "different_elements": 768
+      },
+      "up": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          768
+        ],
+        "max_abs": 0.02442455291748047,
+        "rms": 0.001127166088762564,
+        "different_elements": 768
+      },
+      "silu": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          768
+        ],
+        "max_abs": 0.0012117326259613037,
+        "rms": 0.0005068882445964935,
+        "different_elements": 768
+      },
+      "product": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          768
+        ],
+        "max_abs": 0.0016620010137557983,
+        "rms": 0.00029751306440237407,
+        "different_elements": 768
+      },
+      "down": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          2048
+        ],
+        "max_abs": 0.0043756961822509766,
+        "rms": 0.00022844331777093556,
+        "different_elements": 2047
+      },
+      "weighted": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          2048
+        ],
+        "max_abs": 0.000578463077545166,
+        "rms": 5.4883767907750784e-05,
+        "different_elements": 2048
+      },
+      "bf16_linear_vs_matmul": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          768
+        ],
+        "max_abs": 0.0,
+        "rms": 0.0,
+        "different_elements": 0
+      }
+    },
+    "78": {
+      "gate": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          768
+        ],
+        "max_abs": 0.006536960601806641,
+        "rms": 0.0012147989982542993,
+        "different_elements": 768
+      },
+      "up": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          768
+        ],
+        "max_abs": 0.007784366607666016,
+        "rms": 0.0013756263820271016,
+        "different_elements": 768
+      },
+      "silu": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          768
+        ],
+        "max_abs": 0.005376100540161133,
+        "rms": 0.0008507871655294092,
+        "different_elements": 768
+      },
+      "product": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          768
+        ],
+        "max_abs": 0.014365911483764648,
+        "rms": 0.0010244094759634139,
+        "different_elements": 768
+      },
+      "down": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          2048
+        ],
+        "max_abs": 0.0030390024185180664,
+        "rms": 0.0006593943219248311,
+        "different_elements": 2048
+      },
+      "weighted": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          2048
+        ],
+        "max_abs": 0.0004536062479019165,
+        "rms": 8.229900431459292e-05,
+        "different_elements": 2048
+      },
+      "bf16_linear_vs_matmul": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          768
+        ],
+        "max_abs": 0.0,
+        "rms": 0.0,
+        "different_elements": 0
+      }
+    },
+    "93": {
+      "gate": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          768
+        ],
+        "max_abs": 0.0077457427978515625,
+        "rms": 0.001474996844649255,
+        "different_elements": 768
+      },
+      "up": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          768
+        ],
+        "max_abs": 0.007760524749755859,
+        "rms": 0.0014846142883441792,
+        "different_elements": 768
+      },
+      "silu": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          768
+        ],
+        "max_abs": 0.00667726993560791,
+        "rms": 0.0009784560584455324,
+        "different_elements": 768
+      },
+      "product": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          768
+        ],
+        "max_abs": 0.007858991622924805,
+        "rms": 0.000947573054376416,
+        "different_elements": 768
+      },
+      "down": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          2048
+        ],
+        "max_abs": 0.002638518810272217,
+        "rms": 0.0006597764115772757,
+        "different_elements": 2048
+      },
+      "weighted": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          2048
+        ],
+        "max_abs": 0.00014052540063858032,
+        "rms": 3.7332886918317456e-05,
+        "different_elements": 2048
+      },
+      "bf16_linear_vs_matmul": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          768
+        ],
+        "max_abs": 0.0,
+        "rms": 0.0,
+        "different_elements": 0
+      }
+    },
+    "95": {
+      "gate": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          768
+        ],
+        "max_abs": 0.007273435592651367,
+        "rms": 0.0014451473995990686,
+        "different_elements": 768
+      },
+      "up": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          768
+        ],
+        "max_abs": 0.0073969364166259766,
+        "rms": 0.0013977132006012577,
+        "different_elements": 768
+      },
+      "silu": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          768
+        ],
+        "max_abs": 0.00639033317565918,
+        "rms": 0.0011261414844230865,
+        "different_elements": 768
+      },
+      "product": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          768
+        ],
+        "max_abs": 0.012495994567871094,
+        "rms": 0.001218530140139466,
+        "different_elements": 768
+      },
+      "down": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          2048
+        ],
+        "max_abs": 0.0035648345947265625,
+        "rms": 0.0007779752477092391,
+        "different_elements": 2048
+      },
+      "weighted": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          2048
+        ],
+        "max_abs": 0.0003593564033508301,
+        "rms": 5.004335574924412e-05,
+        "different_elements": 2048
+      },
+      "bf16_linear_vs_matmul": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          768
+        ],
+        "max_abs": 0.0,
+        "rms": 0.0,
+        "different_elements": 0
+      }
+    },
+    "113": {
+      "gate": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          768
+        ],
+        "max_abs": 0.0069577693939208984,
+        "rms": 0.001468166773571462,
+        "different_elements": 768
+      },
+      "up": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          768
+        ],
+        "max_abs": 0.0071904659271240234,
+        "rms": 0.0014419357049573524,
+        "different_elements": 768
+      },
+      "silu": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          768
+        ],
+        "max_abs": 0.012775182723999023,
+        "rms": 0.001070615217114786,
+        "different_elements": 768
+      },
+      "product": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          768
+        ],
+        "max_abs": 0.037853240966796875,
+        "rms": 0.0023721038222945085,
+        "different_elements": 768
+      },
+      "down": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          2048
+        ],
+        "max_abs": 0.0070400238037109375,
+        "rms": 0.0015757246144854822,
+        "different_elements": 2048
+      },
+      "weighted": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.float32",
+        "shape": [
+          1,
+          2048
+        ],
+        "max_abs": 0.002679586410522461,
+        "rms": 0.0006230840659861773,
+        "different_elements": 2048
+      },
+      "bf16_linear_vs_matmul": {
+        "actual_dtype": "torch.bfloat16",
+        "reference_dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          768
+        ],
+        "max_abs": 0.0,
+        "rms": 0.0,
+        "different_elements": 0
+      }
+    }
+  },
+  "aggregation": {
+    "same_bf16_routes_weights_inputs": {
+      "actual_dtype": "torch.bfloat16",
+      "reference_dtype": "torch.float32",
+      "shape": [
+        1,
+        2048
+      ],
+      "max_abs": 0.007847070693969727,
+      "rms": 0.0007416462334861001,
+      "different_elements": 2048
+    },
+    "manual_bf16_matches_hf": true,
+    "bf16_route_weights": [
+      0.3671875,
+      0.23046875,
+      0.1123046875,
+      0.0771484375,
+      0.056396484375,
+      0.052978515625,
+      0.05126953125,
+      0.05126953125
+    ],
+    "expert_order": [
+      16,
+      40,
+      45,
+      77,
+      78,
+      93,
+      95,
+      113
+    ]
+  }
+}
