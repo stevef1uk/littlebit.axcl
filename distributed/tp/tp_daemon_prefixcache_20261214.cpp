@@ -46,6 +46,7 @@
 #include "backends/arm_cpu/model.h"
 #include "backends/arm_cpu/multiseq_step_20261213.h"
 #include "backends/arm_cpu/ops.h"
+#include "common/distributed/adaptive_draft.h"
 #include "common/distributed/socket.h"
 #include "common/quantization/quant_block.h"
 
@@ -837,6 +838,7 @@ struct RequestItem {
 
 struct ActiveSlot {
   RequestItem req;
+  littlebit::distributed::AdaptiveDraft adaptive_draft;
   int slot = -1;
   int pos = 0;
   int prefill_idx = 0;
@@ -985,9 +987,12 @@ int main(int argc, char** argv) {
     else if (a == "--threads" && i + 1 < argc) threads = std::stoi(argv[++i]);
   }
 
+  const bool adaptive_draft = (draft_k_arg == "adaptive");
   // Resolve workload-aware default speculative depth: 7B -> K=2, 14B -> K=3.
   int draft_k = 0;
-  if (draft_k_arg == "auto") {
+  if (adaptive_draft) {
+    draft_k = 4;
+  } else if (draft_k_arg == "auto") {
     if (model_cfg == "qwen2_5_coder_7b") draft_k = 2;
     else if (model_cfg == "qwen2_5_coder_14b") draft_k = 3;
     else draft_k = 0;
@@ -1253,6 +1258,7 @@ int main(int argc, char** argv) {
           std::vector<size_t> prefill_touched;
           std::vector<int> spec_proposals;
           bool is_spec_step = false;
+          bool complete_spec_round = false;
           int spec_step_pos = 0;
           static std::string draft_owner_req_id;
 
@@ -1263,7 +1269,8 @@ int main(int argc, char** argv) {
             ActiveSlot& as = active[0];
             const int remaining = as.req.max_tokens - static_cast<int>(as.generated.size());
             const int room = max_pos - as.pos;
-            const int max_m = std::min({draft_k, remaining - 1, room - 1});
+            const int depth = adaptive_draft ? as.adaptive_draft.depth() : draft_k;
+            const int max_m = std::min({depth, remaining - 1, room - 1});
             if (max_m > 0) {
               FollowerHeartbeat::Scope hb_scope(follower_hb);
               is_spec_step = true;
@@ -1284,6 +1291,11 @@ int main(int argc, char** argv) {
                   break;
                 }
               }
+              complete_spec_round =
+                  adaptive_draft && max_m == depth &&
+                  static_cast<int>(spec_proposals.size()) == depth &&
+                  std::find(as.req.eos_tokens.begin(), as.req.eos_tokens.end(),
+                            spec_proposals.back()) == as.req.eos_tokens.end();
               spec_step_pos = as.pos;
               b_toks.push_back(as.pending_decode_tok);
               b_refs.push_back({as.slot, as.pos});
@@ -1436,6 +1448,9 @@ int main(int argc, char** argv) {
             while (acc < m && next_toks[static_cast<size_t>(acc)] ==
                                   spec_proposals[static_cast<size_t>(acc)]) {
               ++acc;
+            }
+            if (adaptive_draft) {
+              as.adaptive_draft.observe(m, acc, complete_spec_round);
             }
             as.history.push_back(as.pending_decode_tok);
             auto emit_tok = [&](int tok) {

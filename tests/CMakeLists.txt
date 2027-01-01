@@ -6,6 +6,11 @@ add_executable(test_quant unit/test_quant.cpp)
 target_link_libraries(test_quant PRIVATE littlebit_cpu)
 add_test(NAME quant COMMAND test_quant)
 
+add_executable(test_adaptive_draft unit/test_adaptive_draft.cpp)
+target_include_directories(test_adaptive_draft PRIVATE ${CMAKE_SOURCE_DIR})
+target_compile_options(test_adaptive_draft PRIVATE -UNDEBUG)
+add_test(NAME adaptive_draft COMMAND test_adaptive_draft)
+
 add_executable(test_ops unit/test_ops.cpp)
 target_link_libraries(test_ops PRIVATE littlebit_cpu)
 add_test(NAME ops COMMAND test_ops)

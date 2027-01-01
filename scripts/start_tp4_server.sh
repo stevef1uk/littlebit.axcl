@@ -19,7 +19,8 @@ REPO="/home/stevef/dev/littlebit.axcl"
 TOKENIZER="${REPO}/models/qwen2.5-coder-14b-instruct-bf16-20261213/tokenizer.json"
 
 # Opt-in speed optimisations (all OFF by default to preserve production baseline):
-#   LITTLEBIT_DRAFT_K=0|2|3|auto       (auto -> 7B: K=2, 14B: K=3; active only when conc==1)
+#   LITTLEBIT_DRAFT_K=0|2|3|auto|adaptive
+#                                      (auto -> 7B: K=2, 14B: K=3; active only when conc==1)
 #   LITTLEBIT_DRAFT_MODEL_DIR=/path    (rank 0 only, e.g. .../models/cpu_draft_05b_int4)
 #   LITTLEBIT_KV_MODE=f32|q8_gqa       (independent opt-in flag; default f32)
 DRAFT_K="${LITTLEBIT_DRAFT_K:-0}"
