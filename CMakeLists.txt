@@ -33,6 +33,7 @@ endif()
 # --- hardware-independent common library ---------------------------------
 add_library(littlebit_common STATIC
   common/version.cpp
+  common/quantization/mixed_bit.cpp
   common/quantization/quant_block.cpp
 )
 target_include_directories(littlebit_common PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
