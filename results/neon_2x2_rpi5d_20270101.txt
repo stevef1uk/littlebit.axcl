@@ -1,0 +1,20 @@
+host=rpi5d
+2027-01-01T13:05:22+01:00
+g++ (Debian 14.2.0-19) 14.2.0
+flags=-std=c++17 -O3 -mcpu=cortex-a76 -fopenmp -ffp-contract=off
+repeats=9 alternating-order warm-cache
+throttled=0x0
+temp=49.9'C
+correctness: scalar exact parity passed
+in,out,batch,threads,hybrid_ms,tile2_ms,hybrid_over_tile2
+2048,768,2,1,0.432775,0.446052,0.9702
+2048,768,2,4,0.115666,0.120907,0.9567
+768,2048,2,1,0.423774,0.456885,0.9275
+768,2048,2,4,0.110277,0.119147,0.9256
+2048,4096,2,1,1.489654,1.739319,0.8565
+2048,4096,2,4,0.469237,0.542496,0.8650
+throttled=0x0
+temp=52.1'C
+               total        used        free      shared  buff/cache   available
+Mem:            8062        2228        1560          87        4511        5833
+Swap:           2047         278        1769
