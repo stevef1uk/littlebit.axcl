@@ -149,6 +149,70 @@ Pi performance. The reference does not emulate BF16 arithmetic rounding.
 The Release CTest suite, six checkpoint-loader unit tests, and a separate
 Debug ASan/UBSan CTest run passed locally.
 
+## Checkpoint-backed transformer layer
+
+The experimental layer loads token embeddings, layer-0 normalization,
+attention, router and selected expert weights from the pinned checkpoint.
+It performs grouped-query causal attention, Q/K normalization, default RoPE,
+both residuals and four-worker MoE execution in FP32. BF16 weights are
+converted in memory; BF16 intermediate rounding and KV caching are not
+implemented. It is not end-to-end model generation.
+
+The standalone execution path requires NumPy but not Transformers or PyTorch:
+
+```sh
+env PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  python3 research/moe_four_worker/qwen3_layer_demo.py \
+  models/qwen3-coder-30b-a3b-instruct-bf16-b2cff646 \
+  "$build_dir/moe_checkpoint_demo" --mode worker
+```
+
+The independent reference is the installed Hugging Face Transformers 4.55.0
+`Qwen3MoeDecoderLayer` and PyTorch 2.8.0 on CPU. Validation compares every
+selected worker expert and intermediate tensor with `rtol=1e-4, atol=1e-5`.
+It covers three actual token embeddings at positions 0/1/2 and a second case
+at 17/18/19 with the last key masked. Expert selections match per token.
+For example, using an existing environment containing NumPy, PyTorch,
+Transformers and safetensors:
+
+```sh
+env PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES='' TRANSFORMERS_OFFLINE=1 \
+  HF_HUB_OFFLINE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  "$reference_python" research/moe_four_worker/qwen3_layer_validation.py \
+  models/qwen3-coder-30b-a3b-instruct-bf16-b2cff646 \
+  "$build_dir/moe_checkpoint_demo"
+env PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  python3 -m unittest discover -s research/moe_four_worker -p 'test_*.py' -v
+```
+
+In one 2027-01-01 x86-64 Release run, the maximum absolute errors across the
+two cases were: embeddings/input norm 0; Q/K/V projections
+8.20e-8/5.96e-8/3.36e-8; Q/K normalization and RoPE 1.05e-5/9.54e-6;
+attention probabilities/context/output 5.37e-7/6.80e-8/5.37e-7; post-attention
+norm 2.63e-6; router logits 4.77e-6; individual experts 3.10e-6; and final
+residual output 8.35e-7. Same-input diagnostics measured Q/K normalization
+differences of 1.91e-6/3.82e-6 and RoPE differences up to 6.56e-6.
+
+For the first case, the resident-weight Transformers layer took 25.9 ms.
+The experimental sequential and four-worker pipelines took 258.1 ms and
+303.0 ms, including embedding reads, selected-expert reads, subprocess
+startup and IPC but excluding attention-weight preloading. The sequential
+pipeline uses Python plus a C++ subprocess; it is not one OS process.
+Worker MoE execution alone took 105.8 ms versus 68.2 ms sequentially.
+The four workers handled 8/7/7/2 routes and exchanged 202,608 bytes in each
+direction. Work-frame encoding and sends took 0.634 ms; collection took 56.4 ms
+and includes worker computation, not just communication. Sampled process-tree
+RSS peaked at 3,292,256 KiB, counting shared pages repeatedly and potentially
+missing brief peaks. These are local measurements, not Pi performance.
+In a separate final run, sampled process-tree PSS peaked at 1,652,291 KiB
+and RSS at 3,293,512 KiB. These include the independent reference and can
+miss brief peaks; PSS apportions shared pages. That run measured 235.4 ms
+for the sequential pipeline and 300.9 ms for the worker pipeline, under
+the same timing scope as above.
+The Release CTest suite, 13 Python regressions and Debug ASan/UBSan CTest
+passed. The validation initially exposed a reference-capture shape error and
+then a diagnostic name-shadowing error; both were corrected before this run.
+
 The initial build took 1.214 seconds; each repeated test run took 0.578-0.587
 seconds including the measurement wrapper. Sampled process-tree RSS peaked at
 218,380 KiB for the build and 29,124 KiB across the repeated tests. RSS was

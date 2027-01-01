@@ -67,6 +67,9 @@ struct Metrics {
   std::uint64_t received_bytes = 0;
   std::uint64_t sent_frames = 0;
   std::uint64_t received_frames = 0;
+  double encode_send_seconds = 0;
+  double collect_seconds = 0;
+  double shutdown_seconds = 0;
 };
 
 enum class Fault {
@@ -86,6 +89,7 @@ struct FaultInjection {
 std::vector<float> reference(const Input& input);
 std::vector<float> run(const Input& input, FaultInjection fault = {},
                        std::vector<std::uint32_t>* completion_order = nullptr,
-                       Metrics* metrics = nullptr);
+                       Metrics* metrics = nullptr,
+                       std::vector<float>* route_values = nullptr);
 
 } // namespace moe_experiment

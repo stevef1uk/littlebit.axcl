@@ -729,9 +729,10 @@ std::vector<float> reference(const Input& in) {
 
 std::vector<float> run(const Input& in, FaultInjection fault,
                        std::vector<std::uint32_t>* completion_order,
-                       Metrics* metrics) {
+                       Metrics* metrics, std::vector<float>* route_values) {
   const auto plan = make_plan(in);
   if (metrics) *metrics = {};
+  require(!route_values || in.hidden_size != 0, "route values require tensor mode");
   require(fault.worker < kWorkers, "invalid fault worker");
   struct sigaction action{};
   require(::sigaction(SIGCHLD, nullptr, &action) == 0 &&
@@ -775,6 +776,7 @@ std::vector<float> run(const Input& in, FaultInjection fault,
         work.records.push_back(std::move(record));
       }
       deadlines[rank] = Clock::now() + std::chrono::milliseconds(in.timeout_ms);
+      const auto send_begin = Clock::now();
       auto bytes = encode_frame(work);
       const bool inject = !injected_work && rank == fault.worker &&
                           !work.records.empty() &&
@@ -817,6 +819,9 @@ std::vector<float> run(const Input& in, FaultInjection fault,
         ++metrics->sent_frames;
       }
       send_bytes(workers.socket(rank), std::move(bytes), deadlines[rank]);
+      if (metrics)
+        metrics->encode_send_seconds +=
+            std::chrono::duration<double>(Clock::now() - send_begin).count();
       if (inject && fault.kind == Fault::TruncatedWork)
         require(::shutdown(workers.socket(rank), SHUT_WR) == 0, "shutdown failed");
     }
@@ -843,6 +848,7 @@ std::vector<float> run(const Input& in, FaultInjection fault,
       send_bytes(fds[rank], std::move(bytes), deadlines[rank]);
       resumed = true;
     };
+    const auto collect_begin = Clock::now();
     collect_frames(fds, active, deadlines, [&](std::uint32_t rank, const Frame& result) {
       if (metrics) {
         metrics->received_bytes += kHeaderBytes + result.records.size() *
@@ -893,10 +899,17 @@ std::vector<float> run(const Input& in, FaultInjection fault,
       maybe_resume();
       return true;
     });
+    if (metrics)
+      metrics->collect_seconds +=
+          std::chrono::duration<double>(Clock::now() - collect_begin).count();
   }
   require(std::all_of(seen.begin(), seen.end(), [](bool value) { return value; }),
           "missing route results");
+  const auto shutdown_begin = Clock::now();
   workers.finish(in, metrics);
+  if (metrics)
+    metrics->shutdown_seconds =
+        std::chrono::duration<double>(Clock::now() - shutdown_begin).count();
   if (completion_order) *completion_order = std::move(order);
   if (in.hidden_size) {
     std::vector<float> output(in.activations.size(), 0.0f);
@@ -906,6 +919,7 @@ std::vector<float> run(const Input& in, FaultInjection fault,
         output[route.token * in.hidden_size + col] +=
             route.weight * tensor_values[i * in.hidden_size + col];
     }
+    if (route_values) *route_values = std::move(tensor_values);
     return output;
   }
   return combine(in, plan, values);

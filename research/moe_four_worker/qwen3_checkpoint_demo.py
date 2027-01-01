@@ -47,6 +47,7 @@ class Checkpoint:
         for key, value in expected.items():
             if config.get(key) != value:
                 raise ValueError(f"unexpected checkpoint configuration: {key}")
+        self.config = config
         self.weights = index["weight_map"]
         self.headers = {}
 

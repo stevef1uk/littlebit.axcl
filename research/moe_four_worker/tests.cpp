@@ -164,7 +164,8 @@ void tensor_tests() {
   }
   const auto baseline = reference(in);
   Metrics metrics;
-  const auto actual = run(in, {}, nullptr, &metrics);
+  std::vector<float> route_values;
+  const auto actual = run(in, {}, nullptr, &metrics, &route_values);
   check(actual.size() == expected.size(), "wrong tensor output size");
   for (std::size_t i = 0; i < actual.size(); ++i)
     check(std::fabs(actual[i] - expected[i]) < 0.000001f &&
@@ -173,6 +174,11 @@ void tensor_tests() {
   check(metrics.sent_frames == 6 && metrics.received_frames == 6 &&
         metrics.sent_bytes == 328 && metrics.received_bytes == 328,
         "tensor communication accounting wrong");
+  const float first_expert = 2.0f / (1.0f + std::exp(-1.0f));
+  check(route_values.size() == 8 &&
+        std::fabs(route_values[0] - first_expert) < 0.000001f &&
+        std::fabs(route_values[1] - 2 * first_expert) < 0.000001f,
+        "returned per-route tensor is incorrect");
   std::vector<std::uint32_t> order;
   check(run(in, {Fault::Reorder, 0}, &order) == baseline &&
         !order.empty() && order.front() == 1, "tensor response reordering changed output");
