@@ -33,10 +33,10 @@ RTOL = 1e-4
 ATOL = 1e-5
 
 
-def trusted_tensor(checkpoint, name, shape):
+def trusted_tensor(checkpoint, name, shape, dtype=torch.float32):
     path, _ = checkpoint.location(name, shape)
     with safe_open(str(path), framework="pt", device="cpu") as file:
-        return file.get_tensor(name).to(torch.float32)
+        return file.get_tensor(name).to(dtype)
 
 
 def trusted_embeddings(checkpoint, token_ids):
@@ -52,17 +52,17 @@ def set_parameter(module, value):
     module.weight = torch.nn.Parameter(value, requires_grad=False)
 
 
-def build_trusted_layer(checkpoint):
+def build_trusted_layer(checkpoint, layer_index=0, dtype=torch.float32):
     config = Qwen3MoeConfig.from_dict(checkpoint.config)
     config._attn_implementation = "eager"
     with torch.device("meta"):
-        layer = Qwen3MoeDecoderLayer(config, layer_idx=0)
+        layer = Qwen3MoeDecoderLayer(config, layer_idx=layer_index)
     layer.eval()
     hidden = config.hidden_size
     head_dim = config.head_dim
     query = config.num_attention_heads * head_dim
     kv = config.num_key_value_heads * head_dim
-    prefix = "model.layers.0"
+    prefix = f"model.layers.{layer_index}"
     parameters = [
         (layer.input_layernorm, f"{prefix}.input_layernorm.weight", (hidden,)),
         (layer.post_attention_layernorm, f"{prefix}.post_attention_layernorm.weight", (hidden,)),
@@ -75,7 +75,7 @@ def build_trusted_layer(checkpoint):
         (layer.mlp.gate, f"{prefix}.mlp.gate.weight", (config.num_experts, hidden)),
     ]
     for module, name, shape in parameters:
-        set_parameter(module, trusted_tensor(checkpoint, name, shape))
+        set_parameter(module, trusted_tensor(checkpoint, name, shape, dtype))
     return layer, Qwen3MoeRotaryEmbedding(config, device="cpu")
 
 

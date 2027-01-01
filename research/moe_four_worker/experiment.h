@@ -70,6 +70,8 @@ struct Metrics {
   double encode_send_seconds = 0;
   double collect_seconds = 0;
   double shutdown_seconds = 0;
+  double plan_seconds = 0;
+  double aggregation_seconds = 0;
 };
 
 enum class Fault {

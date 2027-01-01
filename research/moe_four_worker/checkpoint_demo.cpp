@@ -54,11 +54,14 @@ int main(int argc, char** argv) {
   try {
     std::size_t tokens = 1;
     bool details = false;
+    bool test_exit_worker = false;
     std::string mode = "both";
     for (int i = 1; i < argc; ++i) {
       const std::string option = argv[i];
       if (option == "--details") {
         details = true;
+      } else if (option == "--test-exit-worker") {
+        test_exit_worker = true;
       } else if (option == "--tokens" && i + 1 < argc) {
         const std::string value = argv[++i];
         std::size_t end = 0;
@@ -74,6 +77,7 @@ int main(int argc, char** argv) {
     }
     require(tokens > 0 && tokens <= moe_experiment::kMaxTokens, "invalid token count");
     require(!details || mode != "reference", "route details require workers");
+    require(!test_exit_worker || mode != "reference", "worker fault requires workers");
     moe_experiment::Input in;
     std::size_t experts = 0;
     std::size_t selected = 0;
@@ -91,6 +95,7 @@ int main(int argc, char** argv) {
     for (auto& value : in.logits) require(static_cast<bool>(std::cin >> value), "invalid router logits");
     for (auto& owner : in.owners) require(static_cast<bool>(std::cin >> owner), "invalid owner");
     const auto count = static_cast<std::size_t>(in.hidden_size) * in.intermediate_size;
+    const auto weight_load_begin = Clock::now();
     for (std::size_t i = 0; i < selected; ++i) {
       moe_experiment::ExpertWeights weight;
       require(static_cast<bool>(std::cin >> weight.expert), "invalid expert id");
@@ -103,6 +108,7 @@ int main(int argc, char** argv) {
       }
       in.weights.push_back(std::move(weight));
     }
+    const auto weight_load_seconds = seconds(weight_load_begin, Clock::now());
     double reference_seconds = 0;
     double worker_seconds = 0;
     std::vector<float> expected;
@@ -116,7 +122,9 @@ int main(int argc, char** argv) {
     std::vector<float> actual;
     if (mode != "reference") {
       const auto begin = Clock::now();
-      actual = moe_experiment::run(in, {}, nullptr, &metrics,
+      moe_experiment::FaultInjection fault;
+      if (test_exit_worker) fault.kind = moe_experiment::Fault::Exit;
+      actual = moe_experiment::run(in, fault, nullptr, &metrics,
                                     details ? &route_values : nullptr);
       worker_seconds = seconds(begin, Clock::now());
     }
@@ -124,12 +132,15 @@ int main(int argc, char** argv) {
       require(expected == actual, "worker output differs from sequential reference");
     const auto& output = mode == "reference" ? expected : actual;
     std::cout << std::setprecision(9)
+              << "weight_load_seconds " << weight_load_seconds << '\n'
               << "reference_seconds " << reference_seconds << '\n'
               << "four_worker_seconds " << worker_seconds << '\n'
               << "sent_bytes " << metrics.sent_bytes << '\n'
               << "received_bytes " << metrics.received_bytes << '\n'
               << "encode_send_seconds " << metrics.encode_send_seconds << '\n'
               << "collect_seconds " << metrics.collect_seconds << '\n'
+              << "plan_seconds " << metrics.plan_seconds << '\n'
+              << "aggregation_seconds " << metrics.aggregation_seconds << '\n'
               << "shutdown_seconds " << metrics.shutdown_seconds << '\n'
               << "output";
     for (float value : output) std::cout << ' ' << value;

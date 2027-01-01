@@ -730,8 +730,12 @@ std::vector<float> reference(const Input& in) {
 std::vector<float> run(const Input& in, FaultInjection fault,
                        std::vector<std::uint32_t>* completion_order,
                        Metrics* metrics, std::vector<float>* route_values) {
+  const auto plan_begin = Clock::now();
   const auto plan = make_plan(in);
-  if (metrics) *metrics = {};
+  if (metrics) {
+    *metrics = {};
+    metrics->plan_seconds = std::chrono::duration<double>(Clock::now() - plan_begin).count();
+  }
   require(!route_values || in.hidden_size != 0, "route values require tensor mode");
   require(fault.worker < kWorkers, "invalid fault worker");
   struct sigaction action{};
@@ -911,6 +915,7 @@ std::vector<float> run(const Input& in, FaultInjection fault,
     metrics->shutdown_seconds =
         std::chrono::duration<double>(Clock::now() - shutdown_begin).count();
   if (completion_order) *completion_order = std::move(order);
+  const auto aggregation_begin = Clock::now();
   if (in.hidden_size) {
     std::vector<float> output(in.activations.size(), 0.0f);
     for (std::size_t i = 0; i < plan.routes.size(); ++i) {
@@ -920,9 +925,16 @@ std::vector<float> run(const Input& in, FaultInjection fault,
             route.weight * tensor_values[i * in.hidden_size + col];
     }
     if (route_values) *route_values = std::move(tensor_values);
+    if (metrics)
+      metrics->aggregation_seconds =
+          std::chrono::duration<double>(Clock::now() - aggregation_begin).count();
     return output;
   }
-  return combine(in, plan, values);
+  auto output = combine(in, plan, values);
+  if (metrics)
+    metrics->aggregation_seconds =
+        std::chrono::duration<double>(Clock::now() - aggregation_begin).count();
+  return output;
 }
 
 } // namespace moe_experiment

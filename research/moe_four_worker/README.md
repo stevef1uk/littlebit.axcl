@@ -155,8 +155,9 @@ The experimental layer loads token embeddings, layer-0 normalization,
 attention, router and selected expert weights from the pinned checkpoint.
 It performs grouped-query causal attention, Q/K normalization, default RoPE,
 both residuals and four-worker MoE execution in FP32. BF16 weights are
-converted in memory; BF16 intermediate rounding and KV caching are not
-implemented. It is not end-to-end model generation.
+converted in memory; BF16 intermediate rounding is not implemented. The
+multi-layer and KV-cache path described below is separate from this one-layer
+demo. Neither path is end-to-end model generation.
 
 The standalone execution path requires NumPy but not Transformers or PyTorch:
 
@@ -212,6 +213,98 @@ the same timing scope as above.
 The Release CTest suite, 13 Python regressions and Debug ASan/UBSan CTest
 passed. The validation initially exposed a reference-capture shape error and
 then a diagnostic name-shadowing error; both were corrected before this run.
+
+## Consecutive layers and KV cache
+
+`execute_layers` runs a consecutive sequence of checkpoint layers with distinct
+attention, router and selected expert weights. Inputs have shape
+`[batch, sequence]`; each batch item has a separate cache for each layer.
+The cache holds RoPE-applied FP32 keys, values, positions and key-validity
+masks. Capacity limits the number of cached tokens, not the position offset.
+It supports multi-token prefill and subsequent decode, with strictly
+increasing positions and causal/key masks. Returned arrays are read-only and
+the caller's cache is not changed if any layer or worker fails.
+
+The prototype requires a common sequence length across the batch and at
+least one valid causal key for every query; it does not support left-padded
+queries with no valid keys. Cache metadata validates layer IDs, batch size,
+capacity, shapes, positions and masks, but does not fingerprint checkpoint
+contents or layer weights. Callers must not mix cache states from different
+models or requests. Attention is NumPy FP32 and experts use the existing
+fresh C++ subprocess and four fresh workers per layer and batch item.
+
+Run the checkpoint-backed independent comparison with the same existing
+reference environment and Release build as above:
+
+```sh
+env PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES='' TRANSFORMERS_OFFLINE=1 \
+  HF_HUB_OFFLINE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  "$reference_python" research/moe_four_worker/qwen3_multilayer_validation.py \
+  models/qwen3-coder-30b-a3b-instruct-bf16-b2cff646 \
+  "$build_dir/moe_checkpoint_demo" --layers 3
+```
+
+Add `--masked --failure-check` to mask the middle key and inject an actual
+worker exit in the second layer, check cache preservation and retry. Add
+`--batch-check` to validate two real sequences with distinct offsets and
+masks against the independent reference. The
+validation runs both token-at-a-time and two-token-prefill decode. It compares
+each layer's intermediate activations and output against independent
+Transformers 4.55.0 / PyTorch CPU FP32 layers, verifies exact expert selection
+sets, and compares each layer's reference output with Transformers'
+`DynamicCache`. It compares experimental cached and uncached outputs per
+layer using `rtol=1e-4, atol=1e-5`; no tolerance was relaxed.
+
+In the local tests, layer 0/1/2 maximum FP32 output errors across the
+three-token causal/masked and two-token batched cases were
+5.97e-7 / 1.84e-4 / 2.81e-3. The largest reference output in layer 2 was
+about 1107, and all elements passed the stated combined tolerance. Cached
+versus uncached maximum output difference was 3.67e-4; expert selections
+matched in both cache chunkings and in the two-item batch. The batch's
+layer-1 cached difference reached 1.91e-4. A 16-token masked sequence was
+also tested with synthetic weights. The real worker-exit/retry check passed.
+The Release and ASan/UBSan CTest runs and 17 Python tests passed.
+
+The BF16 investigation compares the independent Transformers CPU BF16 path
+with its FP32 path, both loaded from the original BF16 checkpoint. Across
+the causal three-layer case, output differences were 0.00684 / 0.0228 /
+10.662 and attention-output differences were 0.00255 / 0.000989 / 0.00345.
+Layer 2 selected a different eighth expert for one token. With identical
+BF16-representable layer input, the BF16 and FP32 paths still selected
+different experts and differed by up to 7.81. These are differences between
+precision modes, not experimental BF16 correctness errors. In the inspected
+Transformers implementation, RMSNorm variance and both attention and router
+softmax use FP32, while their results are cast back to the input dtype; the
+backend's matrix-multiply accumulator precision was not independently
+identified. A small CPU BF16 matmul of 512 ones returned 512, whereas rounding
+each BF16 addition returned 256; this distinguishes that case from per-add
+BF16 accumulation, but does not establish a general accumulator contract.
+There is no experimental BF16-intermediate execution or defensible
+general BF16 tolerance yet. In these cases the reference BF16 cached/full
+difference reached 0.00391.
+
+One unsampled local causal run measured 79.0 ms to load the three attention
+weight sets; the experimental three-layer sequential and four-worker paths
+took 673.3 and 725.1 ms respectively, excluding that preload and including
+expert loads, subprocess startup and IPC. The repeated worker run took
+801.5 ms. Resident-weight Transformers layer execution totaled 81.8 ms,
+excluding its weight loading, so these numbers are not like-for-like.
+Per layer, experimental QKV plus Q/K normalization took 7.89-7.98 ms,
+attention and output projection 6.00-6.93 ms, cache updates 0.008-0.013 ms,
+and Python route selection 0.088-0.094 ms. Selected-expert load/conversion
+took 101-135 ms, C++ worker execution 84.7-94.1 ms, plan plus input
+validation 24.9-26.1 ms, and aggregation about 0.011-0.012 ms. Encoding and
+sending took 0.65-0.70 ms per layer; collection took 45.5-54.5 ms and
+includes worker computation, not just IPC. Each layer exchanged 202,608
+bytes in each direction. Repeated execution still reloaded experts
+(120-148 ms per layer): persistent, bounded expert residency and worker
+reuse are the measured next performance investigation, not yet implemented.
+
+In a separate masked, batched and failure-validation run sampled roughly
+every 20 ms, process-tree PSS peaked at 1,338,095 KiB and RSS at 2,709,856 KiB, including the
+Transformers reference, driver and workers. Sampling can miss short peaks;
+RSS counts shared pages repeatedly. These are local x86-64 measurements, not
+Pi performance or full-model inference.
 
 The initial build took 1.214 seconds; each repeated test run took 0.578-0.587
 seconds including the measurement wrapper. Sampled process-tree RSS peaked at
